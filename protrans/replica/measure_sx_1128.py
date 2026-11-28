@@ -30,6 +30,13 @@ def _pick(args):
 def _eval_wrap(args):
     p, pick_info, env_delta, tag, idx = args
     os.environ['RIDEGATE_WIN'] = json.dumps(list(pick_info['win']))  # render the window recreate chose (also non-16/32 lengths)
+    # BAND_EQ parity (2026-11-28): render the joint picker's own learned faders + knobs for this window (recreate._beq_pick)
+    _m = (pick_info.get('rg') or {}).get('band_eq_by_win') or {}
+    _rec = _m.get(json.dumps([int(v) if isinstance(v, (int, float)) else v for v in pick_info['win']]))
+    if _rec:
+        os.environ['BAND_EQ_PICK'] = json.dumps({f"{p['a']['yt']}>{p['b']['yt']}": _rec})
+    else:
+        os.environ.pop('BAND_EQ_PICK', None)
     for k, v in env_delta.items():
         os.environ[k] = str(v)
     return _ORIG(args)

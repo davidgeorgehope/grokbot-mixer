@@ -101,7 +101,14 @@ def cmd_gate(plan_p, dec_p, gain, jobs):
     return 5
 
 
+def cmd_final(plan_p, dec_p, out_p):
+    plan = json.load(open(plan_p)); J = json.load(open(dec_p))
+    assert all(d.get('win') and d.get('joint_src') != 'all_vetoed' for d in J['decisions']), 'a blend is all_vetoed: no plan'
+    json.dump(build_plan(plan, J['decisions']), open(out_p, 'w'), indent=1); print('wrote', out_p)
+
+
 if __name__ == '__main__':
     c = sys.argv[1]
+    if c == 'final': cmd_final(*sys.argv[2:5]); sys.exit(0)
     if c == 'plan': cmd_plan(*sys.argv[2:5])
     elif c == 'gate': sys.exit(cmd_gate(sys.argv[2], sys.argv[3], float(sys.argv[4]), int(sys.argv[5]) if len(sys.argv) > 5 else 2))

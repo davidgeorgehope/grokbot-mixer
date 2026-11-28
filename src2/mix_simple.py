@@ -829,7 +829,7 @@ if __import__('bass_wait').on() and not GC:  # 2026-11-27 research, off by defau
     except Exception:return {}
   for _r in _BW.apply(decks,trans,_bw_lows,skip=set(PIN),secs_of=_bw_sec):print('BASS_WAIT',_r,file=sys.stderr)
 TE=float(os.environ.get('TAIL_EXIT',0) or 0)  # 2026-11-15 research, off by default: outgoing gone N bars after the bass swap (tail_exit.py)
-if TE>0 and not GC:
+if TE>0 and not GC and BEQ_RUN is None:  # BAND_EQ supersedes the hand-coded tail (band_eq.SUPERSEDES; logged in meta band_eq.superseded)
   import tail_exit as _TE
   _TE.apply(decks,trans,TE,rate=float(os.environ.get('TAIL_RATE',2.75)),skip=set(PIN))
 TS=float(os.environ.get('TAIL_SHALLOW',0) or 0)  # 2026-11-15 research, off by default: max outgoing fall (dB/bar) after the exit starts; residual extends past the window (tail_shape.py)

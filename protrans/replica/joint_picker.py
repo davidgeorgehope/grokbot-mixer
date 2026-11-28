@@ -426,9 +426,25 @@ def decide_live(r, env=None, n_ranked=12):
             return dict(exit=r['dex'], cue=r['dcue'], X=r['dX'], win=None, is_default=True, joint_margin=margin,
                         joint_src='own_is_default' if j == 0 else 'fallback_low_confidence', joint_tau=tau)
         d = _cand(r, T, S, j, 'own'); d['joint_tau'] = tau
+        _band_eq(r, [d], env)
         return d
     ranked = []
     for rank, k in enumerate(order[:n_ranked]):
         c = _cand(r, T, S, k, 'own_is_default' if k == 0 else 'own'); c['joint_rank'] = rank; ranked.append(c)
+    _band_eq(r, ranked, env)
     top = dict(ranked[0]); top['ranked'] = ranked
     return top
+
+
+def _band_eq(r, cands, env):
+    """BAND_EQ (src2/band_eq.py, parity with the default engine): each candidate window gets its own learned per-pair
+    channel faders + low/mid/high knob curves, chosen from that window's exit, cue and length. The renderer applies the
+    chosen window's record exactly (recreate -> BAND_EQ_PICK). Raises (never swallowed) if the model cannot produce one."""
+    import band_eq
+    if not band_eq.flag_on(env):
+        return
+    P = band_eq.pack()
+    for c in cands:
+        w = c['win']; X = float(w[4]); cue = w[3][1] if isinstance(w[3], (list, tuple)) else w[3]
+        ch = band_eq.choose(r['sa'], r['sb'], float(w[1]) - X, float(cue), X, {}, P)
+        c['band_eq'] = dict(template=ch['template'], score=ch['score'], params=ch['params'], version=P['version'])

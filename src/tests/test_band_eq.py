@@ -1,5 +1,5 @@
 """BAND_EQ measurer: synthetic mixer curves plus the off-by-default flag."""
-import os, sys, numpy as np
+import os, sys, json, pytest, numpy as np
 sys.path.insert(0, '/workspace/mixes/src2')
 import band_eq as B
 
@@ -111,15 +111,29 @@ def test_knob_identification_on_a_mixer_move():
 
 def test_lanes_are_independent_unity_at_edges_and_boost_within_mixer_range():
     p = {n: 0.0 for n in ('.'.join(x) for x in B.PARAMS)}
-    p.update({'bass.pair.swap_frac': 0.4, 'bass.pair.both_full_frac': 0.1, 'bass.out.end_db': -40, 'bass.out.centre_frac': 0.3, 'bass.out.width_frac': 0.1,
-              'bass.inn.start_db': -40, 'bass.inn.centre_frac': 0.6, 'bass.inn.width_frac': 0.1,
-              'mids.out.end_db': -12, 'mids.out.centre_frac': 0.7, 'mids.out.width_frac': 0.3,
-              'highs.inn.start_db': -9, 'highs.inn.centre_frac': 0.2, 'highs.inn.width_frac': 0.05})
-    L = B.build_lanes(p, 100, 16)
+    # crossfader crosses at bar 8 of 16; swap 1.6 bars before it -> bar 106.4 (same geometry as the v2 test)
+    p.update({'bass.pair.swap_vs_fader': -1.6, 'bass.pair.both_full_bars': 1.6, 'bass.out.end_db': -40, 'bass.out.centre_rel': -3.2, 'bass.out.width_bars': 1.6,
+              'bass.inn.start_db': -40, 'bass.inn.centre_rel': 1.6, 'bass.inn.width_bars': 1.6,
+              'mids.out.end_db': -12, 'mids.out.centre_rel': 3.2, 'mids.out.width_bars': 4.8,
+              'highs.inn.start_db': -9, 'highs.inn.centre_rel': -4.8, 'highs.inn.width_bars': 0.8})
+    p.update({'fader.out.hold_db': -3.0, 'fader.out.centre_rel': 5.0, 'fader.out.width_bars': 1.0,
+              'fader.inn.hold_db': -2.0, 'fader.inn.centre_rel': -5.0, 'fader.inn.width_bars': 1.0})
+    L = B.build_lanes(p, 100, 16, 8.0)
     o, i = L['out'], L['inn']
-    assert set(o) == set(i) == {'low', 'mid', 'high'}
+    assert set(o) == set(i) == {'gain', 'low', 'mid', 'high'}
+    # channel faders: outgoing 1 -> 0 and incoming 0 -> 1, monotonic, within X1's 3 dB per beat (levels floored at -24 dB)
+    bars = np.arange(100, 116 + 1e-9, 1 / 16)
+    for side, up in ((o, False), (i, True)):
+        g = np.interp(bars, [q[0] for q in side['gain']], [q[1] for q in side['gain']])
+        assert (np.diff(g) >= -1e-9).all() if up else (np.diff(g) <= 1e-9).all()
+        assert abs(g[0] - (0 if up else 1)) < 1e-6 and abs(g[-1] - (1 if up else 0)) < 1e-6
+        db = np.maximum(20 * np.log10(np.maximum(g, 1e-6)), -24.0)
+        assert np.abs(db[4:] - db[:-4]).max() <= 3.0
+    assert L['fader']['out']['stretched'] and L['fader']['inn']['stretched']   # a 1-bar pro slam is slowed to the X1 limit
     for side in (o, i):
-        for pts in side.values():
+        for k, pts in side.items():
+            if k == 'gain':
+                continue
             assert all(0 <= v <= 10 ** (B.BOOST_DB / 20) + 1e-9 for _, v in pts)
     assert o['low'][0][1] == 1.0 and i['low'][-1][1] == 1.0 and i['high'][-1][1] == 1.0
     # bass: outgoing still up and incoming already open at the learned swap (no hole), swap at 0.4*16 = bar 106.4
@@ -166,3 +180,77 @@ def test_pair_features_identical_on_corpus_and_live_sections():
     sa = json.load(open('/workspace/mixes/protrans/corpus_v2/features/kortoo_zT3_wpFES4k__01.json'))['track_a']['sections']
     live = {k: sa[k] for k in B.LIVE_KEYS if k in sa}          # what src2/sections.get provides
     assert np.allclose(B.pair_feats(sa, sa, 40, 0, 16), B.pair_feats(live, live, 40, 0, 16), equal_nan=True)
+
+
+def test_v3_handoff_is_a_change_point_robust_to_a_late_outgoing_pop():
+    dl = _dl(); n = dl['n_bars']
+    h = B.handoffs(dl)
+    assert h['bass_swap'] is not None and 9 <= h['bass_swap'] <= 16
+    pop = json.loads(json.dumps(dl))
+    for band in ('all', 'bass'):
+        pop[band]['a'][n - 4:n - 2] = [6.0, 6.0]   # the outgoing deck pops back late (the Wxd artifact)
+    assert abs(B.handoffs(pop)['bass_swap'] - h['bass_swap']) <= 1
+    q = B.quality(pop)
+    assert not q['ok'] and any('back on top' in r for r in q['reasons'])
+
+
+def test_v3_incoming_on_top_all_clip_is_censored_not_zero():
+    dl = _dl(); dl['bass']['b'] = [0.0] * dl['n_bars']; dl['bass']['a'] = [-20.0] * dl['n_bars']
+    assert B.handoffs(dl)['bass_swap'] is None
+
+
+def test_xcross_anchors_on_the_crossfader_half_point():
+    t = dict(a='A', b='B', start_bar=100.0, xfader=[[100, 0.0], [104, 0.25], [108, 0.75], [116, 1.0]])
+    assert abs(B.xcross(t) - 6.0) < 1e-9
+    with pytest.raises(B.BandEqError):
+        B.xcross(dict(a='A', b='B', start_bar=0.0, xfader=[[0, 0.0], [8, 0.4]]))
+
+
+def _two_decks():
+    A = dict(id='A', start_bar=0, full_map=[[k, 'mix'] for k in range(100, 164)], auto={})
+    Bd = dict(id='B', start_bar=48, full_map=[[k, 'mix'] for k in range(0, 96)], auto={})
+    xs = [[48 + k / 4, min(1.0, k / 64)] for k in range(65)]
+    t = dict(a='A', b='B', start_bar=48.0, end_bar=64.0, xfader=xs, tech='16-bar crossfader blend')
+    sec = lambda _id: dict(drop1=32, drops=[[32, 96]], outro_start=128, intro_end=16, music_end=160, n_bars=164)
+    return [A, Bd], [t], sec
+
+
+def test_engine_renders_the_joint_pickers_record_exactly_and_fails_on_a_stale_one():
+    decks, trans, sec = _two_decks(); P = B.pack()
+    ch = B.choose(sec('A'), sec('B'), 148.0, 0.0, 16.0, {}, P)
+    rec = dict(template=ch['template'], score=ch['score'], params=ch['params'], version=P['version'])
+    env = {'BAND_EQ_PICK': json.dumps({'A>B': rec})}
+    run = B.apply_engine(decks, trans, sec, env=env)
+    assert trans[0]['band_eq']['src'] == 'joint' and trans[0]['band_eq']['template'] == ch['template']
+    assert run['n_learned'] == 1 and 'xfader_planned' in trans[0]
+    assert {'gain', 'low', 'mid', 'high'} <= set(decks[0]['auto']) and {'gain', 'low'} <= set(decks[1]['auto'])
+    x = [q[1] for q in trans[0]['xfader']]; assert x[0] == 0.0 and x[-1] == 1.0 and all(b_ >= a_ for a_, b_ in zip(x, x[1:]))
+    decks, trans, sec = _two_decks()
+    with pytest.raises(B.BandEqError):   # record for a blend that is not in this run
+        B.apply_engine(decks, trans, sec, env={'BAND_EQ_PICK': json.dumps({'A>C': rec})})
+    decks, trans, sec = _two_decks()
+    with pytest.raises(B.BandEqError):   # record from another pack version
+        B.apply_engine(decks, trans, sec, env={'BAND_EQ_PICK': json.dumps({'A>B': dict(rec, version='old')})})
+
+
+def test_joint_picker_attaches_a_learned_record_to_every_ranked_window():
+    sys.path[:0] = ['/workspace/mixes/protrans/replica', '/workspace/mixes/protrans']
+    import ridegate_live as R, joint_picker as JP
+    r = next(r for r in R.load_all_built() if r['id'] == 'joe_syntax_hospital__09')
+    assert 'band_eq' not in JP.decide_live(r, {})
+    d = JP.decide_live(r, {'BAND_EQ': '1'})
+    assert all(c['band_eq']['version'] == B.pack()['version'] and set(c['band_eq']['params']) == set(B.pack()['params']) for c in d['ranked'])
+
+
+def test_fader_with_no_room_to_hold_is_one_legal_move():
+    # Mix 11 dry I9QG: incoming hold -9 dB, final rise 10 bars wide, cross 6 bars in -> the two moves overlapped (3.2 dB/beat)
+    p = {n: 0.0 for n in ('.'.join(x) for x in B.PARAMS)}
+    p.update({'fader.inn.hold_db': -9.16, 'fader.inn.centre_rel': -8.0, 'fader.inn.width_bars': 10.0,
+              'fader.out.hold_db': -2.6, 'fader.out.centre_rel': 19.2, 'fader.out.width_bars': 1.0})
+    L = B.build_lanes(p, 0, 32, 6.0)
+    assert L['fader']['inn']['merged']
+    bars = np.arange(0, 32 + 1e-9, 1 / 16)
+    for side in ('out', 'inn'):
+        g = np.interp(bars, [q[0] for q in L[side]['gain']], [q[1] for q in L[side]['gain']])
+        db = np.maximum(20 * np.log10(np.maximum(g, 1e-6)), -24.0)
+        assert np.abs(db[4:] - db[:-4]).max() <= 3.0

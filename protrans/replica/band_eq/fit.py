@@ -76,7 +76,7 @@ def main():
         if refine[j]:
             ok = ~np.isnan(V[:, j]); _r = lgb.LGBMRegressor(objective='l1', **LGB).fit(F[ok], V[ok, j]); _save(_r.booster_, os.path.join(PACK, f'ref_{j}.txt'))
     p5 = np.nanpercentile(V, 5, 0); p95 = np.nanpercentile(V, 95, 0)
-    pack = dict(version='band_eq_v1_2026-11-28', n=len(rows), K=K, silhouette=sil, rates=rate.round(4).tolist(), centroids=cent.round(4).tolist(),
+    pack = dict(version='band_eq_v3_2026-11-28', n=len(rows), K=K, silhouette=sil, rates=rate.round(4).tolist(), centroids=cent.round(4).tolist(),
                 params=['.'.join(p) for p in B.PARAMS], refine=refine, source=source, temperature=best['T'], clf_cfg=dict(n_estimators=best['nest'], min_child_samples=best['mcs']), pro_median=np.round(np.nanmedian(V, 0), 4).tolist(), p5=np.round(p5, 4).tolist(), p95=np.round(p95, 4).tolist(),
                 n_feat=int(X.shape[1]), cv=dict(template_logloss_blend=round(best['ll'], 4), template_logloss_prior=round(prior_ll, 4), template_acc_blend=round(best['acc'], 4),
                 template_acc_prior=round(float(np.mean(lab == rate.argmax())), 4), params=cvrep),

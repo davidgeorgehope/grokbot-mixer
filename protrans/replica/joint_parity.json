@@ -48,8 +48,8 @@
  },
  "_joint_fallback": "JOINT_FALLBACK=1 restores the old abstain-to-default rule (tau); the default is no-fallback: always the joint model's own top pick, a hard-check veto takes its own next-best, never the default window. the listener 2026-11-28.",
  "band_eq": {
-  "joint": "exempt",
+  "joint": "read",
   "env": "BAND_EQ",
-  "reason": "2026-11-28 learned mixer-knob EQ, OFF in default planning; joint_picker wiring is the next chunk (will become read). Must be read before BAND_EQ is turned on by default."
+  "where": "joint_picker._band_eq (per-candidate learned channel faders + low/mid/high knobs from each window's exit/cue/length) -> ridegate_live band_eq_by_win -> recreate._beq_pick -> BAND_EQ_PICK, applied exactly by src2/band_eq.apply_engine"
  }
 }

@@ -111,7 +111,8 @@ def test_high_swap_x_guard():
 
 def test_off_by_default():
     src = open(os.path.join(HERE, '..', '..', 'src2', 'mix_simple.py')).read()
-    assert "TE=float(os.environ.get('TAIL_EXIT',0) or 0)" in src and 'if TE>0 and not GC:' in src
+    assert "TE=float(os.environ.get('TAIL_EXIT',0) or 0)" in src and 'if TE>0 and not GC' in src
+    assert 'if TE>0 and not GC and BEQ_RUN is None:' in src   # BAND_EQ (learned faders) supersedes the hand-coded tail, logged
     import json
     rules = json.load(open(os.path.join(HERE, '..', '..', 'protrans', 'rules.json')))
     # Code still defaults to 0 when the env is unset. rules.json sets TAIL_EXIT 6

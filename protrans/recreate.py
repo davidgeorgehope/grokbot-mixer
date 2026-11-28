@@ -22,7 +22,7 @@ def apply_rules(rules):
     if str(os.environ.get('BASS_WAIT_OFF') or '').strip().lower() not in ('', '0', 'false', 'none', 'no'):
         rules['BASS_WAIT'] = 0
     env = {}
-    for k in ('FADE','BASS_SWAP_BARS','SWAP_POS','HIGH_SWAP','HIGH_OFS','HIGH_GATE','STRUCT','LOOP32','LONG_RISE','LONG_XP','LONG_XP2','LONG_EXIT','LONG_SOLO','LONG_SWAP','LONG_SOLO_STRUCT','TAIL_EXIT','TAIL_RATE','TAIL_SHALLOW','TAIL_SHALLOW_CAP','TAIL_SHALLOW_GATE','SNAP_IN','SNAP_IN_DB','SNAP_IN_HOLD','BASS_COVER','BASS_COVER_DB','WINDOW_PLANNER','RANKER','FINE_PHASE','FINE_PHASE_MIN_MS','FINE_PHASE_MIN_STRENGTH','BLEND_LOCK','BLEND_LOCK_MIN_MS','BLEND_LOCK_MAX_MS','HALFBEAT_LOCK','HALFBEAT_LOCK_MAX_MS','DROP_SWAP','REPLICA','REPLICA_X','DROPCAND','STRUCT_THIN','THIN_DROPCUE','THIN_DB','STRUCT_THIN_W','SLOWDOWN','STRUCTW','STRUCTB','STRUCT_COND','STRUCT_MID','STRUCT_MID_B','STRUCT_MID_W','STRUCT_MID_MIN_GAP','STRUCT_MID_MIN_HT','OUTRO_QC','EXITPOS','EXITPOS_GATE','EXITPOS_DROP','BASS_FILL','BASS_FILL_DB','SLOWPAIR','SLOWPAIR_EXIT','SLOWPAIR_COND','DRUMCLASH','DRUMCLASH_W','PLAN_LAND','ESTAB','ESTAB_W','ESTAB_DB','HARD_FALLBACK','PICKER_STYLE_GATED','PICKER_STYLE_GATED_MAP','PICKER_INJECT_CS','BREAK_EXIT','MID_HOLD','MID_HOLD_DB','EARLY_EXIT','EARLY_EXIT_HOLD_DB','EARLY_EXIT_RATE','PRO_FADE','PRO_FADE_ENTRY_DB','PRO_FADE_SHELF_DB','PRO_FADE_EXIT_SLOPE','PRO_FADE_HIGH_OFS','PRO_FADE_BASS_CUT_DB','PRO_FADE_BASS_REL','PRO_FADE_BASS_SW','PRO_FADE_BASS_REL_MID','PRO_FADE_RESPECT_EXIT','RIDEGATE','RIDEGATE_PACK','LINGER_GUARD','RIDEGATE_LOCK','RIDEGATE_PUMP','RIDEGATE_EE','LINGER_SHIFT','LEVEL_COMP','LEVEL_COMP_TRIG','LEVEL_COMP_CAP','BASS_WAIT','BASS_WAIT_DB','JOINT_PICKER','JOINT_FALLBACK','JOINT_VERIFY_OFF','JOINT_VERIFY_N','SECTION_EXIT','DATA_LIMITS','DATA_LIMITS_OFF'):
+    for k in ('FADE','BASS_SWAP_BARS','SWAP_POS','HIGH_SWAP','HIGH_OFS','HIGH_GATE','STRUCT','LOOP32','LONG_RISE','LONG_XP','LONG_XP2','LONG_EXIT','LONG_SOLO','LONG_SWAP','LONG_SOLO_STRUCT','TAIL_EXIT','TAIL_RATE','TAIL_SHALLOW','TAIL_SHALLOW_CAP','TAIL_SHALLOW_GATE','SNAP_IN','SNAP_IN_DB','SNAP_IN_HOLD','BASS_COVER','BASS_COVER_DB','WINDOW_PLANNER','RANKER','FINE_PHASE','FINE_PHASE_MIN_MS','FINE_PHASE_MIN_STRENGTH','BLEND_LOCK','BLEND_LOCK_MIN_MS','BLEND_LOCK_MAX_MS','HALFBEAT_LOCK','HALFBEAT_LOCK_MAX_MS','DROP_SWAP','REPLICA','REPLICA_X','DROPCAND','STRUCT_THIN','THIN_DROPCUE','THIN_DB','STRUCT_THIN_W','SLOWDOWN','STRUCTW','STRUCTB','STRUCT_COND','STRUCT_MID','STRUCT_MID_B','STRUCT_MID_W','STRUCT_MID_MIN_GAP','STRUCT_MID_MIN_HT','OUTRO_QC','EXITPOS','EXITPOS_GATE','EXITPOS_DROP','BASS_FILL','BASS_FILL_DB','SLOWPAIR','SLOWPAIR_EXIT','SLOWPAIR_COND','DRUMCLASH','DRUMCLASH_W','PLAN_LAND','ESTAB','ESTAB_W','ESTAB_DB','HARD_FALLBACK','PICKER_STYLE_GATED','PICKER_STYLE_GATED_MAP','PICKER_INJECT_CS','BREAK_EXIT','MID_HOLD','MID_HOLD_DB','EARLY_EXIT','EARLY_EXIT_HOLD_DB','EARLY_EXIT_RATE','PRO_FADE','PRO_FADE_ENTRY_DB','PRO_FADE_SHELF_DB','PRO_FADE_EXIT_SLOPE','PRO_FADE_HIGH_OFS','PRO_FADE_BASS_CUT_DB','PRO_FADE_BASS_REL','PRO_FADE_BASS_SW','PRO_FADE_BASS_REL_MID','PRO_FADE_RESPECT_EXIT','RIDEGATE','RIDEGATE_PACK','LINGER_GUARD','RIDEGATE_LOCK','RIDEGATE_PUMP','RIDEGATE_EE','LINGER_SHIFT','LEVEL_COMP','LEVEL_COMP_TRIG','LEVEL_COMP_CAP','BASS_WAIT','BASS_WAIT_DB','JOINT_PICKER','JOINT_FALLBACK','JOINT_VERIFY_OFF','JOINT_VERIFY_N','SECTION_EXIT','DATA_LIMITS','DATA_LIMITS_OFF','BAND_EQ','BAND_EQ_OFF','BAND_EQ_PACK'):
         if k in rules and rules[k] is not None:
             env[k] = str(rules[k])
     # rules.json / cohort trials use lowercase window_planner; mix_simple
@@ -488,6 +488,17 @@ def add_hint_families(fams, cs, hint_bar, near_bars=32, enabled=False,
             have.add(key)
     return fams
 
+
+def _beq_pick(info, a, b, win):
+    """BAND_EQ parity: the joint picker's learned faders + knobs for the window about to be rendered -> BAND_EQ_PICK
+    (src2/band_eq.apply_engine applies it exactly). Cleared when that window has no record (the engine then chooses)."""
+    m = (info or {}).get('band_eq_by_win') or {}
+    rec = None if win is None else m.get(json.dumps([int(v) if isinstance(v, (int, float)) else v for v in win]))
+    if rec:
+        os.environ['BAND_EQ_PICK'] = json.dumps({f'{a}>{b}': rec})
+    else:
+        os.environ.pop('BAND_EQ_PICK', None)
+
 def recreate(a_yt, b_yt, a_m4a, b_m4a, hint_a_played_sec=None, rules=None, tag='pt'):
     """Pick a window/family from general rules + hint, render a snippet. Returns paths + pick info."""
     rules = rules or load_rules()
@@ -884,13 +895,15 @@ def recreate(a_yt, b_yt, a_m4a, b_m4a, hint_a_played_sec=None, rules=None, tag='
                                      joint=(dec.get('joint_margin') if dec and 'joint_margin' in dec else None),
                                      joint_src=(dec.get('joint_src') if dec else None),
                                      joint_vetoes=(dec.get('joint_vetoes') if dec else None),
-                                     joint_alts=(dec.get('joint_alts') if dec else None))
+                                     joint_alts=(dec.get('joint_alts') if dec else None),
+                                     band_eq_by_win=(dec.get('band_eq_by_win') if dec else None))
                 os.environ.pop('RIDEGATE_WIN', None)
                 if hit is not None:
                     pick = dict(fam='ridegate_live', win=list(hit['win']), env={}); fade = {}
                     os.environ['RIDEGATE_WIN'] = json.dumps(list(hit['win']))
+                _beq_pick(ridegate_info, a, b, hit['win'] if hit is not None else None)
             except Exception as _ex:
-                os.environ.pop('RIDEGATE_WIN', None)
+                os.environ.pop('RIDEGATE_WIN', None); os.environ.pop('BAND_EQ_PICK', None)
                 ridegate_info = dict(enabled=True, path='live', applied=False,
                                      error=f'{type(_ex).__name__}: {_ex}')
         pick['env'] = {**env, **dict(pick.get('env') or {}), **fade}
@@ -1105,7 +1118,7 @@ def recreate(a_yt, b_yt, a_m4a, b_m4a, hint_a_played_sec=None, rules=None, tag='
                     _keep = (pick, dk, M)
                     for _ti, _w in enumerate(ridegate_info['joint_alts'][:max(_n - 1, 0)]):
                         _p2 = dict(fam='ridegate_live', win=list(_w), env={}); _p2['env'] = {**env, **fade}
-                        os.environ['RIDEGATE_WIN'] = json.dumps(list(_w))
+                        os.environ['RIDEGATE_WIN'] = json.dumps(list(_w)); _beq_pick(ridegate_info, a, b, _w)
                         _dk2, _M2 = BB.render(_p2, a, b, f'{tag}v{_ti + 1}')
                         _h2 = _hcv(_M2, f'{tag}v{_ti + 1}')
                         _jv['tries'].append(dict(win=list(_w), **_slim(_h2)))
@@ -1114,7 +1127,7 @@ def recreate(a_yt, b_yt, a_m4a, b_m4a, hint_a_played_sec=None, rules=None, tag='
                             ridegate_info['joint_src'] = 'own_after_render_veto'; break
                     if 'replaced_by' not in _jv:
                         _jv['all_failed'] = True; pick, dk, M = _keep
-                        os.environ['RIDEGATE_WIN'] = json.dumps(list(pick['win']))
+                        os.environ['RIDEGATE_WIN'] = json.dumps(list(pick['win'])); _beq_pick(ridegate_info, a, b, pick['win'])
             except Exception as ex:
                 _jv = dict(error=f'{type(ex).__name__}: {ex}')
         if ridegate_info is not None and _jv is not None:

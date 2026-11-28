@@ -415,6 +415,30 @@ def _knob_move(k, alive, start, end, out):
     return res
 
 
+FADER_SPAN = 24.0   # dB: the fader move is timed between 0 and -24 dB (X1 floors levels at -24 dB too)
+
+
+def _fader_move(f, out, fc):
+    """centre (absolute clip bar where the deck's fader passes -12 dB on its final move) and width (bars between -3 and
+    -21 dB) of one channel fader. Final move = after the last bar on the far side, so an early dip/return is ignored."""
+    f = np.clip(np.asarray(f, float), -FADER_SPAN, 0.0); n = len(f)
+    def last_cross(level):
+        if out:  # last bar still above the level, +1 = where it goes below for good
+            up = np.where(f > level)[0]
+            return None if not up.size or up[-1] >= n - 1 else int(up[-1] + 1)
+        dn = np.where(f < level)[0]
+        return None if not dn.size or dn[-1] >= n - 1 else int(dn[-1] + 1)
+    c = last_cross(-FADER_SPAN / 2)
+    if c is None:
+        return None
+    a, z = last_cross(-FADER_SPAN / 8), last_cross(-FADER_SPAN * 7 / 8)
+    w = 1.0 if a is None or z is None else float(max(1, abs(z - a) + 1))
+    # hold = the deck's level between the fader cross and its final move (outgoing tail / incoming pre-level)
+    seg = f[fc:max(fc + 1, (a if a is not None else c))] if out else f[(z if z is not None else c):max(fc, 1)]
+    hold = float(np.median(seg)) if fc is not None and seg.size else np.nan
+    return dict(centre=c, width=w, hold=round(hold, 2) if hold == hold else None)
+
+
 def measure_knobs(dl):
     """Per-band, per-deck knob moves + the bass overlap mode, in the blend window measure_levels uses."""
     base = measure_levels(dl)
@@ -423,12 +447,15 @@ def measure_knobs(dl):
         return None
     fa, fb, K = kc
     s, e = base['blend_start'], base['blend_end']
-    out = dict(blend_start=s, blend_end=e, blend_bars=base['blend_bars'], truncated=base['truncated'],
+    q = quality(dl)  # v3: handoffs + separation gate; timing anchored on the pro's own fader cross
+    out = dict(blend_start=s, blend_end=e, blend_bars=base['blend_bars'], truncated=base['truncated'], q=q,
                bass_mode=base['bass_mode'], bass_both_full_frac=round(base['bass_both_full_bars'] / max(1, base['blend_bars']), 3),
                bass_swap_frac=base['bass_swap_frac'])
     for b in BANDS:
         ka, kb = K[b]
         out[b] = dict(out=_knob_move(ka, fa > ALIVE_DB, s, e, True), inn=_knob_move(kb, fb > ALIVE_DB, s, e, False))
+    _fc = q.get('fader_cross')
+    out['fader'] = None if _fc is None else dict(out=_fader_move(fa, True, _fc), inn=_fader_move(fb, False, _fc))
     order = []
     for b in BANDS:
         for side in ('out', 'inn'):
@@ -443,28 +470,41 @@ def measure_knobs(dl):
 PARAMS = []  # filled below: (band, side, field)
 for _b in BANDS:
     for _s in ('out', 'inn'):
-        for _f in ('start_db', 'end_db', 'centre_frac', 'width_frac'):
+        for _f in ('start_db', 'end_db', 'centre_rel', 'width_bars'):  # v3: centre in bars from the fader cross, width in bars
             PARAMS.append((_b, _s, _f))
-PARAMS.append(('bass', 'pair', 'swap_frac'))
-PARAMS.append(('bass', 'pair', 'both_full_frac'))
+for _s in ('out', 'inn'):  # v3: the two channel faders, learned like the knobs (timing from the fader cross, speed in bars)
+    for _f in ('hold_db', 'centre_rel', 'width_bars'):
+        PARAMS.append(('fader', _s, _f))
+PARAMS.append(('bass', 'pair', 'swap_vs_fader'))   # v3: bass handoff bar minus the fader-cross bar (change-point measure)
+PARAMS.append(('bass', 'pair', 'both_full_bars'))
 
 
 def param_vec(k):
-    """Fixed-length vector; a knob that does not move gets centre 0.5 / width 0 (its start==end level carries it)."""
+    """Fixed-length vector (v3). Timing in bars from the pro's fader cross; NaN where the gate did not observe it.
+    A knob that does not move gets centre 0 (at the cross) / width 0 (its start==end level carries it)."""
+    q = k.get('q') or {}; fc = q.get('fader_cross'); L = float(k['blend_bars'])
     v = []
     for b, s, f in PARAMS:
         if s == 'pair':
-            x = k.get('bass_swap_frac') if f == 'swap_frac' else k.get('bass_both_full_frac')
+            if f == 'swap_vs_fader':
+                x = None if fc is None or q.get('bass_swap') is None else q['bass_swap'] - fc
+            else:
+                x = None if k.get('bass_both_full_frac') is None else k['bass_both_full_frac'] * L
             v.append(np.nan if x is None else float(x)); continue
         m = (k.get(b) or {}).get(s)
         if not m:
             v.append(np.nan); continue
+        if b == 'fader':
+            x = m['hold'] if f == 'hold_db' else (m['centre'] - fc if f == 'centre_rel' else m['width'])
+            v.append(np.nan if x is None else float(x)); continue
         if f in ('start_db', 'end_db'):
             v.append(float(m[f]))
         elif not m['moved']:
-            v.append(0.5 if f == 'centre_frac' else 0.0)
+            v.append(0.0)
+        elif f == 'centre_rel':
+            v.append(np.nan if fc is None else float(k['blend_start'] + m['centre_frac'] * L - fc))
         else:
-            v.append(float(m[f]))
+            v.append(float(m['width_frac'] * L))
     return np.array(v, float)
 
 
@@ -521,8 +561,8 @@ def corpus_rows(features_dir=None, accepted_path=None, excluded=None):
         dl = feat.get('deck_levels'); k = measure_knobs(dl) if dl else None
         pd = feat.get('pro_decision') or {}
         ob, ib = pd.get('outgoing_exit_bar'), pd.get('incoming_cue_bar')
-        if k is None or k['truncated'] or ob is None or ib is None:
-            continue
+        if k is None or k['truncated'] or ob is None or ib is None or not k['q']['ok']:
+            continue  # v3: only blends whose handoff is clearly observed and whose deck separation passes quality()
         sa = (feat.get('track_a') or {}).get('sections') or {}; sb = (feat.get('track_b') or {}).get('sections') or {}
         off = k['blend_start'] - PRE_BARS
         out.append(dict(id=rec['id'], dj=rec.get('dj'), mix_id=rec.get('mix_id'),
@@ -535,7 +575,7 @@ class BandEqError(RuntimeError):
     """Raised (never swallowed) when BAND_EQ is on and a curve cannot be produced."""
 
 
-PACK_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'protrans', 'replica', 'band_eq', 'pack')
+PACK_DIR = os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', 'protrans', 'replica', 'band_eq', 'pack')  # realpath: the st_pin shadow src2 symlinks this file
 _PK = {}
 
 
@@ -600,22 +640,25 @@ MIN_W = 1.0          # bars: a knob turn shorter than one bar steps > 0.25 per 1
 STEP = 0.25          # lane points every quarter bar
 
 
-def build_lanes(params, s, X):
+def build_lanes(params, s, X, xc):
     """{'out': {lane: pts}, 'in': {lane: pts}} for one blend starting at mix bar s, X bars long.
     Knobs are gains relative to the deck's fader (the crossfader stays separate), -40 dB (kill) .. +BOOST_DB. Lanes start (outgoing) and end (incoming)
     at unity so the deck is untouched outside its blends; the bass keeps an overlap around the learned swap (no bass hole)."""
     if X < 4:
         raise BandEqError(f'blend of {X} bars is too short for knob curves')
     p = params; t = np.arange(0, X + 1e-9, STEP)
-    sw = p['bass.pair.swap_frac'] * X
+    if not 0 <= xc <= X:
+        raise BandEqError(f'crossfader cross {xc} outside the {X}-bar blend')
+    sw = float(np.clip(xc + p['bass.pair.swap_vs_fader'], 0.5, X - 0.5))  # xc = this blend's crossfader cross (bars from s)
+    at = lambda rel, w: float(np.clip(xc + rel, w / 2, X - w / 2))
     out, inn = {}, {}
     for b in BANDS:
         g = lambda f: p[f'{b}.{f}']
-        oc, ow = g('out.centre_frac') * X, max(MIN_W, g('out.width_frac') * X)
-        ic, iw = g('inn.centre_frac') * X, max(MIN_W, g('inn.width_frac') * X)
+        ow, iw = min(X / 2, max(MIN_W, g('out.width_bars'))), min(X / 2, max(MIN_W, g('inn.width_bars')))
+        oc, ic = at(g('out.centre_rel'), ow), at(g('inn.centre_rel'), iw)
         if b == 'bass':  # incoming lows fully open by the learned swap; outgoing lows stay full for the learned overlap, then turn
-            ov = p['bass.pair.both_full_frac'] * X
-            ic = min(ic, sw - iw / 2)
+            ov = p['bass.pair.both_full_bars']
+            ic = max(iw / 2, min(ic, sw - iw / 2))
             oc = min(max(oc, sw + ov + ow / 2), X - ow / 2)
         o = _knob_db(t, 0.0, g('out.start_db'), MIN_W / 2, MIN_W) + _knob_db(t, 0.0, g('out.end_db') - g('out.start_db'), oc, ow)
         i = _knob_db(t, g('inn.start_db'), g('inn.end_db'), ic, iw)
@@ -624,15 +667,55 @@ def build_lanes(params, s, X):
         lin = lambda d: np.where(d <= KNOB_FLOOR + 0.1, 0.0, 10 ** (d / 20))
         out[LANE[b]] = [[round(float(s + a), 4), round(float(v), 5)] for a, v in zip(t, lin(o))]
         inn[LANE[b]] = [[round(float(s + a), 4), round(float(v), 5)] for a, v in zip(t, lin(i))]
+    out['gain'], inn['gain'], fx = fader_lanes(p, s, X, xc, t)
     for side in (out, inn):
         for k, pts in side.items():
             if not all(np.isfinite(v) for _, v in pts):
                 raise BandEqError(f'non-finite {k} lane')
-    return dict(out=out, inn=inn)
+    return dict(out=out, inn=inn, fader=fx)
+
+
+X1_DB_PER_BEAT = 3.0   # guardrails.x1_check: a deck's gain may move at most 3 dB per beat (levels floored at -24 dB)
+
+
+def fader_lanes(p, s, X, xc, t):
+    """learned channel faders: outgoing 0 dB -> -24 dB -> off, incoming off -> -24 dB -> 0 dB, raised cosine in dB centred
+    at xc + centre_rel. A width the X1 rate limit cannot pass is stretched to the narrowest legal one (logged)."""
+    wmin = FADER_SPAN * np.pi / (8 * X1_DB_PER_BEAT) * 1.1      # raised cosine max slope = span*pi/(2w) per bar = /4 per beat
+    rec = {}
+    def one(side):
+        w0 = p[f'fader.{side}.width_bars']; w = min(max(w0, wmin), X - 2.0)
+        hold = float(np.clip(p[f'fader.{side}.hold_db'], -FADER_SPAN / 2, 0.0))
+        w1 = max(1.0, -hold * np.pi / (8 * X1_DB_PER_BEAT) * 1.1)         # stage 1 at the cross: 0 dB <-> hold, legal speed
+        lo, hi = (xc + w1 / 2 + w / 2, X - w / 2 - 1.0) if side == 'out' else (w / 2 + 1.0, xc - w1 / 2 - w / 2)
+        merged = lo > hi
+        if merged:  # no room for a hold between the stage-1 move at the cross and the final move: ONE legal 24 dB move
+            # (two overlapping moves add their slopes: Mix 11 dry I9QG incoming hit 3.2 dB/beat against X1's 3)
+            hold = 0.0
+            lo, hi = (w / 2, X - w / 2 - 1.0) if side == 'out' else (w / 2 + 1.0, X - w / 2)
+        c = float(np.clip(xc + p[f'fader.{side}.centre_rel'], lo, hi))
+        rec[side] = dict(hold_db=round(hold, 2), centre=round(c, 3), width=round(w, 3), stretched=bool(w > w0 + 1e-9),
+                         learned_width=round(w0, 3), merged=merged)
+        k = FADER_SPAN + hold   # remaining dB from hold down to the -24 dB floor
+        w = max(w, k * np.pi / (8 * X1_DB_PER_BEAT) * 1.1)
+        if side == 'out':
+            db = _knob_db(t, 0.0, hold, float(np.clip(xc, w1 / 2, X)), w1) + _knob_db(t, 0.0, -k, c, w)
+            g = 10 ** (db / 20)
+            g = np.where(t >= c + w / 2, np.interp(t, [c + w / 2, c + w / 2 + 1.0], [10 ** (-FADER_SPAN / 20), 0.0]), g)
+        else:
+            db = _knob_db(t, -FADER_SPAN, hold, c, w) + _knob_db(t, 0.0, -hold, float(np.clip(xc, 0, X - w1 / 2)), w1)
+            g = 10 ** (db / 20)
+            g = np.where(t <= c - w / 2, np.interp(t, [c - w / 2 - 1.0, c - w / 2], [0.0, 10 ** (-FADER_SPAN / 20)]), g)
+        return [[round(float(s + a_), 4), round(float(v), 5)] for a_, v in zip(t, g)]
+    o, i = one('out'), one('inn')
+    return o, i, rec
 
 
 # ======================= default engine hook (src2/mix_simple.py) =======================
-CONFLICT_FLAGS = ('BASS_WAIT', 'PRO_FADE', 'BASS_FILL', 'MID_HOLD', 'GRAPH_CUT')  # other lane writers: never mix two EQ systems silently
+CONFLICT_FLAGS = ('BASS_WAIT', 'PRO_FADE', 'BASS_FILL', 'MID_HOLD', 'GRAPH_CUT',   # other lane writers
+                  'EARLY_EXIT', 'LEVEL_COMP', 'TAIL_SHALLOW', 'SNAP_IN')  # other gain (fader) writers (research flags: raise)
+SUPERSEDES = ('TAIL_EXIT',)  # the default's hand-coded outgoing tail (rules.json TAIL_EXIT=6): replaced by the learned
+# outgoing fader when BAND_EQ is on; mix_simple skips it and the run record lists it (BAND_EQ_OFF=1 keeps it as before)  # other lane writers: never mix two EQ systems silently
 
 
 def _src_bar(deck, mix_bar):
@@ -643,6 +726,22 @@ def _src_bar(deck, mix_bar):
     return float(v[0] if isinstance(v, (list, tuple)) else v)
 
 
+def xcross(t):
+    """bars from the blend start where this blend's crossfader crosses (equal-power x = 0.5); the learned knob timing is
+    anchored here, as the pro's is anchored on their own fader cross."""
+    xs = t.get('xfader')
+    if not xs:
+        raise BandEqError(f"{t.get('a')}->{t.get('b')}: no crossfader curve to anchor the knobs on")
+    b = np.array([q[0] for q in xs], float); x = np.array([q[1] for q in xs], float)
+    k = np.where((x[:-1] < 0.5) & (x[1:] >= 0.5))[0]
+    if x[0] >= 0.5:
+        return 0.0
+    if not k.size:
+        raise BandEqError(f"{t.get('a')}->{t.get('b')}: crossfader never crosses 0.5")
+    j = k[0]; c = b[j] + (0.5 - x[j]) / (x[j + 1] - x[j]) * (b[j + 1] - b[j])
+    return float(c - t['start_bar'])
+
+
 def _swap_span(out_low, in_low):
     """bars where either low lane is moving (what guardrails/tests read as trans['bass_swap'])."""
     mv = [p[0] for pts in (out_low, in_low) for p, q in zip(pts, pts[1:]) if abs(q[1] - p[1]) > 1e-4]
@@ -650,26 +749,41 @@ def _swap_span(out_low, in_low):
 
 
 def apply_engine(decks, trans, sections_get, pinned=(), env=None):
-    """Replace every deck's low/mid/high lanes with learned per-pair knob curves. Pinned outgoing tracks keep their lanes
+    """Replace every deck's fader (gain) and low/mid/high lanes with learned per-pair curves. Pinned outgoing tracks keep their lanes
     for that blend (logged). Returns the run record (per-blend choice + template usage vs pro rates)."""
     e = env or os.environ
     bad = [f for f in CONFLICT_FLAGS if _on(e.get(f))] + (['FADE=graphcut'] if e.get('FADE') == 'graphcut' else [])
     if bad:
         raise BandEqError(f'BAND_EQ cannot run with {bad}: two lane writers')
     P = pack(); usage = {}; plan = {}
+    picks = json.loads(e.get('BAND_EQ_PICK') or '{}')
     for i, t in enumerate(trans):
         A, Bd = decks[i], decks[i + 1]; s, e_ = float(t['start_bar']), float(t['end_bar']); X = e_ - s
         if t['a'] in pinned:
             t['band_eq'] = dict(skipped='pinned outgoing (plan pin keeps its fader/bass swap)'); continue
-        c = choose(sections_get(t['a']), sections_get(t['b']), _src_bar(A, s), _src_bar(Bd, s), X, usage, P)
-        L = build_lanes(c['params'], s, X); plan[i] = L
-        t['band_eq'] = dict(template=c['template'], score=c['score'], usage_price=c['usage_price'], ranked=c['ranked'][:3],
+        key = f"{t['a']}>{t['b']}"
+        if key in picks:  # joint picker's own choice for this window (parity: the ML path picks, this renders it)
+            jp = picks.pop(key)
+            if jp.get('version') != P['version'] or set(jp['params']) != set(P['params']):
+                raise BandEqError(f'{key}: joint BAND_EQ record from pack {jp.get("version")} != {P["version"]}')
+            usage[jp['template']] = usage.get(jp['template'], 0) + 1
+            c = dict(template=jp['template'], score=jp['score'], usage_price=0.0, ranked=[], params=jp['params'], src='joint')
+        else:
+            c = choose(sections_get(t['a']), sections_get(t['b']), _src_bar(A, s), _src_bar(Bd, s), X, usage, P); c['src'] = 'engine'
+        L = build_lanes(c['params'], s, X, xcross(t)); plan[i] = L
+        t['band_eq'] = dict(src=c['src'], template=c['template'], score=c['score'], usage_price=c['usage_price'], ranked=c['ranked'][:3],
                             params={k: round(v, 3) for k, v in c['params'].items()})
         t['bass_swap'] = _swap_span(L['out']['low'], L['inn']['low']); t['high_bar'] = None; t['swap_phrase'] = False
-        t['tech'] = t['tech'] + f" + learned 3-band EQ (template {c['template']})"
+        t['band_eq']['fader'] = L['fader']
+        # the rendered faders ARE the crossfade now: log the virtual crossfader x = atan2(gB, gA) so every check that reads
+        # t['xfader'] sees where the learned faders actually cross; the planned one is kept for the record
+        ga = np.array([q[1] for q in L['out']['gain']]); gb = np.array([q[1] for q in L['inn']['gain']])
+        xv = np.maximum.accumulate(np.arctan2(gb, ga) * 2 / np.pi); xv[0] = 0.0; xv[-1] = 1.0
+        t['xfader_planned'] = t['xfader']; t['xfader'] = [[q[0], round(float(x), 5)] for q, x in zip(L['out']['gain'], xv)]
+        t['tech'] = t['tech'] + f" + learned channel faders and 3-band EQ (template {c['template']})"
     for i, d in enumerate(decks):
         old = d.get('auto') or {}
-        for lane in ('low', 'mid', 'high'):
+        for lane in ('gain', 'low', 'mid', 'high'):
             pts = []
             for j, side in ((i - 1, 'inn'), (i, 'out')):
                 if not 0 <= j < len(trans):
@@ -684,8 +798,11 @@ def apply_engine(decks, trans, sections_get, pinned=(), env=None):
                 d['auto'][lane] = pts
             else:
                 d['auto'].pop(lane, None)
+    if picks:  # a joint record for a blend this run does not have: wrong ids or a stale env, never ignore it
+        raise BandEqError(f'BAND_EQ_PICK has records for blends not in this run: {sorted(picks)}')
     rate = P['rates']; n = max(1, sum(usage.values()))
-    return dict(version=P['version'], usage={str(k): usage.get(k, 0) for k in range(P['K'])},
+    sup = [f'{f}={e.get(f)}' for f in SUPERSEDES if _on(e.get(f))]
+    return dict(version=P['version'], superseded=sup, usage={str(k): usage.get(k, 0) for k in range(P['K'])},
                 share_vs_pro={str(k): [round(usage.get(k, 0) / n, 3), rate[k]] for k in range(P['K'])},
                 n_blends=len(trans), n_learned=len(plan))
 
@@ -724,3 +841,62 @@ def handoffs(dl):  # v3c: change point on RAW deck gains (both decks' NNLS gains
            for key, band in (('fader_cross', 'all'), ('bass_swap', 'bass'), ('mids_swap', 'mids'), ('highs_swap', 'highs'))}
     out['n_bars'] = n
     return out
+
+
+# ---- v3 quality gate: only learn from blends whose handoff is clearly observed and whose deck separation looks physical ----
+GHOST_DROP, GHOST_BACK, CONTRAST_DB, JITTER_DB = 15.0, 6.0, 3.0, 3.0
+
+
+def _reentry(x, ref):
+    """True if x falls GHOST_DROP below ref and later comes back within GHOST_BACK of ref for >= 2 bars (a deck that
+    leaves and returns: on the corpus this was the NNLS separation leaking, e.g. st_09's incoming 'playing' 40 bars early)."""
+    below = np.where(x < ref - GHOST_DROP)[0]
+    if not below.size:
+        return False
+    back = x[below[0]:] >= ref - GHOST_BACK
+    return any(e - s >= 2 for s, e in _runs(back))
+
+
+def _runs(mask):
+    m = np.asarray(mask, bool); out = []; i = 0
+    while i < len(m):
+        if m[i]:
+            j = i
+            while j < len(m) and m[j]:
+                j += 1
+            out.append((i, j)); i = j
+        else:
+            i += 1
+    return out
+
+
+def quality(dl):
+    """{'ok', 'observed', 'reasons', **handoffs}. observed = fader cross and bass swap both found with >= CONTRAST_DB
+    either side; ok = observed and the separation passes the ghost / jitter checks."""
+    h = handoffs(dl)
+    if h is None:
+        return dict(ok=False, observed=False, reasons=['no deck_levels'])
+    n = h['n_bars']; R = []
+    ra = lambda band, s: _med3(np.clip(np.asarray(dl[band][s][:n], float), -60, 20))
+    A, Bv = ra('all', 'a'), ra('all', 'b')
+    if h['fader_cross'] is None:
+        R.append('fader cross not observed')
+    if h['bass_swap'] is None:
+        R.append('bass swap not observed')
+    else:
+        d = np.clip(ra('bass', 'b') - ra('bass', 'a'), -10, 10); k = h['bass_swap']
+        if not (d[:k].mean() <= -CONTRAST_DB and d[k:].mean() >= CONTRAST_DB):
+            R.append(f'bass handoff contrast < {CONTRAST_DB} dB')
+    observed = not R
+    fc = h['fader_cross']
+    if fc is not None:  # the outgoing's own breakdown (drop then return BEFORE the handoff) is music, not leakage; coming
+        # back on top of the incoming after the fader cross is the late-pop artifact (Wxd bar 35, john_b_31 wide)
+        back = (A[fc + 2:] > Bv[fc + 2:] + 1.0) & (A[fc + 2:] >= float(np.median(A[:3])) - GHOST_BACK)
+        if any(e - s_ >= 2 for s_, e in _runs(back)):
+            R.append('outgoing back on top after the fader cross')
+    if _reentry(Bv[::-1], float(np.median(Bv[-3:]))):
+        R.append('incoming ghost (at full, gone, then back)')
+    jit = max(float(np.median(np.abs(np.diff(A[:6])))), float(np.median(np.abs(np.diff(Bv[-6:])))))
+    if jit > JITTER_DB:
+        R.append(f'solo jitter {jit:.1f} dB')
+    return dict(ok=not R, observed=observed, reasons=R, **h)

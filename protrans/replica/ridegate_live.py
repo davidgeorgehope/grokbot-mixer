@@ -805,6 +805,8 @@ def maybe_apply(pack, sa, sb, default_win, cs, a_yt=None, b_yt=None, pid='live',
                                  if (min_exit_start is None or int(c['win'][1]) - int(c['win'][4]) >= min_exit_start)
                                  and list(c['win']) != list(default_win or []) and (any(list(x.get('win') or []) == list(c['win']) for x in cs) or _legal_natural(sa, sb, list(c['win'])))][:n_alts]
         dec['joint_vetoes'] = vetoes
+        dec['band_eq_by_win'] = {json.dumps([int(v) if isinstance(v, (int, float)) else v for v in c['win']]): c['band_eq']
+                                 for c in joint_ranked if c.get('band_eq')} or None   # BAND_EQ: per-window learned faders + knobs
         dec.pop('ranked', None)
     else:
         ride_ok = not (dec.get('is_default') or not dec.get('win'))

@@ -11,7 +11,7 @@ assert abs(d-a)<=3,(d,a);print('video/audio duration ok',d,a)
 PY
 grep -E '^ *[0-9]+\. ' "$TL" | sed 's/ *\[[0-9]*[AB]\]//' > /tmp/yt_desc11.txt
 { echo "Liquid drum & bass mix, 174 BPM. Tracklist:"; echo; cat /tmp/yt_desc11.txt; } > /tmp/yt_desc11_full.txt
-OUT=$(python3 src/yt_upload.py "$V" --title 'DJ Grok Bot – Mix 11 | Liquid Drum & Bass' --description "$(cat /tmp/yt_desc11_full.txt)" --tags 'drum and bass,liquid dnb,dj mix,liquid drum and bass' --privacy public 2>&1 | tee /dev/stderr | grep '^uploaded:')
+OUT=$(python3 src/yt_upload.py "$V" --title 'DJ Grok Bot – Mix 11 | Liquid Drum & Bass' --description "$(cat /tmp/yt_desc11_full.txt)" --tags 'drum and bass,liquid dnb,dj mix,liquid drum and bass' --privacy public 2>&1 | tee /tmp/yt_upload11.log | grep '^uploaded:')
 ID=$(echo "$OUT" | awk '{print $2}')
 curl -s "https://www.youtube.com/oembed?url=https://youtu.be/$ID&format=json" | python3 -c "import sys,json;d=json.load(sys.stdin);print('oembed ok:',d['title'])"
 echo "YOUTUBE https://youtu.be/$ID"

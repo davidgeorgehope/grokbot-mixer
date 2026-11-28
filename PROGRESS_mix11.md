@@ -42,3 +42,11 @@
 - 1:35 PM ET `turntable-mix11-host` failed rc=255: a long ssh headroom-wait dropped (`server not responding`). Nothing from seg19-23 had rendered. Cause of the load spikes: a BestWishes UI test (`hvp-tools/uitest.sh speakfull` via xcodebuild / iOS Simulator, launched by Grok Bot) plus standing work (nox-cam webcam encode, Grok Bot itself, WindowServer). Not ours; left running. 1-min load was a bad gate (often 25-55) while idle CPU was frequently high (70%+).
 - Script changes: `host_run.sh` is now nohup-detached on the training host (wait + render survive ssh drops; the box polls/reattaches). Headroom is free RAM (`memorystatus_level`) plus idle-CPU percent (about 1.5 cores free), not a fixed load cap of 8. venv is first on PATH (Homebrew python3 has no numpy). `beatgrid_viz.py` is copied next to the renderer; Pillow is in the venv.
 - Relaunched as a single job (`jobs/turntable-mix11-host`, status running since 1:40 PM ET). Host render pid 2431. **seg19 pulled and verified** (3641 frames, 121.4 s, 1920x1080). Metal paced that segment at about 1.2x realtime. Leftover: seg20-23 (13.4 min of video). Seg20 was already mid-render at 1:45 PM ET. Timed ETA: about **2:00 PM ET**.
+
+## 2:19 PM ET update (Mix 11 turntable delivered)
+- `jobs/turntable-mix11-host` finished rc=0 at 2:04 PM ET. Final video: `visuals/dj-mix-11-visuals-1080p30.mp4` (24/24 segments, 61:04, 2.68 GiB, 1920x1080@30 + 320k AAC).
+- QA PASS vs `deliver/11/mix11_d.mp3`: duration delta -0.050 s; xcorr lag +0.00 ms at 300/1800/3000 s (r~0.998); blackdetect 0 events; retuned freezedetect (n=0.00005, d=1.0, full 109933 frames) 0 events, including seams 18/19 (2736.567 s) and 22/23 (3442.767 s). Stills: `deliver/11/diagnostics/viz11_still_02m00.png`, `viz11_still_dive_13m37.png`, `viz11_still_30m00.png`, `viz11_still_55m00.png`.
+- YouTube: https://youtu.be/kw6cMvt6TrA (public). oembed returns title "DJ Grok Bot – Mix 11 | Liquid Drum & Bass".
+- Drive: `gdrive:DJ Mixes Archive/mix11/dj-mix-11-visuals-1080p30.mp4` copied and verified (`rclone check` 0 differences, md5 3bc9bd2043a4960322bfc91a11117f37, size 2875787763). No public share.
+- Runpod cost for this mix: $0.72 only (`jobs/runpod-spend-mix11.log`; no earlier Mix 11 lines in the shared ledger).
+- `yt_upload11.sh`: `tee /dev/stderr` fails in a non-tty executor, so the log target is now `/tmp/yt_upload11.log`.

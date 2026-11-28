@@ -100,7 +100,21 @@ def dry_culprits(p):
   """[(a,b,code)] for dry failures that name a pair (vocal clash, key clash, see-saw, entry cliff)"""
   r=[(c['a'],c['b'],'vocal') for c in p.get('vocal_clash',[])]+[(a,b,'keys') for a,b in p.get('key_clash',[])]
   r+=[tuple(k.split('>'))+('seesaw',) for k in p.get('seesaw_fail',[])]
-  r+=[(c['a'],c['b'],'entry_cliff') for c in p.get('entry_cliffs',[])];return r
+  r+=[(c['a'],c['b'],'entry_cliff') for c in p.get('entry_cliffs',[])]
+  r+=[tuple(c) for c in p.get('audio_culprits',[])];return r
+def audio_dry(P,tag):
+  """plan_search.dry (metadata only) plus, when BLEND_AUDIO_GATE=1, the clip audio gate of every blend (unchanged blends hit the cache, so a try costs
+  only its changed seams). Mix 11 d2/d4: repairs passed the dry and failed the audio gate on the same seams three times. A seam the audio rejects makes
+  the candidate fail with tests['audio']=False and names the pair as an 'audio_culprits' entry (code = the failing check, as repair's own codes)."""
+  import plan_search as PS
+  res=PS.dry(P,tag)
+  if os.environ.get('BLEND_AUDIO_GATE')!='1' or not res or res.get('error') or not res.get('all_ok') or res.get('len_min',0)<MIN_LEN:return res
+  import blend_gate as BG
+  ok,R=BG.gate_dry_plan(P,9.0,jobs=3,tag=tag+'a')
+  if not ok:
+    res['all_ok']=False;res.setdefault('tests',{})['audio']=False
+    res['audio_culprits']=[(r['a'],r['b'],TEST_CODES.get((r.get('blend_fails') or [{}])[0].get('check'),(r.get('blend_fails') or [{}])[0].get('check','audio'))) for i,r in sorted(R.items()) if not r['ok']]
+  return res
 def passes(p):return bool(p) and not p.get('error') and p.get('all_ok') and p.get('len_min',0)>=MIN_LEN
 
 # ---------- window choice (planner's SOFT=0 rules) ----------
@@ -490,7 +504,7 @@ def main():
   if miss:  # crate tracks newer than the cached table: their per-track limits (e_max, anchor) from the same scorer
     X=PS._row_ctx(A.plan,miss);T['tracks'].update({b:{k:v for k,v in t.items() if k!='cuef'} for b,t in X['tr'].items()});print('added to table tracks:',miss,flush=True)
   for _k,_v in T['tracks'].items():_v.setdefault('id',_k)  # SECTION_EXIT's _early() looks the track's sections up by t['id']
-  ctx=Ctx(T,cr,dry=PS.dry,base=A.plan);plan=json.load(open(A.plan))
+  ctx=Ctx(T,cr,dry=audio_dry,base=A.plan);plan=json.load(open(A.plan))
   for h in [x for x in A.history.split(',') if x]+([f'{A.render}:{A.log or ""}'] if A.render else []):
     nm,_,lg=h.partition(':');ctx.badwin|=render_bad_windows(nm,lg or None)
   if os.environ.get('BLEND_AUDIO_GATE')=='1':  # windows an earlier clip gate proved bad on the audio are never proposed again (Mix 11 d2: the dry cannot hear beat lag / bass gaps)

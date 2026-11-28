@@ -1,48 +1,48 @@
 {
  "pro": {
-  "n_sets": 8,
-  "hours": 9.46,
-  "n_windows": 124,
+  "n_sets": 7,
+  "hours": 8.65,
+  "n_windows": 120,
   "checks": {
    "E1": {
-    "events": 70,
-    "per_hour": 7.4,
-    "sets_with_event": 8,
+    "events": 49,
+    "per_hour": 5.66,
+    "sets_with_event": 7,
     "windows_with_event": 11,
-    "window_rate": 0.089
+    "window_rate": 0.092
    },
    "E2": {
-    "events": 55,
-    "per_hour": 5.81,
-    "sets_with_event": 6,
+    "events": 19,
+    "per_hour": 2.2,
+    "sets_with_event": 5,
     "windows_with_event": 3,
-    "window_rate": 0.024
+    "window_rate": 0.025
    },
    "E4": {
-    "events": 43,
-    "per_hour": 4.54,
-    "sets_with_event": 7,
-    "windows_with_event": 11,
-    "window_rate": 0.089
+    "events": 34,
+    "per_hour": 3.93,
+    "sets_with_event": 6,
+    "windows_with_event": 9,
+    "window_rate": 0.075
    },
    "P1": {
-    "events": 6,
-    "per_hour": 0.63,
-    "sets_with_event": 6
+    "events": 2,
+    "per_hour": 0.23,
+    "sets_with_event": 2
    },
    "energy_drop": {
-    "events": 42,
-    "per_hour": 4.44,
-    "sets_with_event": 7,
-    "windows_with_event": 6,
-    "window_rate": 0.048
+    "events": 32,
+    "per_hour": 3.7,
+    "sets_with_event": 6,
+    "windows_with_event": 5,
+    "window_rate": 0.042
    },
    "abrupt_cut": {
-    "events": 7,
-    "per_hour": 0.74,
-    "sets_with_event": 4,
+    "events": 6,
+    "per_hour": 0.69,
+    "sets_with_event": 3,
     "windows_with_event": 2,
-    "window_rate": 0.016
+    "window_rate": 0.017
    },
    "C1": {
     "events": 0,
@@ -52,104 +52,104 @@
     "window_rate": 0.0
    },
    "N1_window": {
-    "events": 71,
-    "per_hour": 7.5,
-    "sets_with_event": 8,
-    "windows_with_event": 71,
-    "window_rate": 0.573
+    "events": 67,
+    "per_hour": 7.74,
+    "sets_with_event": 7,
+    "windows_with_event": 67,
+    "window_rate": 0.558
    },
    "G1": {
-    "events": 6594,
-    "per_hour": 696.89,
-    "sets_with_event": 8
+    "events": 5598,
+    "per_hour": 647.09,
+    "sets_with_event": 7
    },
    "test_global_grid_no_drift": {
-    "events": 5,
-    "per_hour": 0.53,
-    "sets_with_event": 5
+    "events": 1,
+    "per_hour": 0.12,
+    "sets_with_event": 1
    }
   },
-  "grid_applicable_sets": 4,
+  "grid_applicable_sets": 3,
   "G1_applicable": {
-   "sets": 4,
-   "events_per_hour": 278.6,
-   "sets_with_grid_fail": 3
+   "sets": 3,
+   "events_per_hour": 70.29,
+   "sets_with_grid_fail": 0
   },
   "n1_exact": {
    "step_at": {
-    "n": 124,
+    "n": 120,
     "median": 0.95,
-    "p90": 4.39,
-    "p95": 7.4,
-    "over_3_83": 0.129
+    "p90": 4.53,
+    "p95": 8.2,
+    "over_3_83": 0.125
    },
    "max_pm1bar": {
-    "n": 124,
+    "n": 120,
     "median": 2.35,
-    "p90": 5.78,
-    "p95": 9.25,
+    "p90": 5.96,
+    "p95": 9.85,
     "over_3_83": 0.258
    },
    "max_pm2bar": {
-    "n": 124,
+    "n": 120,
     "median": 2.85,
-    "p90": 7.16,
-    "p95": 9.25,
-    "over_3_83": 0.29
+    "p90": 7.27,
+    "p95": 9.85,
+    "over_3_83": 0.283
    },
    "max_pm4bar": {
-    "n": 124,
-    "median": 3.13,
-    "p90": 7.44,
-    "p95": 9.85,
-    "over_3_83": 0.331
+    "n": 120,
+    "median": 3.07,
+    "p90": 7.46,
+    "p95": 10.05,
+    "over_3_83": 0.325
    }
   },
   "window_metric": {
    "E1": {
-    "n": 124,
+    "n": 120,
     "p50": 0.0,
     "p90": 0.0,
-    "p95": 6.8,
+    "p95": 7.65,
     "max": 11.9
    },
    "E4": {
-    "n": 124,
+    "n": 120,
     "p50": 0.0,
     "p90": 0.0,
-    "p95": 11.96,
+    "p95": 11.82,
     "max": 31.68
    },
    "energy_drop": {
-    "n": 124,
+    "n": 120,
     "p50": 0.0,
     "p90": 0.0,
     "p95": 0.0,
     "max": 26.5
    },
    "abrupt_cut": {
-    "n": 124,
+    "n": 120,
     "p50": 0.0,
     "p90": 0.0,
     "p95": 0.0,
     "max": 26.5
    },
    "C1": {
-    "n": 124,
+    "n": 120,
     "p50": 0.0,
     "p90": 0.0,
     "p95": 0.0,
     "max": 0.25
    },
    "N1_window": {
-    "n": 124,
-    "p50": 4.1,
-    "p90": 9.13,
-    "p95": 10.6,
+    "n": 120,
+    "p50": 4.0,
+    "p90": 9.2,
+    "p95": 12.2,
     "max": 21.35
    },
    "E2": {
-    "n": 124,
+    "n": 120,
     "p50": 0.0,
     "p90": 0.0,
     "p95": 0.0,
@@ -316,9 +316,9 @@
   }
  },
  "mc": {
-  "pro_sets_affected": 3,
-  "events_dropped": 16,
-  "entries_dropped": 0,
-  "quarantined_sets": 0
+  "pro_sets_affected": 7,
+  "events_dropped": 37,
+  "entries_dropped": 1,
+  "quarantined_sets": 1
  }
 }

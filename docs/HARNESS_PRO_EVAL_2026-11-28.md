@@ -84,3 +84,5 @@ I can't hear audio, so these verdicts come from the loudness curve, spectrogram 
   out['pro_pass'] = pro_pass.report(arms={k: list(R.values()) for k, R in fr.items()}, check_fails={'hard_fail': <n>})  # fr = the per-arm fresh rows already loaded
   ```
   For the daily and nightly runs: call `pro_pass.report(...)` on the arm rows the run already writes and append `pro_pass.markdown(rep)` to the summary. The nightly card runner `protrans/replica/run_nightly_card.sh` ends in `exec`, so the call has to go into the per-tag runner (`protrans/nXXXX_run.py`) or a line after it.
+
+> 2026-11-28 follow-up: MC dips excluded, anomalies quarantined, staged recalibration: see PRO_MC_EXCLUSION_2026-11-28.md and PRO_QUARANTINE_REVIEW_2026-11-28.md.

@@ -22,7 +22,7 @@ def apply_rules(rules):
     if str(os.environ.get('BASS_WAIT_OFF') or '').strip().lower() not in ('', '0', 'false', 'none', 'no'):
         rules['BASS_WAIT'] = 0
     env = {}
-    for k in ('FADE','BASS_SWAP_BARS','SWAP_POS','HIGH_SWAP','HIGH_OFS','HIGH_GATE','STRUCT','LOOP32','LONG_RISE','LONG_XP','LONG_XP2','LONG_EXIT','LONG_SOLO','LONG_SWAP','LONG_SOLO_STRUCT','TAIL_EXIT','TAIL_RATE','TAIL_SHALLOW','TAIL_SHALLOW_CAP','TAIL_SHALLOW_GATE','SNAP_IN','SNAP_IN_DB','SNAP_IN_HOLD','BASS_COVER','BASS_COVER_DB','WINDOW_PLANNER','RANKER','FINE_PHASE','FINE_PHASE_MIN_MS','FINE_PHASE_MIN_STRENGTH','BLEND_LOCK','BLEND_LOCK_MIN_MS','BLEND_LOCK_MAX_MS','HALFBEAT_LOCK','HALFBEAT_LOCK_MAX_MS','DROP_SWAP','REPLICA','REPLICA_X','DROPCAND','STRUCT_THIN','THIN_DROPCUE','THIN_DB','STRUCT_THIN_W','SLOWDOWN','STRUCTW','STRUCTB','STRUCT_COND','STRUCT_MID','STRUCT_MID_B','STRUCT_MID_W','STRUCT_MID_MIN_GAP','STRUCT_MID_MIN_HT','OUTRO_QC','EXITPOS','EXITPOS_GATE','EXITPOS_DROP','BASS_FILL','BASS_FILL_DB','SLOWPAIR','SLOWPAIR_EXIT','SLOWPAIR_COND','DRUMCLASH','DRUMCLASH_W','PLAN_LAND','ESTAB','ESTAB_W','ESTAB_DB','HARD_FALLBACK','PICKER_STYLE_GATED','PICKER_STYLE_GATED_MAP','PICKER_INJECT_CS','BREAK_EXIT','MID_HOLD','MID_HOLD_DB','EARLY_EXIT','EARLY_EXIT_HOLD_DB','EARLY_EXIT_RATE','PRO_FADE','PRO_FADE_ENTRY_DB','PRO_FADE_SHELF_DB','PRO_FADE_EXIT_SLOPE','PRO_FADE_HIGH_OFS','PRO_FADE_BASS_CUT_DB','PRO_FADE_BASS_REL','PRO_FADE_BASS_SW','PRO_FADE_BASS_REL_MID','PRO_FADE_RESPECT_EXIT','RIDEGATE','RIDEGATE_PACK','LINGER_GUARD','RIDEGATE_LOCK','RIDEGATE_PUMP','RIDEGATE_EE','LINGER_SHIFT','LEVEL_COMP','LEVEL_COMP_TRIG','LEVEL_COMP_CAP','BASS_WAIT','BASS_WAIT_DB','JOINT_PICKER','JOINT_FALLBACK','SECTION_EXIT','DATA_LIMITS','DATA_LIMITS_OFF'):
+    for k in ('FADE','BASS_SWAP_BARS','SWAP_POS','HIGH_SWAP','HIGH_OFS','HIGH_GATE','STRUCT','LOOP32','LONG_RISE','LONG_XP','LONG_XP2','LONG_EXIT','LONG_SOLO','LONG_SWAP','LONG_SOLO_STRUCT','TAIL_EXIT','TAIL_RATE','TAIL_SHALLOW','TAIL_SHALLOW_CAP','TAIL_SHALLOW_GATE','SNAP_IN','SNAP_IN_DB','SNAP_IN_HOLD','BASS_COVER','BASS_COVER_DB','WINDOW_PLANNER','RANKER','FINE_PHASE','FINE_PHASE_MIN_MS','FINE_PHASE_MIN_STRENGTH','BLEND_LOCK','BLEND_LOCK_MIN_MS','BLEND_LOCK_MAX_MS','HALFBEAT_LOCK','HALFBEAT_LOCK_MAX_MS','DROP_SWAP','REPLICA','REPLICA_X','DROPCAND','STRUCT_THIN','THIN_DROPCUE','THIN_DB','STRUCT_THIN_W','SLOWDOWN','STRUCTW','STRUCTB','STRUCT_COND','STRUCT_MID','STRUCT_MID_B','STRUCT_MID_W','STRUCT_MID_MIN_GAP','STRUCT_MID_MIN_HT','OUTRO_QC','EXITPOS','EXITPOS_GATE','EXITPOS_DROP','BASS_FILL','BASS_FILL_DB','SLOWPAIR','SLOWPAIR_EXIT','SLOWPAIR_COND','DRUMCLASH','DRUMCLASH_W','PLAN_LAND','ESTAB','ESTAB_W','ESTAB_DB','HARD_FALLBACK','PICKER_STYLE_GATED','PICKER_STYLE_GATED_MAP','PICKER_INJECT_CS','BREAK_EXIT','MID_HOLD','MID_HOLD_DB','EARLY_EXIT','EARLY_EXIT_HOLD_DB','EARLY_EXIT_RATE','PRO_FADE','PRO_FADE_ENTRY_DB','PRO_FADE_SHELF_DB','PRO_FADE_EXIT_SLOPE','PRO_FADE_HIGH_OFS','PRO_FADE_BASS_CUT_DB','PRO_FADE_BASS_REL','PRO_FADE_BASS_SW','PRO_FADE_BASS_REL_MID','PRO_FADE_RESPECT_EXIT','RIDEGATE','RIDEGATE_PACK','LINGER_GUARD','RIDEGATE_LOCK','RIDEGATE_PUMP','RIDEGATE_EE','LINGER_SHIFT','LEVEL_COMP','LEVEL_COMP_TRIG','LEVEL_COMP_CAP','BASS_WAIT','BASS_WAIT_DB','JOINT_PICKER','JOINT_FALLBACK','JOINT_VERIFY','JOINT_VERIFY_N','SECTION_EXIT','DATA_LIMITS','DATA_LIMITS_OFF'):
         if k in rules and rules[k] is not None:
             env[k] = str(rules[k])
     # rules.json / cohort trials use lowercase window_planner; mix_simple
@@ -883,7 +883,8 @@ def recreate(a_yt, b_yt, a_m4a, b_m4a, hint_a_played_sec=None, rules=None, tag='
                                      p_leave=(dec.get('p_leave') if dec else None),
                                      joint=(dec.get('joint_margin') if dec and 'joint_margin' in dec else None),
                                      joint_src=(dec.get('joint_src') if dec else None),
-                                     joint_vetoes=(dec.get('joint_vetoes') if dec else None))
+                                     joint_vetoes=(dec.get('joint_vetoes') if dec else None),
+                                     joint_alts=(dec.get('joint_alts') if dec else None))
                 os.environ.pop('RIDEGATE_WIN', None)
                 if hit is not None:
                     pick = dict(fam='ridegate_live', win=list(hit['win']), env={}); fade = {}
@@ -1080,6 +1081,44 @@ def recreate(a_yt, b_yt, a_m4a, b_m4a, hint_a_played_sec=None, rules=None, tag='
                         _hc_fb['kept_failing'] = True
             except Exception as ex:
                 _hc_fb = dict(enabled=True, error=f'{type(ex).__name__}: {ex}')
+        # JOINT_VERIFY=1: render-verify the joint picker's own picks (part of its veto chain, never a fallback to the default).
+        # The hard checks run on the rendered blend of its top pick; on a fail the next of ITS OWN ranked windows is rendered
+        # (up to JOINT_VERIFY_N total, default 3) and the first that passes wins. If none passes, its top pick stays.
+        _jv = None
+        if ridegate_info and ridegate_info.get('joint_alts') is not None and _flag_on(rules.get('JOINT_VERIFY') or os.environ.get('JOINT_VERIFY')) \
+                and not _flag_on(os.environ.get('JOINT_VERIFY_OFF')) and ridegate_info.get('applied') and pick.get('fam') == 'ridegate_live':
+            try:
+                _rdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'replica')
+                if _rdir not in sys.path: sys.path.insert(0, _rdir)
+                import hardcheck as _HCv
+                def _hcv(_M, _tg):
+                    _mp = os.path.join('/tmp/protrans_bench', f'{_tg}_{a}_{b}_jv.json')
+                    json.dump(_M, open(_mp, 'w'), default=str)
+                    return _HCv.check(_mp)
+                def _slim(_h):
+                    return dict(hard_fail=bool(_h.get('hard_fail')), pump_db=_h.get('pump_db'), lows_dip_db=_h.get('lows_dip_db'),
+                                beat_clash=_h.get('beat_clash'), bass_hole=_h.get('bass_hole'), pumping=_h.get('pumping'))
+                _h0 = _hcv(M, tag + 'v0')
+                _jv = dict(first=dict(win=list(pick['win']), **_slim(_h0)), tries=[])
+                if _h0.get('hard_fail'):
+                    _n = int(os.environ.get('JOINT_VERIFY_N') or rules.get('JOINT_VERIFY_N') or 3)
+                    _keep = (pick, dk, M)
+                    for _ti, _w in enumerate(ridegate_info['joint_alts'][:max(_n - 1, 0)]):
+                        _p2 = dict(fam='ridegate_live', win=list(_w), env={}); _p2['env'] = {**env, **fade}
+                        os.environ['RIDEGATE_WIN'] = json.dumps(list(_w))
+                        _dk2, _M2 = BB.render(_p2, a, b, f'{tag}v{_ti + 1}')
+                        _h2 = _hcv(_M2, f'{tag}v{_ti + 1}')
+                        _jv['tries'].append(dict(win=list(_w), **_slim(_h2)))
+                        if not _h2.get('hard_fail'):
+                            pick, dk, M = _p2, _dk2, _M2; _jv['replaced_by'] = _jv['tries'][-1]
+                            ridegate_info['joint_src'] = 'own_after_render_veto'; break
+                    if 'replaced_by' not in _jv:
+                        _jv['all_failed'] = True; pick, dk, M = _keep
+                        os.environ['RIDEGATE_WIN'] = json.dumps(list(pick['win']))
+            except Exception as ex:
+                _jv = dict(error=f'{type(ex).__name__}: {ex}')
+        if ridegate_info is not None and _jv is not None:
+            ridegate_info['joint_verify'] = _jv
         ours = pick.get('mp3')
         meta_path = os.path.join('/tmp/protrans_bench', f'{tag}_{a}_{b}_meta.json')   # for blend_diag (daily diagnostics)
         try:

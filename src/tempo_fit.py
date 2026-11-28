@@ -40,3 +40,17 @@ def g1_series(on, fr, beat_phase, cs=None, bp=None):
         if prev is not None: dj = abs(p[i] - prev[0]); jump.append(min(dj, pers[i] - dj))
         prev = (p[i],)
     return dict(dev=dev, jump=jump, beatless=int(np.isnan(p).sum()), n=len(p), tempo=[(float(a), float(b)) for a, b in zip(cs, bp)][::5])
+
+def grid_windows(on, fr, beat_phase, cs=None, bp=None):
+    """Same quantities as the rigid G1 / global-grid blocks, on the fitted local tempo: list of dict(t, dev_ms, jump_ms|None, phase_ms|None) per 2-bar window.
+    guardrails G1: fail when dev_ms > G1_abs_ms or jump_ms > G1_jit_ms; test_global_grid_no_drift: bad when dev_ms > TOL_DRIFT_MS in more than 3% of windows."""
+    if cs is None: cs, bp = fit_tempo(on, fr)
+    W = windows(on, fr, cs, bp); ph = [beat_phase(on[int(t * fr):int((t + ln) * fr)], fr=fr, per=per, nb=2) for t, per, ln in W]
+    p = np.array([np.nan if x is None else x for x in ph], float); pers = np.array([w[1] * 1000 for w in W]); out = []; prev = None
+    for i, (t, per, ln) in enumerate(W):
+        if np.isnan(p[i]): out.append(dict(t=t, dev_ms=None, jump_ms=None, phase_ms=None)); prev = None; continue
+        nb = p[max(0, i - NEIGH):i + NEIGH + 1]; nb = nb[~np.isnan(nb)]; z = np.exp(1j * 2 * np.pi * nb / pers[i]); ref = np.angle(z.mean()) / (2 * np.pi) * pers[i]
+        dev = abs(((p[i] - ref + pers[i] / 2) % pers[i]) - pers[i] / 2); jump = None
+        if prev is not None: dj = abs(p[i] - prev); jump = min(dj, pers[i] - dj)
+        out.append(dict(t=t, dev_ms=float(dev), jump_ms=None if jump is None else float(jump), phase_ms=float(p[i]))); prev = p[i]
+    return out

@@ -1,0 +1,44 @@
+{
+ "basis": "pro p95 after MC-dip exclusion + quarantine (he/summary_mc.json), per transition window; the only allowed calibration",
+ "thresholds": {
+  "E1_db": {
+   "current": 6,
+   "proposed": 7.65,
+   "pro_p95_before_exclusion": 6.8,
+   "n": 120
+  },
+  "E4_bars": {
+   "current": 8,
+   "proposed": 11.82,
+   "pro_p95_before_exclusion": 11.96,
+   "n": 120
+  }
+ },
+ "grid_tempo_fit": {
+  "G1_jit_ms": 8,
+  "G1_abs_ms": 15,
+  "TOL_DRIFT_MS": 10,
+  "note": "limits unchanged; the grid is judged on a fitted local tempo (src/tempo_fit.py). Pro fail rate rigid-174 -> tempo fit: G1 jump 46.3% -> 2.7%, off-grid >15 ms 33.0% -> 0.4%, 8-bar grid 42.4% -> 1.2%."
+ },
+ "held": {
+  "N1_db": {
+   "current": 3.83,
+   "listed_time_p95_after_exclusion": 8.2,
+   "why": "listed-time steps are not aligned entries; the aligned 33-clip pro p95 is 3.83; 8.2 would miss Mix 11 plan A N1 -7.3 dB at 42:17"
+  },
+  "P1": {
+   "why": "delivery policy, not calibrated to pros"
+  },
+  "deck_lag": {
+   "why": "no pro measurement exists: needs raw placed decks of pro blends (deckclash3 own-template stat); only 1 pro data point so far"
+  }
+ },
+ "known_ours_faults_still_caught": [
+  {
+   "fault": "Mix 11 plan A N1 level step at 42:17",
+   "step_db": -7.3,
+   "limit_db": 3.83,
+   "caught": true
+  }
+ ]
+}

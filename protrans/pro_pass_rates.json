@@ -1,70 +1,77 @@
 {
  "E1": {
-  "pro_fail_rate": 0.089,
-  "n": 124,
+  "pro_fail_rate": 0.092,
+  "n": 120,
   "unit": "pro transition windows (-45..+60 s of the listed entry), no plan excuses",
   "source": "he/summary.json 2026-11-28 blind eval",
   "suspect": true,
   "marginal": false,
-  "note": ""
+  "note": "",
+  "rate_before_mc_exclusion": 0.089
  },
  "E2": {
-  "pro_fail_rate": 0.024,
-  "n": 124,
+  "pro_fail_rate": 0.025,
+  "n": 120,
   "unit": "pro transition windows (-45..+60 s of the listed entry), no plan excuses",
   "source": "he/summary.json 2026-11-28 blind eval",
   "suspect": false,
   "marginal": false,
-  "note": ""
+  "note": "",
+  "rate_before_mc_exclusion": 0.024
  },
  "E4": {
-  "pro_fail_rate": 0.089,
-  "n": 124,
+  "pro_fail_rate": 0.075,
+  "n": 120,
   "unit": "pro transition windows (-45..+60 s of the listed entry), no plan excuses",
   "source": "he/summary.json 2026-11-28 blind eval",
   "suspect": true,
   "marginal": false,
-  "note": ""
+  "note": "",
+  "rate_before_mc_exclusion": 0.089
  },
  "energy_drop": {
-  "pro_fail_rate": 0.048,
-  "n": 124,
+  "pro_fail_rate": 0.042,
+  "n": 120,
   "unit": "pro transition windows (-45..+60 s of the listed entry), no plan excuses",
   "source": "he/summary.json 2026-11-28 blind eval",
   "suspect": false,
   "marginal": false,
-  "note": ""
+  "note": "",
+  "rate_before_mc_exclusion": 0.048
  },
  "abrupt_cut": {
-  "pro_fail_rate": 0.016,
-  "n": 124,
+  "pro_fail_rate": 0.017,
+  "n": 120,
   "unit": "pro transition windows (-45..+60 s of the listed entry), no plan excuses",
   "source": "he/summary.json 2026-11-28 blind eval",
   "suspect": false,
   "marginal": false,
-  "note": ""
+  "note": "",
+  "rate_before_mc_exclusion": 0.016
  },
  "C1": {
   "pro_fail_rate": 0.0,
-  "n": 124,
+  "n": 120,
   "unit": "pro transition windows (-45..+60 s of the listed entry), no plan excuses",
   "source": "he/summary.json 2026-11-28 blind eval",
   "suspect": false,
   "marginal": false,
-  "note": ""
+  "note": "",
+  "rate_before_mc_exclusion": 0.0
  },
  "N1_level_step": {
-  "pro_fail_rate": 0.129,
-  "n": 124,
+  "pro_fail_rate": 0.125,
+  "n": 120,
   "unit": "pro listed entries, step at the listed time",
   "source": "he/summary.json",
   "suspect": true,
   "marginal": false,
-  "note": "at +-1 bar of the listed time: 26%. Listed times are tracklist times, so treat as an upper bound; the 33-clip aligned measure put p95 at 3.83"
+  "note": "at +-1 bar of the listed time: 26%. Listed times are tracklist times, so treat as an upper bound; the 33-clip aligned measure put p95 at 3.83",
+  "rate_before_mc_exclusion": 0.129
  },
  "P1": {
-  "pro_fail_rate": 1.0,
-  "n": 8,
+  "pro_fail_rate": 0.286,
+  "n": 7,
   "unit": "pro sets (decoded YouTube AAC, true peak > -1 dBTP)",
   "source": "he/summary.json",
   "suspect": true,
@@ -88,6 +95,24 @@
   "suspect": true,
   "marginal": false,
   "note": "same cause; stable-174 pro sets 1.7% (limit 3%), ours 0.9%"
+ },
+ "G1_tempo_fit": {
+  "pro_fail_rate": 0.027,
+  "n": 9611,
+  "unit": "pro 2-bar windows with a >8 ms beat-phase jump, local tempo fit (src/tempo_fit.py), 7 pro sets",
+  "source": "he/g1t_summary.json",
+  "suspect": false,
+  "marginal": false,
+  "note": "prepared, not yet the live check; abs >15 ms: 0.4%; jump p95 6.0 ms (limit 8)"
+ },
+ "grid_tempo_fit": {
+  "pro_fail_rate": 0.012,
+  "n": 9611,
+  "unit": "pro 2-bar windows >10 ms off their local grid, local tempo fit",
+  "source": "he/g1t_summary.json",
+  "suspect": false,
+  "marginal": false,
+  "note": "prepared; limit 3% of windows per mix"
  },
  "bassgap": {
   "pro_fail_rate": 0.05,
@@ -309,5 +334,9 @@
   "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
   "source": "he report",
   "suspect": false
+ },
+ "_meta": {
+  "mc_exclusion": true,
+  "note": "rates recomputed with MC-dip windows removed and quarantined mixes dropped (protrans/mc_dip.py, pro_anomaly.py)"
  }
 }

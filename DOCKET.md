@@ -67,3 +67,5 @@
   Gold reference: Mix05n 55:10 goddard. - Lilies -> Just Hold On 5/5 (planner reproduces it). Lilies in track_prefs.json (LOVEW).
   Tests: tests/test_structure_tail.py. Dry re-plan of the Mix 05 crate: 16/19 outgoing reach outro, 12/19 drops land at blend end, 8x32 + 11x16 bars.
 - 2026-11-27 23:55 ET Mix 11 started: crate_r5 + pair_table_10r6, search11.sh (fresh vs Mix 07-10) -> plan_mix11_a.json. Mix 10 (mix10_r6i) confirmed last delivered.
+
+- DJ-16 (recorded 2026-11-28 11:10 ET, no action taken by the pro-pass executor): `jobs/dl-fresh-fix-1128` finished rc=0 at 11:05 ET and printed FRESHDONE (fresh-18 arm rows incl. `gate_ckpt/n1128f_sx_r1.jsonl` now exist). `jobs/dl-eval-1128` finished rc=0 at 10:32 ET. `compare_dl.py`/`compare_sx.py`/`run_nightly_card.sh` now carry the guarded pro_pass hook.

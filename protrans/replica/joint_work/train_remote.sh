@@ -17,10 +17,13 @@ WK=$(( FREE_MB / 2 / PER_WORKER_MB ))                      # RAM: half the free 
 MAXW=$(( (NCPU - 4) / THREADS ))                          # CPU: workers x threads <= cores - 4 (headroom for voice/cameras)
 [ "$WK" -gt "$MAXW" ] && WK=$MAXW; [ "$WK" -lt 1 ] && WK=1
 echo "free ${FREE_MB} MB, ${NCPU} cores -> ${WK} workers x ${THREADS} thread (~${PER_WORKER_MB} MB each)"
-ENVS=$(env | grep -E '^(JOINT_(LEN_W|LEAVES|MCS|NEST|L2|TAG)|STAB_TAU)=' | tr '\n' ' ' || true)
+ENVS=$(env | grep -E '^(JOINT_(LEN_W|LEAVES|MCS|NEST|L2|TAG|DJ_BAL|LEN_BAL)|STAB_TAU)=' | tr '\n' ' ' || true)
 $SSH "cd ~/grokbot-mixer-train && rm -f joint_work/X32.npy && rm -f $CMD.done && (nohup env $ENVS OMP_NUM_THREADS=1 JOINT_THREADS=$THREADS JOINT_K=$K JOINT_WORKERS=$WK ./venv/bin/python joint_picker.py $CMD joint_work > $CMD.log 2>&1; echo \$? > $CMD.done) > /dev/null 2>&1 &"
 # detached on the Mac: an ssh drop cannot kill it; poll until it writes $CMD.done
 until $SSH "test -f ~/grokbot-mixer-train/$CMD.done" 2>/dev/null; do sleep 30; done
-$SSH "tail -5 ~/grokbot-mixer-train/$CMD.log; cat ~/grokbot-mixer-train/$CMD.done"
+$SSH "tail -5 ~/grokbot-mixer-train/$CMD.log" || true
+RC=$($SSH "cat ~/grokbot-mixer-train/$CMD.done" 2>/dev/null | tr -dc '0-9')   # the remote job's real exit code
 $SCP -r "$H:grokbot-mixer-train/joint_work/models*" "$L/joint_work/" 2>/dev/null || true
 $SCP "$H:grokbot-mixer-train/joint_work/cv_oof*.json" "$H:grokbot-mixer-train/joint_work/stab_*.json" "$L/joint_work/" 2>/dev/null || true
+if [ -z "$RC" ] || [ "$RC" != "0" ]; then echo "REMOTE JOB FAILED: $CMD exit code '${RC:-unknown}' (see the log tail above); nothing trained" >&2; exit "${RC:-1}"; fi
+echo "remote $CMD finished rc=0"

@@ -29,7 +29,7 @@ def pro_decision(pid):
     if pid not in _pro:
         p = os.path.join(FEAT, pid + '.json'); v = None
         import pro_exclusions   # MC-dip / quarantined / unscanned pro mixes are not mixing: never scored against (empty until activated)
-        if os.path.exists(p) and pid not in pro_exclusions.excluded_ids():
+        if os.path.exists(p) and pid not in pro_exclusions.excluded_ids(force=True):
             j = json.load(open(p)); d = j.get('pro_decision') or {}
             if d.get('outgoing_exit_bar') is not None and d.get('incoming_cue_bar') is not None and j.get('overlap_bars') is not None:
                 v = (float(d['outgoing_exit_bar']), float(d['incoming_cue_bar']), float(j['overlap_bars']))

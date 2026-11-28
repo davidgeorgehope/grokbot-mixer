@@ -7,9 +7,10 @@ Consumers call excluded_ids(); it returns an empty set until the file says activ
 import os, sys, json, glob
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, 'results'); OUT = os.path.join(R, 'mc_excluded.json')
 WIN = 40.0; PAD = 5.0
-def excluded_ids():
+def excluded_ids(force=False):
+    """ids to keep out. force=True ignores the active flag (pro_pass uses it: it is new and has no run in flight)."""
     if not os.path.exists(OUT): return set()
-    j = json.load(open(OUT)); return set(j['ids']) if j.get('active') else set()
+    j = json.load(open(OUT)); return set(j['ids']) if (j.get('active') or force) else set()
 def reasons():
     return json.load(open(OUT))['ids'] if os.path.exists(OUT) else {}
 def _rows():

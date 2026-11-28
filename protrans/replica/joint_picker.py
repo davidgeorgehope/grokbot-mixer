@@ -150,12 +150,22 @@ def _dl_flags(env=None):
     return SX.flag_on(e), DLM.flag_on(e), SX, DLM
 
 
+def len_price(dest=None):
+    """{8: nats, 16: nats, 32: nats} subtracted from a triple's score, fitted so the model's own-pick length shares match the pro rates"""
+    dest = dest or os.environ.get('JOINT_PACK') or PACK_DIR
+    if ('lp', dest) not in _LIVE:
+        meta = json.load(open(os.path.join(dest, 'pack.json')))
+        _LIVE[('lp', dest)] = {int(k): float(v) for k, v in (meta.get('len_price') or {}).items()}
+    return _LIVE[('lp', dest)]
+
+
 def prior_nats(r, t, env=None):
     """pro-rate price (nats, >= 0) of one triple: blend length given the incoming intro, exit position, and a section early exit.
     Zero when neither flag is on. The default window is priced the same way, so the prior never favours the engine pick."""
     SXON, DLON, _SX, _DLM = _dl_flags(env)
+    lp = len_price().get(int(t['X']), 0.0)   # per-length price refit with the pack (pack.json 'len_price'); zero for packs without one
     if not (SXON or DLON):
-        return 0.0
+        return lp
     sa, sb = r['sa'], r['sb']
     na = int(sa.get('music_end') or sa.get('n_bars'))
     X = int(t['X']); e = int(t['win'][1]); n = 0.0
@@ -165,7 +175,7 @@ def prior_nats(r, t, env=None):
         emax = (na // 16) * 16; emin = max(96 - X, int(emax * 0.5)); emin += (-emin) % 16; emin = min(emin, emax)
         if e < emin and e in _SX.exit_ends(sa, X, 0, 10 ** 6):
             n += _DLM.nats_sx()
-    return n
+    return n + lp
 
 
 def rel_triple(r, t):
@@ -208,12 +218,34 @@ def export(dest=WORK):
 
 
 # ---------------- training (home Mac or box; numpy + lightgbm only) ----------------
+def _djw(z):
+    """per-DJ group weight ~ n_dj^-0.5, scaled to mean 1 over dev groups (no DJ owns half the training signal)"""
+    djs = z['djs']; sets = z['sets']; n = {}
+    for d, st in zip(djs, sets):
+        n[d] = n.get(d, 0) + (st == 'dev')
+    w = np.array([1.0 / np.sqrt(max(n[d], 1)) for d in djs]); dev = sets == 'dev'
+    return w / w[dev].mean()
+
+
 def _load(src=WORK):
     # Materialize once. NpzFile re-decompresses the whole array on every z['X'] access; slicing it
     # per group inside a loop is what blew the 11-27 home-Mac run up to ~20 GB per worker.
     z0 = np.load(os.path.join(src, 'feats.npz'), allow_pickle=False)
     z = {k: z0[k] for k in z0.files if k != 'X'}
-    yp = z['yparts']; z['y'] = yp[:, 0] + yp[:, 1] + LEN_W * yp[:, 2]
+    yp = z['yparts']; lw = np.full(len(yp), LEN_W)
+    if os.environ.get('JOINT_LEN_BAL') == '1':
+        # length-balanced: the length-match term of each group is scaled by 1 / (its pro length class's share), so the 8-bar-heavy
+        # dev labels (KushSessions alone is 534 of 1,001 rows) do not teach 'always 8'. Shares are measured on the DJ-balanced groups.
+        import json as _j
+        meta = _j.load(open(os.path.join(src, 'meta.json'))); cls = np.array([0 if (m['pro'][2] or 16) <= 11 else 1 if m['pro'][2] <= 23 else 2 for m in meta])
+        gw0 = z['gw'] * (_djw(z) if os.environ.get('JOINT_DJ_BAL') == '1' else 1.0)
+        share = np.array([gw0[cls == c].sum() for c in range(3)]); share = share / share.sum()
+        # LambdaMART needs integer relevance grades: the scaled weight is rounded to a whole grade per length class (a documented
+        # quantisation; e.g. shares .40/.33/.27 with LEN_W 4 give grades 3/4/5), so rarer pro lengths earn a larger grade.
+        lw = np.repeat(np.rint(LEN_W / (3 * share[cls])), z['grp'])
+    z['y'] = yp[:, 0] + yp[:, 1] + lw * yp[:, 2]
+    if os.environ.get('JOINT_DJ_BAL') == '1':
+        z['gw'] = z['gw'] * _djw(z)
     xm = os.path.join(src, 'X32.npy')
     if not os.path.exists(xm):
         np.save(xm, z0['X'].astype(np.float32))

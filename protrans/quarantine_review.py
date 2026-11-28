@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Review pack for quarantined pro mixes: per mix a 25 s clip around its worst alert and a PNG (whole-mix alert timeline + 6-minute level curve around the burst).
-Cause is NOT guessed. Writes docs/review_quarantine_2026-11-28/<n>_<video_id>.{mp3,png} and the list in docs/PRO_QUARANTINE_REVIEW_2026-11-28.md (called by quarantine_review.py build)."""
+Cause is NOT guessed. Writes deliver/protrans/quarantine_review_2026-11-28/<n>_<video_id>.{mp3,png} and the list in docs/PRO_QUARANTINE_REVIEW_2026-11-28.md (called by quarantine_review.py build)."""
 import os, sys, json, glob, subprocess, tempfile, shutil
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(H); sys.path.insert(0, H)
 import mc_dip, pro_anomaly, mc_dip_corpus as M
-OUT = os.path.join(ROOT, 'docs', 'review_quarantine_2026-11-28'); DOC = os.path.join(ROOT, 'docs', 'PRO_QUARANTINE_REVIEW_2026-11-28.md')
+OUT = os.path.join(ROOT, 'deliver', 'protrans', 'quarantine_review_2026-11-28'); DOC = os.path.join(ROOT, 'docs', 'PRO_QUARANTINE_REVIEW_2026-11-28.md')
 def audio(vid):
     p = os.path.join(M.LOCAL, vid + '.m4a')
     if vid in M.EXTRA and os.path.exists(M.EXTRA[vid]): return p if os.path.exists(p) else M.EXTRA[vid], None
@@ -41,6 +41,6 @@ def main():
          '**Cause not guessed.** Each mix is out of calibration and training until the listener has looked at it.', '',
          '| # | mix (YouTube id) | alerts | per hour | worst 5-min burst | E1 / E2 / E4 | clip + PNG |', '|---|---|---|---|---|---|---|']
     for n, vid, s, f in rows:
-        L.append(f"| {n} | `{vid}` | {s['n']} | {s['density']:.1f} | {s['burst']} | {s['by_check']['E1']} / {s['by_check']['E2']} / {s['by_check']['E4']} | " + (f"`review_quarantine_2026-11-28/{f['clip']}` (25 s from {f['at']:.0f} s), `{f['png']}`" if f else 'source audio unavailable') + ' |')
+        L.append(f"| {n} | `{vid}` | {s['n']} | {s['density']:.1f} | {s['burst']} | {s['by_check']['E1']} / {s['by_check']['E2']} / {s['by_check']['E4']} | " + (f"`deliver/protrans/quarantine_review_2026-11-28/{f['clip']}` (25 s from {f['at']:.0f} s), `{f['png']}`" if f else 'source audio unavailable') + ' |')
     open(DOC, 'w').write('\n'.join(L) + '\n')
 if __name__ == '__main__': main()

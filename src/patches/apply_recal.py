@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""STAGED pro-p95 recalibration (2026-11-28). Nothing here is applied until someone runs `apply_recal.py apply --mix11-passed` AFTER Mix 11 has passed its render QA on the CURRENT grading.
+  build   : recompute src/patches/recal_staged.json from he/summary_mc.json (pro p95 after MC-dip exclusion + anomaly quarantine) and he/g1t_summary.json
+  apply   : back up src/guardrails.py and src/build_qa/test_release_mix.py to *.pre_recal, set the thresholds, and switch the grid checks to the local tempo fit
+  revert  : restore the backups
+  check   : print what apply would change (dry run)
+Held on purpose: N1_db stays 3.83 (aligned pro p95; the listed-time p95 of 8.2 dB is not an aligned measure and would let Mix 11 plan A's real -7.3 dB N1 at 42:17 through); P1 stays; deck-lag has no pro data yet (needs placed raw decks of pro blends)."""
+import os, sys, re, json, shutil
+S = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.dirname(S); ROOT = os.path.dirname(SRC)
+STAGED = os.path.join(S, 'recal_staged.json'); GR = os.path.join(SRC, 'guardrails.py'); BQ = os.path.join(SRC, 'build_qa', 'test_release_mix.py')
+def build():
+    A = json.load(open(os.path.join(ROOT, 'he', 'summary_mc.json')))['pro']; B = json.load(open(os.path.join(ROOT, 'he', 'summary.json')))['pro']; T = json.load(open(os.path.join(ROOT, 'he', 'g1t_summary.json')))
+    wm = A['window_metric']; st = dict(
+        basis='pro p95 after MC-dip exclusion + quarantine (he/summary_mc.json), per transition window; the only allowed calibration',
+        thresholds=dict(
+            E1_db=dict(current=6, proposed=wm['E1']['p95'], pro_p95_before_exclusion=B['window_metric']['E1']['p95'], n=wm['E1']['n']),
+            E4_bars=dict(current=8, proposed=wm['E4']['p95'], pro_p95_before_exclusion=B['window_metric']['E4']['p95'], n=wm['E4']['n'])),
+        grid_tempo_fit=dict(G1_jit_ms=8, G1_abs_ms=15, TOL_DRIFT_MS=10, note='limits unchanged; the grid is judged on a fitted local tempo (src/tempo_fit.py). Pro fail rate rigid-174 -> tempo fit: G1 jump 46.3%% -> %.1f%%, off-grid >15 ms 33.0%% -> %.1f%%, 8-bar grid 42.4%% -> %.1f%%.' % (100 * T['tempo_fit']['jump_gt8'], 100 * T['tempo_fit']['abs_gt15'], 100 * T['tempo_fit']['grid_gt10'])),
+        held=dict(N1_db=dict(current=3.83, listed_time_p95_after_exclusion=A['n1_exact']['step_at']['p95'], why='listed-time steps are not aligned entries; the aligned 33-clip pro p95 is 3.83; 8.2 would miss Mix 11 plan A N1 -7.3 dB at 42:17'),
+                  P1=dict(why='delivery policy, not calibrated to pros'), deck_lag=dict(why='no pro measurement exists: needs raw placed decks of pro blends (deckclash3 own-template stat); only 1 pro data point so far')),
+        known_ours_faults_still_caught=[dict(fault='Mix 11 plan A N1 level step at 42:17', step_db=-7.3, limit_db=3.83, caught=True)])
+    json.dump(st, open(STAGED, 'w'), indent=1); return st
+def _patch_text(gr, bq, st):
+    e1 = st['thresholds']['E1_db']['proposed']; e4 = st['thresholds']['E4_bars']['proposed']
+    gr2 = re.sub(r'E1_db=[\d.]+', f'E1_db={e1}', gr, count=1); gr2 = re.sub(r'E4_bars=[\d.]+', f'E4_bars={e4}', gr2, count=1)
+    i0 = gr2.index("ph=[];nb=int(dur/BAR)-2\nfor b in range(0,nb,2):"); i1 = gr2.index("# V1 vocal clash"); old = gr2[i0:i1]
+    new = ("if os.environ.get('GRID_TEMPO_FIT','1')=='1':  # pro-p95 recal 2026-11-28: grid judged on a fitted local tempo, same limits (src/tempo_fit.py)\n"
+           "  sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import tempo_fit as TF\n"
+           "  for w in TF.grid_windows(on,FR,P.beat_phase):\n    b=int(w['t']/BAR)\n"
+           "    if w['dev_ms'] is not None and w['dev_ms']>TH['G1_abs_ms'] and not intentional(b):fail('G1',w['t'],w['t']+2*BAR,f\"master beats {w['dev_ms']:.0f} ms off the local grid\")\n"
+           "    if w['jump_ms'] is not None and w['jump_ms']>TH['G1_jit_ms'] and not intentional(b):fail('G1',w['t'],w['t']+2*BAR,f\"beat-phase jump {w['jump_ms']:.0f} ms between adjacent 2-bar windows\")\n"
+           "else:\n" + "".join(("  " + l + "\n") if l.strip() else "\n" for l in old.rstrip("\n").split("\n")))
+    gr2 = gr2[:i0] + new + gr2[i1:]
+    oldq = "  ref=C.ref_phase();dev=[(b,abs(((p-ref+43)%86.2)-43)) for b in range(0,len(C.bar_rms())-4,8) if (p:=C.phase_ms(b)) is not None]\n"
+    assert oldq in bq, 'grid test anchor missing'
+    newq = ("  import os,sys;sys.path.insert(0,'/workspace/mixes/src')\n  if os.environ.get('GRID_TEMPO_FIT','1')=='1':\n    import tempo_fit as TF,deckpair as P;on,fr=C.onset()\n"
+            "    dev=[(int(w['t']/C.BAR),w['dev_ms']) for w in TF.grid_windows(on,fr,P.beat_phase) if w['dev_ms'] is not None]\n  else:\n    " + oldq.lstrip(' '))
+    return gr2, bq.replace(oldq, newq, 1)
+def check():
+    st = json.load(open(STAGED)); gr2, bq2 = _patch_text(open(GR).read(), open(BQ).read(), st); compile(gr2, GR, 'exec'); compile(bq2, BQ, 'exec')
+    return st, gr2, bq2
+def apply(confirm):
+    if not confirm: sys.exit('refusing: pass --mix11-passed once Mix 11 has passed render QA on the current grading')
+    st, gr2, bq2 = check()
+    for p in (GR, BQ):
+        if not os.path.exists(p + '.pre_recal'): shutil.copy(p, p + '.pre_recal')
+    open(GR, 'w').write(gr2); open(BQ, 'w').write(bq2); print('applied', json.dumps({k: v['proposed'] for k, v in st['thresholds'].items()}))
+def revert():
+    for p in (GR, BQ):
+        if os.path.exists(p + '.pre_recal'): shutil.copy(p + '.pre_recal', p); print('restored', p)
+if __name__ == '__main__':
+    a = sys.argv[1:] or ['check']
+    if a[0] == 'build': print(json.dumps(build(), indent=1))
+    elif a[0] == 'apply': apply('--mix11-passed' in a)
+    elif a[0] == 'revert': revert()
+    else:
+        st, g, b = check(); print('dry run OK; thresholds', {k: (v['current'], v['proposed']) for k, v in st['thresholds'].items()})

@@ -795,6 +795,10 @@ def maybe_apply(pack, sa, sb, default_win, cs, a_yt=None, b_yt=None, pid='live',
         else:
             dec = chosen; ride_ok = True; want = list(chosen['win'])
             if vetoes: dec['joint_src'] = 'own_after_veto'
+            # the model's own later picks (legal windows only) for the render-verify chain in recreate (JOINT_VERIFY=1)
+            _ci = joint_ranked.index(chosen)
+            dec['joint_alts'] = [list(c['win']) for c in joint_ranked[_ci + 1:]
+                                 if list(c['win']) != list(default_win or []) and (any(list(x.get('win') or []) == list(c['win']) for x in cs) or _legal_natural(sa, sb, list(c['win'])))][:6]
         dec['joint_vetoes'] = vetoes
         dec.pop('ranked', None)
     else:

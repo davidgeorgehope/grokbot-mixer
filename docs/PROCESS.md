@@ -15,7 +15,7 @@ Build a new liquid/melodic drum-and-bass mix of **at least 60 minutes**, about 1
 5. Deliver audio first, before visuals:
    - 128k MP3 to the configured cloud drive (latest mix only)
    - 320k master and timestamped tracklist to iCloud "DJ Mixes" via `src/sync_icloud.sh` (latest only)
-6. Render the **twin-turntable** visual (`visuals/code/turntable_viz`, v2 layout, `GROOVE_DIVE=1`) on a rented GPU with `runpod_render.sh` via `runjob.sh`. This is the default visual; do not switch styles. Audio must never wait on the video. Confirm no GPU pods are left running. Expected cost is about $1–2 and about 1.8 hours per hour of mix.
+6. Render the **twin-turntable** visual (`visuals/code/turntable_viz`, v2 layout, `GROOVE_DIVE=1`) on the home training Mac with `train_host_render.sh` via `runjob.sh`. This is the default visual; do not switch styles. Audio must never wait on the video. Size the job to one Chrome worker and wait for memory/CPU headroom. Do not silently fall back to a rented GPU (`TURNTABLE_RENDER=runpod` is the explicit opt-in for `runpod_render.sh`).
 7. Upload the video to YouTube **public** by default (`src/yt_upload.py`, title `DJ Grok Bot – Mix NN | Liquid Drum & Bass`) with the timestamped tracklist in the description. Confirm it is public via oembed.
 8. Snapshot the mixer to git with `backup_mixer_to_git.sh` (see below). Clean scratch files. Leave only sources, json/guard data, ratings, and deliverables.
 
@@ -23,11 +23,11 @@ Bass handoff: the planner default is `BASS_SWAP_BARS=2` (set 2026-11-09 after a 
 
 ## Visuals
 
-Default: twin-turntable renderer, driven by the mix's real timing data, with rare groove-dive camera moves at real drops or breakdowns. The rented-GPU script walks GPU types (Community first, then Secure) and always terminates the pod. Put the API key in `RUNPOD_API_KEY` or `$HOME/.runpod_api_key`; never commit it. Do not fall back to a many-hour CPU render unless there is time and the GPU path has already been reported as failing.
+Default: twin-turntable renderer, driven by the mix's real timing data, with rare groove-dive camera moves at real drops or breakdowns. The default full-mix path is `train_host_render.sh` on the home training Mac (`TRAIN_HOST` in `config.env`): one Chrome WebGL worker, box-side segment checkpoints, resume from finished segments. Wait for RAM/CPU headroom before starting Chrome, and stay under the host memory guard (watched processes over 6 GB are killed). Do not silently fall back to a rented GPU or to a many-hour CPU render. `runpod_render.sh` remains available behind `TURNTABLE_RENDER=runpod`; that path always terminates the pod. If you use it, put the API key in `RUNPOD_API_KEY` or `$HOME/.runpod_api_key` and never commit it.
 
 Decks (fixed 2026-11-11 after Mix 08 v2): a playing record never changes decks. Track 0 starts on deck A; each incoming track loads on the idle deck (the one whose record stopped), so track k is always on deck k % 2 and decks alternate A/B/A/B. `build_segs.py` writes each segment's decks in physical order (`decks[0]` = deck A) with `out_deck` saying which holds the outgoing track, and refuses to build if `deck_state.walk_segments` finds a record changing decks. Mix 08 v2 and earlier had the bug: every segment put the outgoing track on deck A, so the record that had just taken over on deck B jumped to deck A at each segment cut (midway between blends). Test: `src/tests/test_turntable_decks.py`. Old videos are not re-rendered.
 
-Effects, **on by default (the listener approved 2026-11-11; set =0 to disable)**: `FX_RECORD_SWAP=1` (stopped record flies off its deck before the cut; the next record spins in and flips onto that deck before it starts) and `FX_LIGHTS=1` (beat-synced truss beams plus deck-coloured ambient glow, driven by the mix's low end). Both pass through `render_full.sh` and the Runpod scripts. Cheap CPU previews of a window: `visuals/code/turntable_viz/preview_window.sh` (`META MIX FROM TO OUT`, seconds) via `runjob.sh`.
+Effects, **on by default (the listener approved 2026-11-11; set =0 to disable)**: `FX_RECORD_SWAP=1` (stopped record flies off its deck before the cut; the next record spins in and flips onto that deck before it starts) and `FX_LIGHTS=1` (beat-synced truss beams plus deck-coloured ambient glow, driven by the mix's low end). Both pass through `render_full.sh`, `train_host_render.sh`, and the optional Runpod scripts. Cheap CPU previews of a window: `visuals/code/turntable_viz/preview_window.sh` (`META MIX FROM TO OUT`, seconds) via `runjob.sh`.
 
 ## YouTube
 
@@ -139,7 +139,7 @@ the listener preferred the drop-fade exit (leave at the end of the still-hot las
 
 ## Home training Mac (since 2026-11-27)
 
-the listener's home Mac (ssh alias `TRAIN_HOST` in `config.env`, so it never appears in public files) is used for model training, and later for YouTube visual renders.
+the listener's home Mac (ssh alias `TRAIN_HOST` in `config.env`, so it never appears in public files) is used for model training and is the default host for YouTube visual renders (`train_host_render.sh`).
 
 - Work in `~/grokbot-mixer-train` with its venv (`python3.11 -m venv venv`, numpy and lightgbm). Copy only code and feature arrays: no secrets, keys, answer keys or audio.
 - Size workers to fit, by RAM and CPU: about 2 × (RAM per worker) × workers ≤ free RAM, and workers × threads ≤ cores − 4. Set library thread counts explicitly; LightGBM `predict` uses every core by default. `protrans/replica/joint_work/train_remote.sh` does this (joint picker: about 0.85 GB and 27 s per fit worker), runs the job, and copies the models back.

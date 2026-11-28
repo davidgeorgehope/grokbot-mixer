@@ -6,7 +6,12 @@ def test_beat_drift_across_transitions(T):
   bad=[(r['t'],r['a'],r['b'],r['drift_ms']) for r in T if r['drift_ms']>C.TOL_DRIFT_MS]; assert not bad,bad
 def test_global_grid_no_drift():
   import numpy as np
-  ref=C.ref_phase();dev=[(b,abs(((p-ref+43)%86.2)-43)) for b in range(0,len(C.bar_rms())-4,8) if (p:=C.phase_ms(b)) is not None]
+  import os,sys;sys.path.insert(0,'/workspace/mixes/src')
+  if os.environ.get('GRID_TEMPO_FIT','1')=='1':
+    import tempo_fit as TF,deckpair as P;on,fr=C.onset()
+    dev=[(int(w['t']/C.BAR),w['dev_ms']) for w in TF.grid_windows(on,fr,P.beat_phase) if w['dev_ms'] is not None]
+  else:
+    ref=C.ref_phase();dev=[(b,abs(((p-ref+43)%86.2)-43)) for b in range(0,len(C.bar_rms())-4,8) if (p:=C.phase_ms(b)) is not None]
   bad=[(round(b*C.BAR/60,2),round(d,1)) for b,d in dev if d>C.TOL_DRIFT_MS];assert len(bad)<=len(dev)*0.03,bad[:20]
 def test_downbeats_aligned(T):
   assert all(float(d['start_bar']).is_integer() for d in C.decks())

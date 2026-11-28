@@ -43,11 +43,13 @@ BACKEND=cpu GROOVE_DIVE=1 \
   bash /workspace/mixes/visuals/code/turntable_viz/render_full.sh
 ```
 
-## Full mix on Runpod GPU (Saturday Mix NN)
+## Full mix on the home training Mac (Saturday Mix NN)
 
-Needs `RUNPOD_API_KEY` in the env, or `$HOME/.runpod_api_key` (mode 600). Walks
-Community then Secure across 4090 / L4 / A5000 / 3090 / A4000 / L40S until one
-deploys. Pod is always terminated (EXIT trap + 3 h cap).
+Default path: `train_host_render.sh` on the machine whose ssh alias is `TRAIN_HOST`
+in `config.env`. One Chrome WebGL worker (Metal on Apple silicon). Finished
+segments are checkpointed on the box (`CKPT_DIR`) and a retry resumes from them.
+The script waits for RAM/CPU headroom and does not silently fall back to a rented
+GPU or to a many-hour CPU render.
 
 ```bash
 META=/workspace/mixes/src2/mixNN_meta.json \
@@ -56,10 +58,15 @@ TRACKLIST=/workspace/mixes/deliver/NN/dj-mix-NN-tracklist.md \
 OUT=/workspace/mixes/visuals/dj-mix-NN-visuals-1080p30.mp4 \
 GROOVE_DIVE=1 \
   /workspace/mixes/jobs/runjob.sh turntable-mixNN \
-  bash /workspace/mixes/visuals/code/turntable_viz/runpod_render.sh
+  bash /workspace/mixes/visuals/code/turntable_viz/train_host_render.sh
 ```
 
-Single-clip GPU smoke (55 s preview):
+A rented GPU (`runpod_render.sh`) is opt-in only: set `TURNTABLE_RENDER=runpod`.
+That path needs `RUNPOD_API_KEY` or `$HOME/.runpod_api_key` (mode 600), walks
+GPU types, and always terminates the pod.
+
+Single-clip GPU smoke (55 s preview) can still use a rented GPU when you
+explicitly want one:
 
 ```bash
 TIMING=/workspace/mixes/deliver/visuals/beatgrid_preview.timing.json \
@@ -76,7 +83,7 @@ FORCE_DIVE=1 GROOVE_DIVE=1 \
 |-----|---------|---------|
 | `WORK` | auto under `visuals/tt_work_*` | checkpoint dir (resume with same `WORK`) |
 | `CHUNK_FRAMES` | 900 | frames per part (~30 s @30 fps) |
-| `BACKEND` | `auto` | `gpu` on Runpod; `cpu` forces SwiftShader |
+| `BACKEND` | `auto` | `gpu` prefers hardware WebGL (Metal on the training Mac, EGL/ANGLE on Linux); `cpu` forces SwiftShader |
 | `GROOVE_DIVE` | `1` | needle swoops on drops/breakdowns |
 | `DIVE_GAP_SEC` | `600` | min gap between dives across the whole mix (full-mix mode plans dives once, globally) |
 | `DECK_CHECK` | `1` | per-segment visibility gate (`render.mjs --check`) before rendering |
@@ -84,7 +91,9 @@ FORCE_DIVE=1 GROOVE_DIVE=1 \
 | `FX_LIGHTS` | `1` | beat-synced light rig + ambient glow |
 | `FORCE_DIVE` | `0` | plant a mid-clip dive if prep finds none |
 | `KEEP_WORK` | `0` | keep checkpoints after success |
-| `CLOUD` / `GPU_TYPE` | empty = walk candidates | pin one cloud or GPU to skip the walk |
+| `TT_GL` | `metal` on macOS, `egl` on Linux | Chrome GL backend (`metal`, `chrome`, `egl`, `egl_angle`, …) |
+| `TURNTABLE_RENDER` | `host` | `runpod` opts in to `runpod_render.sh` |
+| `CLOUD` / `GPU_TYPE` | empty = walk candidates | pin one cloud or GPU to skip the walk (runpod path only) |
 | `MAX_RUNTIME_SEC` | `10800` | hard pod kill cap (~3 h) |
 
 ## Decks (state machine)

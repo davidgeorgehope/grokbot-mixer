@@ -3,12 +3,15 @@
 //        [--backend auto|gpu|cpu]  auto prefers GPU (egl/vulkan) and falls back to SwiftShader;
 //        gpu fails closed if the WebGL renderer is SwiftShader/llvmpipe/softpipe.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process';
+import os from 'node:os';
 import puppeteer from 'puppeteer-core';
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => (v.startsWith('--') && a.push([v.slice(2), arr[i + 1]]), a), []));
 const ROOT = path.dirname(new URL(import.meta.url).pathname), DATA = path.resolve(args.data);
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' };
 const BACKEND = (args.backend || process.env.TT_BACKEND || 'auto').toLowerCase();
-const CHROME = process.env.CHROME_PATH || '/usr/bin/google-chrome';
+const CHROME = process.env.CHROME_PATH || (os.platform() === 'darwin'
+  ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+  : '/usr/bin/google-chrome');
 
 function chromeArgs(backend) {
   const base = ['--no-sandbox', '--ignore-gpu-blocklist', '--disable-dev-shm-usage', '--window-size=1920,1080',
@@ -16,13 +19,16 @@ function chromeArgs(backend) {
   if (backend === 'cpu') {
     return [...base, '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--use-gl=angle'];
   }
-  // GPU path — never enable SwiftShader. TT_GL selects the backend (egl|vulkan|egl_angle|angle_gl|desktop).
-  const gl = process.env.TT_GL || 'egl';
+  // GPU path — never enable SwiftShader. TT_GL selects the backend.
+  // egl|vulkan|egl_angle|angle_gl|desktop are Linux/NVIDIA; metal|chrome are for macOS ANGLE/Metal.
+  const gl = process.env.TT_GL || (os.platform() === 'darwin' ? 'metal' : 'egl');
   const gpu = ['--enable-gpu', '--disable-software-rasterizer', '--enable-gpu-rasterization'];
   if (gl === 'vulkan') return [...base, ...gpu, '--use-gl=angle', '--use-angle=vulkan', '--enable-features=Vulkan', '--disable-vulkan-surface'];
   if (gl === 'egl_angle') return [...base, ...gpu, '--use-gl=angle', '--use-angle=gl-egl'];
   if (gl === 'angle' || gl === 'angle_gl') return [...base, ...gpu, '--use-gl=angle', '--use-angle=gl'];
   if (gl === 'desktop') return [...base, ...gpu, '--use-gl=desktop'];
+  if (gl === 'metal') return [...base, ...gpu, '--use-gl=angle', '--use-angle=metal'];
+  if (gl === 'chrome') return [...base, ...gpu];
   return [...base, ...gpu, '--use-gl=egl'];
 }
 

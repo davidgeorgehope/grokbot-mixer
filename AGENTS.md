@@ -77,16 +77,16 @@ The score is advisory: it is not yet calibrated to the listener (eval/README.md)
 `python3 src/gen_tracklist.py src2/NAME_meta.json dj-mix-NN-tracklist.md "DJ Mix NN – Liquid"` writes times from the meta and Camelot keys.
 
 ### 8. Visuals
-The default visual is the twin-turntable renderer in `visuals/code/turntable_viz` (v2 layout, driven by the mix's real timing data, with occasional groove-dive camera moves at real drops or breakdowns, `GROOVE_DIVE=1`). Do not switch to other visual styles for a weekly mix. Render the full video **after** audio delivery, on a rented GPU, so a slow render never delays the MP3:
+The default visual is the twin-turntable renderer in `visuals/code/turntable_viz` (v2 layout, driven by the mix's real timing data, with occasional groove-dive camera moves at real drops or breakdowns, `GROOVE_DIVE=1`). Do not switch to other visual styles for a weekly mix. Render the full video **after** audio delivery, on the home training Mac (`TRAIN_HOST` in `config.env`), so a slow render never delays the MP3:
 
 ```
 META=/workspace/mixes/src2/<mixNN_meta.json> MIX=/workspace/mixes/deliver/NN/dj-mix-NN-128k.mp3 \
   TRACKLIST=/workspace/mixes/deliver/NN/dj-mix-NN-tracklist.md \
   OUT=/workspace/mixes/visuals/dj-mix-NN-visuals-1080p30.mp4 GROOVE_DIVE=1 \
-  /workspace/mixes/jobs/runjob.sh turntable-mixNN bash /workspace/mixes/visuals/code/turntable_viz/runpod_render.sh
+  /workspace/mixes/jobs/runjob.sh turntable-mixNN bash /workspace/mixes/visuals/code/turntable_viz/train_host_render.sh
 ```
 
-The script walks several GPU types (Community first, then Secure) and always terminates the pod. Put the API key in `RUNPOD_API_KEY` or `$HOME/.runpod_api_key`; never commit it. Expect about 0.56× realtime (roughly 1.8 hours per hour of mix, about $1–2). Afterward, confirm no pods are left running. See `docs/PROCESS.md`.
+The job uses one Chrome WebGL worker (Metal on Apple silicon), checkpoints finished segments on the box, and resumes from them. Stay within the host memory guard (watched processes over 6 GB are killed) and wait for RAM/CPU headroom before starting Chrome. Do not silently fall back to a rented GPU; set `TURNTABLE_RENDER=runpod` only when you intentionally want `runpod_render.sh`. See `docs/PROCESS.md`.
 
 ### 9. YouTube (public by default)
 ```

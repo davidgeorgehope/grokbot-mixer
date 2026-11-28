@@ -2,7 +2,7 @@
 """STAGED pro-p95 recalibration (2026-11-28). Nothing here is applied until someone runs `apply_recal.py apply --mix11-passed` AFTER Mix 11 has passed its render QA on the CURRENT grading.
   build   : recompute src/patches/recal_staged.json from he/summary_mc.json (pro p95 after MC-dip exclusion + anomaly quarantine) and he/g1t_summary.json
   apply   : back up src/guardrails.py and src/build_qa/test_release_mix.py to *.pre_recal, set the thresholds, and switch the grid checks to the local tempo fit
-  revert  : restore the backups
+  revert / rollback / apply --rollback : restore the backups (src/guardrails.py and src/build_qa/test_release_mix.py from *.pre_recal)
   check   : print what apply would change (dry run)
 Held on purpose: N1_db stays 3.83 (aligned pro p95; the listed-time p95 of 8.2 dB is not an aligned measure and would let Mix 11 plan A's real -7.3 dB N1 at 42:17 through); P1 stays; deck-lag has no pro data yet (needs placed raw decks of pro blends)."""
 import os, sys, re, json, shutil
@@ -28,19 +28,31 @@ def build():
 def _patch_text(gr, bq, st):
     e1 = st['thresholds']['E1_db']['proposed']; e4 = st['thresholds']['E4_bars']['proposed']
     gr2 = re.sub(r'E1_db=[\d.]+', f'E1_db={e1}', gr, count=1); gr2 = re.sub(r'E4_bars=[\d.]+', f'E4_bars={e4}', gr2, count=1)
-    i0 = gr2.index("ph=[];nb=int(dur/BAR)-2\nfor b in range(0,nb,2):"); i1 = gr2.index("# V1 vocal clash"); old = gr2[i0:i1]
-    new = ("if os.environ.get('GRID_TEMPO_FIT','1')=='1':  # pro-p95 recal 2026-11-28: grid judged on a fitted local tempo, same limits (src/tempo_fit.py)\n"
-           "  sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import tempo_fit as TF\n"
-           "  for w in TF.grid_windows(on,FR,P.beat_phase):\n    b=int(w['t']/BAR)\n"
-           "    if w['dev_ms'] is not None and w['dev_ms']>TH['G1_abs_ms'] and not intentional(b):fail('G1',w['t'],w['t']+2*BAR,f\"master beats {w['dev_ms']:.0f} ms off the local grid\")\n"
-           "    if w['jump_ms'] is not None and w['jump_ms']>TH['G1_jit_ms'] and not intentional(b):fail('G1',w['t'],w['t']+2*BAR,f\"beat-phase jump {w['jump_ms']:.0f} ms between adjacent 2-bar windows\")\n"
-           "else:\n" + "".join(("  " + l + "\n") if l.strip() else "\n" for l in old.rstrip("\n").split("\n")))
-    gr2 = gr2[:i0] + new + gr2[i1:]
+    marker = "ph=[];nb=int(dur/BAR)-2\nfor b in range(0,nb,2):"
+    already = "GRID_TEMPO_FIT" in gr
+    if marker in gr2:
+        i0 = gr2.index(marker); i1 = gr2.index("# V1 vocal clash"); old = gr2[i0:i1]
+        wrapped = ("if os.environ.get('GRID_TEMPO_FIT','1')=='1':  # pro-p95 recal 2026-11-28: grid judged on a fitted local tempo, same limits (src/tempo_fit.py)\n"
+               "  sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import tempo_fit as TF\n"
+               "  for w in TF.grid_windows(on,FR,P.beat_phase):\n    b=int(w['t']/BAR)\n"
+               "    if w['dev_ms'] is not None and w['dev_ms']>TH['G1_abs_ms'] and not intentional(b):fail('G1',w['t'],w['t']+2*BAR,f\"master beats {w['dev_ms']:.0f} ms off the local grid\")\n"
+               "    if w['jump_ms'] is not None and w['jump_ms']>TH['G1_jit_ms'] and not intentional(b):fail('G1',w['t'],w['t']+2*BAR,f\"beat-phase jump {w['jump_ms']:.0f} ms between adjacent 2-bar windows\")\n"
+               "else:\n" + "".join(("  " + l + "\n") if l.strip() else "\n" for l in old.rstrip("\n").split("\n")))
+        gr2 = gr2[:i0] + wrapped + gr2[i1:]
+    elif already:
+        pass
+    else:
+        raise ValueError('G1 grid anchor missing')
     oldq = "  ref=C.ref_phase();dev=[(b,abs(((p-ref+43)%86.2)-43)) for b in range(0,len(C.bar_rms())-4,8) if (p:=C.phase_ms(b)) is not None]\n"
-    assert oldq in bq, 'grid test anchor missing'
     newq = ("  import os,sys;sys.path.insert(0,'/workspace/mixes/src')\n  if os.environ.get('GRID_TEMPO_FIT','1')=='1':\n    import tempo_fit as TF,deckpair as P;on,fr=C.onset()\n"
             "    dev=[(int(w['t']/C.BAR),w['dev_ms']) for w in TF.grid_windows(on,fr,P.beat_phase) if w['dev_ms'] is not None]\n  else:\n    " + oldq.lstrip(' '))
-    return gr2, bq.replace(oldq, newq, 1)
+    if oldq in bq:
+        bq = bq.replace(oldq, newq, 1)
+    elif "GRID_TEMPO_FIT" in bq:
+        pass
+    else:
+        raise ValueError('grid test anchor missing')
+    return gr2, bq
 def check():
     st = json.load(open(STAGED)); gr2, bq2 = _patch_text(open(GR).read(), open(BQ).read(), st); compile(gr2, GR, 'exec'); compile(bq2, BQ, 'exec')
     return st, gr2, bq2
@@ -56,7 +68,8 @@ def revert():
 if __name__ == '__main__':
     a = sys.argv[1:] or ['check']
     if a[0] == 'build': print(json.dumps(build(), indent=1))
+    elif a[0] == 'apply' and '--rollback' in a: revert()
     elif a[0] == 'apply': apply('--mix11-passed' in a)
-    elif a[0] == 'revert': revert()
+    elif a[0] in ('revert', 'rollback'): revert()
     else:
         st, g, b = check(); print('dry run OK; thresholds', {k: (v['current'], v['proposed']) for k, v in st['thresholds'].items()})

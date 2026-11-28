@@ -1,13 +1,18 @@
 // Probe Chrome WebGL2 backends on this machine. Prints one line per attempt:
  //   TRY <name> -> ok renderer=<...> | FAIL <reason>
 // Exits 0 if any real GPU backend works; 2 if only software; 1 on hard failure.
+import os from 'node:os';
 import puppeteer from 'puppeteer-core';
-const CHROME = process.env.CHROME_PATH || '/usr/bin/google-chrome-stable';
+const CHROME = process.env.CHROME_PATH || (os.platform() === 'darwin'
+  ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+  : '/usr/bin/google-chrome-stable');
 const base = ['--no-sandbox', '--ignore-gpu-blocklist', '--disable-dev-shm-usage',
   '--window-size=640,360', '--enable-webgl', '--enable-webgl2', '--enable-gpu',
   '--disable-gpu-sandbox', '--disable-software-rasterizer', '--headless=new'];
 
 const variants = {
+  metal: ['--use-gl=angle', '--use-angle=metal', '--enable-gpu-rasterization'],
+  chrome: [],
   egl: ['--use-gl=egl', '--enable-gpu-rasterization'],
   egl_angle: ['--use-gl=angle', '--use-angle=gl-egl', '--enable-gpu-rasterization'],
   vulkan: ['--use-gl=angle', '--use-angle=vulkan', '--enable-features=Vulkan', '--disable-vulkan-surface'],

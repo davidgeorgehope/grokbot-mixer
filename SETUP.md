@@ -30,7 +30,7 @@ python3 -m venv visuals/venv && visuals/venv/bin/pip install numpy scipy moderng
 
 ## Twin-turntable visuals (default)
 
-Weekly mixes use `visuals/code/turntable_viz` rendered on a rented GPU (`runpod_render.sh`). The API key is `RUNPOD_API_KEY` or `$HOME/.runpod_api_key` and must never be committed. See `docs/PROCESS.md` and `AGENTS.md` section 8.
+Weekly mixes use `visuals/code/turntable_viz` rendered on the home training Mac (`train_host_render.sh`, ssh alias `TRAIN_HOST` in `config.env`). A rented GPU (`runpod_render.sh`) is opt-in only via `TURNTABLE_RENDER=runpod`; if you use it, the API key is `RUNPOD_API_KEY` or `$HOME/.runpod_api_key` and must never be committed. See `docs/PROCESS.md` and `AGENTS.md` section 8.
 
 ## Git backup
 

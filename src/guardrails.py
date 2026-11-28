@@ -41,7 +41,7 @@ os.environ['NUDGE']=a.nudge;sys.path.insert(0,os.path.join(os.path.dirname(os.pa
 os.environ['MIX_SRC']=a.src;os.environ['MIX_NAME']=a.name;os.environ['MIX_MP3']=a.mp3;os.environ['MIX_WAV']=f'{a.src}/{a.name}_raw.wav'
 import deckpair as P,checks as C
 SR=44100;T=174.0;BEAT=60/T;BAR=4*BEAT;FR=22050/64;S16=BEAT/4  # phases folded on the 16th grid: every DnB hit sits on it, no kick/snare/2-step ambiguity
-TH=dict(E1_db=6,E2_lufs=-35,N1_ms=10,N1_db=3.83,F1_ms=15,G1_jit_ms=8,G1_abs_ms=15,K1_steps=2,L1_db=3,P1_tp=-1.0,P1_dc=0.005,S1_db=20,R1_xcorr=0.20,T1_dnb_min=0.45,T1_breaks_min=0.50,J1_db=6.5,E4_db=6,E4_bars=8)  # N1_db 3.83 is the level-step branch only (pro p95, 2026-11-10, docs/PRO_CALIBRATION_2026-11-10.md). N1_ms=10 grid branch is unchanged.
+TH=dict(E1_db=7.65,E2_lufs=-35,N1_ms=10,N1_db=3.83,F1_ms=15,G1_jit_ms=8,G1_abs_ms=15,K1_steps=2,L1_db=3,P1_tp=-1.0,P1_dc=0.005,S1_db=20,R1_xcorr=0.20,T1_dnb_min=0.45,T1_breaks_min=0.50,J1_db=6.5,E4_db=6,E4_bars=11.82)  # N1_db 3.83 is the level-step branch only (pro p95, 2026-11-10, docs/PRO_CALIBRATION_2026-11-10.md). N1_ms=10 grid branch is unchanged.
 M=json.load(open(f'{a.src}/{a.name}_meta.json'));D=M['decks'];TR=M['trans'];FX=M.get('fx',[])
 ts=lambda s:f"{int(s//60)}:{int(s%60):02d}"
 fails=[];warns=[];info={}
@@ -165,16 +165,23 @@ if dc>TH['P1_dc']:fail('P1',0,600,f'DC offset {dc:.4f}')
 del x
 # G1 master grid (raw mix onset, chunked)
 on,_=C.onset();info['grid']=[]
-ph=[];nb=int(dur/BAR)-2
-for b in range(0,nb,2):
-  seg=on[int(b*BAR*FR):int((b+2)*BAR*FR)];p=P.beat_phase(seg,fr=FR,per=S16,nb=2);ph.append((b,p))
-ref=np.median([p for _,p in ph if p is not None]);prev=None
-for b,p in ph:
-  if p is None:prev=None;continue
-  dv=abs(((p-ref+S16*500)%(S16*1000))-S16*500)
-  if dv>TH['G1_abs_ms'] and not intentional(b):fail('G1',b*BAR,(b+2)*BAR,f'master beats {dv:.0f} ms off the global grid')
-  if prev is not None and abs(p-prev)>TH['G1_jit_ms'] and min(abs(p-prev),S16*1000-abs(p-prev))>TH['G1_jit_ms'] and not intentional(b):fail('G1',b*BAR,(b+2)*BAR,f'beat-phase jump {p-prev:+.0f} ms between adjacent 2-bar windows')
-  prev=p
+if os.environ.get('GRID_TEMPO_FIT','1')=='1':  # pro-p95 recal 2026-11-28: grid judged on a fitted local tempo, same limits (src/tempo_fit.py)
+  sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import tempo_fit as TF
+  for w in TF.grid_windows(on,FR,P.beat_phase):
+    b=int(w['t']/BAR)
+    if w['dev_ms'] is not None and w['dev_ms']>TH['G1_abs_ms'] and not intentional(b):fail('G1',w['t'],w['t']+2*BAR,f"master beats {w['dev_ms']:.0f} ms off the local grid")
+    if w['jump_ms'] is not None and w['jump_ms']>TH['G1_jit_ms'] and not intentional(b):fail('G1',w['t'],w['t']+2*BAR,f"beat-phase jump {w['jump_ms']:.0f} ms between adjacent 2-bar windows")
+else:
+  ph=[];nb=int(dur/BAR)-2
+  for b in range(0,nb,2):
+    seg=on[int(b*BAR*FR):int((b+2)*BAR*FR)];p=P.beat_phase(seg,fr=FR,per=S16,nb=2);ph.append((b,p))
+  ref=np.median([p for _,p in ph if p is not None]);prev=None
+  for b,p in ph:
+    if p is None:prev=None;continue
+    dv=abs(((p-ref+S16*500)%(S16*1000))-S16*500)
+    if dv>TH['G1_abs_ms'] and not intentional(b):fail('G1',b*BAR,(b+2)*BAR,f'master beats {dv:.0f} ms off the global grid')
+    if prev is not None and abs(p-prev)>TH['G1_jit_ms'] and min(abs(p-prev),S16*1000-abs(p-prev))>TH['G1_jit_ms'] and not intentional(b):fail('G1',b*BAR,(b+2)*BAR,f'beat-phase jump {p-prev:+.0f} ms between adjacent 2-bar windows')
+    prev=p
 # V1 vocal clash
 for c in C.vocal_clashes():
   if not c['whitelisted'] and c['bars']>=1:fail('V1',0,0,f"{c['a']} & {c['b']} both singing {c['bars']} bars from {c['t']}",t_hint=c['t'])

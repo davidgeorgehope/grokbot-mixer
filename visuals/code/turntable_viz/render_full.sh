@@ -26,7 +26,8 @@
 # expected frames. Anything else (partial, corrupt, stale .tmp) is re-rendered.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-cd /workspace/mixes
+MIXER_ROOT=${MIXER_ROOT:-$(cd "$HERE/../../.." && pwd)}
+cd "$MIXER_ROOT"
 MIX=${MIX:?set MIX to the mix mp3/wav}
 OUT=${OUT:?set OUT to the destination mp4}
 BACKEND=${BACKEND:-auto}

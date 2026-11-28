@@ -17,7 +17,10 @@ def test_known_mix11_n1_fault_still_caught():
     assert abs(step) < json.load(open(os.path.join(ROOT, 'he', 'summary_mc.json')))['pro']['n1_exact']['step_at']['p95']
 
 def test_apply_revert_on_copies(tmp_path, monkeypatch):
-    gr, bq = tmp_path / 'guardrails.py', tmp_path / 'test_release_mix.py'; shutil.copy(R.GR, gr); shutil.copy(R.BQ, bq)
+    gr, bq = tmp_path / 'guardrails.py', tmp_path / 'test_release_mix.py'
+    src_gr = R.GR + '.pre_recal' if os.path.exists(R.GR + '.pre_recal') else R.GR
+    src_bq = R.BQ + '.pre_recal' if os.path.exists(R.BQ + '.pre_recal') else R.BQ
+    shutil.copy(src_gr, gr); shutil.copy(src_bq, bq)
     monkeypatch.setattr(R, 'GR', str(gr)); monkeypatch.setattr(R, 'BQ', str(bq)); R.build()
     with pytest.raises(SystemExit): R.apply(False)
     before = gr.read_text(); R.apply(True); after = gr.read_text()

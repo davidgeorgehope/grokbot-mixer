@@ -688,3 +688,39 @@ def apply_engine(decks, trans, sections_get, pinned=(), env=None):
     return dict(version=P['version'], usage={str(k): usage.get(k, 0) for k in range(P['K'])},
                 share_vs_pro={str(k): [round(usage.get(k, 0) / n, 3), rate[k]] for k in range(P['K'])},
                 n_blends=len(trans), n_learned=len(plan))
+
+
+# ======================= v3: window-stable handoff timing (2026-11-28 chunk 4) =======================
+# v1/v2 timed moves as a fraction of an auto-detected blend window; a 60 s vs 24 s clip moved that window 13..72 bars and
+# the 'first overtake' swap jumped to 0 (wide_window.json). v3 times everything in bars from the pro's own fader cross,
+# uses a change point on raw deck gains (v3c), and reports None (censored) instead of 0 when the clip never shows the outgoing on top.
+DOM_SUST = 2       # a side must hold the top this many bars for a handoff to count (else censored)
+
+
+def _changepoint(a, b, clip_db=10.0, quiet=-30.0):
+    """bar k that best splits 'a on top' (before) from 'b on top' (after): argmax_k sum_{i>=k} d_i - sum_{i<k} d_i,
+    d = clip(b - a, +-clip_db), bars where both decks are quiet ignored. Robust to short pops/dips (a late outgoing hit or a
+    breakdown dip moves the score by a few bars' worth, not to the end). None = no handoff in this clip (censored)."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    d = np.clip(b - a, -clip_db, clip_db); d[(a < quiet) & (b < quiet)] = 0.0
+    n = len(d)
+    if n < 4:
+        return None
+    S = np.array([d[k:].sum() - d[:k].sum() for k in range(n + 1)])
+    k = int(np.argmax(S))
+    if k < DOM_SUST or k > n - DOM_SUST or d[:k].mean() >= 0 or d[k:].mean() <= 0:
+        return None
+    return k
+
+
+def handoffs(dl):  # v3c: change point on RAW deck gains (both decks' NNLS gains sit in the same mix, so they compare directly;
+    # a per-deck 'loudest quarter' reference lifted an already-fading outgoing by ~15 dB and moved Wxd's swap 6 bars late)
+    if not dl or not all(k in dl for k in ('all',) + BANDS):
+        return None
+    n = int(dl.get('n_bars') or len(dl['all']['a']))
+    def ref(x):
+        return _med3(np.clip(np.asarray(x[:n], float), -60, 20))
+    out = {key: _changepoint(ref(dl[band]['a']), ref(dl[band]['b']))
+           for key, band in (('fader_cross', 'all'), ('bass_swap', 'bass'), ('mids_swap', 'mids'), ('highs_swap', 'highs'))}
+    out['n_bars'] = n
+    return out

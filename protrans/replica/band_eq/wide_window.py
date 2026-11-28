@@ -29,6 +29,6 @@ for r in sample:
             k = None; bl = dict(error=str(e)[-200:])
     o = dict(id=r['id'], dj=r['dj'], narrow_swap=r['k']['bass_swap_frac'], narrow_start=r['k']['blend_start'],
              wide_swap=None if not k else k['bass_swap_frac'], wide_start=None if not k else k['blend_start'],
-             wide_truncated=None if not k else k['truncated'], wide_bars=None if not k else k['blend_bars'], err=bl.get('error') or bl.get('reason'))
+             wide_truncated=None if not k else k['truncated'], wide_bars=None if not k else k['blend_bars'], err=bl.get('error') or bl.get('reason'), pre_s=a['t_b'] - t0, dl_wide=bl.get('_deck_levels'))
     out.append(o); print(json.dumps(o), flush=True)
     json.dump(out, open(os.path.join(H, 'wide_window.json'), 'w'), indent=1)

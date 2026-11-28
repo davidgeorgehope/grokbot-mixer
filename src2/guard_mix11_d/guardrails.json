@@ -1,0 +1,432 @@
+{
+ "mix": "mix11_d",
+ "mp3": "mix11_d.mp3",
+ "thresholds": {
+  "E1_db": 6,
+  "E2_lufs": -35,
+  "N1_ms": 10,
+  "N1_db": 3.83,
+  "F1_ms": 15,
+  "G1_jit_ms": 8,
+  "G1_abs_ms": 15,
+  "K1_steps": 2,
+  "L1_db": 3,
+  "P1_tp": -1.0,
+  "P1_dc": 0.005,
+  "S1_db": 20,
+  "R1_xcorr": 0.2,
+  "T1_dnb_min": 0.45,
+  "T1_breaks_min": 0.5,
+  "J1_db": 6.5,
+  "E4_db": 6,
+  "E4_bars": 8
+ },
+ "info": {
+  "integrated_lufs": -9.6,
+  "true_peak_dbtp": -1.1,
+  "dc": 8.66205373313278e-05,
+  "grid": []
+ },
+ "n_fail": 0,
+ "by_check": {},
+ "failures": [],
+ "warnings": [
+  {
+   "check": "F1",
+   "t": "17:50",
+   "t_end": "17:51",
+   "sec": 1070.34,
+   "msg": "MoYkYkoeb84 vs 5196v8VY1LI beats 16.0 ms apart",
+   "trans": 6
+  },
+  {
+   "check": "F1",
+   "t": "17:51",
+   "t_end": "17:53",
+   "sec": 1071.72,
+   "msg": "MoYkYkoeb84 vs 5196v8VY1LI beats 18.0 ms apart",
+   "trans": 6
+  },
+  {
+   "check": "O1",
+   "t": "17:39",
+   "t_end": "18:01",
+   "sec": 1059.31,
+   "msg": "only 7 bars with both decks audible at musical level (need >= 8)",
+   "trans": 6
+  },
+  {
+   "check": "O1",
+   "t": "24:16",
+   "t_end": "24:38",
+   "sec": 1456.55,
+   "msg": "only 7 bars with both decks audible at musical level (need >= 8)",
+   "trans": 9
+  },
+  {
+   "check": "F1",
+   "t": "31:35",
+   "t_end": "31:36",
+   "sec": 1895.17,
+   "msg": "9HglCFlxxuY vs I9QGpHScGug beats 24.0 ms apart",
+   "trans": 12
+  },
+  {
+   "check": "O1",
+   "t": "33:06",
+   "t_end": "33:28",
+   "sec": 1986.21,
+   "msg": "only 7 bars with both decks audible at musical level (need >= 8)",
+   "trans": 13
+  },
+  {
+   "check": "O1",
+   "t": "40:27",
+   "t_end": "40:49",
+   "sec": 2427.59,
+   "msg": "only 7 bars with both decks audible at musical level (need >= 8)",
+   "trans": 16
+  },
+  {
+   "check": "O1",
+   "t": "55:54",
+   "t_end": "56:16",
+   "sec": 3354.48,
+   "msg": "only 3 bars with both decks audible at musical level (need >= 8)",
+   "trans": 22
+  },
+  {
+   "check": "R1",
+   "t": "55:54",
+   "t_end": "56:16",
+   "sec": 3354.48,
+   "msg": "q_IuTV23x7Q vs 5gFutO20uKA median onset xcorr 0.13 < 0.2 over 4 overlap bars (drums fighting \u2014 wrong tempo or feel)",
+   "trans": 22,
+   "median_xcorr": 0.134,
+   "n_bars": 4
+  },
+  {
+   "check": "F1",
+   "t": "58:49",
+   "t_end": "58:51",
+   "sec": 3529.66,
+   "msg": "5gFutO20uKA vs VdyXzg3nxfU beats 18.0 ms apart",
+   "trans": 23
+  },
+  {
+   "check": "BM1",
+   "t": "3:21",
+   "t_end": "3:39",
+   "sec": 201.38,
+   "msg": "beats into melody, groove gap: PVa_LRlOqBE drums over GSzweUBnRYM's beatless section for 13 bars (fixes: dswap, ib, later cue, shorter blend)",
+   "trans": 0
+  },
+  {
+   "check": "BM1",
+   "t": "9:14",
+   "t_end": "9:32",
+   "sec": 554.48,
+   "msg": "beats into melody, groove gap: 3BOWFQBhzhU drums over GgG1Cd9zITE's beatless section for 13 bars (fixes: dswap, ib, later cue, shorter blend)",
+   "trans": 2
+  },
+  {
+   "check": "BM1",
+   "t": "19:35",
+   "t_end": "19:51",
+   "sec": 1175.17,
+   "msg": "beats into melody, groove gap: 5196v8VY1LI drums over T3deOQPJ2H8's beatless section for 12 bars (fixes: dswap, ib, later cue, shorter blend)",
+   "trans": 7
+  },
+  {
+   "check": "BM1",
+   "t": "29:06",
+   "t_end": "29:13",
+   "sec": 1746.21,
+   "msg": "beats into melody, groove gap: NaY3x3GRDF4 drums over 9HglCFlxxuY's beatless section for 5 bars (fixes: dswap, ib, later cue, shorter blend)",
+   "trans": 11
+  },
+  {
+   "check": "BM1",
+   "t": "55:55",
+   "t_end": "56:15",
+   "sec": 3355.86,
+   "msg": "beats into melody, groove gap: q_IuTV23x7Q drums over 5gFutO20uKA's beatless section for 14 bars (fixes: dswap, ib, later cue, shorter blend)",
+   "trans": 22
+  },
+  {
+   "check": "BM1",
+   "t": "58:31",
+   "t_end": "58:51",
+   "sec": 3511.72,
+   "msg": "beats into melody, groove gap: 5gFutO20uKA drums over VdyXzg3nxfU's beatless section for 14 bars (fixes: dswap, ib, later cue, shorter blend)",
+   "trans": 23
+  }
+ ],
+ "n_warn": 16,
+ "transitions": [
+  {
+   "i": 0,
+   "t": "3:18",
+   "swap": "3:40",
+   "a": "PVa_LRlOqBE",
+   "b": "GSzweUBnRYM",
+   "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "5B->4B",
+   "flam_max": 10.0,
+   "fails": []
+  },
+  {
+   "i": 1,
+   "t": "6:37",
+   "swap": "6:42",
+   "a": "GSzweUBnRYM",
+   "b": "3BOWFQBhzhU",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "4B->5B",
+   "flam_max": 6.0,
+   "fails": []
+  },
+  {
+   "i": 2,
+   "t": "9:11",
+   "swap": "9:33",
+   "a": "3BOWFQBhzhU",
+   "b": "GgG1Cd9zITE",
+   "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "5B->5B",
+   "flam_max": 10.0,
+   "fails": []
+  },
+  {
+   "i": 3,
+   "t": "10:40",
+   "swap": "10:56",
+   "a": "GgG1Cd9zITE",
+   "b": "2s3M6oX2lfo",
+   "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "5B->5A",
+   "flam_max": 4.0,
+   "fails": []
+  },
+  {
+   "i": 4,
+   "t": "13:58",
+   "swap": "14:04",
+   "a": "2s3M6oX2lfo",
+   "b": "7Itbo72XEz4",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "5A->4A",
+   "flam_max": 6.0,
+   "fails": []
+  },
+  {
+   "i": 5,
+   "t": "15:48",
+   "swap": "15:54",
+   "a": "7Itbo72XEz4",
+   "b": "MoYkYkoeb84",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "4A->5A",
+   "flam_max": 8.0,
+   "fails": []
+  },
+  {
+   "i": 6,
+   "t": "17:39",
+   "swap": "17:44",
+   "a": "MoYkYkoeb84",
+   "b": "5196v8VY1LI",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "5A->6A",
+   "flam_max": 18.0,
+   "fails": []
+  },
+  {
+   "i": 7,
+   "t": "19:29",
+   "swap": "19:50",
+   "a": "5196v8VY1LI",
+   "b": "T3deOQPJ2H8",
+   "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "6A->7A",
+   "flam_max": 2.0,
+   "fails": []
+  },
+  {
+   "i": 8,
+   "t": "22:04",
+   "swap": "22:20",
+   "a": "T3deOQPJ2H8",
+   "b": "KDRPfuZfNYw",
+   "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "7A->8A",
+   "flam_max": 4.0,
+   "fails": []
+  },
+  {
+   "i": 9,
+   "t": "24:16",
+   "swap": "24:22",
+   "a": "KDRPfuZfNYw",
+   "b": "rpIpJQ7ujzc",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "8A->7A",
+   "flam_max": 2.0,
+   "fails": []
+  },
+  {
+   "i": 10,
+   "t": "26:51",
+   "swap": "27:00",
+   "a": "rpIpJQ7ujzc",
+   "b": "NaY3x3GRDF4",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + 1-bar delay-tail exit",
+   "keys": "7A->7B",
+   "flam_max": 10.0,
+   "fails": []
+  },
+  {
+   "i": 11,
+   "t": "29:03",
+   "swap": "29:25",
+   "a": "NaY3x3GRDF4",
+   "b": "9HglCFlxxuY",
+   "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "7B->8B",
+   "flam_max": 8.0,
+   "fails": []
+  },
+  {
+   "i": 12,
+   "t": "31:15",
+   "swap": "31:32",
+   "a": "9HglCFlxxuY",
+   "b": "I9QGpHScGug",
+   "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "8B->9B",
+   "flam_max": 24.0,
+   "fails": []
+  },
+  {
+   "i": 13,
+   "t": "33:06",
+   "swap": "33:11",
+   "a": "I9QGpHScGug",
+   "b": "hNV8hn33JUU",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "9B->10B",
+   "flam_max": 6.0,
+   "fails": []
+  },
+  {
+   "i": 14,
+   "t": "34:56",
+   "swap": "35:18",
+   "a": "hNV8hn33JUU",
+   "b": "1WOi5IRuO7Y",
+   "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "10B->11B",
+   "flam_max": 6.0,
+   "fails": []
+  },
+  {
+   "i": 15,
+   "t": "37:31",
+   "swap": "37:53",
+   "a": "1WOi5IRuO7Y",
+   "b": "zEvLsOVhg0I",
+   "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "11B->10B",
+   "flam_max": 6.0,
+   "fails": []
+  },
+  {
+   "i": 16,
+   "t": "40:27",
+   "swap": "40:35",
+   "a": "zEvLsOVhg0I",
+   "b": "uWDLe0zNgZY",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "10B->10A",
+   "flam_max": 6.0,
+   "fails": []
+  },
+  {
+   "i": 17,
+   "t": "42:40",
+   "swap": "42:45",
+   "a": "uWDLe0zNgZY",
+   "b": "uMDP4VTzlBI",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "10A->9A",
+   "flam_max": 4.0,
+   "fails": []
+  },
+  {
+   "i": 18,
+   "t": "44:08",
+   "swap": "44:13",
+   "a": "uMDP4VTzlBI",
+   "b": "l4XZ-wqc4vQ",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + 1-bar delay-tail exit",
+   "keys": "9A->9A",
+   "flam_max": 6.0,
+   "fails": []
+  },
+  {
+   "i": 19,
+   "t": "46:42",
+   "swap": "46:48",
+   "a": "l4XZ-wqc4vQ",
+   "b": "YFMvngI33oE",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "9A->9A",
+   "flam_max": 6.0,
+   "fails": []
+  },
+  {
+   "i": 20,
+   "t": "48:11",
+   "swap": "48:33",
+   "a": "YFMvngI33oE",
+   "b": "SqzxwPEa-DI",
+   "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "9A->9B",
+   "flam_max": 10.0,
+   "fails": []
+  },
+  {
+   "i": 21,
+   "t": "52:13",
+   "swap": "52:19",
+   "a": "SqzxwPEa-DI",
+   "b": "q_IuTV23x7Q",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "9B->9A",
+   "flam_max": 10.0,
+   "fails": []
+  },
+  {
+   "i": 22,
+   "t": "55:54",
+   "swap": "56:04",
+   "a": "q_IuTV23x7Q",
+   "b": "5gFutO20uKA",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "9A->8A",
+   "flam_max": 0,
+   "fails": []
+  },
+  {
+   "i": 23,
+   "t": "58:28",
+   "swap": "58:51",
+   "a": "5gFutO20uKA",
+   "b": "VdyXzg3nxfU",
+   "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "8A->7A",
+   "flam_max": 18.0,
+   "fails": []
+  }
+ ]
+}

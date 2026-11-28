@@ -99,4 +99,9 @@ if 'fresh18' in out:
     pp['fresh18']=pro_pass.report(arms={k:[r for r in R.values()] for k,R in fr.items()})
     pp['fresh18']['hard_check_fails_by_arm']={k:_hc(R,'hard') for k,R in fr.items()}
 out['pro_pass']=pp
+try:  # pro pass: every arm vs what the pros did on the same pairs + pro fail rate of each named hard check (protrans/pro_pass_hook.py)
+    sys.path.insert(0,os.path.join(H,'..')); import pro_pass_hook
+    out['pro_pass']=pro_pass_hook.for_compare(dev=arms,fresh=fr if 'fr' in dir() else None)
+    pro_pass_hook.write_md(out['pro_pass'],os.path.join(H,'datalimits/compare_dl_pro_pass.md'))
+except Exception as _e: out['pro_pass']={'error':repr(_e)}
 json.dump(out,open(os.path.join(H,'datalimits/compare_dl.json'),'w'),indent=1,default=str); print(json.dumps(out,indent=1,default=str)[:6000])

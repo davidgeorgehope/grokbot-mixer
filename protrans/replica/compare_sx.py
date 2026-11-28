@@ -50,4 +50,10 @@ if os.path.exists(fa):
     out['fresh18']=dict(n=len(ids),hard_fails=dict(default=len(hfb),sx=len(hfa),new=[i for i in hfa if i not in hfb],cleared=[i for i in hfb if i not in hfa]),
         changed=[dict(id=i,default=rb[i].get('win'),sx=ra[i].get('win')) for i in ids if rb[i].get('win')!=ra[i].get('win')],
         usage_default=usage({i:rb[i].get('win') for i in ids},secs),usage_sx=usage({i:ra[i].get('win') for i in ids},secs))
+try:  # pro pass (protrans/pro_pass_hook.py)
+    sys.path.insert(0,os.path.join(H,'..')); import pro_pass_hook
+    _dev={'default':b,'sx':a} if 'a' in dir() and 'b' in dir() and isinstance(a,dict) and 'picks' in a else None
+    _fr={'default':rb,'sx':ra} if os.path.exists(fa) else None
+    out['pro_pass']=pro_pass_hook.for_compare(dev=_dev,fresh=_fr); pro_pass_hook.write_md(out['pro_pass'],os.path.join(H,'sectexit/compare_sx_pro_pass.md'))
+except Exception as _e: out['pro_pass']={'error':repr(_e)}
 json.dump(out,open(os.path.join(H,'sectexit/compare_sx.json'),'w'),indent=1,default=str); print(json.dumps(out,indent=1,default=str))

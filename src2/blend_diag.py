@@ -144,7 +144,19 @@ def pro_panel(pro, src_a, src_b):
     return dict(t=tt, all=(gains['all']['a'], gains['all']['b']), low=(gains['bass']['a'], gains['bass']['b']))
 
 
-def figure(M, i, out_png, title=None, pro=None, src_a=None, src_b=None, ours=None):
+def raw_offsets(M, i, s, e):
+    """diag_offset_v2: per-bar deck offsets on RAW decks (gain 1, no EQ swap / graph cut), each deck against its own solo kick grid, confident bars only.
+    The old panel (bar_offsets on the EQ'd decks, unguarded xcorr argmax) printed 'near half a beat' for decks ~15 ms apart (rca_2026-11-28)."""
+    import copy
+    sys.path.insert(0, os.path.join(HERE, '..', 'protrans', 'replica')); import deckclash_1119 as D1, diag_offset_v2 as V2
+    M2 = copy.deepcopy(M)
+    for d in (M2['decks'][i], M2['decks'][i + 1]):
+        d['auto'] = dict(gain=[[-1e6, 1.0], [1e6, 1.0]]); d.pop('dswap', None); d.pop('graphcut', None)
+    s0r, A, B = crop_decks(M2, i); n = len(A) // int(D1.BS)
+    return V2.deck_offsets(D1.kick_env(A), D1.kick_env(B), n, int(s - s0r), int(e - s0r), s0r)
+
+
+def figure(M, i, out_png, title=None, pro=None, src_a=None, src_b=None, ours=None, offset_panel='legacy'):
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
     from engine import BS, BAR, BEAT
     import halfbeat
@@ -157,7 +169,12 @@ def figure(M, i, out_png, title=None, pro=None, src_a=None, src_b=None, ours=Non
     sumlo = 10 * np.log10(10 ** (loA / 10) + 10 ** (loB / 10)); allA, allB = band_bar_db(A, nbars, BS), band_bar_db(B, nbars, BS)
     ref = max(np.median(allA[:PRE]), np.median(allB[-POST:]))
     bl = [k for k in range(int(s - s0), int(e - s0)) if allA[k] > ref - 20 and allB[k] > ref - 20]
-    offs = bar_offsets(A, B, bl, BS, BEAT); fA, fB = drum_fold(A, bl, BS), drum_fold(B, bl, BS)
+    v2 = None
+    if offset_panel == 'v2':
+        try: v2 = raw_offsets(M, i, s, e)
+        except Exception as ex: v2 = dict(verdict='unmeasured: ' + str(ex)[-100:])
+    offs = bar_offsets(A, B, bl, BS, BEAT) if v2 is None else np.array([])
+    fA, fB = drum_fold(A, bl, BS), drum_fold(B, bl, BS)
     a_id, b_id = t['a'], t['b']
     try:
         hb = t.get('halfbeat') or halfbeat.blend_check(a_id, b_id, *[w for w in halfbeat.meta_blends(M)[i][2:]])
@@ -205,14 +222,22 @@ def figure(M, i, out_png, title=None, pro=None, src_a=None, src_b=None, ours=Non
     dip = float(np.max(sumlo[max(0, int(s - s0) - 2):int(s - s0)]) - np.min(sumlo[int(s - s0):int(e - s0)])) if e > s else 0.0
     a.set_title(f'rendered low band per bar (summed-lows dip in the blend vs just before: {dip:.1f} dB)', fontsize=9); a.set_ylabel('dB'); a.legend(fontsize=7); a.grid(alpha=.3)
     a = ax[k]; k += 1
-    a.plot(np.array(bl) + s0, offs, 'o-', color='k', ms=3, label='per-bar offset A minus B (ms)')
-    hb_ms = BEAT / 2 * 1000; a.axhspan(-hb_ms - 30, -hb_ms + 30, color='orange', alpha=.2); a.axhspan(hb_ms - 30, hb_ms + 30, color='orange', alpha=.2, label='half a beat')
-    a.axhspan(-20, 20, color='green', alpha=.15, label='+-20 ms')
-    a.set_ylim(-hb_ms - 40, hb_ms + 40); a.set_ylabel('ms'); a.legend(fontsize=7)
-    vt = 'FAIL' if hb.get('fail') else 'ok'
-    lk = f" | pro lock diff {lock.get('diff_ms')} ms" if lock and 'diff_ms' in lock else ''
-    a.set_title(f"beat offset between decks (bars both within 20 dB) | half-beat check {vt}: drum phase A-B {hb.get('dphase_beats')} beat, "
-                f"xcorr r0 {hb.get('r0')} rh {hb.get('rh')}{lk}", fontsize=9); a.grid(alpha=.3)
+    if v2 is not None:
+        bs_ = v2.get('bars') or []; xs_ = [b[0] for b in bs_]
+        a.axhspan(-30, 30, color='green', alpha=.12, label='+-30 ms (below audible flam)')
+        a.plot(xs_, [np.nan if b[1] is None else b[1] for b in bs_], 'o-', color='tab:blue', label='A vs its own solo beat grid'); a.plot(xs_, [np.nan if b[2] is None else b[2] for b in bs_], 'o-', color='tab:red', label='B vs its own solo beat grid')
+        a.axvspan(s, e, color='orange', alpha=.07); a.set_ylim(-60, 60); a.set_ylabel('ms (gaps = too uncertain)'); a.legend(fontsize=7)
+        vt = 'FAIL' if hb.get('fail') else 'ok'; lk = f" | pro lock diff {lock.get('diff_ms')} ms" if lock and 'diff_ms' in lock else ''
+        a.set_title(f"raw decks vs own solo grid (confident bars only): B minus A = {v2.get('median_ms')} ms median, worst half {v2.get('worst_half_ms')} ms, {v2.get('n_conf')} confident bars [{v2.get('verdict')}] | half-beat check {vt}{lk}", fontsize=9); a.grid(alpha=.3)
+    else:
+        a.plot(np.array(bl) + s0, offs, 'o-', color='k', ms=3, label='per-bar offset A minus B (ms)')
+        hb_ms = BEAT / 2 * 1000; a.axhspan(-hb_ms - 30, -hb_ms + 30, color='orange', alpha=.2); a.axhspan(hb_ms - 30, hb_ms + 30, color='orange', alpha=.2, label='half a beat')
+        a.axhspan(-20, 20, color='green', alpha=.15, label='+-20 ms')
+        a.set_ylim(-hb_ms - 40, hb_ms + 40); a.set_ylabel('ms'); a.legend(fontsize=7)
+        vt = 'FAIL' if hb.get('fail') else 'ok'
+        lk = f" | pro lock diff {lock.get('diff_ms')} ms" if lock and 'diff_ms' in lock else ''
+        a.set_title(f"beat offset between decks (bars both within 20 dB) | half-beat check {vt}: drum phase A-B {hb.get('dphase_beats')} beat, "
+                    f"xcorr r0 {hb.get('r0')} rh {hb.get('rh')}{lk}", fontsize=9); a.grid(alpha=.3)
     a = ax[k]; k += 1; xx = np.arange(64) / 16
     a.plot(xx, fA[0], color='tab:blue', label='A kick'); a.plot(xx, fA[1], '--', color='tab:blue', label='A snare band')
     a.plot(xx, fB[0], color='tab:red', label='B kick'); a.plot(xx, fB[1], '--', color='tab:red', label='B snare band')
@@ -225,7 +250,8 @@ def figure(M, i, out_png, title=None, pro=None, src_a=None, src_b=None, ours=Non
         a.set_xlabel('mix bar')
     fig.tight_layout(); os.makedirs(os.path.dirname(out_png) or '.', exist_ok=True); fig.savefig(out_png, dpi=90); plt.close(fig)
     summ = dict(blend=i, a=a_id, b=b_id, start_bar=s, end_bar=e, png=out_png, halfbeat=hb, pro_lock=lock,
-                offset_ms_median=None if not len(offs) or np.all(np.isnan(offs)) else round(float(np.nanmedian(offs)), 1),
+                offset_ms_median=(v2.get('median_ms') if v2 is not None else None if not len(offs) or np.all(np.isnan(offs)) else round(float(np.nanmedian(offs)), 1)),
+                offset_panel=offset_panel, offset_v2=None if v2 is None else {k_: v2.get(k_) for k_ in ('median_ms', 'worst_half_ms', 'n_conf', 'verdict')},
                 offset_bars=len(bl), clash_bars=round(float(clash.sum() / 16), 2), sum_lows_dip_db=round(dip, 1),
                 bass_swap=t.get('bass_swap'), phrase_cut=t.get('phrase_cut'))
     if sp and 'collision_bar' in sp:

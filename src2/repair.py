@@ -493,6 +493,8 @@ def main():
   ctx=Ctx(T,cr,dry=PS.dry,base=A.plan);plan=json.load(open(A.plan))
   for h in [x for x in A.history.split(',') if x]+([f'{A.render}:{A.log or ""}'] if A.render else []):
     nm,_,lg=h.partition(':');ctx.badwin|=render_bad_windows(nm,lg or None)
+  if os.environ.get('BLEND_AUDIO_GATE')=='1':  # windows an earlier clip gate proved bad on the audio are never proposed again (Mix 11 d2: the dry cannot hear beat lag / bass gaps)
+    import blend_gate as _BG;ctx.badwin|=_BG.proven_bad_windows()
   print('render-proved bad windows:',sorted(ctx.badwin),flush=True)
   if A.rounds:
     P,R,ok=loop(plan,cul,ctx,render08(A.render_script,A.render_name,A.gain,A.nudge,A.out),A.rounds,tag=A.tag,budget_s=A.budget_s,max_dry=A.max_dry)

@@ -1,0 +1,85 @@
+{
+ "fresh18": {
+  "pickers_vs_pro": {
+   "n1128f_dl1": {
+    "n": 18,
+    "approx_from_window": 0,
+    "exit_err": 45.0,
+    "cue_err": 28.5,
+    "overlap_err": 10.4,
+    "exit_within16": 0.444,
+    "cue_within16": 0.556,
+    "overlap_within8": 0.5
+   },
+   "_null_random_pro": {
+    "exit": 55.9,
+    "cue": 33.1,
+    "overlap": 10.6,
+    "n_pros": 1339
+   }
+  },
+  "suspect_checks": [
+   "E1",
+   "E4",
+   "G1",
+   "N1_level_step",
+   "P1",
+   "hardcheck_bass_hole",
+   "hardcheck_incoming_vanish",
+   "hardcheck_pumping",
+   "hardcheck_v2_hole",
+   "test_global_grid_no_drift"
+  ],
+  "checks_vs_pro": {
+   "n1128f_dl1": {
+    "beat_clash": {
+     "fails": 1,
+     "pro_fail_rate": 0.03,
+     "suspect": false,
+     "pro_n": 33,
+     "unit": "33 pro clips, leave-one-out false-alarm rate"
+    },
+    "bass_hole": {
+     "fails": 0,
+     "pro_fail_rate": 0.061,
+     "suspect": true,
+     "pro_n": 33,
+     "unit": "33 pro clips, threshold = pro p95"
+    },
+    "pumping": {
+     "fails": 1,
+     "pro_fail_rate": 0.061,
+     "suspect": true,
+     "pro_n": 33,
+     "unit": "33 pro clips, threshold = pro p95"
+    },
+    "incoming_vanish": {
+     "fails": 0,
+     "pro_fail_rate": 0.061,
+     "suspect": true,
+     "pro_n": 33,
+     "unit": "33 pro clips, threshold = pro p95"
+    },
+    "halfbeat_fail": {
+     "fails": 0,
+     "pro_fail_rate": null,
+     "suspect": false,
+     "pro_n": null,
+     "unit": null
+    }
+   }
+  }
+ },
+ "suspect_checks": [
+  "E1",
+  "E4",
+  "G1",
+  "N1_level_step",
+  "P1",
+  "hardcheck_bass_hole",
+  "hardcheck_incoming_vanish",
+  "hardcheck_pumping",
+  "hardcheck_v2_hole",
+  "test_global_grid_no_drift"
+ ]
+}

@@ -24,7 +24,7 @@ def make(pick_id, name=None, rules=None, out_dir=None):
         M = json.load(open(info['meta_path']))
         summ = blend_diag.figure(M, 0, os.path.join(out_dir, name + '.png'),
                                  f"{pick_id} {rec['pair']} fam={info['fam']} score {sc['score']} (v2 {sc.get('score_v2')})",
-                                 pro=rec['pro_clip'], src_a=sa, src_b=sb, ours=info['ours'])
+                                 pro=rec['pro_clip'], src_a=sa, src_b=sb, ours=info['ours'], offset_panel='v2')   # diag_offset_v2: raw decks vs own solo grid, confident bars only
     finally:
         os.chdir(cwd)
     summ.update(pick_id=pick_id, fam=info['fam'], win=info['win'], score=sc['score'], score_v2=sc.get('score_v2'),

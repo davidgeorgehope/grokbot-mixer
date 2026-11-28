@@ -10,6 +10,9 @@ TAG=${1:-$(date +n%m%d)}
 export NIGHTLY_TAG=$TAG
 # Prefer a per-tag runner if present (n1128_run.py, ...); else the shared hill-climb.
 if [ -f "protrans/${TAG}_run.py" ]; then
-  exec nice -n 10 python3 "protrans/${TAG}_run.py"
+  nice -n 10 python3 "protrans/${TAG}_run.py"; rc=$?; python3 protrans/pro_pass_hook.py nightly "${TAG}" >/dev/null 2>&1 || true  # pro_pass_hook; never fails the card
+  exit $rc
 fi
-exec nice -n 10 python3 protrans/nightly_hill_climb.py
+nice -n 10 python3 protrans/nightly_hill_climb.py; rc=$?
+python3 protrans/pro_pass_hook.py nightly "${TAG}" >/dev/null 2>&1 || true  # pro_pass_hook; never fails the card
+exit $rc

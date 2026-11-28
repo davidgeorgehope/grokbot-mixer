@@ -1,0 +1,370 @@
+{
+ "summary": {
+  "n_ok": 1178,
+  "n_in": 1251,
+  "bass_mode": {
+   "overlap": [
+    1174,
+    0.997
+   ],
+   "cut": [
+    4,
+    0.003
+   ]
+  },
+  "bass_swap_frac": {
+   "n": 1177,
+   "min": 0.0,
+   "p25": 0.0,
+   "med": 0.109,
+   "p75": 0.366,
+   "p95": 0.743,
+   "max": 1.0,
+   "uniq": 275
+  },
+  "bass_both_bars": {
+   "n": 1178,
+   "min": 0.0,
+   "p25": 16.0,
+   "med": 24.0,
+   "p75": 34.0,
+   "p95": 44.0,
+   "max": 46.0,
+   "uniq": 46
+  },
+  "bass_both_full_bars": {
+   "n": 1178,
+   "min": 0.0,
+   "p25": 3.0,
+   "med": 6.0,
+   "p75": 10.0,
+   "p95": 17.0,
+   "max": 29.0,
+   "uniq": 30
+  },
+  "bass_fade_3to20": {
+   "n": 1063,
+   "min": 0.0,
+   "p25": 1.0,
+   "med": 4.0,
+   "p75": 13.0,
+   "p95": 27.0,
+   "max": 42.0,
+   "uniq": 42
+  },
+  "mid_out_cut_frac": {
+   "n": 1153,
+   "min": 0.0,
+   "p25": 0.13,
+   "med": 0.294,
+   "p75": 0.436,
+   "p95": 0.901,
+   "max": 1.0,
+   "uniq": 310
+  },
+  "high_out_cut_frac": {
+   "n": 1117,
+   "min": 0.0,
+   "p25": 0.045,
+   "med": 0.348,
+   "p75": 0.609,
+   "p95": 0.957,
+   "max": 1.0,
+   "uniq": 320
+  },
+  "mid_in_arrive_frac": {
+   "n": 1178,
+   "min": 0.0,
+   "p25": 0.0,
+   "med": 0.0,
+   "p75": 0.277,
+   "p95": 0.548,
+   "max": 0.95,
+   "uniq": 232
+  },
+  "high_in_arrive_frac": {
+   "n": 1178,
+   "min": 0.0,
+   "p25": 0.0,
+   "med": 0.0,
+   "p75": 0.065,
+   "p95": 0.4,
+   "max": 1.0,
+   "uniq": 193
+  },
+  "mid_minus_bass_arrive_bars": {
+   "n": 1178,
+   "min": -34.0,
+   "p25": -2.0,
+   "med": 0.0,
+   "p75": 1.0,
+   "p95": 13.0,
+   "max": 33.0,
+   "uniq": 47
+  },
+  "high_minus_bass_arrive_bars": {
+   "n": 1178,
+   "min": -34.0,
+   "p25": -6.0,
+   "med": -1.0,
+   "p75": 0.0,
+   "p95": 7.0,
+   "max": 33.0,
+   "uniq": 51
+  },
+  "mid_out_eq_early_db": {
+   "n": 1178,
+   "min": -17.67,
+   "p25": -1.05,
+   "med": -0.085,
+   "p75": 0.477,
+   "p95": 6.466,
+   "max": 164.76,
+   "uniq": 609
+  },
+  "high_out_eq_early_db": {
+   "n": 1178,
+   "min": -42.96,
+   "p25": -8.145,
+   "med": -1.1,
+   "p75": 0.657,
+   "p95": 8.344,
+   "max": 57.66,
+   "uniq": 863
+  },
+  "mid_in_eq_early_db": {
+   "n": 1178,
+   "min": -9.15,
+   "p25": -0.4,
+   "med": 0.31,
+   "p75": 2.325,
+   "p95": 8.794,
+   "max": 144.23,
+   "uniq": 630
+  },
+  "high_in_eq_early_db": {
+   "n": 1178,
+   "min": -129.5,
+   "p25": -1.108,
+   "med": 1.675,
+   "p75": 8.447,
+   "p95": 26.242,
+   "max": 144.84,
+   "uniq": 895
+  },
+  "n_out_mid_eq_ge3db": 267,
+  "n_out_high_eq_ge3db": 641,
+  "out_shape": {
+   "bass": {
+    "late": 795,
+    "early": 54,
+    "linear": 32,
+    "null": 297
+   },
+   "mids": {
+    "late": 695,
+    "early": 85,
+    "null": 345,
+    "linear": 53
+   },
+   "highs": {
+    "late": 620,
+    "null": 463,
+    "early": 68,
+    "linear": 27
+   }
+  },
+  "truncated": 162
+ },
+ "mix11": {
+  "n": 24,
+  "bass_swap_frac": {
+   "n": 24,
+   "min": 0.312,
+   "p25": 0.312,
+   "med": 0.406,
+   "p75": 0.531,
+   "p95": 0.531,
+   "max": 0.531,
+   "uniq": 5
+  },
+  "bass_swap_len": {
+   "n": 24,
+   "min": 4.0,
+   "p25": 4.0,
+   "med": 4.0,
+   "p75": 4.0,
+   "p95": 4.0,
+   "max": 4.0,
+   "uniq": 1
+  },
+  "bass_both_bars": {
+   "n": 24,
+   "min": 2.0,
+   "p25": 2.0,
+   "med": 2.0,
+   "p75": 2.0,
+   "p95": 2.0,
+   "max": 2.0,
+   "uniq": 1
+  },
+  "bass_mode": {
+   "overlap": 24,
+   "cut": 0
+  },
+  "mid_used": 0,
+  "high_used": 19,
+  "high_span": {
+   "n": 19,
+   "min": 2.0,
+   "p25": 2.0,
+   "med": 2.0,
+   "p75": 2.0,
+   "p95": 2.0,
+   "max": 2.0,
+   "uniq": 1
+  },
+  "high_ofs_from_bass": {
+   "n": 19,
+   "min": -5.0,
+   "p25": 3.0,
+   "med": 3.0,
+   "p75": 7.0,
+   "p95": 7.0,
+   "max": 7.0,
+   "uniq": 3
+  },
+  "high_frac": {
+   "n": 19,
+   "min": 0.375,
+   "p25": 0.5,
+   "med": 0.5,
+   "p75": 0.688,
+   "p95": 0.75,
+   "max": 0.75,
+   "uniq": 4
+  },
+  "swap_phrase": 20,
+  "swap_w": {
+   "n": 24,
+   "min": 3.0,
+   "p25": 3.0,
+   "med": 3.0,
+   "p75": 3.0,
+   "p95": 3.0,
+   "max": 3.0,
+   "uniq": 1
+  }
+ },
+ "nontruncated": {
+  "n_nontruncated": 1016,
+  "bass_swap_frac_nontruncated": {
+   "n": 1015,
+   "min": 0.0,
+   "p25": 0.0,
+   "med": 0.13,
+   "p75": 0.37,
+   "p95": 0.729,
+   "max": 1.0,
+   "uniq": 261
+  },
+  "bass_swap_frac_zero": {
+   "all": 332,
+   "nontruncated": 332
+  },
+  "both_aud_bars": {
+   "n": 1178,
+   "min": 0.0,
+   "p25": 9.0,
+   "med": 16.0,
+   "p75": 25.0,
+   "p95": 38.0,
+   "max": 46.0,
+   "uniq": 47
+  },
+  "both_aud_bars_nontruncated": {
+   "n": 1016,
+   "min": 0.0,
+   "p25": 9.0,
+   "med": 15.0,
+   "p75": 23.0,
+   "p95": 35.0,
+   "max": 46.0,
+   "uniq": 47
+  },
+  "both_full_nontruncated": {
+   "n": 1016,
+   "min": 0.0,
+   "p25": 3.0,
+   "med": 6.0,
+   "p75": 10.0,
+   "p95": 16.0,
+   "max": 27.0,
+   "uniq": 28
+  },
+  "fade_3to20_nontruncated": {
+   "n": 915,
+   "min": 0.0,
+   "p25": 1.0,
+   "med": 4.0,
+   "p75": 12.0,
+   "p95": 26.0,
+   "max": 42.0,
+   "uniq": 42
+  },
+  "mid_in_lag_vs_bass": {
+   "n": 1016,
+   "min": -34.0,
+   "p25": -2.0,
+   "med": 0.0,
+   "p75": 1.0,
+   "p95": 13.0,
+   "max": 33.0,
+   "uniq": 46
+  },
+  "mid_out_cut_lag_vs_bass": {
+   "n": 991,
+   "min": -41.0,
+   "p25": 0.0,
+   "med": 1.0,
+   "p75": 6.0,
+   "p95": 20.0,
+   "max": 42.0,
+   "uniq": 70
+  },
+  "high_in_lag_vs_bass": {
+   "n": 1016,
+   "min": -34.0,
+   "p25": -8.0,
+   "med": -2.0,
+   "p75": 1.0,
+   "p95": 7.0,
+   "max": 33.0,
+   "uniq": 51
+  },
+  "high_out_cut_lag_vs_bass": {
+   "n": 961,
+   "min": -43.0,
+   "p25": -1.0,
+   "med": 2.0,
+   "p75": 11.0,
+   "p95": 28.0,
+   "max": 42.0,
+   "uniq": 80
+  },
+  "mid_in_lag_abs_ge4": 324,
+  "mid_out_cut_lag_abs_ge4": 459,
+  "high_in_lag_abs_ge4": 434,
+  "high_out_cut_lag_abs_ge4": 609,
+  "n_out_mid_eq_ge3db_nontruncated": 227,
+  "n_in_mid_eq_ge3db_nontruncated": 252,
+  "n_out_high_eq_ge3db_nontruncated": 548,
+  "n_in_high_eq_ge3db_nontruncated": 551,
+  "bass_shape_nontruncated": {
+   "late": 683,
+   "early": 42,
+   "linear": 27,
+   "null": 264
+  }
+ }
+}

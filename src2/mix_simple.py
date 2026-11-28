@@ -133,6 +133,7 @@ def swap_at(a,b,wa,wb):
     best=min(cs,key=lambda c:(quiet(c),hole(c),thin(c),abs(c-POS*X)))
     return best if (quiet(best),hole(best))<(quiet(POS*X,True),hole(POS*X)) else POS*X
   def bad(c):return 2*thin(c)+3*quiet(c)+sum(2*(c<=k<c+SW and bA[xa] and bB[xb])+((k<c and not bA[xa]) or (k>=c and not bB[xb])) for k,(xa,xb) in enumerate(zip(wa,wb)))
+  if X<12:return POS*X  # short (joint-picker 8-bar) blends: no 4-bar phrase boundary fits the X1 swap window (x 0.2-0.65) by construction, so the handoff is placed at POS*X on purpose (the same placement as the non-phrase paths above); guardrails/the audio gate judge the result. Not a catch-all: X>=12 with no candidate still raises.
   return min((c for c in range(4,X,4) if 0.2<=_xpos((c+SW/2)/X)<=0.65),key=lambda c:(bad(c),abs(c-POS*X)))
 FADE=os.environ.get('FADE','tail');FADE0=FADE;FDB=float(os.environ.get('FADE_DB',22))  # 'tail' (default 2026-10-31): blend of the linear position and a -FDB*u^1.5 dB outgoing tail, weighted by u; 'lin' = old linear position (outgoing gone ~10 bars after the swap, -7..-11 dB/bar in Mix 05)
 # FADE=long (2026-11-11 long-blend RCA): early-in plateau + decisive outgoing exit on a phrase (fade_long.py). Same single crossfader.
@@ -359,6 +360,8 @@ def pair_cands(i,ia0):
             _EE_PICKER_WINS.add((a,b,('n',int(_w_ee[1]),None,int(_w_ee[3]),_xw)))
     except Exception:
       pass
+  _pw_inj=plan[i].get('out_win') if plan[i].get('inject') else None  # step flag 'inject' (joint_plan.py): out_win is a model-chosen window, offered as a candidate when legal
+  if _pw_inj and _pw_inj[0]=='n' and int(_pw_inj[4]) not in (XMAX,16):_ee_xs.add(int(_pw_inj[4]))
   if os.environ.get('RIDEGATE_WIN') and os.environ.get('JOINT_PICKER','0') not in ('','0'):  # JOINT_PICKER (2026-11-27): learned length (8/16/32); non-standard X only carries the injected window
     try:
       _xj=int(json.loads(os.environ['RIDEGATE_WIN'])[4])
@@ -450,6 +453,10 @@ def pair_cands(i,ia0):
         _have_rw=set(cands)
         if 16<=_ee-X and _ee<=na and 0<=_ib and _ib+_w_rw[4]<=nb-16 and ('n',_ee,_ib) not in _have_rw:
           cands.append(('n',_ee,_ib)); PLANNER_EXTRA_WINS.add(('n',_ee,None,_ib,int(_w_rw[4])))
+    if _pw_inj and _pw_inj[0]=='n' and int(_pw_inj[4])==X:  # same legality bound as the RIDEGATE_WIN injection above
+      _ee,_ib=int(_pw_inj[1]),int(_pw_inj[3])
+      if 16<=_ee-X and _ee<=na and 0<=_ib and _ib+X<=nb-16 and ('n',_ee,_ib) not in set(cands):
+        cands.append(('n',_ee,_ib));PLANNER_EXTRA_WINS.add(('n',_ee,None,_ib,X))
     if _std_x:
       eml=max(ia+16,emin-X) if a in ANCH else emin  # anchors: looped bars count toward their >=160 bars of airtime
       for e in range(e_max,eml-1,-16):  # outgoing plays to e, then repeats the 16-bar phrase just before e (p=e-16) under the blend; jumping further back sounds wrong (the listener 2026-10-28)

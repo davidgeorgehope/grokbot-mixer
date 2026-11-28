@@ -50,3 +50,8 @@
 - Drive: `gdrive:DJ Mixes Archive/mix11/dj-mix-11-visuals-1080p30.mp4` copied and verified (`rclone check` 0 differences, md5 3bc9bd2043a4960322bfc91a11117f37, size 2875787763). No public share.
 - Runpod cost for this mix: $0.72 only (`jobs/runpod-spend-mix11.log`; no earlier Mix 11 lines in the shared ledger).
 - `yt_upload11.sh`: `tee /dev/stderr` fails in a non-tty executor, so the log target is now `/tmp/yt_upload11.log`.
+
+## 3:10 PM ET (Mix 11 ML build; DJ executor)
+- Joint-picker full-mix plan: `src2/joint_plan.py` (plan -> decisions, gate -> audio-gate every blend + repair with the picker's own next-best). Plan step flag `inject` makes mix_simple offer the model's out_win as a candidate (2 small blocks next to the RIDEGATE_WIN injection, in `pair_cands`). `ridegate_live.maybe_apply(min_exit_start=...)` adds the full-mix context veto.
+- Finding: the shipped joint picker picks X=8 on 24/24 Mix 11 blends (dev27: 25/27). Not a bug in this build; same as nf0 in joint_work.
+- Fix: `swap_at` (mix_simple, final `return min(...)` only) crashed for X=8 (no 4-bar boundary in the x 0.2-0.65 swap window). Added ONE line before it: `if X<12: return POS*X` (explicit short-blend placement, not a catch-all). Test: src/tests/test_plan_inject.py. Separate from the BAND_EQ lanes (untouched; no BAND_EQ code in mix_simple at the time of the edit).

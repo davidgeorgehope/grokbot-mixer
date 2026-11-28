@@ -740,10 +740,12 @@ def maybe_take_earlier_exit(pack, r, dec, sa, sb, a_yt=None, b_yt=None):
     return alt
 
 
-def maybe_apply(pack, sa, sb, default_win, cs, a_yt=None, b_yt=None, pid='live', env=None):
+def maybe_apply(pack, sa, sb, default_win, cs, a_yt=None, b_yt=None, pid='live', env=None, min_exit_start=None):
     """Render-time hook: decide a live window from features + the engine default, inject if legal.
 
     Returns (hit_or_None, decision, injected). Abstain leaves the engine pick untouched.
+    min_exit_start (full-mix planning, joint_plan.py): the outgoing track's earliest legal blend start bar (where the incoming
+    blend of the same track ends, plus the engine's 16-bar floor). Ranked windows that start earlier are vetoed as 'context'.
     When the pair is in the n1126 built snapshot, uses that row (rendered default + snapshot
     sections) so the live path matches the map; otherwise builds a row from the engine default.
     """
@@ -785,6 +787,8 @@ def maybe_apply(pack, sa, sb, default_win, cs, a_yt=None, b_yt=None, pid='live',
             w = list(c['win'])
             if w != list(default_win or []) and not (any(list(x.get('win') or []) == w for x in cs) or _legal_natural(sa, sb, w)):
                 vetoes.append(dict(win=w, why='illegal', rank=c.get('joint_rank'))); continue
+            if min_exit_start is not None and int(w[1]) - int(w[4]) < min_exit_start:
+                vetoes.append(dict(win=w, why='context', rank=c.get('joint_rank'))); continue
             v = _previews(c, w)
             if v:
                 vetoes.append(dict(win=w, why=v, rank=c.get('joint_rank'))); continue
@@ -798,7 +802,8 @@ def maybe_apply(pack, sa, sb, default_win, cs, a_yt=None, b_yt=None, pid='live',
             # the model's own later picks (legal windows only) for the render-verify chain in recreate (JOINT_VERIFY=1)
             _ci = joint_ranked.index(chosen)
             dec['joint_alts'] = [list(c['win']) for c in joint_ranked[_ci + 1:]
-                                 if list(c['win']) != list(default_win or []) and (any(list(x.get('win') or []) == list(c['win']) for x in cs) or _legal_natural(sa, sb, list(c['win'])))][:6]
+                                 if (min_exit_start is None or int(c['win'][1]) - int(c['win'][4]) >= min_exit_start)
+                                 and list(c['win']) != list(default_win or []) and (any(list(x.get('win') or []) == list(c['win']) for x in cs) or _legal_natural(sa, sb, list(c['win'])))][:6]
         dec['joint_vetoes'] = vetoes
         dec.pop('ranked', None)
     else:

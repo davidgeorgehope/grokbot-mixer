@@ -10,7 +10,8 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # shellcheck disable=SC1091
 [ -z "${TRAIN_HOST:-}" ] && [ -f /workspace/mixes/config.env ] && . /workspace/mixes/config.env
 H="${TRAIN_HOST:?set TRAIN_HOST in config.env}"
-SSH=(ssh -o ControlMaster=no -o ControlPath=none -o ConnectTimeout=15 -o BatchMode=yes "$H")
+SSH=(ssh -o ControlMaster=no -o ControlPath=none -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o TCPKeepAlive=yes -o BatchMode=yes "$H")
+SSH_RETRIES=${SSH_RETRIES:-6}
 RSYNC=(rsync -a --partial --compress --human-readable)
 MIX=${MIX:?set MIX}
 OUT=${OUT:?set OUT}
@@ -26,11 +27,33 @@ BACKEND=${BACKEND:-gpu}
 SKIP_AUDIO_MUX=1
 POLL_SEC=${POLL_SEC:-30}
 STALL_SEC=${STALL_SEC:-900}
-WAIT_HEADROOM_SEC=${WAIT_HEADROOM_SEC:-3600}
-# memorystatus_level is the kernel free-% estimate; wait until it is at least this
-# and 1-min load is under (ncpu-2), so Chrome is not started on top of a heavy local job.
+WAIT_HEADROOM_SEC=${WAIT_HEADROOM_SEC:-600}
+# Headroom is decided on the host (host_run.sh): memorystatus_level plus idle-CPU
+# percent (about 1.5 cores free). 1-min load is not the gate; it is inflated here
+# by thread-heavy apps even when several cores are idle.
 HEADROOM_LEVEL=${HEADROOM_LEVEL:-15}
 log() { printf '[train_host_render] %s\n' "$*"; }
+
+# Short ssh calls only. Retries on a drop; the render itself is detached on the host.
+ssh_retry() {
+  local n=0 rc=0
+  while true; do
+    "${SSH[@]}" "$@"
+    rc=$?
+    [ "$rc" -eq 0 ] && return 0
+    n=$((n + 1))
+    if [ "$n" -ge "$SSH_RETRIES" ]; then
+      return "$rc"
+    fi
+    log "ssh failed rc=$rc (try $n/$SSH_RETRIES); retry in 10s"
+    sleep 10
+  done
+}
+
+# Poll helper: one attempt, never kills the box job.
+ssh_once() {
+  "${SSH[@]}" "$@"
+}
 
 # shellcheck disable=SC1091
 . "$HERE/ckpt_sync.sh"
@@ -156,7 +179,10 @@ else
   "${SSH[@]}" "mkdir -p $REMOTE_ROOT/turntable_viz $REMOTE_ROOT/venv $REMOTE_ROOT/payload $REMOTE_ROOT/work"
   "${RSYNC[@]}" --delete --exclude node_modules --exclude '__pycache__' --exclude '.pull.*' \
     "$HERE/" "$H:$REMOTE_ROOT/turntable_viz/"
+  # prep.py adds .. to sys.path and imports beatgrid_viz (sibling of turntable_viz/).
+  "${RSYNC[@]}" "$HERE/../beatgrid_viz.py" "$H:$REMOTE_ROOT/beatgrid_viz.py"
   "${RSYNC[@]}" "$STAGE/" "$H:$REMOTE_ROOT/payload/"
+  "${RSYNC[@]}" "$HERE/../beatgrid_viz.py" "$H:$REMOTE_ROOT/beatgrid_viz.py"
   # rewrite WORKREL/MIXREL now that we know the remote home path
   "${SSH[@]}" "python3 - <<'PY'
 import json, os, pathlib
@@ -196,8 +222,8 @@ PYBIN=$(command -v python3.11 || command -v python3)
 if [ ! -x "$ROOT/venv/bin/python" ]; then
   "$PYBIN" -m venv "$ROOT/venv"
 fi
-"$ROOT/venv/bin/python" -c "import numpy,scipy,librosa,soundfile" 2>/dev/null || \
-  "$ROOT/venv/bin/pip" install -q "numpy" "scipy" "librosa" "soundfile"
+"$ROOT/venv/bin/python" -c "import numpy,scipy,librosa,soundfile,PIL" 2>/dev/null || \
+  "$ROOT/venv/bin/pip" install -q "numpy" "scipy" "librosa" "soundfile" "pillow"
 node --version >/dev/null
 which ffmpeg >/dev/null
 cd "$ROOT/turntable_viz"
@@ -225,73 +251,58 @@ node probe_webgl.mjs
   log "host WebGL winner TT_GL=$TT_GL"
   echo "$PROBE_OUT"
 
-  # --- wait for RAM/CPU headroom (do not start Chrome during a heavy local job) ---
-  log "waiting up to ${WAIT_HEADROOM_SEC}s for memorystatus_level>=$HEADROOM_LEVEL and load headroom"
-  "${SSH[@]}" "export WAIT=$WAIT_HEADROOM_SEC LEVEL=$HEADROOM_LEVEL
-t0=\$(date +%s)
-while true; do
-  lvl=\$(sysctl -n kern.memorystatus_level 2>/dev/null || echo 0)
-  ncpu=\$(sysctl -n hw.ncpu)
-  load=\$(sysctl -n vm.loadavg | awk '{print \$2}')
-  cap=\$((ncpu-2)); [ \$cap -lt 2 ] && cap=2
-  ok_mem=0; ok_cpu=0
-  awk -v l=\$lvl -v t=\$LEVEL 'BEGIN{exit !(l+0>=t+0)}' && ok_mem=1
-  awk -v a=\$load -v c=\$cap 'BEGIN{exit !(a+0<=c+0)}' && ok_cpu=1
-  echo \"headroom level=\$lvl load=\$load cap=\$cap mem_ok=\$ok_mem cpu_ok=\$ok_cpu\"
-  if [ \$ok_mem -eq 1 ] && [ \$ok_cpu -eq 1 ]; then exit 0; fi
-  now=\$(date +%s)
-  if [ \$((now-t0)) -ge \$WAIT ]; then
-    if [ \$ok_mem -eq 1 ]; then
-      echo \"HEADROOM_TIMEOUT starting anyway (memory ok, load still high)\"
-      exit 0
-    fi
-    echo \"HEADROOM_TIMEOUT memorystatus_level=\$lvl < \$LEVEL; refusing to start Chrome\"
-    exit 4
-  fi
-  sleep 20
-done
-"
-
-  # --- launch detached render on the host ---
-  log "starting remote render_full (RESUME=1 WORKERS=$WORKERS BACKEND=$BACKEND TT_GL=$TT_GL)"
-  "${SSH[@]}" "export PATH=/opt/homebrew/bin:/usr/local/bin:\$HOME/$REMOTE_ROOT/venv/bin:\$PATH
-set -euo pipefail
-ROOT=\$HOME/$REMOTE_ROOT
-cd \$ROOT
-# stop a leftover renderer from a previous attempt for this work dir only
-if [ -f work/render.pid ] && kill -0 \$(cat work/render.pid) 2>/dev/null; then
-  echo already_running pid=\$(cat work/render.pid)
-  exit 0
-fi
-export MIX=\$ROOT/payload/mix.audio
-export OUT=\$ROOT/out_leftover.mp4
-export WORK=\$ROOT/work
-export MIXER_ROOT=\$ROOT
-export ST_DIR=\$ROOT/payload/st
-export SRC_DIR=\$ROOT/payload/src
-export BACKEND=$BACKEND
-export TT_BACKEND=$BACKEND
-export TT_GL=$TT_GL
-export WORKERS=$WORKERS
-export GROOVE_DIVE=$GROOVE_DIVE
-export FX_RECORD_SWAP=${FX_RECORD_SWAP:-1}
-export FX_LIGHTS=${FX_LIGHTS:-1}
+  # --- launch detached host_run.sh (waits for free RAM/idle CPU, then render_full) ---
+  # The wait and the render both live on the host under nohup, so an ssh drop
+  # cannot kill them. The box only does short ssh polls after this.
+  log "starting detached host_run (RESUME=1 WORKERS=$WORKERS BACKEND=$BACKEND TT_GL=$TT_GL)"
+  ENVF=$(mktemp /tmp/tt_render_env.XXXXXX)
+  cat > "$ENVF" <<EOF
+export MIX="\$HOME/$REMOTE_ROOT/payload/mix.audio"
+export OUT="\$HOME/$REMOTE_ROOT/out_leftover.mp4"
+export WORK="\$HOME/$REMOTE_ROOT/work"
+export MIXER_ROOT="\$HOME/$REMOTE_ROOT"
+export ST_DIR="\$HOME/$REMOTE_ROOT/payload/st"
+export SRC_DIR="\$HOME/$REMOTE_ROOT/payload/src"
+export TT_ROOT="\$HOME/$REMOTE_ROOT"
+export BACKEND="$BACKEND"
+export TT_BACKEND="$BACKEND"
+export TT_GL="$TT_GL"
+export WORKERS="$WORKERS"
+export GROOVE_DIVE="$GROOVE_DIVE"
+export FX_RECORD_SWAP="${FX_RECORD_SWAP:-1}"
+export FX_LIGHTS="${FX_LIGHTS:-1}"
 export SKIP_AUDIO_MUX=1
 export RESUME=1
 export KEEP_WORK=1
-export CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+export WAIT_HEADROOM_SEC="$WAIT_HEADROOM_SEC"
+export HEADROOM_LEVEL="$HEADROOM_LEVEL"
+export CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 export PYTHONUNBUFFERED=1
-nohup env PATH=\"\$PATH\" nice -n 10 bash \$ROOT/turntable_viz/render_full.sh > \$ROOT/work/render.log 2>&1 &
-echo \$! > \$ROOT/work/render.pid
-echo LAUNCHED pid=\$(cat \$ROOT/work/render.pid)
-"
+EOF
+  # Expand \$HOME on the host after copy.
+  ssh_retry "mkdir -p \$HOME/$REMOTE_ROOT/work"
+  scp -q -o ControlMaster=no -o ControlPath=none -o ConnectTimeout=15 -o BatchMode=yes "$ENVF" "$H:$REMOTE_ROOT/work/render.env.in"
+  rm -f "$ENVF"
+  ssh_retry 'set -euo pipefail
+ROOT=$HOME/'"$REMOTE_ROOT"'
+mkdir -p "$ROOT/work"
+if [ -f "$ROOT/work/render.pid" ] && kill -0 "$(cat "$ROOT/work/render.pid")" 2>/dev/null; then
+  echo already_running pid=$(cat "$ROOT/work/render.pid")
+  exit 0
+fi
+python3 -c "from pathlib import Path; p=Path.home()/\"'"$REMOTE_ROOT"'\"/\"work\"/\"render.env.in\"; t=p.read_text().replace(\"\\$HOME\", str(Path.home())); (p.parent/\"render.env\").write_text(t)"
+export PATH="$ROOT/venv/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+nohup env PATH="$PATH" nice -n 10 bash "$ROOT/turntable_viz/host_run.sh" >> "$ROOT/work/render.log" 2>&1 &
+echo $! > "$ROOT/work/render.pid"
+echo LAUNCHED pid=$(cat "$ROOT/work/render.pid")
+'
 
   # --- poll and pull finished leftover segments ---
   last_change=$(date +%s)
   while true; do
     sleep "$POLL_SEC"
     # copy any newly finished segs
-    list=$("${SSH[@]}" "cd \$HOME/$REMOTE_ROOT/work 2>/dev/null && for d in seg[0-9]*/; do d=\${d%/}; [ -s \$d/done.marker ] && [ -s \$d/video.mp4 ] && echo \$d; done; true" || true)
+    list=$(ssh_once "cd \$HOME/$REMOTE_ROOT/work 2>/dev/null && for d in seg[0-9]*/; do d=\${d%/}; [ -s \$d/done.marker ] && [ -s \$d/video.mp4 ] && echo \$d; done; true" || true)
     want=()
     for t in $list; do
       [ -s "$CKPT_DIR/$t/done.marker" ] || want+=("$t")
@@ -318,7 +329,7 @@ echo LAUNCHED pid=\$(cat \$ROOT/work/render.pid)
       rm -rf "$tmp"
     fi
     # remote still running?
-    remote_state=$("${SSH[@]}" "ROOT=\$HOME/$REMOTE_ROOT
+    remote_state=$(ssh_once "ROOT=\$HOME/$REMOTE_ROOT
 if [ -f \$ROOT/work/render.pid ] && kill -0 \$(cat \$ROOT/work/render.pid) 2>/dev/null; then echo running
 elif grep -q TURNTABLE_FULL_DONE \$ROOT/work/render.log 2>/dev/null; then echo done
 elif [ -f \$ROOT/work/render.pid ]; then echo exited
@@ -334,6 +345,9 @@ tail -3 \$ROOT/work/render.log 2>/dev/null | tr '\n' '|'
       break
     fi
     case "$remote_state" in
+      sshfail*)
+        log "ssh drop while polling; will reattach (render is detached on the host)"
+        ;;
       done*|exited*)
         if [ "$done_n" -lt "$NSEG" ]; then
           log "FATAL: remote render ended but box only has $done_n/$NSEG segments. Last remote lines: $remote_state"
@@ -342,9 +356,12 @@ tail -3 \$ROOT/work/render.log 2>/dev/null | tr '\n' '|'
         ;;
     esac
     now=$(date +%s)
-    if [ $((now - last_change)) -ge "$STALL_SEC" ]; then
-      log "FATAL: no new finished segment for ${STALL_SEC}s. Not falling back to a rented GPU."
-      exit 6
+    # A polling ssh drop does not count as a stall (the host job may still be working).
+    if [ "$remote_state" != sshfail ] && [ "${remote_state#sshfail}" = "$remote_state" ]; then
+      if [ $((now - last_change)) -ge "$STALL_SEC" ]; then
+        log "FATAL: no new finished segment for ${STALL_SEC}s. Not falling back to a rented GPU."
+        exit 6
+      fi
     fi
   done
 fi

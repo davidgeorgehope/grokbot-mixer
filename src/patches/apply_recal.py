@@ -10,13 +10,18 @@ S = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.dirname(S); ROOT =
 STAGED = os.path.join(S, 'recal_staged.json'); GR = os.path.join(SRC, 'guardrails.py'); BQ = os.path.join(SRC, 'build_qa', 'test_release_mix.py')
 def build():
     A = json.load(open(os.path.join(ROOT, 'he', 'summary_mc.json')))['pro']; B = json.load(open(os.path.join(ROOT, 'he', 'summary.json')))['pro']; T = json.load(open(os.path.join(ROOT, 'he', 'g1t_summary.json')))
+    mc = json.load(open(os.path.join(ROOT, 'protrans', 'results', 'mc_dips.json')))['mixes']
+    import numpy as np
+    mag = np.array([e['mag'] for v in mc.values() if 'err' not in v for e in v['events'] if e['check'] == 'E2'])
+    e2 = dict(current=-35, proposed=-35, pro_window_fail_rate=0.025, n_pro_e2_events=int(len(mag)), share_within_3db_of_line=round(float((mag > -38).mean()), 3), share_deeper_than_50=round(float((mag < -50).mean()), 3), pooled_depth_p5=round(float(np.percentile(mag, 5)), 1),
+              why='E2 stays at -35: only 2.5%% of pro transition windows fail it. But %.0f%% of pro E2 events sit within 3 dB of the line (quiet melodic passages rippling around it; Dq1euyltNBs, the listener 11:13), so per-mix E2 COUNTS over-fire. Fix is in the anomaly quarantine (E2 counts only below -45 LUFS), not in the E2 limit.' % (100 * float((mag > -38).mean())))
     wm = A['window_metric']; st = dict(
         basis='pro p95 after MC-dip exclusion + quarantine (he/summary_mc.json), per transition window; the only allowed calibration',
         thresholds=dict(
             E1_db=dict(current=6, proposed=wm['E1']['p95'], pro_p95_before_exclusion=B['window_metric']['E1']['p95'], n=wm['E1']['n']),
             E4_bars=dict(current=8, proposed=wm['E4']['p95'], pro_p95_before_exclusion=B['window_metric']['E4']['p95'], n=wm['E4']['n'])),
         grid_tempo_fit=dict(G1_jit_ms=8, G1_abs_ms=15, TOL_DRIFT_MS=10, note='limits unchanged; the grid is judged on a fitted local tempo (src/tempo_fit.py). Pro fail rate rigid-174 -> tempo fit: G1 jump 46.3%% -> %.1f%%, off-grid >15 ms 33.0%% -> %.1f%%, 8-bar grid 42.4%% -> %.1f%%.' % (100 * T['tempo_fit']['jump_gt8'], 100 * T['tempo_fit']['abs_gt15'], 100 * T['tempo_fit']['grid_gt10'])),
-        held=dict(N1_db=dict(current=3.83, listed_time_p95_after_exclusion=A['n1_exact']['step_at']['p95'], why='listed-time steps are not aligned entries; the aligned 33-clip pro p95 is 3.83; 8.2 would miss Mix 11 plan A N1 -7.3 dB at 42:17'),
+        held=dict(E2_lufs=e2, N1_db=dict(current=3.83, listed_time_p95_after_exclusion=A['n1_exact']['step_at']['p95'], why='listed-time steps are not aligned entries; the aligned 33-clip pro p95 is 3.83; 8.2 would miss Mix 11 plan A N1 -7.3 dB at 42:17'),
                   P1=dict(why='delivery policy, not calibrated to pros'), deck_lag=dict(why='no pro measurement exists: needs raw placed decks of pro blends (deckclash3 own-template stat); only 1 pro data point so far')),
         known_ours_faults_still_caught=[dict(fault='Mix 11 plan A N1 level step at 42:17', step_db=-7.3, limit_db=3.83, caught=True)])
     json.dump(st, open(STAGED, 'w'), indent=1); return st

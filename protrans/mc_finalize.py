@@ -33,7 +33,7 @@ nd = sum(len(v['dips']) for v in ok.values()); L = ['# Pro mixes: MC dips exclud
   '## Corpus transitions dropped (blend window = t_b +-40 s; MC dip +5 s pad)', '', '| source | total | MC dip | quarantined mix | unscanned | kept |', '|---|---|---|---|---|---|']
 for s, c in cnt.items(): L.append(f"| {s} | {c['total']} | {c['mc_dip']} | {c['quarantine']} | {c['unscanned']} | {c['total'] - c['mc_dip'] - c['quarantine'] - c['unscanned']} |")
 L += ['', 'Exclusions are built INACTIVE (`results/mc_excluded.json` active=false) so no run in flight changes inputs. Switch on with `python3 protrans/pro_exclusions.py activate` when dl-eval-1128 is done.', '',
-  '## Quarantined whole', '', f"Rule: alerts per clean hour or per 5 minutes above max(pro p95, Q3+3*IQR) of the pro mixes. Density fence {q['fence_density']}/h (median {q['median_density']}, p95 {q['p95_density']}), burst fence {q['fence_burst']}/5 min. Quarantined: {', '.join(q['quarantined']) or 'none'}. Review list with clip + PNG per mix: `docs/PRO_QUARANTINE_REVIEW_2026-11-28.md`.", '',
+  '## Quarantined whole', '', f"Rule: alerts per clean hour or per 5 minutes above max(pro p95, Q3+3*IQR) of the pro mixes. Density fence {q['fence_density']}/h (median {q['median_density']}, p95 {q['p95_density']}), burst fence {q['fence_burst']}/5 min. Quarantined (detector + the listener's verdicts): {', '.join(q['quarantined']) or 'none'}. Reinstated by listener: {', '.join(q.get('reinstated', {})) or 'none'}. E2 counts toward anomaly density only below {q.get('e2_floor_lufs')} LUFS (10 dB under the E2 line). Review list with clip + PNG per mix: `docs/PRO_QUARANTINE_REVIEW_2026-11-28.md`.", '',
   '## Pro fail rate per check, before and after', '', '| check | before | after |', '|---|---|---|']
 for k, r in R.items():
     if k.startswith('_') or r.get('pro_fail_rate') is None: continue
@@ -42,4 +42,5 @@ L += ['', '## Recalibration to the pro p95 (proposal; nothing changed)', '', '| 
 for m, lim in (('E1', 6), ('E4', 8), ('N1_window', 3.83), ('energy_drop', 12.2), ('abrupt_cut', 15)):
     a1 = S1['window_metric'].get(m, {}).get('p95'); a2 = S2['window_metric'].get(m, {}).get('p95'); L.append(f'| {m} | {a1} | {a2} | {lim} |')
 for k in ('step_at', 'max_pm1bar'): L.append(f"| N1 exact ({k}) | {S1['n1_exact'][k]['p95']} | {S2['n1_exact'][k]['p95']} | 3.83 |")
-open(os.path.join(ROOT, 'docs', 'PRO_MC_EXCLUSION_2026-11-28.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
+_tail = os.path.join(ROOT, 'protrans', 'results', 'doc_tail.md')
+open(os.path.join(ROOT, 'docs', 'PRO_MC_EXCLUSION_2026-11-28.md'), 'w').write('\n'.join(L) + '\n' + (open(_tail).read() if os.path.exists(_tail) else '')); print('\n'.join(L))

@@ -14,6 +14,9 @@ H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(H)
 G = open(os.path.join(ROOT, 'src', 'guardrails.py')).read()
 TH = eval(re.search(r'^TH=(dict\(.*?\))\s*#', G, re.M).group(1))
 BAR = 4 * 60 / 174.0
+E2_FLOOR = TH['E2_lufs'] - 10.0   # an E2 run counts toward ANOMALY density only when it is >= 10 dB under the E2 line: 46% of all pro E2 events sit within 3 dB of -35 LUFS
+                                  # (quiet melodic passages rippling around the line; the listener 11:13: Dq1euyltNBs was exactly that), only 13% are deeper than -50. The E2 check itself is unchanged.
+VERDICTS = os.path.join(H, 'results', 'quarantine_verdicts.json')   # {video_id: {verdict: 'excluded'|'reinstated', note, by}}  the listener's ear overrides the detector
 def _runs(m):
     i = 0; n = len(m)
     while i < n:
@@ -37,9 +40,11 @@ def level_alerts(path):
         if tL[j - 1] - tL[i] > TH['E4_bars'] * BAR: ev.append(dict(check='E4', t=round(float(tL[i]), 1), t_end=round(float(tL[j - 1]), 1), mag=round(float((tL[j - 1] - tL[i]) / BAR), 1)))
     tp = re.search(r'Peak:\s+(-?[\d.]+)', o[o.rfind('Summary'):].split('True peak')[1]) if 'True peak' in o[o.rfind('Summary'):] else None
     return dict(dur_s=round(dur, 1), events=ev, tp=float(tp.group(1)) if tp else None)
+def verdicts():
+    return json.load(open(VERDICTS)) if os.path.exists(VERDICTS) else {}
 def clean(rec, pad=5.0):
     """events and hours left after removing MC-dip windows (+-pad)"""
-    dips = rec.get('dips') or []; ev = [e for e in rec.get('events', []) if not any(e['t'] < d['t1'] + pad and e['t_end'] > d['t0'] - pad for d in dips)]
+    dips = rec.get('dips') or []; ev = [e for e in rec.get('events', []) if (e['check'] != 'E2' or e['mag'] < E2_FLOOR) and not any(e['t'] < d['t1'] + pad and e['t_end'] > d['t0'] - pad for d in dips)]
     hrs = (rec.get('dur', 0) - sum(d['t1'] - d['t0'] + 2 * pad for d in dips)) / 3600.0
     return ev, max(hrs, 1e-3)
 def burst(ev, win=300.0):
@@ -56,6 +61,10 @@ def quarantine(mixes, min_hours=0.4):
     fd, fb = float(fence(d)), float(fence(b)); out = {}
     for v, s in stats.items():
         s['flag'] = [w for w, c in (('density', s['density'] > fd), ('burst', s['burst'] > fb)) if c]
-        if s['flag']: out[v] = s
+        if s['flag']: out[v] = dict(s, source='detector', verdict=None)
+    V = verdicts(); reinstated = {}
+    for v, x in V.items():
+        if x['verdict'] == 'reinstated': reinstated[v] = dict(stats.get(v, {}), detector_flagged=v in out, note=x.get('note')); out.pop(v, None)
+        elif x['verdict'] == 'excluded': out[v] = dict(stats.get(v, {}), flag=(out.get(v) or {}).get('flag', []), source='david' if v not in out else 'detector+david', verdict='excluded', note=x.get('note'))
     return dict(fence_density=round(fd, 2), fence_burst=round(fb, 1), median_density=round(float(np.median(d)), 2), p95_density=round(float(np.percentile(d, 95)), 2),
-                n_mixes=len(stats), stats={k: dict(s, density=round(s['density'], 2)) for k, s in stats.items()}, quarantined={k: dict(s, density=round(s['density'], 2)) for k, s in out.items()})
+                n_mixes=len(stats), stats={k: dict(s, density=round(s['density'], 2)) for k, s in stats.items()}, quarantined={k: dict(s, density=round(s.get('density', 0), 2)) for k, s in out.items()}, reinstated=reinstated, e2_floor_lufs=E2_FLOOR)

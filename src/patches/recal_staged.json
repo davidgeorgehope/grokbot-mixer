@@ -21,6 +21,16 @@
   "note": "limits unchanged; the grid is judged on a fitted local tempo (src/tempo_fit.py). Pro fail rate rigid-174 -> tempo fit: G1 jump 46.3% -> 2.7%, off-grid >15 ms 33.0% -> 0.4%, 8-bar grid 42.4% -> 1.2%."
  },
  "held": {
+  "E2_lufs": {
+   "current": -35,
+   "proposed": -35,
+   "pro_window_fail_rate": 0.025,
+   "n_pro_e2_events": 1290,
+   "share_within_3db_of_line": 0.464,
+   "share_deeper_than_50": 0.129,
+   "pooled_depth_p5": -63.9,
+   "why": "E2 stays at -35: only 2.5% of pro transition windows fail it. But 46% of pro E2 events sit within 3 dB of the line (quiet melodic passages rippling around it; Dq1euyltNBs, the listener 11:13), so per-mix E2 COUNTS over-fire. Fix is in the anomaly quarantine (E2 counts only below -45 LUFS), not in the E2 limit."
+  },
   "N1_db": {
    "current": 3.83,
    "listed_time_p95_after_exclusion": 8.2,

@@ -19,11 +19,12 @@ def test_overlaps():
 def test_silence_is_not_speech():
     y = np.zeros(mc_dip.SR * 20, np.float32); p = mc_dip.speech_prob(y, 0, 20); assert (p > mc_dip.SPEECH_P).sum() == 0
 
-def test_quarantine_flags_far_outlier_only():
+def test_quarantine_flags_far_outlier_only(monkeypatch, tmp_path):
+    monkeypatch.setattr(pro_anomaly, 'VERDICTS', str(tmp_path / 'none.json'))
     rng = np.random.RandomState(1); mixes = {}
     for i in range(40):
         n = rng.randint(2, 8); mixes[f'm{i}'] = dict(dur=3600, dips=[], events=[dict(check='E1', t=60.0 * k * 7, t_end=60.0 * k * 7 + 3, mag=7) for k in range(n)])
-    mixes['bad'] = dict(dur=3600, dips=[], events=[dict(check='E2', t=600 + 5.0 * k, t_end=602 + 5.0 * k, mag=-40) for k in range(60)])
+    mixes['bad'] = dict(dur=3600, dips=[], events=[dict(check='E2', t=600 + 5.0 * k, t_end=602 + 5.0 * k, mag=-60) for k in range(60)])
     q = pro_anomaly.quarantine(mixes)
     assert list(q['quarantined']) == ['bad']
     mixes['bad']['dips'] = [dict(t0=590, t1=900)]          # alerts that sit inside an MC dip do not count
@@ -52,3 +53,11 @@ def test_tempo_fit_tracks_a_non_174_tempo():
     fr = 344.5; n = int(300 * fr); on = np.zeros(n); per = 60 / 176.0 / 4 * fr
     for k in range(int(n / per)): on[int(k * per)] = 1.0
     cs, bp = TF.fit_tempo(on, fr); assert abs(np.median(bp) - 176.0) < 0.1
+
+def test_e2_ripple_near_the_line_is_not_an_anomaly_and_verdicts_override(monkeypatch, tmp_path):
+    vf = tmp_path / 'v.json'; monkeypatch.setattr(pro_anomaly, 'VERDICTS', str(vf)); rng = np.random.RandomState(2); mixes = {}
+    for i in range(40): mixes[f'm{i}'] = dict(dur=3600, dips=[], events=[dict(check='E1', t=60.0 * k * 7, t_end=60.0 * k * 7 + 3, mag=7) for k in range(rng.randint(2, 8))])
+    mixes['quiet'] = dict(dur=3600, dips=[], events=[dict(check='E2', t=600 + 5.0 * k, t_end=601 + 5.0 * k, mag=-38.0) for k in range(200)])   # quiet melodic breakdown rippling around -35
+    assert pro_anomaly.quarantine(mixes)['quarantined'] == {}
+    vf.write_text(json.dumps({'m3': {'verdict': 'excluded', 'note': 'x'}, 'm4': {'verdict': 'reinstated'}}))
+    q = pro_anomaly.quarantine(mixes); assert list(q['quarantined']) == ['m3'] and 'm4' in q['reinstated']

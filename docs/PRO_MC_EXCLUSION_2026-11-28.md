@@ -6,7 +6,7 @@ Scanned 167 of 172 pro mixes (5 could not be scanned: 3eaok3XEKQA, 9jyBJYxpy4s, 
 
 | source | total | MC dip | quarantined mix | unscanned | kept |
 |---|---|---|---|---|---|
-| accepted | 1339 | 26 | 13 | 50 | 1250 |
+| accepted | 1339 | 26 | 16 | 50 | 1247 |
 | legacy_33 | 33 | 2 | 5 | 3 | 23 |
 | admitted | 33 | 2 | 5 | 3 | 23 |
 
@@ -14,7 +14,7 @@ Exclusions are built INACTIVE (`results/mc_excluded.json` active=false) so no ru
 
 ## Quarantined whole
 
-Rule: alerts per clean hour or per 5 minutes above max(pro p95, Q3+3*IQR) of the pro mixes. Density fence 60.47/h (median 15.88, p95 45.8), burst fence 24.0/5 min. Quarantined: Dq1euyltNBs, Lm2VlTogWvY, 0yIOFIW4Eow, imZjEt78YXs, lDm7CmhTPzE. Review list with clip + PNG per mix: `docs/PRO_QUARANTINE_REVIEW_2026-11-28.md`.
+Rule: alerts per clean hour or per 5 minutes above max(pro p95, Q3+3*IQR) of the pro mixes. Density fence 52.14/h (median 13.9, p95 36.25), burst fence 16.0/5 min. Quarantined (detector + the listener's verdicts): zYANUM_lubI, 0yIOFIW4Eow, imZjEt78YXs, lDm7CmhTPzE, Lm2VlTogWvY. Reinstated by listener: Dq1euyltNBs. E2 counts toward anomaly density only below -45.0 LUFS (10 dB under the E2 line). Review list with clip + PNG per mix: `docs/PRO_QUARANTINE_REVIEW_2026-11-28.md`.
 
 ## Pro fail rate per check, before and after
 
@@ -27,11 +27,11 @@ Rule: alerts per clean hour or per 5 minutes above max(pro p95, Q3+3*IQR) of the
 | abrupt_cut | 1.6% | 1.7%  |
 | C1 | 0.0% | 0.0%  |
 | N1_level_step | 12.9% | 12.5% SUSPECT |
-| P1 | 100.0% | 28.6% SUSPECT |
+| P1 | 28.6% | 28.6% SUSPECT |
 | G1 | 46.3% | 46.3% SUSPECT |
 | test_global_grid_no_drift | 42.4% | 42.4% SUSPECT |
-| G1_tempo_fit |  | 2.7%  |
-| grid_tempo_fit |  | 1.2%  |
+| G1_tempo_fit | 2.7% | 2.7%  |
+| grid_tempo_fit | 1.2% | 1.2%  |
 | bassgap | 5.0% | 5.0%  |
 | swapdip | 5.0% | 5.0%  |
 | N1_33clip_p95 | 5.0% | 5.0%  |
@@ -54,16 +54,21 @@ Rule: alerts per clean hour or per 5 minutes above max(pro p95, Q3+3*IQR) of the
 | N1 exact (step_at) | 7.4 | 8.2 | 3.83 |
 | N1 exact (max_pm1bar) | 9.25 | 9.85 | 3.83 |
 
+## the listener's verdicts on the quarantine (11:13 ET) and what E2 does
+- `Dq1euyltNBs`: **reinstated** (quiet melodic breakdown). `0yIOFIW4Eow`, `imZjEt78YXs`, `lDm7CmhTPzE`, `Lm2VlTogWvY`: **excluded**. Recorded in `protrans/results/quarantine_verdicts.json` (his ear overrides the detector) and in `docs/PRO_QUARANTINE_REVIEW_2026-11-28.md`.
+- E2 over-fires on quiet passages: of 1,290 pro E2 events (167 mixes) the median depth is -38.4 LUFS, **46% are within 3 dB of the -35 line** and only 13% are deeper than -50. The E2 limit itself passes pros (2.5% of transition windows), so it is not recalibrated; the anomaly detector now counts E2 only when 10 dB under the line (-45 LUFS). With that, Dq1 drops from 115.9 to 29.8 alerts/h (fence 52.1) and is no longer flagged even without the verdict. The four mixes the listener excluded are also no longer flagged by the detector at this floor; they stay out through his verdicts. The fix also flagged one new mix, `zYANUM_lubI` (E1-heavy: 50 E1 / 17 deep E2 / 16 E4 alerts, burst 19 in 5 min vs fence 16), which is **pending the listener's ear** and stays out until he hears it.
+- Pro fail rates after: E1 9.2% (was 8.9%), E2 2.5% (2.4%), E4 7.5% (8.9%), N1 at listed entries 12.5% (12.9%), G1 on the rigid grid 46.3% (tempo fit 2.7%), grid 42.4% (tempo fit 1.2%). The 8 harness pro sets contain no quarantined mix, so quarantine moves those rates by nothing; MC dips removed 16 events in 3 sets.
+
 ## Staged recalibration (not applied)
-Staged in `src/patches/recal_staged.json` by `src/patches/apply_recal.py build`; `check` is a dry run, `apply --mix11-passed` applies, `revert` undoes (backups `*.pre_recal`). Tests: `src/tests/test_recal_pro_p95.py` (4 pass; applies to copies only).
-- E1 6 -> **7.65 dB**, E4 8 -> **11.82 bars** (pro p95 after MC-dip exclusion and quarantine; before exclusion 6.8 and 11.96).
+Staged in `src/patches/recal_staged.json` by `src/patches/apply_recal.py build`; `check` is a dry run, `apply --mix11-passed` applies, `revert` undoes (backups `*.pre_recal`). Tests: `src/tests/test_recal_pro_p95.py` (applies to copies only).
+- E1 6 -> **7.65 dB**, E4 8 -> **11.82 bars** (pro p95 after MC-dip exclusion and quarantine; before exclusion 6.8 and 11.96). E2 held at -35 (see above).
 - G1 and test_global_grid_no_drift: limits unchanged (8 / 15 / 10 ms, 3%); the grid follows a fitted local tempo (`src/tempo_fit.py`). Pro fail rate rigid 174 -> tempo fit: G1 jump 46.3% -> 2.7%, off-grid >15 ms 33.0% -> 0.4%, 8-bar grid 42.4% -> 1.2% (7 pro sets; Netsky source not on disk). A 45 ms slip still fires (40 ms jump).
-- N1 **held at 3.83**: the listed-time pro p95 is 8.2 dB (12.5% of listed entries exceed 3.83), but listed times are tracklist times, not aligned entries, and 8.2 would let Mix 11 plan A's real -7.3 dB step at 42:17 pass. A true aligned re-measure over the corpus needs each pro deck's audible entry time (not stored); not done.
+- N1 **held at 3.83**: the listed-time pro p95 is 8.2 dB (12.5% of listed entries exceed 3.83), but listed times are tracklist times, not aligned entries, and 8.2 would let Mix 11 plan A's real -7.3 dB step at 42:17 pass. A true aligned re-measure needs each pro deck's audible entry time (not stored); not done.
 - P1 stays. Deck-lag: no pro data exists (needs raw placed decks of pro blends); not recalibrated.
-- Switching on waits for Mix 11 to pass render QA on the current grading (render-mix11-d gate failed at 09:40 ET, 3 blends; repair running at last look).
+- Switching on waits for Mix 11 to pass render QA on the current grading.
 
 ## Exclusions: where they are on and off
-- ON now: `pro_pass.py` (picker scoring and the random-pro null use 1,250 kept pro transitions) and `he/aggregate.py` with `AGG_MC=1` (`he/summary_mc.json`; `pro_pass_rates.json` is built from it, with `rate_before_mc_exclusion` next to each rate).
+- ON now: `pro_pass.py` (picker scoring and the random-pro null use the 1,247 kept pro transitions) and `he/aggregate.py` with `AGG_MC=1` (`he/summary_mc.json`; `pro_pass_rates.json` is built from it, with `rate_before_mc_exclusion` next to each rate).
 - OFF (decision needed): `admit.load_admitted()` / `run_admitted_tune.load_recs()`. Switching it on (`python3 protrans/pro_exclusions.py activate`) cuts admitted.json from 33 to 23 pairs (2 MC dip, 5 quarantined, 3 unscanned) and breaks `test_ridegate_live::test_rendered_window_matches_map_for_pinned_pairs`, because the pinned pairs include quarantined Netsky / Hybrid Minds rows. It was switched on, seen to fail, and switched back off.
 - Hooks: `compare_dl.py`, `compare_sx.py` and `run_nightly_card.sh` call `protrans/pro_pass_hook.py` inside try/except (output: `datalimits/compare_dl_pro_pass.md`, `sectexit/compare_sx_pro_pass.md`, `replica/<tag>_pro_pass.md`).
-- `daily_diag.py` now draws the offset panel with `diag_offset_v2` (`blend_diag.figure(..., offset_panel='v2')`; other callers keep the legacy panel).
+- `daily_diag.py` draws the offset panel with `diag_offset_v2` (`blend_diag.figure(..., offset_panel='v2')`; other callers keep the legacy panel).

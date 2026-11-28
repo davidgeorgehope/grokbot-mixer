@@ -1,0 +1,56 @@
+[
+ {
+  "window": [
+   "lb",
+   208,
+   null,
+   64,
+   16
+  ],
+  "ok": false,
+  "fails": [
+   "test_outgoing_audio_tail_never_drops_abruptly"
+  ],
+  "msg": [
+   "[('q_IuTV23x7Q', 16, [-8.2])]"
+  ]
+ },
+ {
+  "window": [
+   "n",
+   208,
+   null,
+   64,
+   24
+  ],
+  "error": "mix_simple --dry failed: plan window ['n', 208, None, 64, 24] for q_IuTV23x7Q>5gFutO20uKA is no longer allowed : re-run plan_search.py"
+ },
+ {
+  "window": [
+   "n",
+   208,
+   null,
+   64,
+   32
+  ],
+  "error": "mix_simple --dry failed: plan window ['n', 208, None, 64, 32] for q_IuTV23x7Q>5gFutO20uKA is no longer allowed : re-run plan_search.py"
+ },
+ {
+  "window": [
+   "la",
+   208,
+   192,
+   64,
+   16
+  ],
+  "ok": false,
+  "fails": [
+   "N1",
+   "test_outgoing_audio_tail_never_drops_abruptly"
+  ],
+  "msg": [
+   "master level step +4.7 dB at entry",
+   "[('q_IuTV23x7Q', 16, [-8.2])]"
+  ]
+ }
+]

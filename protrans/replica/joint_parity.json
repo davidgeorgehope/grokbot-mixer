@@ -45,5 +45,6 @@
  "bass_wait": {
   "joint": "exempt",
   "reason": "pre-2026-11-28 research flag, off in default planning; classify (read by joint path or keep exempt) before it is turned on by default"
- }
+ },
+ "_joint_fallback": "JOINT_FALLBACK=1 restores the old abstain-to-default rule (tau); the default is no-fallback: always the joint model's own top pick, a hard-check veto takes its own next-best, never the default window. the listener 2026-11-28."
 }

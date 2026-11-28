@@ -28,7 +28,8 @@ def pro_decision(pid):
     """(exit_bar, cue_bar, overlap_bars) of the pro on pair pid, from corpus_v2 features (pro_decision + measured overlap)."""
     if pid not in _pro:
         p = os.path.join(FEAT, pid + '.json'); v = None
-        if os.path.exists(p):
+        import pro_exclusions   # MC-dip / quarantined / unscanned pro mixes are not mixing: never scored against (empty until activated)
+        if os.path.exists(p) and pid not in pro_exclusions.excluded_ids():
             j = json.load(open(p)); d = j.get('pro_decision') or {}
             if d.get('outgoing_exit_bar') is not None and d.get('incoming_cue_bar') is not None and j.get('overlap_bars') is not None:
                 v = (float(d['outgoing_exit_bar']), float(d['incoming_cue_bar']), float(j['overlap_bars']))
@@ -81,7 +82,7 @@ def annotate(check_fails):
         out[c] = dict(fails=n, pro_fail_rate=r.get('pro_fail_rate'), suspect=bool(r.get('suspect')), pro_n=r.get('n'), unit=r.get('unit'))
     return out
 def suspects():
-    return {c: r for c, r in rates().items() if r.get('suspect')}
+    return {c: r for c, r in rates().items() if r.get('suspect')}   # '_meta' has no 'suspect'
 def report(arms=None, check_fails=None):
     out = {}
     if arms: out['pickers_vs_pro'] = score_pickers(arms)
@@ -90,7 +91,9 @@ def report(arms=None, check_fails=None):
     return out
 
 def build_rates():
-    S = json.load(open(os.path.join(ROOT, 'he', 'summary.json'))); P = S['pro']; C = P['checks']; R = {}
+    mcp = os.path.join(ROOT, 'he', 'summary_mc.json'); use_mc = os.path.exists(mcp) and os.environ.get('PRO_PASS_MC', '1') == '1'   # summary_mc = with MC-dip exclusion + anomaly quarantine
+    S = json.load(open(mcp if use_mc else os.path.join(ROOT, 'he', 'summary.json'))); P = S['pro']; C = P['checks']; R = {}
+    S0 = json.load(open(os.path.join(ROOT, 'he', 'summary.json')))['pro']; before = {k: v['window_rate'] for k, v in S0['checks'].items() if 'window_rate' in v}; before['N1_level_step'] = S0['n1_exact']['step_at']['over_3_83']
     def add(cid, rate, n, unit, src, note=''):
         R[cid] = dict(pro_fail_rate=None if rate is None else round(float(rate), 3), n=n, unit=unit, source=src, suspect=bool(rate is not None and rate > SUSPECT_RATE), marginal=bool(rate is not None and rate > SUSPECT_RATE and n and rate - 1.0 / n <= SUSPECT_RATE), note=note)
     nw = P['n_windows']; ns = P['n_sets']
@@ -103,6 +106,11 @@ def build_rates():
     add('G1', pa['jump_gt8'], pa['n'], 'pro 2-bar windows with a >8 ms beat-phase jump vs the rigid 174.000 grid', 'he/g1_summary.json',
         'only %.1f%% of windows fail on the 2 pro sets that really sit at 174 (n=%d); 6 of 8 pro sets run 172-178 BPM or drift, so G1 fails by construction on them (harness assumption, not threshold). Ours: %.1f%%' % (100 * ps['jump_gt8'], ps['n'], 100 * G['ours']['jump_gt8']))
     add('test_global_grid_no_drift', pa['grid8_gt10'], pa['n'], 'pro 8-bar windows >10 ms off the first-phase grid', 'he/g1_summary.json', 'same cause; stable-174 pro sets %.1f%% (limit 3%%), ours %.1f%%' % (100 * ps['grid8_gt10'], 100 * G['ours']['grid8_gt10']))
+    gt = os.path.join(ROOT, 'he', 'g1t_summary.json')
+    if os.path.exists(gt):   # prepared behind GRID_TEMPO_FIT: same windows, judged against a fitted local tempo instead of a rigid 174.000
+        T = json.load(open(gt)); tf = T['tempo_fit']
+        add('G1_tempo_fit', tf['jump_gt8'], T['windows'], 'pro 2-bar windows with a >8 ms beat-phase jump, local tempo fit (src/tempo_fit.py), %d pro sets' % T['n_pro_sets'], 'he/g1t_summary.json', 'prepared, not yet the live check; abs >15 ms: %.1f%%; jump p95 %.1f ms (limit 8)' % (100 * tf['abs_gt15'], tf['jump_p95']))
+        add('grid_tempo_fit', tf['grid_gt10'], T['windows'], 'pro 2-bar windows >10 ms off their local grid, local tempo fit', 'he/g1t_summary.json', 'prepared; limit 3% of windows per mix')
     # existing 33-clip, deck-aware measurements (already calibrated to the pro p95, so ~5% by construction)
     for cid, src in (('bassgap', 'docs/PRO_CALIBRATION_2026-11-10.md'), ('swapdip', 'docs/PRO_CALIBRATION_2026-11-10.md'), ('N1_33clip_p95', 'docs/PRO_CALIBRATION_2026-11-10.md'), ('ride_tail', 'docs/PRO_CALIBRATION_2026-11-11.md')):
         add(cid, 0.05, 33, '33 admitted pro clips, threshold = pro p95 (5% by construction)', src)
@@ -115,12 +123,16 @@ def build_rates():
     add('hardcheck_v2_clash', v2['clash'], v2['n'], '33 pro clips, leave-one-out false-alarm rate', 'protrans/replica/hardcheck_v2_calib.json')
     NR = ['X1', 'F1', 'L1', 'K1', 'V1', 'R1', 'T1', 'S1', 'E3', 'J1', 'O1', 'C2', 'bass_swap tests', 'beat_lag', 'ears backbeats', 'halfbeat', 'drums_only', 'few_beatless', 'echo_out tests', 'variety tests']
     for c in NR: R[c] = dict(pro_fail_rate=None, n=0, unit='not runnable on a pro set (needs decks / plan / stems / crossfader log)', source='he report', suspect=False)
+    if use_mc:
+        for k, v in R.items():
+            if k in before: v['rate_before_mc_exclusion'] = round(float(before[k]), 3)
+        R['_meta'] = dict(mc_exclusion=True, note='rates recomputed with MC-dip windows removed and quarantined mixes dropped (protrans/mc_dip.py, pro_anomaly.py)')
     json.dump(R, open(RATES, 'w'), indent=1); return R
 
 if __name__ == '__main__':
     a = sys.argv[1:]
     if not a or a[0] == 'checks':
-        for c, r in sorted(rates().items(), key=lambda kv: (not kv[1]['suspect'], kv[1]['pro_fail_rate'] is None, kv[0])):
+        for c, r in sorted(((k, v) for k, v in rates().items() if not k.startswith('_')), key=lambda kv: (not kv[1]['suspect'], kv[1]['pro_fail_rate'] is None, kv[0])):
             print(f"{('suspect?' if r.get('marginal') else 'SUSPECT ') if r['suspect'] else '        '}{c:28s} pro fail {('%.1f%%' % (100*r['pro_fail_rate'])) if r['pro_fail_rate'] is not None else 'n/a':>7}  n={r['n']:<4} {r['unit'][:70]}")
     elif a[0] == 'build-rates': build_rates(); print('wrote', RATES)
     elif a[0] == 'picks':

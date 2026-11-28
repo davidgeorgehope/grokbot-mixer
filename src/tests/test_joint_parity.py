@@ -36,3 +36,42 @@ def test_joint_picker_actually_changes_with_the_flags():
     assert JP.prior_nats(r, t, {}) == 0.0
     assert JP.prior_nats(r, t, {'SECTION_EXIT': '1'}) > 0 and JP.prior_nats(r, t, {'DATA_LIMITS': '1'}) > 0
     assert JP.prior_nats(r, t, {'DATA_LIMITS': '1', 'DATA_LIMITS_OFF': '1'}) == 0.0
+
+
+# ---- no-fallback default (the listener 2026-11-28: "40% is bad. Can we just remove the fallback?") ----
+def _row():
+    import sys; sys.path[:0] = [f'{ROOT}/protrans/replica', f'{ROOT}/protrans', f'{ROOT}/src2']
+    import ridegate_live as R
+    return next(r for r in R.load_all_built() if r['id'] == 'joe_syntax_hospital__09')   # margin 0.763 <= tau 1.0: the old rule fell back here
+
+def test_no_fallback_is_default_and_flag_restores_old_rule():
+    import joint_picker as JP
+    r = _row()
+    assert not JP.fallback_on({}) and JP.fallback_on({'JOINT_FALLBACK': '1'})
+    new, old = JP.decide_live(r, {}), JP.decide_live(r, {'JOINT_FALLBACK': '1'})
+    assert old['is_default'] and old['joint_src'] == 'fallback_low_confidence'
+    assert not new['is_default'] and new['joint_src'] in ('own', 'own_is_default')
+    assert new['win'] == new['ranked'][0]['win'] and len(new['ranked']) > 1       # own top pick + own next-best list
+    ms = [c['joint_margin'] for c in new['ranked']]; assert ms == sorted(ms, reverse=True)
+
+def test_veto_takes_next_best_never_the_default(monkeypatch):
+    import ridegate_live as R, joint_picker as JP, ride_preview as RP
+    r = _row(); new = JP.decide_live(r, {}); wins = [list(c['win']) for c in new['ranked']]
+    dwin = ['n', int(r['dex']), None, int(r['dcue']), int(r['dX'])]
+    cs = [dict(win=w) for w in wins] + [dict(win=dwin)]
+    monkeypatch.setattr(R, 'row_for_render', lambda *a, **k: r)
+    monkeypatch.setattr(R, 'predict_rows', lambda pack, rows: [dict(win=None, is_default=True)])
+    monkeypatch.setattr(RP, 'lock_preview_on', lambda *a, **k: True)
+    monkeypatch.setattr(RP, 'pump_preview_on', lambda *a, **k: False)
+    vetoed = {tuple(wins[0])}
+    monkeypatch.setattr(RP, 'preview_lock', lambda a, b, w: dict(ok=tuple(w) not in vetoed, reason='x'))
+    hit, dec, _ = R.maybe_apply(None, r['sa'], r['sb'], dwin, cs, a_yt='a', b_yt='b', env={'JOINT_PICKER': '1'})
+    assert dec['joint_src'] == 'own_after_veto' and list(hit['win']) == wins[1] != dwin
+    assert dec['joint_vetoes'][0]['win'] == wins[0] and dec['joint_vetoes'][0]['why'] == 'lock'
+    vetoed.update(tuple(w) for w in wins)       # everything vetoed -> report it, engine window
+    hit, dec, _ = R.maybe_apply(None, r['sa'], r['sb'], dwin, cs, a_yt='a', b_yt='b', env={'JOINT_PICKER': '1'})
+    assert dec['joint_src'] == 'all_vetoed' and hit is None
+    # legacy rule: a veto falls back to the default
+    vetoed.clear(); vetoed.update([tuple(JP.decide_live(r, {'JOINT_FALLBACK': '1', 'x': 1})['win'] or [])])
+    hit, dec, _ = R.maybe_apply(None, r['sa'], r['sb'], dwin, cs, a_yt='a', b_yt='b', env={'JOINT_PICKER': '1', 'JOINT_FALLBACK': '1'})
+    assert dec['joint_src'] == 'fallback_low_confidence' and hit is None

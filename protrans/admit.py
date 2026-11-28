@@ -260,7 +260,8 @@ def load_admitted(filtered=True):
     if not filtered:
         return rows
     import talkover, real_blend
-    bad = talkover.flagged_ids()
+    import pro_exclusions
+    bad = talkover.flagged_ids() | pro_exclusions.excluded_ids()   # + MC-dip / quarantined / unscanned pro mixes (empty until pro_exclusions is activated)
     return [r for r in rows if r['id'] not in bad and real_blend.eligible(r)]
 
 

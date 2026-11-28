@@ -1,0 +1,152 @@
+[
+ {
+  "window": [
+   "n",
+   176,
+   null,
+   48,
+   32
+  ],
+  "ok": false,
+  "fails": [
+   "test_no_bass_gap_in_overlaps"
+  ],
+  "msg": [
+   "bass gaps (trans,mix bar,bars): [(0, 29, 2)]"
+  ]
+ },
+ {
+  "window": [
+   "n",
+   176,
+   null,
+   0,
+   32
+  ],
+  "ok": true,
+  "fails": [],
+  "msg": []
+ },
+ {
+  "window": [
+   "n",
+   176,
+   null,
+   64,
+   32
+  ],
+  "ok": false,
+  "fails": [
+   "N1"
+  ],
+  "msg": [
+   "9HglCFlxxuY enters +11 ms off the grid"
+  ]
+ },
+ {
+  "window": [
+   "n",
+   112,
+   null,
+   64,
+   32
+  ],
+  "error": "mix_simple --dry failed: plan window ['n', 112, None, 64, 32] for NaY3x3GRDF4>9HglCFlxxuY is no longer allowed : re-run plan_search.py"
+ },
+ {
+  "window": [
+   "n",
+   176,
+   null,
+   16,
+   32
+  ],
+  "ok": true,
+  "fails": [],
+  "msg": []
+ },
+ {
+  "window": [
+   "n",
+   128,
+   null,
+   64,
+   32
+  ],
+  "ok": false,
+  "fails": [
+   "N1"
+  ],
+  "msg": [
+   "9HglCFlxxuY enters +11 ms off the grid"
+  ]
+ },
+ {
+  "window": [
+   "n",
+   160,
+   null,
+   64,
+   32
+  ],
+  "ok": false,
+  "fails": [
+   "N1"
+  ],
+  "msg": [
+   "9HglCFlxxuY enters +13 ms off the grid"
+  ]
+ },
+ {
+  "window": [
+   "n",
+   144,
+   null,
+   64,
+   32
+  ],
+  "ok": true,
+  "fails": [],
+  "msg": []
+ },
+ {
+  "window": [
+   "n",
+   160,
+   null,
+   48,
+   16
+  ],
+  "ok": false,
+  "fails": [
+   "test_no_bass_gap_in_overlaps"
+  ],
+  "msg": [
+   "bass gaps (trans,mix bar,bars): [(0, 29, 2)]"
+  ]
+ },
+ {
+  "window": [
+   "n",
+   128,
+   null,
+   48,
+   32
+  ],
+  "ok": true,
+  "fails": [],
+  "msg": []
+ },
+ {
+  "window": [
+   "n",
+   144,
+   null,
+   64,
+   16
+  ],
+  "ok": true,
+  "fails": [],
+  "msg": []
+ }
+]

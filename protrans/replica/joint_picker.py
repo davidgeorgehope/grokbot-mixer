@@ -360,17 +360,43 @@ def load_live(dest=None):
     return _LIVE[dest]
 
 
-def decide_live(r, env=None):
+def fallback_on(env=None):
+    """JOINT_FALLBACK=1 restores the old behaviour: abstain to the default when the best triple does not beat it by tau,
+    and fall back to the default when a hard-check preview vetoes the pick. Off by default since 2026-11-28 (listener: remove the fallback)."""
+    env = env or {}
+    v = env.get('JOINT_FALLBACK', os.environ.get('JOINT_FALLBACK'))
+    return v is not None and str(v).strip().lower() not in ('', '0', 'false', 'none', 'no')
+
+
+def _cand(r, T, S, j, kind):
+    t = T[j]
+    return dict(exit=float(t['ex']), cue=float(t['cue']), X=int(t['X']), win=list(t['win']), is_default=False, joint=True,
+                joint_margin=round(float(S[j] - S[0]), 3), joint_src=kind, joint_rank=None, joint_is_engine_window=bool(t.get('default')))
+
+
+def decide_live(r, env=None, n_ranked=12):
     """Joint decision for one built/live picker row -> dict like picker_1119b.decide.
-    SECTION_EXIT / DATA_LIMITS (env or process env): extra candidates + pro-rate prices, see src2/data_limits.py."""
+    SECTION_EXIT / DATA_LIMITS (env or process env): extra candidates + pro-rate prices, see src2/data_limits.py.
+
+    No-fallback (default): always the model's own top triple; `ranked` lists its next-best triples so the caller can take the
+    next one when a hard-check preview vetoes (never the default). joint_src is 'own' or, when the top triple IS the
+    engine default window, 'own_is_default'. JOINT_FALLBACK=1: legacy abstain-to-default below tau."""
     ms, tau = load_live()
     T = triples(r, env)
     Xg = np.array([triple_feats(r, t['ex'], t['cue'], t['X']) for t in T], np.float32)
     S = ens_scores(ms, Xg)
     S = S - np.array([prior_nats(r, t, env) for t in T])
-    j = int(np.argmax(S))
-    if j == 0 or S[j] - S[0] <= tau:
-        return dict(exit=r['dex'], cue=r['dcue'], X=r['dX'], win=None, is_default=True, joint_margin=round(float(S[j] - S[0]), 3))
-    w = T[j]['win']
-    return dict(exit=float(T[j]['ex']), cue=float(T[j]['cue']), X=int(T[j]['X']), win=list(w), is_default=False,
-                joint=True, joint_margin=round(float(S[j] - S[0]), 3))
+    order = [int(i) for i in np.argsort(-S, kind='stable')]
+    j = order[0]
+    margin = round(float(S[j] - S[0]), 3)
+    if fallback_on(env):
+        if j == 0 or S[j] - S[0] <= tau:
+            return dict(exit=r['dex'], cue=r['dcue'], X=r['dX'], win=None, is_default=True, joint_margin=margin,
+                        joint_src='own_is_default' if j == 0 else 'fallback_low_confidence', joint_tau=tau)
+        d = _cand(r, T, S, j, 'own'); d['joint_tau'] = tau
+        return d
+    ranked = []
+    for rank, k in enumerate(order[:n_ranked]):
+        c = _cand(r, T, S, k, 'own_is_default' if k == 0 else 'own'); c['joint_rank'] = rank; ranked.append(c)
+    top = dict(ranked[0]); top['ranked'] = ranked
+    return top

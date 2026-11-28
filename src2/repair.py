@@ -126,7 +126,7 @@ def _ps_ok():
     if w['voc'] or w['both']<PS.BOTHMIN or (w['R']<0.2 and k not in PS.RELAXR) or w['mel']>PS.MELMAX or w['boff']>PS.BOFFMAX:return False
     if w['step']>PS.STEPMAX and PR.get(k,3)<4:return False
     if w['w'] in BADW.get(k,[]) or ib>IBMAX:return False
-    if not PS._valid(T['tracks'][a],w['w'],ia):return False
+    if not PS._valid({**T['tracks'][a],'id':a},w['w'],ia):return False
     if _window_entry_cliff(a,w['w'])>PS.ENTRY_CLIFF_DB:return False
     return PS._drums_solo_ok(dict(a=a,b=b,**w))
   return ok
@@ -139,7 +139,7 @@ def _ps_soft():
   def soft(T,a,b,w,ia):
     k=f'{a}>{b}';ib=w['w'][3]
     if w['w'] in BADW.get(k,[]) or ib>IBMAX or w['boff']>PS.BOFFMAX:return None
-    if not PS._valid(T['tracks'][a],w['w'],ia) or not PS._drums_solo_ok(dict(a=a,b=b,**w)):return None
+    if not PS._valid({**T['tracks'][a],'id':a},w['w'],ia) or not PS._drums_solo_ok(dict(a=a,b=b,**w)):return None
     if _window_entry_cliff(a,w['w'])>PS.ENTRY_CLIFF_DB:return None
     return PS.soft_cost(k,w,PR)
   return soft
@@ -489,6 +489,7 @@ def main():
   miss=[c for c in cr if c not in T['tracks']]
   if miss:  # crate tracks newer than the cached table: their per-track limits (e_max, anchor) from the same scorer
     X=PS._row_ctx(A.plan,miss);T['tracks'].update({b:{k:v for k,v in t.items() if k!='cuef'} for b,t in X['tr'].items()});print('added to table tracks:',miss,flush=True)
+  for _k,_v in T['tracks'].items():_v.setdefault('id',_k)  # SECTION_EXIT's _early() looks the track's sections up by t['id']
   ctx=Ctx(T,cr,dry=PS.dry,base=A.plan);plan=json.load(open(A.plan))
   for h in [x for x in A.history.split(',') if x]+([f'{A.render}:{A.log or ""}'] if A.render else []):
     nm,_,lg=h.partition(':');ctx.badwin|=render_bad_windows(nm,lg or None)

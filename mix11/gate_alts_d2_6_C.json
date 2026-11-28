@@ -1,0 +1,122 @@
+[
+ {
+  "window": [
+   "n",
+   128,
+   null,
+   32,
+   16
+  ],
+  "ok": true,
+  "fails": [],
+  "msg": []
+ },
+ {
+  "window": [
+   "n",
+   128,
+   null,
+   48,
+   16
+  ],
+  "ok": true,
+  "fails": [],
+  "msg": []
+ },
+ {
+  "window": [
+   "n",
+   128,
+   null,
+   64,
+   16
+  ],
+  "ok": true,
+  "fails": [],
+  "msg": []
+ },
+ {
+  "window": [
+   "la",
+   128,
+   112,
+   32,
+   16
+  ],
+  "ok": true,
+  "fails": [],
+  "msg": []
+ },
+ {
+  "window": [
+   "la",
+   128,
+   112,
+   48,
+   16
+  ],
+  "ok": true,
+  "fails": [],
+  "msg": []
+ },
+ {
+  "window": [
+   "n",
+   128,
+   null,
+   80,
+   16
+  ],
+  "ok": true,
+  "fails": [],
+  "msg": []
+ },
+ {
+  "window": [
+   "n",
+   128,
+   null,
+   0,
+   16
+  ],
+  "ok": false,
+  "fails": [
+   "test_mixdown_beats_aligned_every_overlap_bar"
+  ],
+  "msg": [
+   "[{'bar': 31, 'deck': '5196v8VY1LI', 'lag': -11, 'corr': 0.78, 'beat_off': -0.03, 'lag_0': -11, 'corr_0': 0.78, 'kind': '"
+  ]
+ },
+ {
+  "window": [
+   "la",
+   128,
+   112,
+   0,
+   16
+  ],
+  "ok": false,
+  "fails": [
+   "test_mixdown_beats_aligned_every_overlap_bar"
+  ],
+  "msg": [
+   "[{'bar': 31, 'deck': '5196v8VY1LI', 'lag': -11, 'corr': 0.78, 'beat_off': -0.03, 'lag_0': -11, 'corr_0': 0.78, 'kind': '"
+  ]
+ },
+ {
+  "window": [
+   "lb",
+   96,
+   null,
+   96,
+   16
+  ],
+  "ok": false,
+  "fails": [
+   "test_mixdown_beats_aligned_every_overlap_bar"
+  ],
+  "msg": [
+   "[{'bar': 20, 'deck': '5196v8VY1LI', 'lag': 1390, 'corr': 0.72, 'beat_off': 4.03, 'lag_0': 11, 'corr_0': 0.65, 'kind': 'm"
+  ]
+ }
+]

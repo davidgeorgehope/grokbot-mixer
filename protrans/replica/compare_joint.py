@@ -23,9 +23,10 @@ def style_of(pick, sections=None):
 
 def main():
     dev_b = os.path.join(H, 'joint_work/measure_dev27_base27.json')
-    dev_j = os.path.join(H, 'joint_work/measure_dev27_r1fix.json')
+    a = sys.argv[1:]   # optional: <dev27 measure json> <fresh18 ckpt jsonl> <out json>  (default: the 11-27 legacy-fallback run)
+    dev_j = a[0] if len(a) > 0 else os.path.join(H, 'joint_work/measure_dev27_r1fix.json')
     fr_b = os.path.join(H, 'gate_ckpt/n1126f_rgdef.jsonl')
-    fr_j = os.path.join(H, 'gate_ckpt/n1127f_joint_r1fix.jsonl')
+    fr_j = a[1] if len(a) > 1 else os.path.join(H, 'gate_ckpt/n1127f_joint_r1fix.jsonl')
     out = {}
     if os.path.exists(dev_b) and os.path.exists(dev_j):
         sb, rb, pb = load_dev(dev_b); sj, rj, pj = load_dev(dev_j)
@@ -84,7 +85,7 @@ def main():
                            'cue_d': (fb[i].get('err') or {}).get('cue'),
                            'cue_j': (fj[i].get('err') or {}).get('cue')} for i in changed],
         )
-    dest = os.path.join(H, 'joint_work/compare_r1fix.json')
+    dest = a[2] if len(a) > 2 else os.path.join(H, 'joint_work/compare_r1fix.json')
     json.dump(out, open(dest, 'w'), indent=1, default=str)
     print(json.dumps(out, indent=2, default=str))
 

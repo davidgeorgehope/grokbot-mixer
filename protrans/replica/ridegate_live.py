@@ -751,33 +751,61 @@ def maybe_apply(pack, sa, sb, default_win, cs, a_yt=None, b_yt=None, pid='live',
     r = row_for_render(sa, sb, dex, dcue, dX, a_yt=a_yt, b_yt=b_yt, pid=pid)
     dec = predict_rows(pack, [r])[0]
     import joint_picker as JP
+    joint_ranked = None
     if JP.flag_on(env):  # JOINT_PICKER: joint exit+cue+length ensemble replaces the factored pick; previews below still apply
         jd = JP.decide_live(r, env)
-        if not jd.get('is_default'):
+        if not JP.fallback_on(env):
+            dec = jd; joint_ranked = jd.get('ranked') or [jd]   # always its own pick; vetoes move to its next-best, never the default
+        elif not jd.get('is_default'):
             dec = jd
-        else:  # joint abstains -> keep the current default (ridegate) decision, not the bare engine window
-            dec['joint_margin'] = jd.get('joint_margin')
+        else:  # legacy (JOINT_FALLBACK=1): joint abstains -> keep the current default (ridegate) decision
+            dec['joint_margin'] = jd.get('joint_margin'); dec['joint_src'] = jd.get('joint_src')
     elif early_exit_flag_on():
         dec = maybe_take_earlier_exit(pack, r, dec, sa, sb, a_yt, b_yt)
     sa_u, sb_u = r.get('sa') or sa, r.get('sb') or sb
-    ride_ok = not (dec.get('is_default') or not dec.get('win'))
-    want = list(dec['win']) if ride_ok else list(default_win or [])
     import ride_preview as RP
-    if ride_ok:
+
+    def _previews(d, w):
+        """lock + pump hard-check previews on one window; returns None if ok else the veto name"""
         if RP.lock_preview_on():
-            lk = RP.preview_lock(a_yt, b_yt, want)
-            dec['lock_preview'] = {k: lk[k] for k in lk if k != 'offs'}
+            lk = RP.preview_lock(a_yt, b_yt, w)
+            d['lock_preview'] = {k: lk[k] for k in lk if k != 'offs'}
             if not lk.get('ok', True):
-                dec['lock_blocked'] = True
-                ride_ok = False
-                want = list(default_win or [])
-        if ride_ok and RP.pump_preview_on():
-            pp = RP.pump_preview(sa_u, sb_u, a_yt, b_yt, want)
-            dec['pump_preview'] = pp
+                return 'lock'
+        if RP.pump_preview_on():
+            pp = RP.pump_preview(sa_u, sb_u, a_yt, b_yt, w)
+            d['pump_preview'] = pp
             if not pp.get('ok', True):
-                dec['pump_blocked'] = True
-                ride_ok = False
-                want = list(default_win or [])
+                return 'pump'
+        return None
+
+    if joint_ranked is not None:
+        vetoes = []; chosen = None
+        for c in joint_ranked:
+            w = list(c['win'])
+            if w != list(default_win or []) and not (any(list(x.get('win') or []) == w for x in cs) or _legal_natural(sa, sb, w)):
+                vetoes.append(dict(win=w, why='illegal', rank=c.get('joint_rank'))); continue
+            v = _previews(c, w)
+            if v:
+                vetoes.append(dict(win=w, why=v, rank=c.get('joint_rank'))); continue
+            chosen = c; break
+        if chosen is None:  # every ranked candidate vetoed: the engine window, reported as such
+            dec = dict(joint_ranked[0]); dec.update(joint_src='all_vetoed', is_default=True)
+            ride_ok = False; want = list(default_win or [])
+        else:
+            dec = chosen; ride_ok = True; want = list(chosen['win'])
+            if vetoes: dec['joint_src'] = 'own_after_veto'
+        dec['joint_vetoes'] = vetoes
+        dec.pop('ranked', None)
+    else:
+        ride_ok = not (dec.get('is_default') or not dec.get('win'))
+        want = list(dec['win']) if ride_ok else list(default_win or [])
+        if ride_ok:
+            v = _previews(dec, want)
+            if v:
+                dec['lock_blocked' if v == 'lock' else 'pump_blocked'] = True
+                ride_ok = False; want = list(default_win or [])
+                if dec.get('joint_src'): dec['joint_src'] = 'fallback_veto'
     if linger_shift_on() and want:
         hiA = r.get('hiA') if r.get('hiA') is not None else load_drum_hi(a_yt)
         alt, sinfo = maybe_shift_for_linger(sa_u, sb_u, want, a_yt=a_yt, b_yt=b_yt, hiA=hiA)

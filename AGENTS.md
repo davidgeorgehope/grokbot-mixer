@@ -110,3 +110,5 @@ That updates `grokbot-mixer/` on the private crate repo and, if the public audit
 
 - EQ default since Mix 05: SWAP_PHRASE=1 HIGH_SWAP=1 (phrase-snapped bass swap + separate >2 kHz swap). Set both to 0 to reproduce Mix 01-04 (meta 'eq_mode' records the mode).
 - Delay-tail exit: ECHO_OUT (default on since Mix 05; 0 rebuilds older mixes) adds a filtered 1-beat delay tail after the outgoing crossfader end on <=10% of blends (shortest runway first); tests in src/tests/test_echo_out.py.
+
+- Pro sets (calibration + training): live and radio-style sets duck the music so a DJ/MC can talk. That is not mixing. `protrans/mc_dip.py` detects it (a 5-90 s duck >= 6 dB with Silero-VAD speech confined to the duck) and `protrans/pro_exclusions.py` keeps those blends out of pro pass rates and pro training. `protrans/pro_anomaly.py` separately quarantines a whole pro mix whose level alerts are far denser than the other pros (cause not guessed; review list in `docs/PRO_QUARANTINE_REVIEW_2026-11-28.md`). A pro mix that could not be scanned counts as excluded, never silently included.

@@ -193,3 +193,25 @@ Drop-over-drop rises on dev and stays at 0 on this particular fresh mix. No styl
 ### Daily path
 
 Tested on `joe_syntax_hospital__00` (the 11-27 daily pick). Default stays the 16-bar window the listener liked (`['n', 112, None, 32, 16]`). Joint, with margin 2.37, shortens it to 8 bars (`['n', 104, None, 32, 8]`), the same cue, leaving 8 bars earlier. The flag is off on the default arm and on on the joint arm. Because those windows differ, a 40 s A/B was written for tonight (tick at the blend start; hop-diff across the blend: mean 2.19 dB, max 8.82 dB, 58 of 241 hops over 3 dB). Trailing silence pads the shorter 8-bar snippet to 40 s. The answer key is only in `/workspace/private`.
+
+## 11-28 morning: the confidence fallback is removed (the listener's call, 9:56 AM ET)
+
+**How often it fell back.** The old rule kept the default whenever the joint model's best triple did not beat the default's score by more than τ = 1.0 (nats). Counted on built rows (`protrans/replica/joint_fallback_rate.py`, output `joint_work/fallback_rate.json`):
+
+| set | pairs | fell back (old rule) | used own pick |
+|---|---|---|---|
+| today's daily (joe_syntax_hospital__09, margin 0.763) | 1 | 1 | 0 |
+| 11-27 daily (joe_syntax_hospital__00, margin 2.37) | 1 | 0 | 1 |
+| dev-27 (11-27 fair re-render) | 27 | 16 (59%) | 11 |
+| fresh 18 (11-27 fair re-render) | 18 | 13 (72%) | 5 |
+| official 33 | 33 | 20 (61%) | 13 |
+| fresh 100 | 100 | 56 (56%) | 43 (+1 own pick was the default) |
+| dev 1001 (in-sample) | 1001 | 524 (52%) | 473 (+4 same as default) |
+
+"Fell back" meant the default ridegate decision, which is usually the engine window. The own pick equalled the default anyway in 0–1% of pairs, so almost every fallback threw away a real alternative. No nightly arm ran the joint picker; the only joint renders are the 11-27 dev/fresh runs and the two dailies.
+
+**How τ was set.** It was not a per-pair rule. I scored five-fold DJ-grouped out-of-fold placement error over a hand-chosen grid (−1e9, 0, 0.1, 0.25, 0.5, 1.0, 1.5, 2.0, 1e9) and took the lowest (65.79 vs 66.64 at τ = 0). The grid and the idea of abstaining were hand-chosen; only the pick of 1.0 came from data, and the gain was under one bar of placement error, so it was a weak reason to discard more than half of the picks.
+
+**What changed.** `JOINT_PICKER=1` now always uses the model's own top triple. A hard-check veto (lock or pump preview, or a window the engine cannot realise) moves to the model's own next-best, up to 12 deep; if all are vetoed the engine window is used and reported as `all_vetoed`. `JOINT_FALLBACK=1` restores the old rule. Decisions record `joint_src` (`own`, `own_after_veto`, `own_is_default`, `all_vetoed`, legacy `fallback_low_confidence`) and `joint_vetoes`; daily keys carry them. On the daily pair that fell back, the new rule picks exit 184, 32 bars, cue 8 versus the default 177 / 16-bar.
+
+**Eval (report only).** dl-eval-1128 arms j0/j1/j2 were rendered after the switch, so they are no-fallback arms (j1/j2 add SECTION_EXIT and DATA_LIMITS). `jobs/nofb-report-1128` compares them with the default and with the 11-27 legacy run. Roll back only if the no-fallback arms show more hard fails or audible faults.

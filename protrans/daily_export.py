@@ -87,7 +87,9 @@ def main(pick_id, date, pro_t0):
                default=dict(fam=d['info']['fam'], win=d['info']['win'], score=d['sc']['score'], score_v2=d['sc'].get('score_v2'),
                             render=d['wav']),
                joint=dict(fam=j['info']['fam'], win=j['info']['win'], score=j['sc']['score'], score_v2=j['sc'].get('score_v2'),
-                          render=j['wav'], margin=(j['info'].get('ridegate_info') or j['info'].get('ridegate') or {}).get('joint')),
+                          render=j['wav'], margin=(j['info'].get('ridegate_info') or j['info'].get('ridegate') or {}).get('joint'),
+                          src=(j['info'].get('ridegate_info') or j['info'].get('ridegate') or {}).get('joint_src'),
+                          vetoes=(j['info'].get('ridegate_info') or j['info'].get('ridegate') or {}).get('joint_vetoes')),
                pro_clip=rec['pro_clip'], pro_blend_start_s=pro_t0,
                note=f'40 s clips, each from {PRE:.0f} s before its own blend start (tick there), -14 LUFS; engines blind from the two sources')
     kp = f'/workspace/private/daily_{date}_key.json'

@@ -21,3 +21,15 @@ def test_exit_must_leave_room_for_the_blend_inside_the_drop():
 def test_weight_comes_from_the_pro_rate_and_caps_usage():
     r = SX.rate(); assert 0.03 < r < 0.2 and SX.cost() > 0
     assert SX.cap(20) == math.ceil(r * 20) and SX.cap(1) == 1 and SX.cap(60) <= math.ceil(0.2 * 60)
+
+
+def test_repair_valid_check_with_section_exit_on_does_not_need_table_track_id():
+    """repair.py hands plan_search._valid a pair-table track; with SECTION_EXIT=1 _early() looks sections up by id (Mix 11 d3 KeyError 'id')."""
+    import json, plan_search as PS
+    T = json.load(open(os.path.join(HERE, '..', '..', 'src2', 'pair_table_10r6.json')))
+    a = next(iter(T['tracks'])); t = {**T['tracks'][a], 'id': a}
+    old = os.environ.get('SECTION_EXIT'); os.environ['SECTION_EXIT'] = '1'
+    try:
+        assert PS._valid(t, ['n', 16, None, 0, 16], 0) in (True, False)
+    finally:
+        os.environ.pop('SECTION_EXIT', None) if old is None else os.environ.__setitem__('SECTION_EXIT', old)

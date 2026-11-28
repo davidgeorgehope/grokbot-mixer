@@ -36,9 +36,9 @@ def ci(d,seed=1):
     d=np.asarray(d,float); rng=np.random.RandomState(seed); bs=[d[rng.randint(0,len(d),len(d))].mean() for _ in range(2000)]
     return dict(mean=round(float(d.mean()),2),lo=round(float(np.percentile(bs,2.5)),2),hi=round(float(np.percentile(bs,97.5)),2))
 DEV=dict(default='joint_work/measure_dev27_base27.json',sx='joint_work/measure_dev27_sx_r1.json',sxdl='joint_work/measure_dev27_sx_dl1.json',
-         joint='joint_work/measure_dev27_sx_j0.json',joint_sx='joint_work/measure_dev27_sx_j1.json',joint_sx_dl='joint_work/measure_dev27_sx_j2.json')
-BASE_OF=dict(sx='default',sxdl='default',joint='default',joint_sx='joint',joint_sx_dl='joint')   # ship-it per engine: default arms vs default, joint arms vs plain joint (also vs default)
-FR=dict(default='gate_ckpt/n1126f_rgdef.jsonl',sx='gate_ckpt/n1128f_sx_r1.jsonl',sxdl='gate_ckpt/n1128f_dl1.jsonl',joint='gate_ckpt/n1128f_j0.jsonl',joint_sx='gate_ckpt/n1128f_j1.jsonl',joint_sx_dl='gate_ckpt/n1128f_j2.jsonl')
+         joint='joint_work/measure_dev27_sx_nf0.json',joint_legacyfb='joint_work/measure_dev27_sx_j0.json',joint_sx='joint_work/measure_dev27_sx_j1.json',joint_sx_dl='joint_work/measure_dev27_sx_j2.json')
+BASE_OF=dict(joint_legacyfb='default',sx='default',sxdl='default',joint='default',joint_sx='joint',joint_sx_dl='joint')   # ship-it per engine: default arms vs default, joint arms vs plain joint (also vs default)
+FR=dict(default='gate_ckpt/n1126f_rgdef.jsonl',sx='gate_ckpt/n1128f_sx_r1.jsonl',sxdl='gate_ckpt/n1128f_dl1.jsonl',joint='gate_ckpt/n1128f_nf0.jsonl',joint_sx='gate_ckpt/n1128f_j1.jsonl',joint_sx_dl='gate_ckpt/n1128f_j2.jsonl')
 out={}
 DEV_PAIRS=json.load(open('/workspace/mixes/protrans/replica/nightly_1125_work/profade_fit/dev27_pairs.json'))  # same list measure_bass_wait_1128 uses
 dsec={p['id']:(sec(p['a']['yt']),sec(p['b']['yt'])) for p in DEV_PAIRS}
@@ -60,6 +60,7 @@ if 'default' in rows:
             d[k]['changed']=[dict(id=i,base=arms[bk]['picks'][i].get('win'),arm=picks[i],v1=[Rb[i]['v1'],R[i]['v1']],v2=[Rb[i]['v2'],R[i]['v2']],
                                   hf=[i in hf0,i in hf]) for i in ib if picks[i]!=arms[bk]['picks'][i].get('win')]
     out['dev27']=d
+if not os.path.exists(os.path.join(H,FR['joint'])): FR['joint']='gate_ckpt/n1128f_j0.jsonl'   # until nf0 (clean no-fallback joint, nofb-report-1128) exists: j0 fresh ran after the 09:58 switch = no-fallback
 fr={k:{json.loads(l)['id']:json.loads(l) for l in open(os.path.join(H,v))} for k,v in FR.items() if os.path.exists(os.path.join(H,v))}
 if 'default' in fr and len(fr)>1:
     ids=sorted(set(fr['default']))
@@ -80,4 +81,22 @@ if 'default' in fr and len(fr)>1:
             d[k]['changed']=[dict(id=i,base=fr[bk][i].get('win'),arm=R[i].get('win'),hf=[i in hf0,i in hf]) for i in ib if R[i].get('win')!=fr[bk][i].get('win')]
             d[k]['overlap_err_delta_ci']=ci([float((R[i].get('err') or {}).get('overlap') or 0)-float((fr[bk][i].get('err') or {}).get('overlap') or 0) for i in ib])
     out['fresh18']=d
+# pro-pass (protrans/pro_pass.py, DJ-17): exit / cue / overlap distance to the pro's own decision on the same pair (+ shuffled-pair null), and the
+# pro fail rate of every hard check, so a SUSPECT check is read as weak evidence. dev picks are windows (approx +-1 bar); fresh rows are rendered decisions.
+sys.path.insert(0,'/workspace/mixes/protrans'); import pro_pass
+def _hc(rowsd,key):
+    c=collections.Counter()
+    for r in rowsd.values():
+        h=r.get(key) or {}
+        for k in ('beat_clash','bass_hole','pumping','incoming_vanish'): c[k]+=int(bool(h.get(k)))
+    return dict(c)
+pp={}
+if 'dev27' in out:
+    pp['dev27']=pro_pass.report(arms={k:{i:dict(win=arms[k]['picks'][i].get('win')) for i in arms[k]['picks'] if i in rows[k]} for k in rows},
+                                check_fails={k:v for k,v in _hc({i:r for i,r in rows['default'].items()},'hc').items()})
+    pp['dev27']['hard_check_fails_by_arm']={k:_hc(rows[k],'hc') for k in rows}
+if 'fresh18' in out:
+    pp['fresh18']=pro_pass.report(arms={k:[r for r in R.values()] for k,R in fr.items()})
+    pp['fresh18']['hard_check_fails_by_arm']={k:_hc(R,'hard') for k,R in fr.items()}
+out['pro_pass']=pp
 json.dump(out,open(os.path.join(H,'datalimits/compare_dl.json'),'w'),indent=1,default=str); print(json.dumps(out,indent=1,default=str)[:6000])

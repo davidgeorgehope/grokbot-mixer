@@ -1,0 +1,122 @@
+{
+ "hist": [
+  {
+   "pair": "MoYkYkoeb84>5196v8VY1LI",
+   "codes": [
+    "beat_aligned"
+   ],
+   "action": "rewindow",
+   "tries": 1,
+   "candidates": 19,
+   "track": "5196v8VY1LI",
+   "order": [
+    "PVa_LRlOqBE",
+    "GSzweUBnRYM",
+    "3BOWFQBhzhU",
+    "GgG1Cd9zITE",
+    "2s3M6oX2lfo",
+    "7Itbo72XEz4",
+    "MoYkYkoeb84",
+    "5196v8VY1LI",
+    "T3deOQPJ2H8",
+    "KDRPfuZfNYw",
+    "rpIpJQ7ujzc",
+    "zGBn-IJ1isg",
+    "NaY3x3GRDF4",
+    "9HglCFlxxuY",
+    "I9QGpHScGug",
+    "hNV8hn33JUU",
+    "1WOi5IRuO7Y",
+    "zEvLsOVhg0I",
+    "uWDLe0zNgZY",
+    "uMDP4VTzlBI",
+    "l4XZ-wqc4vQ",
+    "YFMvngI33oE",
+    "SqzxwPEa-DI",
+    "q_IuTV23x7Q",
+    "5gFutO20uKA",
+    "VdyXzg3nxfU"
+   ],
+   "len_min": 61.06
+  },
+  {
+   "pair": "NaY3x3GRDF4>9HglCFlxxuY",
+   "codes": [
+    "N1"
+   ],
+   "action": "rewindow",
+   "tries": 1,
+   "candidates": 22,
+   "track": "9HglCFlxxuY",
+   "order": [
+    "PVa_LRlOqBE",
+    "GSzweUBnRYM",
+    "3BOWFQBhzhU",
+    "GgG1Cd9zITE",
+    "2s3M6oX2lfo",
+    "7Itbo72XEz4",
+    "MoYkYkoeb84",
+    "5196v8VY1LI",
+    "T3deOQPJ2H8",
+    "KDRPfuZfNYw",
+    "rpIpJQ7ujzc",
+    "zGBn-IJ1isg",
+    "NaY3x3GRDF4",
+    "9HglCFlxxuY",
+    "I9QGpHScGug",
+    "hNV8hn33JUU",
+    "1WOi5IRuO7Y",
+    "zEvLsOVhg0I",
+    "uWDLe0zNgZY",
+    "uMDP4VTzlBI",
+    "l4XZ-wqc4vQ",
+    "YFMvngI33oE",
+    "SqzxwPEa-DI",
+    "q_IuTV23x7Q",
+    "5gFutO20uKA",
+    "VdyXzg3nxfU"
+   ],
+   "len_min": 60.69
+  },
+  {
+   "pair": "q_IuTV23x7Q>5gFutO20uKA",
+   "codes": [
+    "tail"
+   ],
+   "action": "budget",
+   "tries": 40,
+   "candidates": 50,
+   "closest": {
+    "move": "insert",
+    "track": "J3oTRY7AdE4",
+    "all_ok": false,
+    "len_min": 64.0,
+    "fails": [
+     "vocal"
+    ]
+   }
+  }
+ ],
+ "all_ok": true,
+ "len_min": 60.69,
+ "tests": {
+  "beatless": true,
+  "coverage": true,
+  "drums_only": true,
+  "anchors": true,
+  "vocal": true,
+  "keys": true,
+  "E4": true,
+  "entry_cliff": true,
+  "structure": true,
+  "fader_tail": true,
+  "lengths_vary": true,
+  "seesaw": true,
+  "variety": true
+ },
+ "warn": {
+  "bob16": false,
+  "x32": true
+ },
+ "resolved": false
+}

@@ -93,3 +93,27 @@ def test_speech_only_not_fired_on_breakdown_negatives():
         t0 = a - 200; y = mc_dip.decode(p, t0, b + 200)
         hits = [x for x in mc_dip.speech_only_runs(y, t0) if x['t0'] < b and x['t1'] > a]
         assert hits == [], (k, hits)
+
+
+def test_gated_rule_is_the_default_accept_for_talk():
+    """Official talk accept: combined >= 0.5 AND inaSpeechSegmenter speech >= 0.15.
+    Sung-vocal false positives (ISS ~0, lyrics in STT) and high-score empty-STT fades must not pass."""
+    import talk_signals as ts
+    assert ts.GATE_COMBINED == 0.5 and ts.GATE_ISS_SPEECH == 0.15
+    assert ts.passes_gate(combined=0.98, iss_speech=0.56) is True
+    assert ts.passes_gate(combined=0.99, iss_speech=0.0) is False   # sung vocal / empty fade
+    assert ts.passes_gate(combined=0.49, iss_speech=0.80) is False
+    with pytest.raises(ts.TalkSignalError):
+        ts.passes_gate(combined=0.9, iss_speech=None)               # no silent fallback
+    fx = os.path.join(os.path.dirname(__file__), 'fixtures', 'talk_gate.json')
+    if not os.path.exists(fx):
+        pytest.skip('talk gate fixtures not on this box')
+    fx = json.load(open(fx))
+    assert len(fx['gated']) == 46 and len(fx['sung_vocal_fp']) == 30 and len(fx['empty_stt_fades']) == 3
+    assert all(ts.passes_gate(combined=r['combined'], iss_speech=r['iss_speech']) for r in fx['gated'])
+    assert not any(ts.passes_gate(combined=r['combined'], iss_speech=r['iss_speech']) for r in fx['sung_vocal_fp'] + fx['empty_stt_fades'])
+    # detect() must not attach ungated acoustic speech_only (the gate is the default accept)
+    if os.path.exists(ZY):
+        y = mc_dip.decode(ZY)
+        official = mc_dip.detect(y, ZY_OFF)
+        assert not any(d.get('kind') == 'speech_only' for d in official)

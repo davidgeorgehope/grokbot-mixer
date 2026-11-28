@@ -89,9 +89,10 @@ def test_joint_alts_are_the_models_own_later_picks_never_the_default(monkeypatch
     assert list(hit['win']) == wins[0] and dec['joint_alts'] == [w for w in wins[1:] if w != dwin][:6]
     assert dwin not in dec['joint_alts'] and wins[0] not in dec['joint_alts']
 
-def test_verify_flag_is_forwarded_and_off_by_default():
+def test_verify_is_default_on_with_an_off_switch():
     rc = open(f'{ROOT}/protrans/recreate.py').read()
-    assert "'JOINT_VERIFY'" in rc and 'JOINT_VERIFY_OFF' in rc and "ridegate_info['joint_src'] = 'own_after_render_veto'" in rc
+    assert "'JOINT_VERIFY_OFF'" in rc and "_flag_on(rules.get('JOINT_VERIFY')" not in rc   # default on, rollback JOINT_VERIFY_OFF=1
+    assert "ridegate_info['joint_src'] = 'own_after_render_veto'" in rc
 
 def test_len_price_only_from_the_pack_and_zero_for_the_default_pack(tmp_path, monkeypatch):
     import json, shutil, joint_picker as JP

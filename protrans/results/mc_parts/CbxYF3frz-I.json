@@ -1,1 +1,106 @@
-{"dur": 3542.1, "dips": [], "events": [{"check": "E1", "t": 1484.3, "t_end": 1484.4, "mag": 6.1}, {"check": "E1", "t": 2028.4, "t_end": 2030.6, "mag": 8.9}, {"check": "E1", "t": 2224.6, "t_end": 2227.5, "mag": 6.9}, {"check": "E1", "t": 2938.9, "t_end": 2940.6, "mag": 8.8}, {"check": "E1", "t": 2950.1, "t_end": 2951.6, "mag": 7.0}, {"check": "E1", "t": 3335.2, "t_end": 3341.1, "mag": 9.7}, {"check": "E1", "t": 3531.3, "t_end": 3533.7, "mag": 6.1}, {"check": "E4", "t": 1479.3, "t_end": 1502.3, "mag": 16.7}, {"check": "E4", "t": 2099.4, "t_end": 2119.4, "mag": 14.5}, {"check": "E4", "t": 2938.3, "t_end": 2955.8, "mag": 12.7}], "tp": 5.2, "secs": 28.8, "src": "local"}
+{
+ "dur": 3542.1,
+ "dips": [
+  {
+   "t0": 925.0,
+   "t1": 949.0,
+   "depth_db": 8.7,
+   "centered_depth_db": 7.5,
+   "speech_s": 18.7,
+   "kind": "speech_only",
+   "source": "gated_talk",
+   "combined": 0.726,
+   "iss_speech": 0.196,
+   "gate": "combined>=0.5 and iss_speech>=0.15"
+  },
+  {
+   "t0": 2095.0,
+   "t1": 2118.0,
+   "depth_db": 10.6,
+   "centered_depth_db": 10.3,
+   "speech_s": 8.3,
+   "kind": "speech_only",
+   "source": "gated_talk",
+   "combined": 0.906,
+   "iss_speech": 0.31,
+   "gate": "combined>=0.5 and iss_speech>=0.15"
+  },
+  {
+   "t0": 2847.0,
+   "t1": 2868.0,
+   "depth_db": 13.1,
+   "centered_depth_db": 12.9,
+   "speech_s": 17.7,
+   "kind": "speech_only",
+   "source": "gated_talk",
+   "combined": 0.993,
+   "iss_speech": 0.847,
+   "gate": "combined>=0.5 and iss_speech>=0.15"
+  }
+ ],
+ "events": [
+  {
+   "check": "E1",
+   "t": 1484.3,
+   "t_end": 1484.4,
+   "mag": 6.1
+  },
+  {
+   "check": "E1",
+   "t": 2028.4,
+   "t_end": 2030.6,
+   "mag": 8.9
+  },
+  {
+   "check": "E1",
+   "t": 2224.6,
+   "t_end": 2227.5,
+   "mag": 6.9
+  },
+  {
+   "check": "E1",
+   "t": 2938.9,
+   "t_end": 2940.6,
+   "mag": 8.8
+  },
+  {
+   "check": "E1",
+   "t": 2950.1,
+   "t_end": 2951.6,
+   "mag": 7.0
+  },
+  {
+   "check": "E1",
+   "t": 3335.2,
+   "t_end": 3341.1,
+   "mag": 9.7
+  },
+  {
+   "check": "E1",
+   "t": 3531.3,
+   "t_end": 3533.7,
+   "mag": 6.1
+  },
+  {
+   "check": "E4",
+   "t": 1479.3,
+   "t_end": 1502.3,
+   "mag": 16.7
+  },
+  {
+   "check": "E4",
+   "t": 2099.4,
+   "t_end": 2119.4,
+   "mag": 14.5
+  },
+  {
+   "check": "E4",
+   "t": 2938.3,
+   "t_end": 2955.8,
+   "mag": 12.7
+  }
+ ],
+ "tp": 5.2,
+ "secs": 28.8,
+ "src": "local"
+}

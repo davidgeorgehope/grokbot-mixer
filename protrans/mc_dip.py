@@ -113,11 +113,11 @@ def detect(path_or_y, y_offset=0.0):
         d_pre, d_post = fr(a2, a), fr(b, b2)
         if sp >= SPEECH_MIN_S and d_pre < CONTAIN_FRAC * d_in and d_post < CONTAIN_FRAC * d_in:
             out.append(dict(t0=round(a + y_offset, 1), t1=round(b + y_offset, 1), depth_db=round(depth, 1), speech_s=round(sp, 1), peak_p=round(float(p.max()), 2), dens_in=round(d_in, 3), dens_pre=round(d_pre, 3), dens_post=round(d_post, 3), kind='mc_duck'))
-    # speech-only (no / very low bed): lookbehind path, does not replace the duck path
-    have = out[:]
-    for so in speech_only_runs(y, y_offset):
-        if not overlaps(have, so['t0'], so['t1']):
-            out.append(so)
+    # speech-only (no / very low bed): lookbehind candidates. Official accept is the gated rule
+    # (combined >= 0.5 AND inaSpeechSegmenter speech >= 0.15) in talk_signals.passes_gate; ungated
+    # acoustic hits are not returned (sung vocals and empty-STT fades must not be excluded).
+    # confirm=True runs ISS + STT + the gate (needs a source path). confirm=False (default when
+    # detect() is given an array, as in tests) returns only MC-duck hits; use speech_only_runs() for candidates.
     return out
 def overlaps(dips, a, b, pad=0.0):
     return any(d['t0'] - pad < b and d['t1'] + pad > a for d in dips)

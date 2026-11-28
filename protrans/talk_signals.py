@@ -29,6 +29,7 @@ XAI_STT = 'https://api.x.ai/v1/stt'
 XAI_MODEL = 'grok-voice-transcribe-2.0'
 XAI_KEY_PATH = '/workspace/private/.xai_key'
 SIGNALS = ('level_dip', 'kick_absence', 'speech_mod', 'classifier', 'stt_coherence')
+GATE_COMBINED = 0.5; GATE_ISS_SPEECH = 0.15  # official accept rule for talk / speech-only (the listener 12:11 ET): combined >= 0.5 AND inaSpeechSegmenter speech fraction >= 0.15
 
 class TalkSignalError(Exception):
     def __init__(self, signal, message):
@@ -314,3 +315,25 @@ def combined_score(scores, weights=None):
     logit = float(w['intercept'] + np.dot(w['coef'], z))
     prob = 1 / (1 + np.exp(-logit))
     return dict(logit=logit, prob=prob, pass_=bool(prob >= w['threshold']), threshold=w['threshold'])
+
+
+def passes_gate(scores=None, combined=None, iss_speech=None, weights=None):
+    """Official accept rule for talk / speech-only: combined probability >= GATE_COMBINED AND inaSpeechSegmenter speech fraction >= GATE_ISS_SPEECH.
+    Sung-vocal false positives (ISS ~0, STT transcribes lyrics) and high-score empty-STT fades fail this gate and are not excluded.
+    A missing signal is surfaced (TalkSignalError), never treated as 0."""
+    if iss_speech is None and scores is not None:
+        iss_speech = scores.get('classifier')
+        if scores.get('_errors', {}).get('classifier'):
+            raise TalkSignalError('classifier', scores['_errors']['classifier'])
+    if combined is None and scores is not None:
+        if any(scores.get(n) is None for n in SIGNALS):
+            missing = [n for n in SIGNALS if scores.get(n) is None]
+            raise TalkSignalError(missing[0], f'{missing[0]} missing; gate will not silently drop a signal')
+        combined = combined_score(scores, weights=weights)['prob']
+    if isinstance(combined, dict):
+        combined = combined.get('prob')
+    if combined is None:
+        raise TalkSignalError('combined', 'combined probability missing; gate will not silently drop it')
+    if iss_speech is None:
+        raise TalkSignalError('classifier', 'inaSpeechSegmenter speech fraction missing; gate will not silently treat it as 0')
+    return bool(combined >= GATE_COMBINED and iss_speech >= GATE_ISS_SPEECH)

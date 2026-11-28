@@ -226,3 +226,23 @@ Tested on `joe_syntax_hospital__00` (the 11-27 daily pick). Default stays the 16
 ### Proposed fix for 8-bar overuse (not shipped; must pass the ship-it rule)
 
 Probe `joint_len_calib_probe.py`: own-pick length shares are 96% 8-bar on dev and fresh-100; a global per-length price fitted to the pro shares only moves that to 85–91% (fresh-100: 8-bar 96% to 85%, 32-bar 3% to 15%; placement error unchanged), so a price alone is too weak. Plan: (1) a render-verified veto: render the top two or three triples and keep the first that passes the hard checks (the preview gate missed all three nf0 faults); (2) retrain with length-balanced weights (LEN_W) so the model's own length marginal matches pro, then re-fit the price. Test both on dev-27 + fresh 18 for hard fails, v1/v2 with CI and 8-bar share against 25%.
+
+### 8-bar overuse fix: eval (11-28, dev-27 + fresh 18; nice 19 behind mix 11)
+
+Why the model picks 8 bars so often: blend length is not predictable from track features. A grouped-by-DJ check (27 DJs, five folds) gives cross-validated accuracy 39% against 50% for always guessing 8, and a log-loss worse than the plain length rates (1.114 vs 1.018). The dev labels are also 8-bar heavy (50% of the 1,001 pairs; one DJ is 534 of them) against the cross-DJ pro length table (about 25% at 8 bars). A ranker with no length signal takes the most common length every time, so a "length-balanced" retrain can only shift it, not teach it.
+
+Arms: default; nf0 = no-fallback joint; vf = nf0 + render-verify chain (render the top pick, run the hard checks, on a fail render the model's next-best, up to 3 renders, never the default); lbv = vf + retrain with DJ-balanced groups and length-balanced integer grades; lbpv = lbv + per-length price refit on out-of-fold dev scores (`joint_len_price_fit.py`, prices 8: 0.39, 16: 0.23, 32: 0.0 nats).
+
+| arm | dev27 v1 / v2 (paired change vs default, CI) | dev27 hard fails | fresh18 hard fails (new vs default) | 8 / 16 / 32-bar share dev27, fresh18 | fresh18 error vs pro, exit / cue / overlap |
+|---|---|---|---|---|---|
+| default | 39.11 / 39.92 | 6 | 1 | 0 / 100 / 0, 0 / 100 / 0 | 45.0 / 28.5 / 10.4 |
+| nf0 | 37.27 / 38.06 (−1.84, CI −7.57 to +4.24) | 1 | 3 (00, 09, 27) | 93 / 0 / 7, 100 / 0 / 0 | 39.2 / 27.5 / 13.9 |
+| vf | 36.72 / 37.61 (−2.39, CI −9.01 to +3.96) | 0 | 1 (27) | 93 / 0 / 7, 100 / 0 / 0 | 40.1 / 27.5 / 13.9 |
+| lbv | 39.04 / 37.88 (−0.07, CI −6.00 to +5.64) | 0 | 2 (27 new; 16 as in default) | 70 / 4 / 26, 89 / 6 / 6 | 26.1 / 26.7 / 14.3 |
+| lbpv | 36.52 / 36.97 (−2.59, CI −8.12 to +2.79) | 0 | 3 (22, 27 new; 16) | 33 / 7 / 59, 33 / 17 / 50 | 24.6 / 25.6 / 11.6 |
+
+Pro length table (8/16/24/32): 25 / 26 / 18 / 31%. Read: vf fixes ukf 00 and 09 and the one dev27 fail (lows hole in liquid…__03; replaced by a 224-exit alternative), costing 0.56 v1 on that one pair (CI −1.68 to 0). Hard-fail counts are not independent evidence for vf, because the chain selects on those checks; v1/v2 and the pro errors are. lbv vs nf0: v1 +1.77 (CI −1.66 to +5.88, 9 wins, 8 losses), exit error vs pro 39 → 26 on fresh, 8-bar share down to 70% / 89%: a lean in the right direction, not significant. lbpv matches the pro shares on dev by construction but overshoots into 32-bar (59% / 50%) out of sample, and loses 2.6 official v1.
+
+**Fresh-18 #27** fails in every joint variant (pump 7.5–8.8 dB, window 144–160 / cue 48 / 8-bar), but not in the default (160 / cue 32 / 16-bar, pump 1.0). The 8-bar cue-48 pick is close to the pro's own decision on that pair (cue off by 1.6 bars, overlap by 1.1, swap by 2.1), and the pro audio is not on the box. Against the 33 pros only one reaches 8.3 dB. So it is a pro-like window that the harness flags, not a bug, and verify cannot fix it because every other legal window it tries also fails.
+
+Ship-it verdict: render-verify ships (joint engine, `JOINT_VERIFY_OFF=1` rolls back): fewer hard fails on dev and fresh, no new ones, no meaningful score loss. The balanced retrain (`joint_pack_lb0`) and the refit price (`joint_pack_lb`) do not ship: neither is meaningfully better than nf0 on dev27 or fresh, 8-bar use stays above 25% (lbv) or swaps to 32-bar overuse (lbpv). Use with `JOINT_PACK=<dir>`. The 8-bar overuse remains open; the next lever is a per-mix length quota at planning time, not a per-pair model.

@@ -85,3 +85,9 @@ Cheap re-scan of all 172 mixes (no whole-mix STT; acoustic lookbehind on the 69 
 - The same failure mode as zYANUM shows up as a family of **end-of-mix outros** the old centered duck missed (lookbehind 10-30 dB, centered depth 0). At least **18 Kush Sessions "thank you for listening" bumpers** plus DJ outros on `_fNcLmH-CYQ` and `Lm2VlTogWvY` (the latter already whole-mix excluded). These are reported, not auto-added to the exclusion file.
 - Combined @0.5 over-fires on lyrics; the cheap gate that cuts those FPs is inaSpeechSegmenter speech fraction (singing is labelled music; standalone LOO P=1.00 R=0.80). STT coherence alone is a poor discriminator when sung vocals are the negative class (LOO P=0.33).
 - Full numbers: `protrans/results/talk_weights.json`, `protrans/results/speech_only.json`.
+
+## Gated talk exclusions (12:11 ET)
+Talk is a known cause, so it uses the dedicated detect-and-exclude process (not a quarantine / ear review). Official accept rule, now the detector default (`talk_signals.passes_gate`, test in `test_mc_dip.py`): **combined >= 0.5 AND inaSpeechSegmenter speech fraction >= 0.15**.
+- **46 windows in 29 mixes** added as `speech_only` dips (including the Kush Sessions “thank you for listening” bumpers and `_fNcLmH-CYQ` DJ talk). Sung-vocal false positives (30 windows: ISS ~0, STT transcribes lyrics) are not excluded.
+- Three high-score empty-STT fades are on a review list, not excluded: `docs/PRO_TALK_FADE_REVIEW_2026-11-28.md` (clips under `deliver/protrans/talk_fade_review_2026-11-28/`).
+- `detect()` no longer attaches ungated acoustic speech-only hits. List of accepted windows: `protrans/results/talk_gated.json`. Exclusions file rebuilt (still inactive for in-flight runs; `pro_pass` uses force=True). Recal is not applied.

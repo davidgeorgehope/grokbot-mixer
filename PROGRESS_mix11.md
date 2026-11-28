@@ -21,3 +21,9 @@
 ## 09:16 ET update (DJ-13 queue, DJ-17 done)
 - render-mix11-d is queued (status "running" = waiting for the daily; the 9 AM daily_round is running now). It starts when the daily finishes or at 09:35 ET at the latest, then gates every blend, renders at gain 9.0, remasters at 8.5 only if P1 is the sole fail, delivers only on all-pass.
 - DJ-17 blind harness eval done: docs/HARNESS_PRO_EVAL_2026-11-28.md. Suspect checks: E4 (8 -> 12 bars at the pro p95), E1 (6 -> 6.8 dB), N1 (re-measure first), G1/global grid (tempo artifact, not threshold). Nothing changed. Pro pass added: protrans/pro_pass.py.
+
+## 12:25 ET update (executor; Mix 11 rendered + delivered)
+- Final plan: src2/plan_mix11_d6.json (25 tracks, 61:04, zGBn-IJ1isg dropped; Memory Lane and 3cOEsXf-ic0 excluded). Pre-render clip gate: all 25 blends PASS (mix-level soft warnings only: P1/true-peak at 9.0 gain on blends 20-21, deck-planned-bar, grid on 6). Render gain 9.0, true peak -1.1 dBFS so no 8.5 remaster. Guardrails n_fail 0; pytest 534 passed, 2 skipped (qa-rerun-mix11-d, after restoring deliver/ab from Drive).
+- Delivered: Drive "DJ Mixes Archive/mix11" (master, 128k, 48k, tracklist; sizes verified), mix10 128k trashed, iCloud synced (320k master + tracklist).
+- RUNNING: jobs/turntable-mix11 (Runpod, GROOVE_DIVE=1). When done: `bash mix11/yt_upload11.sh` (public, oembed check), then backup_mixer_to_git.sh, scratch cleanup.
+- Repairs: blend 6 -> n128 ib32 (5196 has a real +5..+11 ms grid wobble in src bars 16-31), blend 12 -> dropped zGBn, NaY>9Hgl n176 ib16 (9Hgl drifts +10..+18 ms from bar 29), blend 23 -> 5gFu from bar 0. repair.py now audio-gates every candidate (audio_dry) and skips audio-proven bad windows.

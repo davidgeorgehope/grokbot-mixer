@@ -52,6 +52,57 @@ def speech_prob(y, a, b):
     with torch.no_grad():
         for i in range(0, len(x) - 511, 512): p.append(float(m(x[i:i + 512], SR)))
     return np.array(p)
+
+SPEECH_ONLY_MAX_S = 180
+SPEECH_ONLY_LOOKBACK_S = 120  # longer than BASE_S so a 70 s outro does not become its own baseline mid-run
+def lookbehind_base(Ls, win=None):
+    """Median of the previous `win` seconds only. A long quiet outro cannot become its own baseline (centered +-BASE_S does)."""
+    win = int(win or BASE_S)
+    base = np.empty(len(Ls), dtype=float)
+    for i in range(len(Ls)):
+        a = max(0, i - win)
+        base[i] = float(np.median(Ls[a:i])) if i > a else float(Ls[i])
+    return base
+def speech_only_runs(y, y_offset=0.0):
+    """Speech with no / very low music bed (radio outro, speech-only). Not the same as MC talk over a lowered-but-present bed.
+
+    Why the duck detector misses these: (1) the bed may sit at or below FLOOR_DB in the pauses, which breaks a duck run;
+    (2) at the end of a mix a 60-90 s speech section pulls the *centered* +-60 s median down with it, so depth -> 0;
+    (3) the run may be longer than DUCK_MAX_S (90 s).
+
+    This path uses a lookbehind baseline, merges across floor-silent pauses, allows up to SPEECH_ONLY_MAX_S, then requires Silero speech inside.
+    """
+    L = level_db(y); Ls = median_filter(L, size=3, mode='nearest'); base = lookbehind_base(Ls, SPEECH_ONLY_LOOKBACK_S)
+    quiet = (Ls <= base - DUCK_DB) | (Ls <= FLOOR_DB)
+    runs = []; i = 0
+    while i < len(quiet):
+        if quiet[i]:
+            j = i
+            while j + 1 < len(quiet) and quiet[j + 1]: j += 1
+            runs.append([i, j + 1]); i = j + 1
+        else: i += 1
+    m = []
+    for r in runs:
+        if m and r[0] - m[-1][1] <= MERGE_S: m[-1][1] = r[1]
+        else: m.append(r)
+    out = []
+    for a, b in m:
+        # drop leading/trailing floor-only frames (trail-out silence is not talk)
+        while a < b and Ls[a] <= FLOOR_DB: a += 1
+        while b > a and Ls[b - 1] <= FLOOR_DB: b -= 1
+        if not (DUCK_MIN_S <= b - a <= SPEECH_ONLY_MAX_S): continue
+        a2, b2 = max(0, a - PAD_S), min(len(L), b + PAD_S)
+        p = speech_prob(y, a2, b2); hit = p > SPEECH_P
+        sp = float(hit[int((max(a - PAD_S, a2) - a2) * SR / 512):int((min(b + PAD_S, b2) - a2) * SR / 512)].sum() * 512 / SR)
+        if sp < SPEECH_MIN_S: continue
+        depth = float(np.median(base[a:b]) - np.median(Ls[a:b]))
+        cen = median_filter(Ls, size=2 * BASE_S + 1, mode='nearest')
+        cen_depth = float(np.median(cen[a:b]) - np.median(Ls[a:b]))
+        out.append(dict(t0=round(a + y_offset, 1), t1=round(b + y_offset, 1), depth_db=round(depth, 1),
+                        centered_depth_db=round(cen_depth, 1), speech_s=round(sp, 1), peak_p=round(float(p.max()), 2),
+                        kind='speech_only'))
+    return out
+
 def detect(path_or_y, y_offset=0.0):
     y = decode(path_or_y) if isinstance(path_or_y, str) else path_or_y
     L = level_db(y); out = []
@@ -61,7 +112,12 @@ def detect(path_or_y, y_offset=0.0):
         d_in = fr(a, b); sp = float(hit[int((max(a - PAD_S, a2) - a2) * SR / 512):int((min(b + PAD_S, b2) - a2) * SR / 512)].sum() * 512 / SR)
         d_pre, d_post = fr(a2, a), fr(b, b2)
         if sp >= SPEECH_MIN_S and d_pre < CONTAIN_FRAC * d_in and d_post < CONTAIN_FRAC * d_in:
-            out.append(dict(t0=round(a + y_offset, 1), t1=round(b + y_offset, 1), depth_db=round(depth, 1), speech_s=round(sp, 1), peak_p=round(float(p.max()), 2), dens_in=round(d_in, 3), dens_pre=round(d_pre, 3), dens_post=round(d_post, 3)))
+            out.append(dict(t0=round(a + y_offset, 1), t1=round(b + y_offset, 1), depth_db=round(depth, 1), speech_s=round(sp, 1), peak_p=round(float(p.max()), 2), dens_in=round(d_in, 3), dens_pre=round(d_pre, 3), dens_post=round(d_post, 3), kind='mc_duck'))
+    # speech-only (no / very low bed): lookbehind path, does not replace the duck path
+    have = out[:]
+    for so in speech_only_runs(y, y_offset):
+        if not overlaps(have, so['t0'], so['t1']):
+            out.append(so)
     return out
 def overlaps(dips, a, b, pad=0.0):
     return any(d['t0'] - pad < b and d['t1'] + pad > a for d in dips)

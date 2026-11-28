@@ -61,3 +61,35 @@ def test_e2_ripple_near_the_line_is_not_an_anomaly_and_verdicts_override(monkeyp
     assert pro_anomaly.quarantine(mixes)['quarantined'] == {}
     vf.write_text(json.dumps({'m3': {'verdict': 'excluded', 'note': 'x'}, 'm4': {'verdict': 'reinstated'}}))
     q = pro_anomaly.quarantine(mixes); assert list(q['quarantined']) == ['m3'] and 'm4' in q['reinstated']
+
+
+ZY = '/workspace/mixes/mc/ctx/zYANUM_lubI_end.m4a'
+ZY_OFF = 7800.0  # file is the last 14:18 of the mix (from 2:10:00)
+ZY_T0, ZY_T1 = 8582.9, 8652.6  # STT word bounds: "Well, if you stay till the end" .. "peace out."
+
+def test_speech_only_zyanum_lookbehind_recovers_the_radio_outro():
+    """Centered duck misses this (median collapses with the outro; floor-silent pauses split the run). Lookbehind + merge-across-floor must find it."""
+    if not os.path.exists(ZY):
+        pytest.skip('zYANUM end-of-mix audio not on this box')
+    y = mc_dip.decode(ZY)
+    # existing duck path alone does not cover the outro (regression of the miss)
+    L = mc_dip.level_db(y)
+    ducks = [dict(t0=a + ZY_OFF, t1=b + ZY_OFF) for a, b, _ in mc_dip.duck_runs(L)]
+    assert not any(d['t0'] < ZY_T1 and d['t1'] > ZY_T0 + 5 for d in ducks)
+    hits = [x for x in mc_dip.speech_only_runs(y, ZY_OFF) if x['t0'] < ZY_T1 and x['t1'] > ZY_T0]
+    assert hits, ('no speech_only run', mc_dip.speech_only_runs(y, ZY_OFF))
+    h = hits[0]
+    assert h['kind'] == 'speech_only'
+    assert h['centered_depth_db'] < 3, h  # the failure mode
+    assert h['depth_db'] >= 6, h
+    assert h['t0'] <= ZY_T0 + 5 and h['t1'] >= ZY_T1 - 10
+
+def test_speech_only_not_fired_on_breakdown_negatives():
+    """Breakdown clips A and G must not become speech_only hits (no speech)."""
+    for k in ('A', 'G'):
+        p, a, b, _ = CASES[k]
+        if not os.path.exists(p):
+            pytest.skip('source audio not on this box')
+        t0 = a - 200; y = mc_dip.decode(p, t0, b + 200)
+        hits = [x for x in mc_dip.speech_only_runs(y, t0) if x['t0'] < b and x['t1'] > a]
+        assert hits == [], (k, hits)

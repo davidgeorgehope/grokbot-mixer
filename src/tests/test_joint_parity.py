@@ -75,3 +75,29 @@ def test_veto_takes_next_best_never_the_default(monkeypatch):
     vetoed.clear(); vetoed.update([tuple(JP.decide_live(r, {'JOINT_FALLBACK': '1', 'x': 1})['win'] or [])])
     hit, dec, _ = R.maybe_apply(None, r['sa'], r['sb'], dwin, cs, a_yt='a', b_yt='b', env={'JOINT_PICKER': '1', 'JOINT_FALLBACK': '1'})
     assert dec['joint_src'] == 'fallback_low_confidence' and hit is None
+
+
+# ---- render-verify chain + per-length price (11-28 8-bar overuse fix) ----
+def test_joint_alts_are_the_models_own_later_picks_never_the_default(monkeypatch):
+    import ridegate_live as R, joint_picker as JP, ride_preview as RP
+    r = _row(); new = JP.decide_live(r, {}); wins = [list(c['win']) for c in new['ranked']]
+    dwin = ['n', int(r['dex']), None, int(r['dcue']), int(r['dX'])]
+    monkeypatch.setattr(R, 'row_for_render', lambda *a, **k: r)
+    monkeypatch.setattr(R, 'predict_rows', lambda pack, rows: [dict(win=None, is_default=True)])
+    monkeypatch.setattr(RP, 'lock_preview_on', lambda *a, **k: False); monkeypatch.setattr(RP, 'pump_preview_on', lambda *a, **k: False)
+    hit, dec, _ = R.maybe_apply(None, r['sa'], r['sb'], dwin, [dict(win=w) for w in wins], a_yt='a', b_yt='b', env={'JOINT_PICKER': '1'})
+    assert list(hit['win']) == wins[0] and dec['joint_alts'] == [w for w in wins[1:] if w != dwin][:6]
+    assert dwin not in dec['joint_alts'] and wins[0] not in dec['joint_alts']
+
+def test_verify_flag_is_forwarded_and_off_by_default():
+    rc = open(f'{ROOT}/protrans/recreate.py').read()
+    assert "'JOINT_VERIFY'" in rc and 'JOINT_VERIFY_OFF' in rc and "ridegate_info['joint_src'] = 'own_after_render_veto'" in rc
+
+def test_len_price_only_from_the_pack_and_zero_for_the_default_pack(tmp_path, monkeypatch):
+    import json, shutil, joint_picker as JP
+    r = _row(); t = dict(win=['n', 96, None, 48, 8], X=8)
+    assert JP.len_price() == {} and JP.prior_nats(r, t, {}) == 0.0
+    d = tmp_path / 'pk'; shutil.copytree(JP.PACK_DIR, d)
+    m = json.load(open(d / 'pack.json')); m['len_price'] = {'8': 1.5, '16': 0.0, '32': 0.4}; json.dump(m, open(d / 'pack.json', 'w'))
+    monkeypatch.setenv('JOINT_PACK', str(d))
+    assert JP.len_price() == {8: 1.5, 16: 0.0, 32: 0.4} and JP.prior_nats(r, t, {}) == 1.5

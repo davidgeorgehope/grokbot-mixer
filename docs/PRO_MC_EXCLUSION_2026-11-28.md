@@ -1,12 +1,12 @@
 # Pro mixes: MC dips excluded, anomalies quarantined, pro pass rates re-run (2026-11-28)
 
-Scanned 167 of 172 pro mixes (5 could not be scanned: 3eaok3XEKQA, 9jyBJYxpy4s, m5J1HWZ4csU, pWetjED0C7s, xPGKuWiPWLA). MC dips found: 309 in 107 mixes.
+Scanned 167 of 172 pro mixes (5 could not be scanned: 3eaok3XEKQA, 9jyBJYxpy4s, m5J1HWZ4csU, pWetjED0C7s, xPGKuWiPWLA). MC dips found: 310 in 107 mixes.
 
 ## Corpus transitions dropped (blend window = t_b +-40 s; MC dip +5 s pad)
 
 | source | total | MC dip | quarantined mix | unscanned | kept |
 |---|---|---|---|---|---|
-| accepted | 1339 | 26 | 16 | 50 | 1247 |
+| accepted | 1339 | 26 | 10 | 50 | 1253 |
 | legacy_33 | 33 | 2 | 5 | 3 | 23 |
 | admitted | 33 | 2 | 5 | 3 | 23 |
 
@@ -14,7 +14,7 @@ Exclusions are built INACTIVE (`results/mc_excluded.json` active=false) so no ru
 
 ## Quarantined whole
 
-Rule: alerts per clean hour or per 5 minutes above max(pro p95, Q3+3*IQR) of the pro mixes. Density fence 52.14/h (median 13.9, p95 36.25), burst fence 16.0/5 min. Quarantined (detector + the listener's verdicts): zYANUM_lubI, 0yIOFIW4Eow, imZjEt78YXs, lDm7CmhTPzE, Lm2VlTogWvY. Reinstated by listener: Dq1euyltNBs. E2 counts toward anomaly density only below -45.0 LUFS (10 dB under the E2 line). Review list with clip + PNG per mix: `docs/PRO_QUARANTINE_REVIEW_2026-11-28.md`.
+Rule: alerts per clean hour or per 5 minutes above max(pro p95, Q3+3*IQR) of the pro mixes. Density fence 52.14/h (median 13.9, p95 35.1), burst fence 16.0/5 min. Quarantined (detector + the listener's verdicts): 0yIOFIW4Eow, imZjEt78YXs, lDm7CmhTPzE, Lm2VlTogWvY. Reinstated by listener: Dq1euyltNBs, zYANUM_lubI. E2 counts toward anomaly density only below -45.0 LUFS (10 dB under the E2 line). Review list with clip + PNG per mix: `docs/PRO_QUARANTINE_REVIEW_2026-11-28.md`.
 
 ## Pro fail rate per check, before and after
 
@@ -72,3 +72,8 @@ Staged in `src/patches/recal_staged.json` by `src/patches/apply_recal.py build`;
 - OFF (decision needed): `admit.load_admitted()` / `run_admitted_tune.load_recs()`. Switching it on (`python3 protrans/pro_exclusions.py activate`) cuts admitted.json from 33 to 23 pairs (2 MC dip, 5 quarantined, 3 unscanned) and breaks `test_ridegate_live::test_rendered_window_matches_map_for_pinned_pairs`, because the pinned pairs include quarantined Netsky / Hybrid Minds rows. It was switched on, seen to fail, and switched back off.
 - Hooks: `compare_dl.py`, `compare_sx.py` and `run_nightly_card.sh` call `protrans/pro_pass_hook.py` inside try/except (output: `datalimits/compare_dl_pro_pass.md`, `sectexit/compare_sx_pro_pass.md`, `replica/<tag>_pro_pass.md`).
 - `daily_diag.py` draws the offset panel with `diag_offset_v2` (`blend_diag.figure(..., offset_panel='v2')`; other callers keep the legacy panel).
+
+## the listener's verdict on zYANUM_lubI (11:23 ET) and the speech-only extension
+- `zYANUM_lubI` is **reinstated**. The burst was an emotional radio speech-only section (Hospital Records 25-year outro, London Elektricity: "Well, if you stay till the end, thank you" ... "Okay, peace out."), not a broken mix. **Exclude only 8582.9-8652.6 s**; the rest of the mix stays in calibration and training. Recorded in `protrans/results/quarantine_verdicts.json`.
+- Why `mc_dip` missed it: this is **speech with no / a very low music bed at the end of the mix**, not MC talk over a lowered-but-present bed. The centered +-60 s median collapses with the 70 s outro (centered depth 0.0 dB vs lookbehind depth 14.9 dB), and floor-silent pauses (-70 dBFS) would split a duck run. A short duck *is* detected at 8575-8582 (the music drop just before he starts talking) but the speech sits *after* that run, so containment does not attach it.
+- Detector extension: `mc_dip.speech_only_runs` (lookbehind 120 s, merge across floor pauses, max 180 s, then Silero). Combined talk score in `talk_signals.py` / `results/talk_weights.json` (L2 logistic, no hand weights) uses five signals: lookbehind level dip, kick/beat absence, 4 Hz speech modulation, inaSpeechSegmenter, and xAI `grok-voice-transcribe-2.0` STT coherence (dictionary words/s). The REST STT endpoint has no avg log-prob / no-speech field (surfaced, not filled in). Service default `vad_threshold=0.5` missed noisy MC (`JecaUiXHPVg`); we use 0.0 and report that. inaSpeechSegmenter runs in `/workspace/mixes/mc/venv_iss` (TensorFlow 2.21).

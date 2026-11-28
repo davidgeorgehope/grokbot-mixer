@@ -2,7 +2,7 @@
  "fence_density": 52.14,
  "fence_burst": 16.0,
  "median_density": 13.9,
- "p95_density": 36.25,
+ "p95_density": 35.1,
  "n_mixes": 167,
  "stats": {
   "S6TJkQdz8tQ": {
@@ -1314,18 +1314,16 @@
    "flag": []
   },
   "zYANUM_lubI": {
-   "n": 83,
-   "hours": 2.35,
-   "density": 35.32,
-   "burst": 19,
+   "n": 68,
+   "hours": 2.33,
+   "density": 29.22,
+   "burst": 8,
    "by_check": {
     "E1": 50,
-    "E2": 17,
+    "E2": 2,
     "E4": 16
    },
-   "flag": [
-    "burst"
-   ]
+   "flag": []
   },
   "Ea4ngKLPNMQ": {
    "n": 20,
@@ -2015,22 +2013,6 @@
   }
  },
  "quarantined": {
-  "zYANUM_lubI": {
-   "n": 83,
-   "hours": 2.35,
-   "density": 35.32,
-   "burst": 19,
-   "by_check": {
-    "E1": 50,
-    "E2": 17,
-    "E4": 16
-   },
-   "flag": [
-    "burst"
-   ],
-   "source": "detector",
-   "verdict": null
-  },
   "0yIOFIW4Eow": {
    "n": 60,
    "hours": 1.15,
@@ -2108,6 +2090,20 @@
    "flag": [],
    "detector_flagged": false,
    "note": "quiet melodic breakdown, not a fault; tripped the detector on E2 (quiet passage rippling around -35 LUFS)"
+  },
+  "zYANUM_lubI": {
+   "n": 68,
+   "hours": 2.33,
+   "density": 29.216245569227464,
+   "burst": 8,
+   "by_check": {
+    "E1": 50,
+    "E2": 2,
+    "E4": 16
+   },
+   "flag": [],
+   "detector_flagged": false,
+   "note": "emotional radio speech-only section (Hospital Records 25-year outro, London Elektricity), MC/talk not a broken mix; exclude only that stretch and keep the rest in calibration and training"
   }
  },
  "e2_floor_lufs": -45.0

@@ -1,0 +1,410 @@
+[
+ {
+  "id": "pos_JecaUiXHPVg",
+  "y": 1,
+  "kind": "mc_duck",
+  "vad": 0.167,
+  "scores": {
+   "level_dip": 20.357208251953125,
+   "kick_absence": 0.8567479401826859,
+   "speech_mod": 0.6409017023687482
+  },
+  "details": {
+   "level_dip": {
+    "score": 20.357208251953125,
+    "depth_db": 20.36,
+    "below_floor": 0.0,
+    "win_med": -31.75,
+    "ctx_med": -11.4,
+    "ducked": true
+   },
+   "kick_absence": {
+    "score": 0.8567479401826859,
+    "pulse": 0.143,
+    "kick_rel_db": -6.74,
+    "kick_db": -1.0,
+    "speech_band_db": 7.54
+   },
+   "speech_mod": {
+    "score": 0.6409017023687482,
+    "mod4": 0.6409,
+    "speech_band_ratio": 0.8747
+   }
+  },
+  "errors": {}
+ },
+ {
+  "id": "pos_JFxQFIINOTk",
+  "y": 1,
+  "kind": "mc_duck",
+  "vad": 0.111,
+  "scores": {
+   "level_dip": 11.016286849975586,
+   "kick_absence": 1.0736284852027893,
+   "speech_mod": 0.5274647637544
+  },
+  "details": {
+   "level_dip": {
+    "score": 11.016286849975586,
+    "depth_db": 11.02,
+    "below_floor": 0.0,
+    "win_med": -21.17,
+    "ctx_med": -10.15,
+    "ducked": true
+   },
+   "kick_absence": {
+    "score": 1.0736284852027893,
+    "pulse": -0.074,
+    "kick_rel_db": -12.21,
+    "kick_db": 9.99,
+    "speech_band_db": 19.75
+   },
+   "speech_mod": {
+    "score": 0.5274647637544,
+    "mod4": 0.5275,
+    "speech_band_ratio": 2.2392
+   }
+  },
+  "errors": {}
+ },
+ {
+  "id": "pos_30-PkDwtwko",
+  "y": 1,
+  "kind": "mc_duck",
+  "vad": 0.145,
+  "scores": {
+   "level_dip": 15.980144500732422,
+   "kick_absence": 0.8829426765441895,
+   "speech_mod": 0.3931525522188398
+  },
+  "details": {
+   "level_dip": {
+    "score": 15.980144500732422,
+    "depth_db": 15.98,
+    "below_floor": 0.0,
+    "win_med": -27.18,
+    "ctx_med": -11.2,
+    "ducked": true
+   },
+   "kick_absence": {
+    "score": 0.8829426765441895,
+    "pulse": 0.117,
+    "kick_rel_db": -24.4,
+    "kick_db": -13.26,
+    "speech_band_db": 12.29
+   },
+   "speech_mod": {
+    "score": 0.3931525522188398,
+    "mod4": 0.3932,
+    "speech_band_ratio": 1.5675
+   }
+  },
+  "errors": {}
+ },
+ {
+  "id": "pos_F_PZ6aQYEIqm0",
+  "y": 1,
+  "kind": "mc_duck",
+  "vad": 0.064,
+  "scores": {
+   "level_dip": 4.822949409484863,
+   "kick_absence": 0.5764605700969696,
+   "speech_mod": 0.13387221789499024
+  },
+  "details": {
+   "level_dip": {
+    "score": 4.822949409484863,
+    "depth_db": 4.82,
+    "below_floor": 0.0,
+    "win_med": -19.85,
+    "ctx_med": -15.02,
+    "ducked": false
+   },
+   "kick_absence": {
+    "score": 0.5764605700969696,
+    "pulse": 0.424,
+    "kick_rel_db": 8.61,
+    "kick_db": 27.55,
+    "speech_band_db": 19.99
+   },
+   "speech_mod": {
+    "score": 0.13387221789499024,
+    "mod4": 0.1339,
+    "speech_band_ratio": 1.3945
+   }
+  },
+  "errors": {}
+ },
+ {
+  "id": "neg_A_p5JM5r2J8r0",
+  "y": 0,
+  "kind": "breakdown",
+  "vad": 0.001,
+  "scores": {
+   "level_dip": 2.6030311584472656,
+   "kick_absence": 0.8227853178977966,
+   "speech_mod": 0.267175462832132
+  },
+  "details": {
+   "level_dip": {
+    "score": 2.6030311584472656,
+    "depth_db": 2.6,
+    "below_floor": 0.0,
+    "win_med": -22.59,
+    "ctx_med": -19.99,
+    "ducked": false
+   },
+   "kick_absence": {
+    "score": 0.8227853178977966,
+    "pulse": 0.177,
+    "kick_rel_db": -17.55,
+    "kick_db": 0.24,
+    "speech_band_db": 18.18
+   },
+   "speech_mod": {
+    "score": 0.267175462832132,
+    "mod4": 0.2672,
+    "speech_band_ratio": 1.9913
+   }
+  },
+  "errors": {}
+ },
+ {
+  "id": "neg_B_EuPkz0GFI4g",
+  "y": 0,
+  "kind": "breakdown",
+  "vad": 0.008,
+  "scores": {
+   "level_dip": -0.08266448974609375,
+   "kick_absence": 0.942650567740202,
+   "speech_mod": 0.1874873134767025
+  },
+  "details": {
+   "level_dip": {
+    "score": -0.08266448974609375,
+    "depth_db": -0.08,
+    "below_floor": 0.0,
+    "win_med": -13.97,
+    "ctx_med": -14.05,
+    "ducked": false
+   },
+   "kick_absence": {
+    "score": 0.942650567740202,
+    "pulse": 0.057,
+    "kick_rel_db": 24.13,
+    "kick_db": 43.38,
+    "speech_band_db": 17.97
+   },
+   "speech_mod": {
+    "score": 0.1874873134767025,
+    "mod4": 0.1875,
+    "speech_band_ratio": 0.3955
+   }
+  },
+  "errors": {}
+ },
+ {
+  "id": "neg_C_yt4VIZ4VbNE",
+  "y": 0,
+  "kind": "breakdown",
+  "vad": 0.004,
+  "scores": {
+   "level_dip": 12.93249797821045,
+   "kick_absence": 1.0029804897494614,
+   "speech_mod": 0.12835287371905657
+  },
+  "details": {
+   "level_dip": {
+    "score": 12.93249797821045,
+    "depth_db": 12.93,
+    "below_floor": 0.0,
+    "win_med": -22.84,
+    "ctx_med": -9.91,
+    "ducked": true
+   },
+   "kick_absence": {
+    "score": 1.0029804897494614,
+    "pulse": -0.003,
+    "kick_rel_db": -22.26,
+    "kick_db": -5.96,
+    "speech_band_db": 18.13
+   },
+   "speech_mod": {
+    "score": 0.12835287371905657,
+    "mod4": 0.1284,
+    "speech_band_ratio": 2.1384
+   }
+  },
+  "errors": {}
+ },
+ {
+  "id": "neg_D_-IwD0v7_FuQ",
+  "y": 0,
+  "kind": "breakdown",
+  "vad": 0.001,
+  "scores": {
+   "level_dip": -0.7646465301513672,
+   "kick_absence": 0.7633101642131805,
+   "speech_mod": 0.21576195748785926
+  },
+  "details": {
+   "level_dip": {
+    "score": -0.7646465301513672,
+    "depth_db": -0.76,
+    "below_floor": 0.0,
+    "win_med": -8.1,
+    "ctx_med": -8.86,
+    "ducked": false
+   },
+   "kick_absence": {
+    "score": 0.7633101642131805,
+    "pulse": 0.237,
+    "kick_rel_db": 19.91,
+    "kick_db": 43.27,
+    "speech_band_db": 23.77
+   },
+   "speech_mod": {
+    "score": 0.21576195748785926,
+    "mod4": 0.2158,
+    "speech_band_ratio": 0.2996
+   }
+  },
+  "errors": {}
+ },
+ {
+  "id": "neg_G_7rjxiZNYVUk",
+  "y": 0,
+  "kind": "breakdown",
+  "vad": 0.0,
+  "scores": {
+   "level_dip": 0.2177753448486328,
+   "kick_absence": 1.0576007403433323,
+   "speech_mod": 0.3842638597190959
+  },
+  "details": {
+   "level_dip": {
+    "score": 0.2177753448486328,
+    "depth_db": 0.22,
+    "below_floor": 0.0,
+    "win_med": -10.95,
+    "ctx_med": -10.74,
+    "ducked": false
+   },
+   "kick_absence": {
+    "score": 1.0576007403433323,
+    "pulse": -0.058,
+    "kick_rel_db": 24.9,
+    "kick_db": 46.12,
+    "speech_band_db": 21.87
+   },
+   "speech_mod": {
+    "score": 0.3842638597190959,
+    "mod4": 0.3843,
+    "speech_band_ratio": 0.2939
+   }
+  },
+  "errors": {}
+ },
+ {
+  "id": "neg_voc_RiskItAll",
+  "y": 0,
+  "kind": "sung_vocal",
+  "vad": 0.624,
+  "scores": {
+   "level_dip": 8.657244682312012,
+   "kick_absence": 1.0557520315051079,
+   "speech_mod": 0.5408605976345395
+  },
+  "details": {
+   "level_dip": {
+    "score": 8.657244682312012,
+    "depth_db": 8.66,
+    "below_floor": 0.0,
+    "win_med": -18.22,
+    "ctx_med": -9.57,
+    "ducked": true
+   },
+   "kick_absence": {
+    "score": 1.0557520315051079,
+    "pulse": -0.056,
+    "kick_rel_db": 3.39,
+    "kick_db": 20.41,
+    "speech_band_db": 19.66
+   },
+   "speech_mod": {
+    "score": 0.5408605976345395,
+    "mod4": 0.5409,
+    "speech_band_ratio": 1.2236
+   }
+  },
+  "errors": {}
+ },
+ {
+  "id": "neg_voc_Poetry",
+  "y": 0,
+  "kind": "sung_vocal",
+  "vad": 0.0,
+  "scores": {
+   "level_dip": 0.4806671142578125,
+   "kick_absence": 0.6517749130725861,
+   "speech_mod": 0.10848075531987486
+  },
+  "details": {
+   "level_dip": {
+    "score": 0.4806671142578125,
+    "depth_db": 0.48,
+    "below_floor": 0.0,
+    "win_med": -10.54,
+    "ctx_med": -10.06,
+    "ducked": false
+   },
+   "kick_absence": {
+    "score": 0.6517749130725861,
+    "pulse": 0.348,
+    "kick_rel_db": 16.53,
+    "kick_db": 40.15,
+    "speech_band_db": 23.31
+   },
+   "speech_mod": {
+    "score": 0.10848075531987486,
+    "mod4": 0.1085,
+    "speech_band_ratio": 0.42
+   }
+  },
+  "errors": {}
+ },
+ {
+  "id": "neg_voc_BreakTheCycle",
+  "y": 0,
+  "kind": "sung_vocal",
+  "vad": 0.672,
+  "scores": {
+   "level_dip": -0.06127643585205078,
+   "kick_absence": 1.1406990587711334,
+   "speech_mod": 0.4194652254726684
+  },
+  "details": {
+   "level_dip": {
+    "score": -0.06127643585205078,
+    "depth_db": -0.06,
+    "below_floor": 0.0,
+    "win_med": -8.84,
+    "ctx_med": -8.91,
+    "ducked": false
+   },
+   "kick_absence": {
+    "score": 1.1406990587711334,
+    "pulse": -0.141,
+    "kick_rel_db": 22.93,
+    "kick_db": 47.23,
+    "speech_band_db": 24.2
+   },
+   "speech_mod": {
+    "score": 0.4194652254726684,
+    "mod4": 0.4195,
+    "speech_band_ratio": 0.3107
+   }
+  },
+  "errors": {}
+ }
+]

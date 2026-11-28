@@ -23,5 +23,20 @@
   "verdict": "excluded",
   "by": "the listener 2026-11-28 11:13 ET",
   "note": "excluded after listening"
+ },
+ "zYANUM_lubI": {
+  "verdict": "reinstated",
+  "by": "the listener 2026-11-28 11:23 ET",
+  "note": "emotional radio speech-only section (Hospital Records 25-year outro, London Elektricity), MC/talk not a broken mix; exclude only that stretch and keep the rest in calibration and training",
+  "exclude_windows": [
+   {
+    "t0": 8582.9,
+    "t1": 8652.6,
+    "kind": "speech_only",
+    "text_start": "Well, if you stay till the end, thank you",
+    "text_end": "Okay, peace out."
+   }
+  ],
+  "why_mc_dip_missed": "speech with no / very low music bed at the end of the mix: the centered +-60s median collapses with the outro (centered depth 0.0 dB, lookbehind depth 14.9 dB); floor-silent pauses (-70 dBFS) would also split a duck run; this is not MC talk over a lowered-but-present bed"
  }
 }

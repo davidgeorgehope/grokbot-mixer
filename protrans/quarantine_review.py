@@ -47,6 +47,20 @@ def main():
         L.append(f"| {n} | `{vid}` | {vd} | {s['n']} | {s['density']:.1f} | {s['burst']} | {s['by_check']['E1']} / {s['by_check']['E2']} / {s['by_check']['E4']} | " + (f"`deliver/protrans/quarantine_review_2026-11-28/{f['clip']}`" + (f" (25 s from {f['at']:.0f} s)" if f['at'] is not None else '') + f", `{f['png']}`" if f else 'source audio unavailable') + ' |')
     if q.get('reinstated'):
         L += ['', '## Reinstated (back in calibration and training)', '']
-        for v, s in q['reinstated'].items(): L.append(f"- `{v}`: {s.get('note')} (detector flagged it: {s.get('detector_flagged')}; at the E2 floor it no longer is: {s.get('density', 0):.1f} alerts/h vs fence {q['fence_density']})")
+        import json as _json
+        try:
+            verdicts = _json.load(open(pro_anomaly.VERDICTS))
+        except Exception:
+            verdicts = {}
+        for v, s in q['reinstated'].items():
+            vd = verdicts.get(v) or {}
+            wins = vd.get('exclude_windows') or []
+            wtxt = '; '.join(f"{w['t0']:.1f}-{w['t1']:.1f}s ({w.get('kind','window')})" for w in wins)
+            extra = (f' Exclude only: {wtxt}.' if wtxt else '')
+            L.append(f"- `{v}`: {vd.get('note') or s.get('note')} (by {vd.get('by') or 'verdict'}.{extra} Detector flagged the mix: {s.get('detector_flagged')}; alerts/h {s.get('density', 0):.1f} vs fence {q['fence_density']})")
+            if vd.get('why_mc_dip_missed'):
+                L.append(f"  - Why the MC-dip detector missed it: {vd['why_mc_dip_missed']}")
+            if v == 'zYANUM_lubI':
+                L.append('  - Clips: `deliver/protrans/quarantine_review_2026-11-28/zYANUM_lubI.mp3` (25 s from 8609 s, the burst the listener heard) and `zYANUM_lubI_speech_only.mp3` (the full 8582.9-8652.6 s outro).')
     open(DOC, 'w').write('\n'.join(L) + '\n')
 if __name__ == '__main__': main()

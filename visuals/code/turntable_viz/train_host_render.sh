@@ -198,7 +198,7 @@ if [ ! -x "$ROOT/venv/bin/python" ]; then
 fi
 "$ROOT/venv/bin/python" -c "import numpy,scipy,librosa,soundfile" 2>/dev/null || \
   "$ROOT/venv/bin/pip" install -q "numpy" "scipy" "librosa" "soundfile"
-which node >/dev/null
+node --version >/dev/null
 which ffmpeg >/dev/null
 cd "$ROOT/turntable_viz"
 if [ ! -d node_modules/puppeteer-core ]; then

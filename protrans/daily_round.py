@@ -69,22 +69,21 @@ def main(pick_id, base_variant, cands):
         print('DIAG skipped:', type(e).__name__, str(e)[-200:], flush=True)
 
 if __name__ == '__main__':
-    # 2026-11-27 list (base lcb_1127: current ridegate+LOCK+PUMP default, 34.17/33.91, 33 admitted, 0 fails).
-    # Pick joe_syntax_hospital__00 (Fred V & Grafix - Find My Way -> Nu:Tone - The Feeling ft. Ben Westbeech): next unused
-    # TRAIN in load_recs order. Ours (default) ridegate_live exit A 96-112 (end of A's only drop) / cue B 32 / 16 bars,
-    # score 40.96. Pro: B in at its bar 44.6 (end of B drop 1) over A's last ~7 bars (A 105.1), bass swap 1 bar later,
-    # A gone at 113.1 (A's end): 8-bar blend. Same exit end as ours; pro blend is half as long and cues B ~12.6 bars later.
-    # r1: shorter blend / faster bass swap / linger guards (the listener 11-26 fault: old drums lingering) + placement families.
-    # r1 result: every knob above left the pick at 40.96 (ridegate_live keeps its own window and ignores family knobs)
-    # except tail_exit_4 (38.28). r2: render-shape knobs that do reach the ridegate window, and ridegate-off families.
+    # 2026-11-28 list (base lcb_1127: current ridegate+LOCK+PUMP default, 34.17/33.91, 33 admitted, 0 fails; rules.json unchanged since).
+    # Pick joe_syntax_hospital__09 (Camo & Krooked - Dusk To Dawn -> Danny Byrd - B.R.I.S.T.O.L ft. MC Risky): next unused TRAIN
+    # in load_recs order (hybrid_minds_ukf__00 was already heard in the 11-19 A/B). Ours (default) nat_short ['n',192,None,16,16]:
+    # A 176-192 (end of drop 2, skips A's 7-bar outro), cue B 16, 16 bars; score 28.36 (v2 30.42).
+    # Pro: A plays to its end (A 194.9-198.9, outro), B from its very start (bar -0.4, intro), ~4-bar blend; B's drop 28 bars later.
+    # r1: general knobs toward shorter / tail-of-track blends plus exit-placement flags; one pick render each.
+    # r1 result (results/daily_2026-11-28_r1.json): length_pref_8 lifted the pick 28.36->33.52 (nat_long, B from bar 0) but the
+    # full cohort dropped train 34.17->33.41 and held-out 33.91->31.90 (overfit, reverted). PRO_FADE 26.70; the other 8 knobs left
+    # the pick at 28.36 (BASS_SWAP_BARS/SECTION_EXIT/OUTRO_QC/EXITPOS/hint/RIDEGATE renders bit-identical to base on this window).
+    # r2: milder length / structure / family-weight knobs.
     CANDS = [
-        ('tail_exit_8', {'TAIL_EXIT': 8}),
-        ('tail_exit_5', {'TAIL_EXIT': 5}),
-        ('high_ofs_4', {'HIGH_OFS': 4}),
-        ('swap_pos_04', {'SWAP_POS': 0.4}),
-        ('rg_off', {'RIDEGATE': 0}),
-        ('rg_off_lp8', {'RIDEGATE': 0, 'length_pref': 8}),
-        ('rg_off_replica8', {'RIDEGATE': 0, 'REPLICA': 1, 'REPLICA_X': 8}),
-        ('rg_off_dropcand', {'RIDEGATE': 0, 'DROPCAND': 'exit'}),
+        ('length_pref_12', {'length_pref': 12}),
+        ('near_hint_16', {'near_hint_bars': 16}),
+        ('fam_prior_06', {'family_prior_w': 0.6}),
+        ('long_solo_8', {'LONG_SOLO': 8}),
+        ('struct_0', {'STRUCT': 0}),
     ]
     main(sys.argv[1], sys.argv[2], CANDS)

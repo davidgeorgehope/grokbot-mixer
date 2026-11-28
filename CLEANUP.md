@@ -169,3 +169,4 @@
 - 2026-11-25 03:2x ET daily cleanup: nothing removed or archived. No mix*_raw/master WAVs in src2, no /tmp WAVs older than 3h (210 recent kept). Kept all guard_mix*. Free 37G.
 - 2026-11-26 03:2x ET daily cleanup: deleted 438 scratch /tmp WAVs older than 3h (~6.9G). Nothing in src2, no archives needed. Kept all guard_mix*, 202 recent /tmp WAVs. Free 31G
 - 2026-11-27 03:2x ET daily cleanup: deleted 905 scratch /tmp WAVs older than 3h (~13G). Nothing in src2, no archives needed. Kept all guard_mix*, 131 recent /tmp WAVs. Free 28G on /workspace.
+- 2026-11-28 03:2x ET daily cleanup: deleted 387 scratch /tmp WAVs older than 3h (~5.3G). Nothing in src2, no archives needed. Kept all guard_mix*, recent /tmp WAVs. Free 27G on /workspace.

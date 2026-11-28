@@ -104,12 +104,14 @@ def triple_feats(r, ex, cue, X):
     return f
 
 
-def triples(r):
+def triples(r, env=None):
     """Candidate triples from the existing exit/cue menus x XS; legal on the engine's bounds; default first."""
     import picker_1119b as B
     sa, sb = r['sa'], r['sb']
     na = int(sa.get('music_end') or sa.get('n_bars')); nb = int(sb.get('music_end') or sb.get('n_bars'))
     out, seen = [], set()
+    SXON, DLON, _SX, _DLM = _dl_flags(env)
+    XSS = _DLM.JOINT_XS if DLON else XS   # DATA_LIMITS: 24-bar blends join the learned 8/16/32
     def add(ex, cue, X, is_def=False):
         e = int(round((ex + X - 1) / 8) * 8) if not is_def else int(ex + X - 1)
         ib = int(round(cue - 1))
@@ -123,9 +125,47 @@ def triples(r):
     add(r['dex'], r['dcue'], int(r['dX']), True)
     for c in r['E']:
         for d in r['C']:
-            for X in XS:
+            for X in XSS:
                 add(c['v'], d['v'], X)
+    if SXON:  # SECTION_EXIT: exits at the end of a drop before a breakdown (below the old play-floor bar) join the exit menu
+        for X in XSS:
+            for e in _SX.exit_ends(sa, X, 0, na):
+                for d in r['C']:
+                    add(e - X + 1, d['v'], X)
+    if DLON:  # DATA_LIMITS: drop-timed cue (incoming drop lands as the blend ends), the engine path's d1-X cue
+        d1 = sb.get('drop1')
+        for X in XSS:
+            if d1 is not None and 0 <= d1 - X:
+                for c in r['E']:
+                    add(c['v'], d1 - X + 1, X)
     return out
+
+
+def _dl_flags(env=None):
+    """(SECTION_EXIT on, DATA_LIMITS on, section_exit module, data_limits module); the same flags and rollbacks the engine path reads"""
+    if '/workspace/mixes/src2' not in sys.path:
+        sys.path.insert(0, '/workspace/mixes/src2')
+    import section_exit as SX, data_limits as DLM
+    e = dict(os.environ); e.update(env or {})
+    return SX.flag_on(e), DLM.flag_on(e), SX, DLM
+
+
+def prior_nats(r, t, env=None):
+    """pro-rate price (nats, >= 0) of one triple: blend length given the incoming intro, exit position, and a section early exit.
+    Zero when neither flag is on. The default window is priced the same way, so the prior never favours the engine pick."""
+    SXON, DLON, _SX, _DLM = _dl_flags(env)
+    if not (SXON or DLON):
+        return 0.0
+    sa, sb = r['sa'], r['sb']
+    na = int(sa.get('music_end') or sa.get('n_bars'))
+    X = int(t['X']); e = int(t['win'][1]); n = 0.0
+    if DLON:
+        n += _DLM.nats_len(X, sb) + _DLM.nats_skip(na - e)
+    if SXON:
+        emax = (na // 16) * 16; emin = max(96 - X, int(emax * 0.5)); emin += (-emin) % 16; emin = min(emin, emax)
+        if e < emin and e in _SX.exit_ends(sa, X, 0, 10 ** 6):
+            n += _DLM.nats_sx()
+    return n
 
 
 def rel_triple(r, t):
@@ -320,12 +360,14 @@ def load_live(dest=None):
     return _LIVE[dest]
 
 
-def decide_live(r):
-    """Joint decision for one built/live picker row -> dict like picker_1119b.decide."""
+def decide_live(r, env=None):
+    """Joint decision for one built/live picker row -> dict like picker_1119b.decide.
+    SECTION_EXIT / DATA_LIMITS (env or process env): extra candidates + pro-rate prices, see src2/data_limits.py."""
     ms, tau = load_live()
-    T = triples(r)
+    T = triples(r, env)
     Xg = np.array([triple_feats(r, t['ex'], t['cue'], t['X']) for t in T], np.float32)
     S = ens_scores(ms, Xg)
+    S = S - np.array([prior_nats(r, t, env) for t in T])
     j = int(np.argmax(S))
     if j == 0 or S[j] - S[0] <= tau:
         return dict(exit=r['dex'], cue=r['dcue'], X=r['dX'], win=None, is_default=True, joint_margin=round(float(S[j] - S[0]), 3))

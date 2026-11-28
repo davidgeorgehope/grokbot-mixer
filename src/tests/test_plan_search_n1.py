@@ -53,3 +53,15 @@ def test_r5_meta_plan_entry_cliffs_flags_the_n1_blend():
   assert ('AC3eEHeLd8A', 'cxS6yd0UAxw') in pairs
   # City Life -> Deeper must not be flagged
   assert ('HpfQ0bus688', 'F1NCnCxyhqc') not in pairs
+
+
+def test_mix11_blend_starting_on_the_outgoings_own_dropout_is_an_entry_cliff():
+  """2026-11-28 RCA: Memory Lane > Lilies window ['n',160,None,32,32] begins on Memory Lane bar 128, where it falls ~12 dB (its breakdown).
+  The bar before the blend (127) is still full level, so the old last-pre-entry-bar check saw nothing and the render failed N1 (-7.2 dB)."""
+  import json, os
+  import numpy as np
+  import plan_search as PS
+  al = np.array([-19.0] * 128 + [-31.0] * 8, float)
+  assert PS.entry_cliff(al, 127) == 0.0                       # old behaviour: blind to it
+  assert PS.entry_cliff(al, 127, 128) > PS.ENTRY_CLIFF_DB     # across-the-entry check catches it
+  assert PS._cliff_next('n', [128, 129]) == 128 and PS._cliff_next('la', [128, 129]) is None

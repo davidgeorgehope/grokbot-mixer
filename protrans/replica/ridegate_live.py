@@ -752,7 +752,7 @@ def maybe_apply(pack, sa, sb, default_win, cs, a_yt=None, b_yt=None, pid='live',
     dec = predict_rows(pack, [r])[0]
     import joint_picker as JP
     if JP.flag_on(env):  # JOINT_PICKER: joint exit+cue+length ensemble replaces the factored pick; previews below still apply
-        jd = JP.decide_live(r)
+        jd = JP.decide_live(r, env)
         if not jd.get('is_default'):
             dec = jd
         else:  # joint abstains -> keep the current default (ridegate) decision, not the bare engine window

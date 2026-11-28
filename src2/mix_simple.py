@@ -329,12 +329,13 @@ def thin_swap(a,b,wa,wb):
 XT={};inn={ids[0]:0};outs={};loops={};notes={};info_={}
 LAND_EXTRA_WINS=set()
 PLANNER_EXTRA_WINS=set()  # windows only added by window_planner.engine_cands (past bar-80 / before emin)
+SECTX=set()  # (a,b,e,ib,X) windows added by SECTION_EXIT (section_exit.py): exit at the end of a drop before a breakdown, below emin
 _EE_PICKER_WINS=set()
 def pair_cands(i,ia0):
   """all scored windows for blend i given where track i starts (ia0); sorted best first"""
   global X
-  global PLANNER_EXTRA_WINS, LAND_EXTRA_WINS, _EE_PICKER_WINS
-  PLANNER_EXTRA_WINS=set();LAND_EXTRA_WINS=set();_EE_PICKER_WINS=set()
+  global PLANNER_EXTRA_WINS, LAND_EXTRA_WINS, _EE_PICKER_WINS, SECTX
+  PLANNER_EXTRA_WINS=set();LAND_EXTRA_WINS=set();_EE_PICKER_WINS=set();SECTX=set()
   a,b=ids[i],ids[i+1];ta,ala,ba,va,na=A_(a);tb,alb,bb,vb,nb=A_(b)
   ia=ia0[1]+16 if isinstance(ia0,tuple) else ia0;res=[]
   e_max=min(tail0(ala,ba),na,OUTMAX.get(a,na));e_max-=e_max%16
@@ -364,12 +365,14 @@ def pair_cands(i,ia0):
       if _xj not in (XMAX,16):_ee_xs.add(_xj)
     except Exception:
       pass
-  for X in sorted({XMAX,16}|_ee_xs,reverse=True):  # 32-bar blend preferred; 16 is the lowest when no clean 32-bar window exists
-    _std_x=X in (XMAX,16)
+  _DL=__import__('data_limits').flag_on()  # DATA_LIMITS (2026-11-28, off by default): pro-calibrated length / exit / cue terms, src2/data_limits.py
+  _LENS=set(__import__('data_limits').LENS) if _DL else {XMAX,16}
+  for X in sorted(_LENS|_ee_xs,reverse=True):  # 32-bar blend preferred; 16 is the lowest when no clean 32-bar window exists
+    _std_x=X in _LENS
     cands=[]
     if _std_x:
       for e in range(e_max,emin-1,-16):
-        for ib in range(0,min(81,nb-3*X),16):cands.append(('n',e,ib))
+        for ib in (__import__('data_limits').cue_list(nb,X,sections.get(b).get('drop1')) if _DL else range(0,min(81,nb-3*X),16)):cands.append(('n',e,ib))
       if STRUCT:  # outro-over-intro (default 2026-10-31): outgoing plays its whole outro to its music end; incoming starts so its drop lands there
         SA,SB=sections.get(a),sections.get(b);es=min(e_max,(SA['music_end']//8)*8);ibs=SB['drop1']-X
         if ibs>=0 and es-X>=ia+16 and ibs+X<nb:cands.append(('n',es,ibs));STRK.add(('n',a,b,es,ibs,X))
@@ -380,6 +383,13 @@ def pair_cands(i,ia0):
           _gb=track(b)['g']['bar'];_ibd=_DS.recue(np.array(_gb.get('low',_gb['all']),float),SB['drop1'],X,ibs,_c,_sw,nb)
           if _ibd is not None:cands.append(('n',es,_ibd));STRK.add(('n',a,b,es,_ibd,X));print('DROP_SWAP',a,b,'X',X,'cue',ibs,'->',_ibd,'swap',round(_c,2),file=sys.stderr)
         if SB['drop1']-16>=16 and es-X>=ia+16:cands.append(('lb',es,SB['drop1']-16));STRK.add(('lb',a,b,es,SB['drop1']-16,X))  # gold (the listener 5/5, Mix 05 55:10 -> Just Hold On): incoming loops its last intro phrase, drop lands as the outgoing's music ends
+      if __import__('section_exit').flag_on():  # SECTION_EXIT (2026-11-28, off by default): data-weighted early exit at the end of a drop before a breakdown
+        import section_exit as _SX
+        _SA2,_SB2=sections.get(a),sections.get(b);_have=set(cands)
+        for _e in _SX.exit_ends(_SA2,X,ia,e_max):
+          for _ib in sorted(set(range(0,min(81,nb-3*X),16))|({_SB2['drop1']-X} if 0<=_SB2['drop1']-X<nb-X else set())):
+            if ('n',_e,_ib) not in _have:cands.append(('n',_e,_ib));_have.add(('n',_e,_ib))
+            SECTX.add((a,b,_e,_ib,X))
       if __import__('window_planner').flag_on(os.environ.get('WINDOW_PLANNER')) or __import__('learned_ranker').flag_on(os.environ.get('RANKER')):  # mid-track section windows: planner or RANKER=1 (both off by default)
         import window_planner as _WP, sections as _SEC
         have=set(cands)
@@ -500,7 +510,7 @@ def pair_cands(i,ia0):
       step=(max(abs(np.median(ala[e-4:e])-np.median(ala[p:p+4])),abs(np.mean(ala[e-2:e])-np.mean(ala[p:p+2]))) if kind in('la','ab') else 0)+(abs(alb[q]-alb[q+15]) if kind in('lb','ab') else 0)  # level jump at the loop seam
       if kind=='lx':dra=np.array(track(a)['g']['bar']['drums'],float);step+=abs(np.mean(dra[e-2:e])-np.mean(dra[p:p+2]))  # beat seam e-1 -> p
       r['pen']+=float(os.environ.get('SEAMPEN',8))*max(0,step-2);r['R']=round(rxc(a,b,list(wa),list(wb)),3);r['pen']+=float(os.environ.get('RPEN',300))*max(0,0.25-r['R']);r['HB']=halfbeat(a,b,list(wa),list(wb))
-      skipped=(e_max-ea)+ib  # bars of music not heard
+      skipped=((0 if (a,b,ea,ib,X) in SECTX else (e_max-ea))+ib)  # bars of music not heard (SECTION_EXIT windows: the pro early-exit rate prices them instead)
       if kind in('la','ab'):r['pen']+=DIPPEN*loop_dip(a,p)
       if kind=='ab':r['pen']+=DIPPEN*loop_dip(b,q)
       seq=[(e-1 if kind in('la','ab') else wa[0]-1)]+list(wa)[:X//2+2];seq=[k for k in seq if 0<=k<len(ha)]
@@ -511,8 +521,10 @@ def pair_cands(i,ia0):
       _sf=int(step>float(os.environ.get('SEAMMAX',2)));r['seam_fail']=_sf;_bm=min(8,int(os.environ.get('BOTHMIN',11))) if r.get('early_exit') else int(os.environ.get('BOTHMIN',11))
       if _sf or r['both']<_bm:r['pen']+=float(os.environ.get('HARDPEN',60))  # hard limits: guardrail N1 (3 dB step) and O1 (>=8 bars)
       if CUEW>0:r['cue']=round(cue_pen(a,ea),3);r['pen']+=CUEW*r['cue']
-      sc=(r['pen']+(float(os.environ.get('SHORTPEN',6)) if X<XMAX else 0)+LW*skipped+float(os.environ.get('LOOPPEN',40))*{'n':0,'la':1,'lb':1,'ab':2,'lx':0}[kind]+(LXPEN if kind=='lx' else 0),-ea,str(ib))
+      if _DL:_dlx=__import__('data_limits');_skA=0 if (a,b,ea,ib,X) in SECTX else (e_max-ea);_xl=_dlx.len_cost(X,sections.get(b))+_dlx.skip_cost(_skA)+LW*ib;r['dl_len']=round(_dlx.len_cost(X,sections.get(b)),2);r['dl_skip']=round(_dlx.skip_cost(_skA),2)
+      sc=(r['pen']+((_xl) if _DL else ((float(os.environ.get('SHORTPEN',6)) if X<XMAX else 0)+LW*skipped))+float(os.environ.get('LOOPPEN',40))*{'n':0,'la':1,'lb':1,'ab':2,'lx':0}[kind]+(LXPEN if kind=='lx' else 0),-ea,str(ib))
       _k6=(kind,a,b,ea,ib,X)
+      if kind=='n' and (a,b,ea,ib,X) in SECTX:sc=(sc[0]+__import__('section_exit').cost(),)+sc[1:]
       if __import__('energy_stab').on():  # ESTAB (2026-11-24 midnight research, off by default): predicted energy-dip cost, src2/energy_stab.py
         _ec,_ed=__import__('energy_stab').cost(track(a)['g']['bar'],track(b)['g']['bar'],list(wa),list(wb));r['estab_dip']=round(_ed,2);sc=(sc[0]+_ec,)+sc[1:]
       if SLOWS and kind in ('n','lb') and any(x<=ea-X<y for x,y in SLOWS):sc=(sc[0]+STRUCTW,)+sc[1:]  # SLOWDOWN: blend may not start inside the outgoing's outro / in-drop slowdown

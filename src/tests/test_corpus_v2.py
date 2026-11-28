@@ -109,7 +109,7 @@ def test_official_files_currently_untouched():
         h.update(open(p, 'rb').read())
         return h.hexdigest()
     assert sha(admitted) == '4097926166a808eb5c0ab245b4a0fca8decaa62a6d9b44790889cce823971d8e'
-    assert sha(rules) == 'ab435c6af95499056936978adc9fcea1d4e3bfb4c5af00795ff396dd5cccfef8'  # 2026-11-17: TAIL_EXIT 6 + BLEND_LOCK 1
+    assert sha(rules) == 'ccccb613ad8394f3e7a9a080f236db6115d825253c3af17932836a36ec9e78f0'  # 2026-11-26 promotion: + RIDEGATE/RIDEGATE_LOCK/RIDEGATE_PUMP (docs/PROMOTION_RIDEGATE_2026-11-26.md); was ab435c6a (TAIL_EXIT 6 + BLEND_LOCK 1)
     rows = json.load(open(admitted))
     assert len(rows) == 33
 

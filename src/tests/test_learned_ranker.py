@@ -66,7 +66,7 @@ def test_apply_rules_passes_ranker_and_default_rules_unchanged():
     assert 'RANKER' not in rules and 'ranker' not in rules
     assert int(rules.get('BLEND_LOCK') or 0) == 1
     sha = hashlib.sha256(open(paths.RULES, 'rb').read()).hexdigest()
-    assert sha == 'ab435c6af95499056936978adc9fcea1d4e3bfb4c5af00795ff396dd5cccfef8'
+    assert sha == 'ccccb613ad8394f3e7a9a080f236db6115d825253c3af17932836a36ec9e78f0'
 
 
 def test_sections_from_bar_accepts_ndarray():

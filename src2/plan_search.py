@@ -65,7 +65,7 @@ def prev_used():
     q=[p['id'] for p in json.load(open(f))];T|=set(q);P|={f'{a}>{b}' for a,b in zip(q,q[1:])}
   return T,P
 def suspects(PR):return {f"{r['a']}>{r['b']}" for r in ears_gate() if r['status']=='suspect' and PR.get(f"{r['a']}>{r['b']}",5)<=3}
-SCORER_ENV=('XBARS','SWAP_POS','SWAP_PHRASE','HEAVY','BASS_SWAP_BARS','DRUMPEN','SGPEN','VPEN','BOTHPEN','GAPPEN','CUEW','LW','SEAMPEN','RPEN','HOLE_DB','HOLEPEN','SEAMMAX','BOTHMIN','HARDPEN','SHORTPEN','LOOPPEN','STRUCT','STRUCTW','LOOP32')
+SCORER_ENV=('XBARS','SWAP_POS','SWAP_PHRASE','HEAVY','BASS_SWAP_BARS','DRUMPEN','SGPEN','VPEN','BOTHPEN','GAPPEN','CUEW','LW','SEAMPEN','RPEN','HOLE_DB','HOLEPEN','SEAMMAX','BOTHMIN','HARDPEN','SHORTPEN','LOOPPEN','STRUCT','STRUCTW','LOOP32','SECTION_EXIT','DATA_LIMITS','DATA_LIMITS_OFF')
 E4_DB,E4_BARS=10,12  # E4 on predicted (pre-master) levels: calibrated on 12 renders by `validate` (the master compresses dips, so 6 dB/8 bars in LUFS ~ 10 dB/12 bars here)
 E4X={k:float(v) for k,v in (x.split(':') for x in os.environ.get('E4_RELAX','').split(',') if x)}  # per-track predicted-lull limit (bars); the render's E4 guardrail stays the judge
 E4_REF_OFS=1.0  # whole-mix median sits ~0.7 dB above the median of the tracks' own medians (blends sum two decks); measured on a dry plan
@@ -196,11 +196,18 @@ def entry_step(beats,wa,prev):
 def entry_prev(kind,e,wa):
   """outgoing source bar immediately before the blend, same rule as entry_step's prev"""
   return (e-1) if kind in('la','ab','lx') else wa[0]-1
-def entry_cliff(al,prev):
-  """dB the outgoing drops in its last pre-entry source bar vs the median of the 8 bars before that (0 if unknown)."""
+def _cliff_next(kind,wa):
+  """first outgoing source bar under the blend for a straight (non-loop) window, else None"""
+  return None if kind in('la','ab','lx') else wa[0]
+def entry_cliff(al,prev,nxt=None):
+  """dB the outgoing drops in its last pre-entry source bar, or (nxt = first source bar under the blend) across the entry itself, vs the
+  median of the 8 bars before that (0 if unknown). 2026-11-28 RCA (Mix 11 N1 -7.2 dB, Memory Lane > Lilies): the blend began on the outgoing's
+  own drop-out (bar 128, -12 dB all / -18 dB lows) and the old check only looked at the bar before it, so it never saw the cliff."""
   if prev is None or prev<1 or prev>=len(al):return 0.0
   body=float(np.median(al[max(0,prev-8):prev]))
-  return round(body-float(al[prev]),1)
+  c=body-float(al[prev])
+  if nxt is not None and 0<=nxt<len(al):c=max(c,body-float(al[nxt]))
+  return round(c,1)
 def plan_entry_cliffs(M):
   """blends whose outgoing last pre-entry source bar exceeds ENTRY_CLIFF_DB (planner proxy for guardrail N1)."""
   out=[]
@@ -210,7 +217,8 @@ def plan_entry_cliffs(M):
     idx=int(t['start_bar']-d['start_bar']-1)
     if idx<0 or idx>=len(d['full_map']):continue
     src=d['full_map'][idx][0]
-    c=entry_cliff(C.src_bars(t['a']),src)
+    nx=d['full_map'][idx+1][0] if idx+1<len(d['full_map']) else None
+    c=entry_cliff(C.src_bars(t['a']),src,nx)
     if c>ENTRY_CLIFF_DB:out.append(dict(a=t['a'],b=t['b'],src=int(src),cliff=c))
   return out
 def table(base,path=os.environ.get('PAIR_TABLE','pair_table.json'),K=int(os.environ.get('TABLE_K',40))):
@@ -241,7 +249,8 @@ def _pair_row(X,a,b,K,ia=0):
   ok=bool(C.camelot_ok(KE[a],KE[b]));row=dict(key_ok=ok,keys=f'{KE[a]}->{KE[b]}',energy_step=round(tr[b]['body']-tr[a]['body'],1),wins=[])
   if ok:
     ns['ids'][:]=[a,b];dA,dB=ns['drums_on'](a),ns['drums_on'](b);alA,alB=ns['A_'](a)[1],ns['A_'](b)[1]
-    for sc,kind,e,ib,r,Xn in ns['pair_cands'](0,ia)[:K]:
+    _pc=ns['pair_cands'](0,ia);_sx=ns.get('SECTX') or set();_sel=_pc[:K]+([c for c in _pc[K:] if c[1]=='n' and (a,b,c[2],c[3],c[5]) in _sx][:4] if _sx else [])  # SECTION_EXIT: keep its best windows even when ranked below K
+    for sc,kind,e,ib,r,Xn in _sel:
       e,p=e if isinstance(e,tuple) else (e,None);wa,wb=windows(kind,e,p,ib,Xn,a)
       none=sum(not(xa<len(dA) and dA[xa]) and not(xb<len(dB) and dB[xb]) for xa,xb in zip(wa,wb))
       x=(np.arange(Xn)+.5)/Xn;lv=10*np.log10(np.cos(x*np.pi/2)**2*10**(alA[wa]/10)+np.sin(x*np.pi/2)**2*10**(alB[np.clip(wb,None,len(alB)-1)]/10))
@@ -256,13 +265,20 @@ def pair_rows(base,pairs,K=400,ia=None):
   return {f'{a}>{b}':_pair_row(_RX[k],a,b,K,(ia or {}).get(a,0)) for a,b in pairs}
 
 # ---------- search over order + windows ----------
+def _emin(t,ia,X):
+  minlen=160 if t['anchor'] else 96-X;em=t['e_max']
+  emin=max(ia+minlen,ia+int((em-ia)*0.5));emin+=(-emin)%16;return min(emin,em)
+def _early(t,w,ia):
+  """SECTION_EXIT: window the old play-floor rule forbids but the track's own sections support (drop end before a breakdown + later drop)"""
+  import section_exit as SX
+  kind,e,p,ib,X=w
+  return SX.flag_on() and kind=='n' and e<_emin(t,ia,X) and e-X>=ia+16 and SX.is_exit(SEC.get(t['id']),w)
 def _valid(t,w,ia):
   """can mix_simple pick window w for outgoing track t when t starts at bar ia (same limits as pair_cands)"""
-  kind,e,p,ib,X=w;minlen=160 if t['anchor'] else 96-X;em=t['e_max']
-  emin=max(ia+minlen,ia+int((em-ia)*0.5));emin+=(-emin)%16;emin=min(emin,em)
+  kind,e,p,ib,X=w;emin=_emin(t,ia,X)
   if kind in('la','ab','lx') and X>16 and not int(os.environ.get('LOOP32',1)):return False  # 32-bar loop = outgoing phrase heard 3x (the 'echo' the listener hears)
   if kind in('la','ab','lx'):return e>=(max(ia+16,emin-X) if t['anchor'] else emin) and p>=max(ia,16)
-  return e>=emin
+  return e>=emin or _early(t,w,ia)
 def _deck(inn,e,p,Xout,kind_out=None,b_out=None):
   """source-bar map of a deck: incoming spec inn=(kind,ib,Xin), plays to e, then loops phrase p for Xout bars"""
   k,ib,Xin=inn;m=[ib+(j%16) for j in range(Xin)]+list(range(ib+16,e)) if k in('lb','ab') else list(range(ib,e))
@@ -323,6 +339,13 @@ def _rep_ok(bl):
   r=[w['w'][0] in('la','ab','lx') and w['w'][4]>16 for w in bl];return sum(r)<=0.4*len(r) and not any(all(r[i:i+3]) for i in range(len(r)-2))
 FAMBAN=int(os.environ.get('FAMBAN',0))  # ban n/la/lb siblings of a render-failed window (same exit, entry, length: same overlap audio)
 X16PEN=float(os.environ.get('X16PEN',30))
+import data_limits as DLM  # DATA_LIMITS (2026-11-28, off by default; DATA_LIMITS_OFF=1 rolls back): pro-calibrated plan floors + length prior
+DLON=DLM.flag_on()
+OUTRO_FRAC=DLM.outro_frac() if DLON else 0.7   # outgoing reaches its outro: pro per-mix p5 (pro p95 rule) vs the hand-set 0.7
+def _drop_frac():return float(os.environ['DROP_FRAC']) if 'DROP_FRAC' in os.environ else (DLM.drop_frac() if DLON else 1/3)
+def _xpen(w):  # blend-length preference: old = X16PEN for any blend under 32 bars; DATA_LIMITS = X16PEN per UNIT of -ln(pro length share | incoming intro)
+  X=w['w'][4]
+  return X16PEN*DLM.len_cost(X,SEC.get(w['b']))/DLM.UNIT if DLON else X16PEN*(X<32)
 import collections
 VOCPEN=float(os.environ.get('VOCPEN',25));BOTHSPEN=float(os.environ.get('BOTHSPEN',15));RSPEN=float(os.environ.get('RSPEN',400));MELSPEN=float(os.environ.get('MELSPEN',10));STEPSPEN=float(os.environ.get('STEPSPEN',20));BADWPEN=float(os.environ.get('BADWPEN',40));LXREPAIR=float(os.environ.get('LXREPAIR',60))
 PREFWIN=json.loads(os.environ.get('PREFWIN','{}'));PREFPEN=float(os.environ.get('PREFPEN',60))  # the listener 2026-11-01: keep good Mix 05 choices as a strong soft preference
@@ -409,12 +432,12 @@ def search(base,lo=58,hi=62,beam=300,BW=(0,60,200),fix_open=True,exclude=(),ban=
           if DBG is not None:DBG[(a[:4],b[:4],'wins',len(row['wins']),row['key_ok'])]+=1
           _ck=f'{a}>{b}'
           if _ck not in _TOPW:  # ranked shortlist per pair (score order, nothing filtered by rule): soft costs + pro_shape + render pen
-            _TOPW[_ck]=sorted(row['wins'],key=lambda w:(soft_cost(_ck,w,PR) if SOFT else 0)+PROW*100*pro_shape(w)+phase_pair_cost(_ck.split('>')[0],_ck.split('>')[1],w)+w['pen']/100+X16PEN*(w['w'][4]<32)+DROPPEN*(not _drop_ok(dict(a=_ck.split('>')[0],b=_ck.split('>')[1],**w))))[:WIN_TOPK] if WIN_TOPK and _ck not in PINW else row['wins']
+            _TOPW[_ck]=sorted(row['wins'],key=lambda w:(soft_cost(_ck,w,PR) if SOFT else 0)+PROW*100*pro_shape(w)+phase_pair_cost(_ck.split('>')[0],_ck.split('>')[1],w)+w['pen']/100+_xpen(w)+DROPPEN*(not _drop_ok(dict(a=_ck.split('>')[0],b=_ck.split('>')[1],**w))))[:WIN_TOPK] if WIN_TOPK and _ck not in PINW else row['wins']
           for w in _TOPW[_ck]:
             if f'{a}>{b}' in PINW and w['w']!=PINW[f'{a}>{b}']:continue  # pinned window (the 5/5 gold blend)
             kind,e,p,ib,X=w['w']
             _k=f'{a}>{b}';_bc=badw_cost(_k,w['w']) if SOFT else (None if w['w'] in BADW.get(_k,[]) else 0)
-            _why=('boff' if w['boff']>BOFFMAX else 'badw' if _bc is None else 'valid' if not _valid(tr[a],w['w'],ia) else None) if SOFT else ('voc' if w['voc'] else 'both' if w['both']<BOTHMIN else 'R' if (w['R']<0.2 and _k not in RELAXR) else 'mel' if w['mel']>MELMAX else 'boff' if w['boff']>BOFFMAX else 'badw' if _bc is None else 'step' if (w['step']>STEPMAX and PR.get(_k,3)<4) else 'cliff' if entry_cliff(K.al[a],entry_prev(kind,e,windows(kind,e,p,ib,X,a)[0]))>ENTRY_CLIFF_DB else 'valid' if not _valid(tr[a],w['w'],ia) else None)
+            _why=('boff' if w['boff']>BOFFMAX else 'badw' if _bc is None else 'valid' if not _valid(tr[a],w['w'],ia) else None) if SOFT else ('voc' if w['voc'] else 'both' if w['both']<BOTHMIN else 'R' if (w['R']<0.2 and _k not in RELAXR) else 'mel' if w['mel']>MELMAX else 'boff' if w['boff']>BOFFMAX else 'badw' if _bc is None else 'step' if (w['step']>STEPMAX and PR.get(_k,3)<4) else 'cliff' if entry_cliff(K.al[a],entry_prev(kind,e,windows(kind,e,p,ib,X,a)[0]),_cliff_next(kind,windows(kind,e,p,ib,X,a)[0]))>ENTRY_CLIFF_DB else 'valid' if not _valid(tr[a],w['w'],ia) else None)
             if KILL is not None:KILL[(a[:4]+'>'+b[:4],'seen')]+=1
             _pin=f'{a}>{b}' in PINW or PREFWIN.get(f'{a}>{b}')==w['w']  # pinned = already proven by a render (Mix 05 anchor / gold / closed-loop strategy): table filters don't apply
             if _pin:_why=None
@@ -436,7 +459,10 @@ def search(base,lo=58,hi=62,beam=300,BW=(0,60,200),fix_open=True,exclude=(),ban=
               if DBG is not None:DBG[(a,b,'len')]+=1
               if KILL is not None:KILL[(a[:4]+'>'+b[:4],'len')]+=1
               continue
-            bl=st['bl']+[dict(a=a,b=b,**w)];cv=st['cov']+[cov]
+            bl=st['bl']+[dict(a=a,b=b,**w,sx=int(_early(tr[a],w['w'],ia)))];cv=st['cov']+[cov]
+            if sum(x.get('sx',0) for x in bl)>__import__('section_exit').cap(len(ORDER)-1 if ORDER else int(os.environ.get('NB_EXPECT',20))):  # SECTION_EXIT usage never above the pro rate
+              if KILL is not None:KILL[(a[:4]+'>'+b[:4],'sx_cap')]+=1
+              continue
             if not _rep_prefix_ok(bl):
               if KILL is not None:KILL[(a[:4]+'>'+b[:4],'variety')]+=1
               continue
@@ -457,7 +483,7 @@ def search(base,lo=58,hi=62,beam=300,BW=(0,60,200),fix_open=True,exclude=(),ban=
               continue
             # Optimistic remaining-blend bound so open-any keeps paths that can still hit the HARD tests
             # (drop_end, outro, beatless). x32/bob16 stay costs, not hard prunes (they are warnings).
-            _frac=float(os.environ.get('DROP_FRAC',1/3));_n=len(bl)
+            _frac=_drop_frac();_n=len(bl)
             if ORDER and not (PINW and len(PINW)>=len(ORDER)-1):
               NB=len(ORDER)-1;rem=NB-_n
             else:
@@ -465,7 +491,7 @@ def search(base,lo=58,hi=62,beam=300,BW=(0,60,200),fix_open=True,exclude=(),ban=
               NB=_n+rem
             if rem>=0 and NB>0 and (
               (ORDER and os.environ.get('COUNTS_HARD')=='1' and (sum(x['bob']>=16 for x in bl)+rem<NB/2 or sum(x['w'][4]>=32 for x in bl)+rem<NB/2))
-              or sum(_outro_ok(x) for x in bl)+rem<0.7*NB
+              or sum(_outro_ok(x) for x in bl)+rem<OUTRO_FRAC*NB
               or sum(_drop_ok(x) for x in bl)+rem<NB*_frac
               or sum(x['beatless']>x['w'][4]/2 for x in bl)>(NB/3)
             ):
@@ -473,7 +499,7 @@ def search(base,lo=58,hi=62,beam=300,BW=(0,60,200),fix_open=True,exclude=(),ban=
               continue
             if KILL is not None:KILL[(a[:4]+'>'+b[:4],'survive')]+=1
             _soft=(soft_cost(_k,w,PR)+_bc-(LXREPAIR if kind=='lx' and _k in BADC else 0)) if SOFT else 0
-            cost=st['cost']+_soft+PROW*100*pro_shape(w)+phase_pair_cost(a,b,w)+w['pen']/100+bw*(w['bob']<16)+X16PEN*(X<32)+60*(w['beatless']>X/2)+COVPEN*max(0,0.85-cov)+MELPEN*w['mel']*w['rub']/0.25+DRIFTPEN*max(0,w['drift']-5)+STEPPEN*max(0,w['step']-6)-PREFW*(TQ.pref_score(PR[f'{a}>{b}']) if f'{a}>{b}' in PR else 0)+SUSPPEN*(f'{a}>{b}' in SUS)+FRESHPEN*(b in PT and b not in LOVE)-LOVEW*(b in LOVE)+REUSEPEN*(f'{a}>{b}' in PP)+DROPPEN*(not _drop_ok(dict(a=a,b=b,**w)))+OUTPEN*(not _outro_ok(dict(a=a,b=b,**w)))
+            cost=st['cost']+_soft+PROW*100*pro_shape(w)+phase_pair_cost(a,b,w)+w['pen']/100+bw*(w['bob']<16)+_xpen(w)+60*(w['beatless']>X/2)+COVPEN*max(0,0.85-cov)+MELPEN*w['mel']*w['rub']/0.25+DRIFTPEN*max(0,w['drift']-5)+STEPPEN*max(0,w['step']-6)-PREFW*(TQ.pref_score(PR[f'{a}>{b}']) if f'{a}>{b}' in PR else 0)+SUSPPEN*(f'{a}>{b}' in SUS)+FRESHPEN*(b in PT and b not in LOVE)-LOVEW*(b in LOVE)+REUSEPEN*(f'{a}>{b}' in PP)+DROPPEN*(not _drop_ok(dict(a=a,b=b,**w)))+OUTPEN*(not _outro_ok(dict(a=a,b=b,**w)))
             ns=dict(seq=st['seq']+[b],inn=(kind,ib,X),lin=w['lv'],bl=bl,cov=cv,bars=bars,cost=cost,drun=drun)
             k=(frozenset(ns['seq']),b,ns['inn'],sum(x['bob']>=16 for x in bl),sum(x['w'][4]>=32 for x in bl),sum(_drop_ok(x) for x in bl),sum(_outro_ok(x) for x in bl))  # keep states that differ in plan-target counts (open-any included: otherwise a slightly costlier high-drop path is dropped)
             if k not in nxt or nxt[k]['cost']>cost:nxt[k]=ns
@@ -486,9 +512,9 @@ def search(base,lo=58,hi=62,beam=300,BW=(0,60,200),fix_open=True,exclude=(),ban=
             if not okc:
               if KILL is not None:KILL[(a[:4]+'>'+b[:4],'drums_close')]+=1
             elif (not ORDER or len(ns['seq'])==len(ORDER)) and ((LOB<=tot<=HIB and cb>=0.5 and lb_<=E4_BARS) or (_fp and os.environ.get('PS_KEEP') and len(ns['seq'])==len(ORDER))):done.append(dict(ns,cov=cv+[cb],bars=tot,bw=bw))
-      _frac=float(os.environ.get('DROP_FRAC',1/3))
+      _frac=_drop_frac()
       # Hard tests first (drop landings, outro), then cost. Otherwise BW's bob16 warning (200/800) evicts on-pace drop paths from the beam.
-      S=sorted(nxt.values(),key=lambda s:(max(0,len(s['bl'])*_frac-sum(_drop_ok(x) for x in s['bl'])),max(0,0.7*len(s['bl'])-sum(_outro_ok(x) for x in s['bl'])),s['cost']))[:beam]
+      S=sorted(nxt.values(),key=lambda s:(max(0,len(s['bl'])*_frac-sum(_drop_ok(x) for x in s['bl'])),max(0,OUTRO_FRAC*len(s['bl'])-sum(_outro_ok(x) for x in s['bl'])),s['cost']))[:beam]
       print('depth',len(S[0]['seq']) if S else 0,'states',len(S),'done',len(done),round(time.time()-t0),'s',flush=True)
       if KILL is not None:print('PSKILL bw',bw,'depth',len(S[0]['seq']) if S else 0,'states',len(S),json.dumps({f'{k[0]} {k[1]}':v for k,v in sorted(KILL.items())}),flush=True);KILL.clear()
       if os.environ.get('PSDBG'):print('PSDBG bw',bw,'depth',len(S[0]['seq']) if S else None,'states',len(S),'done',len(done),dict(DBG),flush=True);DBG.clear()
@@ -499,7 +525,7 @@ def search(base,lo=58,hi=62,beam=300,BW=(0,60,200),fix_open=True,exclude=(),ban=
     # Hard table gates must match the release tests. x32 and bob16 >= half are warnings
     # (test_release_mix02_traits, the listener 2026-11-01); Mix 07 r17 shipped at 6/22 x32.
     d['fails']=[k for k,ok in dict(beatless=p['beatless']<=n/3,coverage=p['cov_mean']>=0.8 and p['cov_min']>=0.5,
-      drop_end=p['drop_end']>=n*float(os.environ.get('DROP_FRAC',1/3)),repeat_share=_rep_ok(d['bl']),outro=p['outro']>=0.7*n).items() if not ok]  # drop_end/outro = test_plan_respects_outro_and_intro; coverage/beatless stay asserts
+      drop_end=p['drop_end']>=n*_drop_frac(),repeat_share=_rep_ok(d['bl']),outro=p['outro']>=OUTRO_FRAC*n).items() if not ok]  # drop_end/outro = test_plan_respects_outro_and_intro; coverage/beatless stay asserts
   return done,K,round(time.time()-t0,1)
 def nudge_kind(w0,w1):
   """which ladder rung turns the pair's natural first choice w0 into the chosen w1"""

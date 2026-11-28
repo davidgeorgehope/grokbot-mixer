@@ -21,8 +21,10 @@ def test_plan_respects_outro_and_intro():
     A,B=_decks(M,i);X=int(t['end_bar']-t['start_bar']);sa,sb=S.get(t['a'],C.SRC),S.get(t['b'],C.SRC)
     out_ok+=A['full_map'][-1][0]+1>=sa['outro_start']
     fb=[s for s,_ in B['full_map']];drop_ok+=X<len(fb) and abs(fb[X]-sb['drop1'])<=8
-  assert out_ok>=0.7*len(T),f'outgoing reached its outro in {out_ok}/{len(T)} blends'
-  frac=1/4 if os.environ.get('DROP_FRAC')=='0.25' or 'mix05v2' in C.NAME.lower() or 'mix-05-v2' in C.NAME.lower() else 1/3  # Mix 05 v2 only (the listener OK'd): fixed original order + pinned gold blend; best plan lands 5/19
+  import sys as _s;_s.path.insert(0,'/workspace/mixes/src2');import data_limits as _DL  # DATA_LIMITS=1: floors = pro per-mix p5 (pro p95 rule)
+  _of=_DL.outro_frac() if _DL.flag_on() else 0.7
+  assert out_ok>=_of*len(T),f'outgoing reached its outro in {out_ok}/{len(T)} blends'
+  frac=_DL.drop_frac() if _DL.flag_on() else 1/4 if os.environ.get('DROP_FRAC')=='0.25' or 'mix05v2' in C.NAME.lower() or 'mix-05-v2' in C.NAME.lower() else 1/3  # Mix 05 v2 only (the listener OK'd): fixed original order + pinned gold blend; best plan lands 5/19
   assert drop_ok>=len(T)*frac,f'incoming drop landed at the blend end in {drop_ok}/{len(T)} blends'  # 1/3 since 2026-10-31 13:00: at 1/2 the Mix 06 crate's drop-landing windows (quiet intro under quiet outro) failed guardrails O1/E4 in 3 renders
 
 

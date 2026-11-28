@@ -159,7 +159,7 @@ def _window_entry_cliff(a,w):
     return 0.0
   if al is None or len(al)==0:return 0.0
   wa,_=PS.windows(kind,e,p,ib,X,a)
-  return PS.entry_cliff(al,PS.entry_prev(kind,e,wa))
+  return PS.entry_cliff(al,PS.entry_prev(kind,e,wa),PS._cliff_next(kind,wa))
 def _blend_start(w):
   """outgoing source bar the blend begins on (the bar after entry_prev). Looped exits start at the loop phrase."""
   kind,e,p,ib,X=w

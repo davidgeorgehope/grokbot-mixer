@@ -1,0 +1,10682 @@
+{
+ "sid": "set_e8c0",
+ "info": {
+  "dur_s": 4500.0,
+  "integrated_lufs": -10.6,
+  "true_peak_dbtp": 1.6,
+  "median_short_term_lufs": -10.2,
+  "g1_windows": 1630,
+  "g1_beatless_windows": 317,
+  "g1_abs_fail_windows": 584,
+  "g1_jump_windows": 847,
+  "global_grid_dev_windows": 345,
+  "global_grid_bad_windows": 189,
+  "global_grid_bad_frac": 0.548,
+  "tempo_bpm_by_5min": [
+   173.7,
+   173.7,
+   173.7,
+   173.7,
+   173.7,
+   175.2,
+   175.2,
+   175.2,
+   175.2,
+   175.2,
+   175.2,
+   175.2,
+   175.2,
+   175.2,
+   175.2
+  ]
+ },
+ "events": [
+  {
+   "check": "E1",
+   "t": 138.2,
+   "t_end": 139.1,
+   "mag": 7.45,
+   "msg": "3s loudness -24.0 LUFS, 7.4 dB under the 30s median"
+  },
+  {
+   "check": "E1",
+   "t": 143.3,
+   "t_end": 144.7,
+   "mag": 8.65,
+   "msg": "3s loudness -25.2 LUFS, 8.6 dB under the 30s median"
+  },
+  {
+   "check": "E1",
+   "t": 292.3,
+   "t_end": 292.4,
+   "mag": 6.1,
+   "msg": "3s loudness -21.3 LUFS, 6.1 dB under the 30s median"
+  },
+  {
+   "check": "E1",
+   "t": 292.8,
+   "t_end": 294.6,
+   "mag": 7.0,
+   "msg": "3s loudness -22.2 LUFS, 7.0 dB under the 30s median"
+  },
+  {
+   "check": "E1",
+   "t": 295.6,
+   "t_end": 295.7,
+   "mag": 6.1,
+   "msg": "3s loudness -21.3 LUFS, 6.1 dB under the 30s median"
+  },
+  {
+   "check": "E1",
+   "t": 859.9,
+   "t_end": 861.7,
+   "mag": 8.4,
+   "msg": "3s loudness -24.0 LUFS, 8.4 dB under the 30s median"
+  },
+  {
+   "check": "E1",
+   "t": 1013.2,
+   "t_end": 1013.4,
+   "mag": 6.3,
+   "msg": "3s loudness -29.4 LUFS, 6.3 dB under the 30s median"
+  },
+  {
+   "check": "E1",
+   "t": 1698.7,
+   "t_end": 1699.3,
+   "mag": 6.5,
+   "msg": "3s loudness -17.6 LUFS, 6.5 dB under the 30s median"
+  },
+  {
+   "check": "E1",
+   "t": 3580.3,
+   "t_end": 3581.0,
+   "mag": 7.5,
+   "msg": "3s loudness -23.7 LUFS, 7.5 dB under the 30s median"
+  },
+  {
+   "check": "E1",
+   "t": 3591.6,
+   "t_end": 3591.9,
+   "mag": 6.8,
+   "msg": "3s loudness -23.7 LUFS, 6.8 dB under the 30s median"
+  },
+  {
+   "check": "E1",
+   "t": 4299.3,
+   "t_end": 4299.7,
+   "mag": 9.9,
+   "msg": "3s loudness -22.1 LUFS, 9.9 dB under the 30s median"
+  },
+  {
+   "check": "E1",
+   "t": 4384.9,
+   "t_end": 4385.0,
+   "mag": 6.1,
+   "msg": "3s loudness -16.3 LUFS, 6.1 dB under the 30s median"
+  },
+  {
+   "check": "E2",
+   "t": 822.8,
+   "t_end": 823.1,
+   "mag": -36.7,
+   "msg": "momentary down to -36.7 LUFS"
+  },
+  {
+   "check": "E2",
+   "t": 833.8,
+   "t_end": 834.1,
+   "mag": -36.3,
+   "msg": "momentary down to -36.3 LUFS"
+  },
+  {
+   "check": "E4",
+   "t": 135.7,
+   "t_end": 151.2,
+   "mag": 11.24,
+   "msg": "11 bars >6 dB under the set median -10.2 (min -25.2)"
+  },
+  {
+   "check": "E4",
+   "t": 289.2,
+   "t_end": 301.0,
+   "mag": 8.56,
+   "msg": "9 bars >6 dB under the set median -10.2 (min -22.2)"
+  },
+  {
+   "check": "E4",
+   "t": 643.5,
+   "t_end": 685.3,
+   "mag": 30.31,
+   "msg": "30 bars >6 dB under the set median -10.2 (min -25.2)"
+  },
+  {
+   "check": "E4",
+   "t": 818.2,
+   "t_end": 841.1,
+   "mag": 16.6,
+   "msg": "17 bars >6 dB under the set median -10.2 (min -30.6)"
+  },
+  {
+   "check": "E4",
+   "t": 996.7,
+   "t_end": 1016.2,
+   "mag": 14.14,
+   "msg": "14 bars >6 dB under the set median -10.2 (min -29.4)"
+  },
+  {
+   "check": "E4",
+   "t": 1150.9,
+   "t_end": 1167.6,
+   "mag": 12.11,
+   "msg": "12 bars >6 dB under the set median -10.2 (min -18.7)"
+  },
+  {
+   "check": "E4",
+   "t": 1327.6,
+   "t_end": 1345.7,
+   "mag": 13.12,
+   "msg": "13 bars >6 dB under the set median -10.2 (min -20.3)"
+  },
+  {
+   "check": "E4",
+   "t": 1524.9,
+   "t_end": 1545.1,
+   "mag": 14.65,
+   "msg": "15 bars >6 dB under the set median -10.2 (min -23.8)"
+  },
+  {
+   "check": "E4",
+   "t": 1987.2,
+   "t_end": 2030.9,
+   "mag": 31.68,
+   "msg": "32 bars >6 dB under the set median -10.2 (min -21.2)"
+  },
+  {
+   "check": "E4",
+   "t": 2711.4,
+   "t_end": 2729.2,
+   "mag": 12.91,
+   "msg": "13 bars >6 dB under the set median -10.2 (min -19.6)"
+  },
+  {
+   "check": "E4",
+   "t": 2887.2,
+   "t_end": 2907.0,
+   "mag": 14.35,
+   "msg": "14 bars >6 dB under the set median -10.2 (min -24.7)"
+  },
+  {
+   "check": "E4",
+   "t": 3226.9,
+   "t_end": 3246.6,
+   "mag": 14.28,
+   "msg": "14 bars >6 dB under the set median -10.2 (min -19.9)"
+  },
+  {
+   "check": "E4",
+   "t": 3403.0,
+   "t_end": 3422.1,
+   "mag": 13.85,
+   "msg": "14 bars >6 dB under the set median -10.2 (min -21.3)"
+  },
+  {
+   "check": "E4",
+   "t": 3753.3,
+   "t_end": 3795.2,
+   "mag": 30.38,
+   "msg": "30 bars >6 dB under the set median -10.2 (min -24.9)"
+  },
+  {
+   "check": "E4",
+   "t": 4254.7,
+   "t_end": 4278.4,
+   "mag": 17.18,
+   "msg": "17 bars >6 dB under the set median -10.2 (min -29.9)"
+  },
+  {
+   "check": "E4",
+   "t": 4434.1,
+   "t_end": 4453.8,
+   "mag": 14.28,
+   "msg": "14 bars >6 dB under the set median -10.2 (min -20.4)"
+  },
+  {
+   "check": "P1",
+   "t": 0,
+   "t_end": 4500.0,
+   "mag": 1.6,
+   "msg": "true peak 1.6 dBTP"
+  },
+  {
+   "check": "G1",
+   "t": 46.9,
+   "t_end": 49.66,
+   "mag": 8.0,
+   "msg": "beat-phase jump -8 ms"
+  },
+  {
+   "check": "G1",
+   "t": 68.97,
+   "t_end": 71.72,
+   "mag": 8.0,
+   "msg": "beat-phase jump +8 ms"
+  },
+  {
+   "check": "G1",
+   "t": 314.48,
+   "t_end": 317.24,
+   "mag": 8.0,
+   "msg": "beat-phase jump -8 ms"
+  },
+  {
+   "check": "G1",
+   "t": 684.14,
+   "t_end": 686.9,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1257.93,
+   "t_end": 1260.69,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1260.69,
+   "t_end": 1263.45,
+   "mag": 14.0,
+   "msg": "beat-phase jump +14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1280.0,
+   "t_end": 1282.76,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1368.28,
+   "t_end": 1371.03,
+   "mag": 14.0,
+   "msg": "beat-phase jump +14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1382.07,
+   "t_end": 1384.83,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1384.83,
+   "t_end": 1387.59,
+   "mag": 8.0,
+   "msg": "beat-phase jump -8 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1390.34,
+   "t_end": 1393.1,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1393.1,
+   "t_end": 1395.86,
+   "mag": 14.0,
+   "msg": "beat-phase jump +14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1401.38,
+   "t_end": 1404.14,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1412.41,
+   "t_end": 1415.17,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1528.28,
+   "t_end": 1531.03,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1531.03,
+   "t_end": 1533.79,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1531.03,
+   "t_end": 1533.79,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1558.62,
+   "t_end": 1561.38,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1561.38,
+   "t_end": 1564.14,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1561.38,
+   "t_end": 1564.14,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1564.14,
+   "t_end": 1566.9,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1564.14,
+   "t_end": 1566.9,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1566.9,
+   "t_end": 1569.66,
+   "mag": 24.0,
+   "msg": "beat-phase jump -24 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1569.66,
+   "t_end": 1572.41,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1572.41,
+   "t_end": 1575.17,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1572.41,
+   "t_end": 1575.17,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1575.17,
+   "t_end": 1577.93,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1575.17,
+   "t_end": 1577.93,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1577.93,
+   "t_end": 1580.69,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1577.93,
+   "t_end": 1580.69,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1580.69,
+   "t_end": 1583.45,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1583.45,
+   "t_end": 1586.21,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1586.21,
+   "t_end": 1588.97,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1586.21,
+   "t_end": 1588.97,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1588.97,
+   "t_end": 1591.72,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1588.97,
+   "t_end": 1591.72,
+   "mag": 62.0,
+   "msg": "beat-phase jump +62 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1591.72,
+   "t_end": 1594.48,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1591.72,
+   "t_end": 1594.48,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1594.48,
+   "t_end": 1597.24,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1597.24,
+   "t_end": 1600.0,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1600.0,
+   "t_end": 1602.76,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1600.0,
+   "t_end": 1602.76,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1602.76,
+   "t_end": 1605.52,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1602.76,
+   "t_end": 1605.52,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1605.52,
+   "t_end": 1608.28,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1605.52,
+   "t_end": 1608.28,
+   "mag": 76.0,
+   "msg": "beat-phase jump +76 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1608.28,
+   "t_end": 1611.03,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1608.28,
+   "t_end": 1611.03,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1611.03,
+   "t_end": 1613.79,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1613.79,
+   "t_end": 1616.55,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1616.55,
+   "t_end": 1619.31,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1616.55,
+   "t_end": 1619.31,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1619.31,
+   "t_end": 1622.07,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1619.31,
+   "t_end": 1622.07,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1622.07,
+   "t_end": 1624.83,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1622.07,
+   "t_end": 1624.83,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1624.83,
+   "t_end": 1627.59,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1627.59,
+   "t_end": 1630.34,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1630.34,
+   "t_end": 1633.1,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1630.34,
+   "t_end": 1633.1,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1633.1,
+   "t_end": 1635.86,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1633.1,
+   "t_end": 1635.86,
+   "mag": 64.0,
+   "msg": "beat-phase jump +64 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1635.86,
+   "t_end": 1638.62,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1635.86,
+   "t_end": 1638.62,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1638.62,
+   "t_end": 1641.38,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1641.38,
+   "t_end": 1644.14,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1644.14,
+   "t_end": 1646.9,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1644.14,
+   "t_end": 1646.9,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1646.9,
+   "t_end": 1649.66,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1646.9,
+   "t_end": 1649.66,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1649.66,
+   "t_end": 1652.41,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1649.66,
+   "t_end": 1652.41,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1652.41,
+   "t_end": 1655.17,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1652.41,
+   "t_end": 1655.17,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1655.17,
+   "t_end": 1657.93,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1657.93,
+   "t_end": 1660.69,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1660.69,
+   "t_end": 1663.45,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1660.69,
+   "t_end": 1663.45,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1663.45,
+   "t_end": 1666.21,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1663.45,
+   "t_end": 1666.21,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1666.21,
+   "t_end": 1668.97,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1666.21,
+   "t_end": 1668.97,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1668.97,
+   "t_end": 1671.72,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1668.97,
+   "t_end": 1671.72,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1671.72,
+   "t_end": 1674.48,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1674.48,
+   "t_end": 1677.24,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1721.38,
+   "t_end": 1724.14,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1724.14,
+   "t_end": 1726.9,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1724.14,
+   "t_end": 1726.9,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1726.9,
+   "t_end": 1729.66,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1726.9,
+   "t_end": 1729.66,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1729.66,
+   "t_end": 1732.41,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1732.41,
+   "t_end": 1735.17,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1735.17,
+   "t_end": 1737.93,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1735.17,
+   "t_end": 1737.93,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1737.93,
+   "t_end": 1740.69,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1737.93,
+   "t_end": 1740.69,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1740.69,
+   "t_end": 1743.45,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1740.69,
+   "t_end": 1743.45,
+   "mag": 74.0,
+   "msg": "beat-phase jump +74 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1743.45,
+   "t_end": 1746.21,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1743.45,
+   "t_end": 1746.21,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1746.21,
+   "t_end": 1748.97,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1748.97,
+   "t_end": 1751.72,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1751.72,
+   "t_end": 1754.48,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1751.72,
+   "t_end": 1754.48,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1754.48,
+   "t_end": 1757.24,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1754.48,
+   "t_end": 1757.24,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1757.24,
+   "t_end": 1760.0,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1757.24,
+   "t_end": 1760.0,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1760.0,
+   "t_end": 1762.76,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1762.76,
+   "t_end": 1765.52,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1765.52,
+   "t_end": 1768.28,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1765.52,
+   "t_end": 1768.28,
+   "mag": 26.0,
+   "msg": "beat-phase jump -26 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1768.28,
+   "t_end": 1771.03,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1768.28,
+   "t_end": 1771.03,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1771.03,
+   "t_end": 1773.79,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1771.03,
+   "t_end": 1773.79,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1773.79,
+   "t_end": 1776.55,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1776.55,
+   "t_end": 1779.31,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1779.31,
+   "t_end": 1782.07,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1779.31,
+   "t_end": 1782.07,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1782.07,
+   "t_end": 1784.83,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1782.07,
+   "t_end": 1784.83,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1784.83,
+   "t_end": 1787.59,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1784.83,
+   "t_end": 1787.59,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1787.59,
+   "t_end": 1790.34,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1790.34,
+   "t_end": 1793.1,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1793.1,
+   "t_end": 1795.86,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1793.1,
+   "t_end": 1795.86,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1795.86,
+   "t_end": 1798.62,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1795.86,
+   "t_end": 1798.62,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1798.62,
+   "t_end": 1801.38,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1798.62,
+   "t_end": 1801.38,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1801.38,
+   "t_end": 1804.14,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1801.38,
+   "t_end": 1804.14,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1804.14,
+   "t_end": 1806.9,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1806.9,
+   "t_end": 1809.66,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1809.66,
+   "t_end": 1812.41,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1809.66,
+   "t_end": 1812.41,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1812.41,
+   "t_end": 1815.17,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1812.41,
+   "t_end": 1815.17,
+   "mag": 66.0,
+   "msg": "beat-phase jump +66 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1815.17,
+   "t_end": 1817.93,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1815.17,
+   "t_end": 1817.93,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1817.93,
+   "t_end": 1820.69,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1820.69,
+   "t_end": 1823.45,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1823.45,
+   "t_end": 1826.21,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1823.45,
+   "t_end": 1826.21,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1826.21,
+   "t_end": 1828.97,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1826.21,
+   "t_end": 1828.97,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1828.97,
+   "t_end": 1831.72,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1828.97,
+   "t_end": 1831.72,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1831.72,
+   "t_end": 1834.48,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1831.72,
+   "t_end": 1834.48,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1834.48,
+   "t_end": 1837.24,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1837.24,
+   "t_end": 1840.0,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1837.24,
+   "t_end": 1840.0,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1840.0,
+   "t_end": 1842.76,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1840.0,
+   "t_end": 1842.76,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1842.76,
+   "t_end": 1845.52,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1842.76,
+   "t_end": 1845.52,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1845.52,
+   "t_end": 1848.28,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1845.52,
+   "t_end": 1848.28,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1848.28,
+   "t_end": 1851.03,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1873.1,
+   "t_end": 1875.86,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1875.86,
+   "t_end": 1878.62,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1875.86,
+   "t_end": 1878.62,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1878.62,
+   "t_end": 1881.38,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1881.38,
+   "t_end": 1884.14,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1884.14,
+   "t_end": 1886.9,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1884.14,
+   "t_end": 1886.9,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1886.9,
+   "t_end": 1889.66,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1886.9,
+   "t_end": 1889.66,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1889.66,
+   "t_end": 1892.41,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1889.66,
+   "t_end": 1892.41,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1892.41,
+   "t_end": 1895.17,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1895.17,
+   "t_end": 1897.93,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1897.93,
+   "t_end": 1900.69,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1897.93,
+   "t_end": 1900.69,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1900.69,
+   "t_end": 1903.45,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1900.69,
+   "t_end": 1903.45,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1903.45,
+   "t_end": 1906.21,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1903.45,
+   "t_end": 1906.21,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1906.21,
+   "t_end": 1908.97,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1906.21,
+   "t_end": 1908.97,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1908.97,
+   "t_end": 1911.72,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1911.72,
+   "t_end": 1914.48,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1911.72,
+   "t_end": 1914.48,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1914.48,
+   "t_end": 1917.24,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1914.48,
+   "t_end": 1917.24,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1917.24,
+   "t_end": 1920.0,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1917.24,
+   "t_end": 1920.0,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1920.0,
+   "t_end": 1922.76,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1920.0,
+   "t_end": 1922.76,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1922.76,
+   "t_end": 1925.52,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1925.52,
+   "t_end": 1928.28,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1928.28,
+   "t_end": 1931.03,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1928.28,
+   "t_end": 1931.03,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1931.03,
+   "t_end": 1933.79,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1931.03,
+   "t_end": 1933.79,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1933.79,
+   "t_end": 1936.55,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1933.79,
+   "t_end": 1936.55,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1936.55,
+   "t_end": 1939.31,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1936.55,
+   "t_end": 1939.31,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1939.31,
+   "t_end": 1942.07,
+   "mag": 22.0,
+   "msg": "beat-phase jump -22 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1942.07,
+   "t_end": 1944.83,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1944.83,
+   "t_end": 1947.59,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1944.83,
+   "t_end": 1947.59,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1947.59,
+   "t_end": 1950.34,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1947.59,
+   "t_end": 1950.34,
+   "mag": 66.0,
+   "msg": "beat-phase jump +66 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1950.34,
+   "t_end": 1953.1,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1950.34,
+   "t_end": 1953.1,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1953.1,
+   "t_end": 1955.86,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1953.1,
+   "t_end": 1955.86,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1955.86,
+   "t_end": 1958.62,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1958.62,
+   "t_end": 1961.38,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1958.62,
+   "t_end": 1961.38,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1961.38,
+   "t_end": 1964.14,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1961.38,
+   "t_end": 1964.14,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1964.14,
+   "t_end": 1966.9,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1964.14,
+   "t_end": 1966.9,
+   "mag": 74.0,
+   "msg": "beat-phase jump +74 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1966.9,
+   "t_end": 1969.66,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1966.9,
+   "t_end": 1969.66,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1969.66,
+   "t_end": 1972.41,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1972.41,
+   "t_end": 1975.17,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1975.17,
+   "t_end": 1977.93,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1975.17,
+   "t_end": 1977.93,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1977.93,
+   "t_end": 1980.69,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1977.93,
+   "t_end": 1980.69,
+   "mag": 66.0,
+   "msg": "beat-phase jump +66 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1980.69,
+   "t_end": 1983.45,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1980.69,
+   "t_end": 1983.45,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1983.45,
+   "t_end": 1986.21,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1983.45,
+   "t_end": 1986.21,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1986.21,
+   "t_end": 1988.97,
+   "mag": 24.0,
+   "msg": "beat-phase jump -24 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1988.97,
+   "t_end": 1991.72,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1988.97,
+   "t_end": 1991.72,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1991.72,
+   "t_end": 1994.48,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1991.72,
+   "t_end": 1994.48,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1994.48,
+   "t_end": 1997.24,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1994.48,
+   "t_end": 1997.24,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 1997.24,
+   "t_end": 2000.0,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 1997.24,
+   "t_end": 2000.0,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2000.0,
+   "t_end": 2002.76,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2002.76,
+   "t_end": 2005.52,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2005.52,
+   "t_end": 2008.28,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2005.52,
+   "t_end": 2008.28,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2008.28,
+   "t_end": 2011.03,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2008.28,
+   "t_end": 2011.03,
+   "mag": 66.0,
+   "msg": "beat-phase jump +66 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2011.03,
+   "t_end": 2013.79,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2011.03,
+   "t_end": 2013.79,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2013.79,
+   "t_end": 2016.55,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2016.55,
+   "t_end": 2019.31,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2019.31,
+   "t_end": 2022.07,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2019.31,
+   "t_end": 2022.07,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2022.07,
+   "t_end": 2024.83,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2022.07,
+   "t_end": 2024.83,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2024.83,
+   "t_end": 2027.59,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2024.83,
+   "t_end": 2027.59,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2027.59,
+   "t_end": 2030.34,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2027.59,
+   "t_end": 2030.34,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2030.34,
+   "t_end": 2033.1,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2033.1,
+   "t_end": 2035.86,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2035.86,
+   "t_end": 2038.62,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2035.86,
+   "t_end": 2038.62,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2038.62,
+   "t_end": 2041.38,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2038.62,
+   "t_end": 2041.38,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2041.38,
+   "t_end": 2044.14,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2041.38,
+   "t_end": 2044.14,
+   "mag": 74.0,
+   "msg": "beat-phase jump +74 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2044.14,
+   "t_end": 2046.9,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2044.14,
+   "t_end": 2046.9,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2046.9,
+   "t_end": 2049.66,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2049.66,
+   "t_end": 2052.41,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2049.66,
+   "t_end": 2052.41,
+   "mag": 34.0,
+   "msg": "beat-phase jump -34 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2052.41,
+   "t_end": 2055.17,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2052.41,
+   "t_end": 2055.17,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2055.17,
+   "t_end": 2057.93,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2055.17,
+   "t_end": 2057.93,
+   "mag": 66.0,
+   "msg": "beat-phase jump +66 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2057.93,
+   "t_end": 2060.69,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2057.93,
+   "t_end": 2060.69,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2060.69,
+   "t_end": 2063.45,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2063.45,
+   "t_end": 2066.21,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2066.21,
+   "t_end": 2068.97,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2066.21,
+   "t_end": 2068.97,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2068.97,
+   "t_end": 2071.72,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2068.97,
+   "t_end": 2071.72,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2071.72,
+   "t_end": 2074.48,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2071.72,
+   "t_end": 2074.48,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2074.48,
+   "t_end": 2077.24,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2077.24,
+   "t_end": 2080.0,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2080.0,
+   "t_end": 2082.76,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2080.0,
+   "t_end": 2082.76,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2082.76,
+   "t_end": 2085.52,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2082.76,
+   "t_end": 2085.52,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2085.52,
+   "t_end": 2088.28,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2085.52,
+   "t_end": 2088.28,
+   "mag": 8.0,
+   "msg": "beat-phase jump -8 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2088.28,
+   "t_end": 2091.03,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2088.28,
+   "t_end": 2091.03,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2091.03,
+   "t_end": 2093.79,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2093.79,
+   "t_end": 2096.55,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2093.79,
+   "t_end": 2096.55,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2096.55,
+   "t_end": 2099.31,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2096.55,
+   "t_end": 2099.31,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2099.31,
+   "t_end": 2102.07,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2099.31,
+   "t_end": 2102.07,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2102.07,
+   "t_end": 2104.83,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2102.07,
+   "t_end": 2104.83,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2104.83,
+   "t_end": 2107.59,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2107.59,
+   "t_end": 2110.34,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2110.34,
+   "t_end": 2113.1,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2110.34,
+   "t_end": 2113.1,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2113.1,
+   "t_end": 2115.86,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2113.1,
+   "t_end": 2115.86,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2115.86,
+   "t_end": 2118.62,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2115.86,
+   "t_end": 2118.62,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2118.62,
+   "t_end": 2121.38,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2121.38,
+   "t_end": 2124.14,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2124.14,
+   "t_end": 2126.9,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2124.14,
+   "t_end": 2126.9,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2126.9,
+   "t_end": 2129.66,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2126.9,
+   "t_end": 2129.66,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2129.66,
+   "t_end": 2132.41,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2129.66,
+   "t_end": 2132.41,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2132.41,
+   "t_end": 2135.17,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2132.41,
+   "t_end": 2135.17,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2137.93,
+   "t_end": 2140.69,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2137.93,
+   "t_end": 2140.69,
+   "mag": 28.0,
+   "msg": "beat-phase jump -28 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2140.69,
+   "t_end": 2143.45,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2140.69,
+   "t_end": 2143.45,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2143.45,
+   "t_end": 2146.21,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2143.45,
+   "t_end": 2146.21,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2146.21,
+   "t_end": 2148.97,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2146.21,
+   "t_end": 2148.97,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2148.97,
+   "t_end": 2151.72,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2151.72,
+   "t_end": 2154.48,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2154.48,
+   "t_end": 2157.24,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2154.48,
+   "t_end": 2157.24,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2157.24,
+   "t_end": 2160.0,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2157.24,
+   "t_end": 2160.0,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2160.0,
+   "t_end": 2162.76,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2160.0,
+   "t_end": 2162.76,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2162.76,
+   "t_end": 2165.52,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2162.76,
+   "t_end": 2165.52,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2165.52,
+   "t_end": 2168.28,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2168.28,
+   "t_end": 2171.03,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2171.03,
+   "t_end": 2173.79,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2171.03,
+   "t_end": 2173.79,
+   "mag": 22.0,
+   "msg": "beat-phase jump -22 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2173.79,
+   "t_end": 2176.55,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2173.79,
+   "t_end": 2176.55,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2176.55,
+   "t_end": 2179.31,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2176.55,
+   "t_end": 2179.31,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2179.31,
+   "t_end": 2182.07,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2228.97,
+   "t_end": 2231.72,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2228.97,
+   "t_end": 2231.72,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2231.72,
+   "t_end": 2234.48,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2231.72,
+   "t_end": 2234.48,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2234.48,
+   "t_end": 2237.24,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2234.48,
+   "t_end": 2237.24,
+   "mag": 66.0,
+   "msg": "beat-phase jump +66 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2237.24,
+   "t_end": 2240.0,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2240.0,
+   "t_end": 2242.76,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2242.76,
+   "t_end": 2245.52,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2242.76,
+   "t_end": 2245.52,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2245.52,
+   "t_end": 2248.28,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2245.52,
+   "t_end": 2248.28,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2248.28,
+   "t_end": 2251.03,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2248.28,
+   "t_end": 2251.03,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2251.03,
+   "t_end": 2253.79,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2251.03,
+   "t_end": 2253.79,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2253.79,
+   "t_end": 2256.55,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2256.55,
+   "t_end": 2259.31,
+   "mag": 8.0,
+   "msg": "beat-phase jump -8 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2259.31,
+   "t_end": 2262.07,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2259.31,
+   "t_end": 2262.07,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2262.07,
+   "t_end": 2264.83,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2262.07,
+   "t_end": 2264.83,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2264.83,
+   "t_end": 2267.59,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2264.83,
+   "t_end": 2267.59,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2267.59,
+   "t_end": 2270.34,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2267.59,
+   "t_end": 2270.34,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2270.34,
+   "t_end": 2273.1,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2273.1,
+   "t_end": 2275.86,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2273.1,
+   "t_end": 2275.86,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2275.86,
+   "t_end": 2278.62,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2275.86,
+   "t_end": 2278.62,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2278.62,
+   "t_end": 2281.38,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2278.62,
+   "t_end": 2281.38,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2281.38,
+   "t_end": 2284.14,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2281.38,
+   "t_end": 2284.14,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2284.14,
+   "t_end": 2286.9,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2286.9,
+   "t_end": 2289.66,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2289.66,
+   "t_end": 2292.41,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2289.66,
+   "t_end": 2292.41,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2292.41,
+   "t_end": 2295.17,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2292.41,
+   "t_end": 2295.17,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2295.17,
+   "t_end": 2297.93,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2295.17,
+   "t_end": 2297.93,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2297.93,
+   "t_end": 2300.69,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2297.93,
+   "t_end": 2300.69,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2300.69,
+   "t_end": 2303.45,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2303.45,
+   "t_end": 2306.21,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2306.21,
+   "t_end": 2308.97,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2306.21,
+   "t_end": 2308.97,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2308.97,
+   "t_end": 2311.72,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2308.97,
+   "t_end": 2311.72,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2311.72,
+   "t_end": 2314.48,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2311.72,
+   "t_end": 2314.48,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2314.48,
+   "t_end": 2317.24,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2317.24,
+   "t_end": 2320.0,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2320.0,
+   "t_end": 2322.76,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2320.0,
+   "t_end": 2322.76,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2322.76,
+   "t_end": 2325.52,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2322.76,
+   "t_end": 2325.52,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2325.52,
+   "t_end": 2328.28,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2325.52,
+   "t_end": 2328.28,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2328.28,
+   "t_end": 2331.03,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2328.28,
+   "t_end": 2331.03,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2331.03,
+   "t_end": 2333.79,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2333.79,
+   "t_end": 2336.55,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2336.55,
+   "t_end": 2339.31,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2336.55,
+   "t_end": 2339.31,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2339.31,
+   "t_end": 2342.07,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2339.31,
+   "t_end": 2342.07,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2342.07,
+   "t_end": 2344.83,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2342.07,
+   "t_end": 2344.83,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2344.83,
+   "t_end": 2347.59,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2347.59,
+   "t_end": 2350.34,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2350.34,
+   "t_end": 2353.1,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2350.34,
+   "t_end": 2353.1,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2353.1,
+   "t_end": 2355.86,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2353.1,
+   "t_end": 2355.86,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2355.86,
+   "t_end": 2358.62,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2355.86,
+   "t_end": 2358.62,
+   "mag": 74.0,
+   "msg": "beat-phase jump +74 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2369.66,
+   "t_end": 2372.41,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2372.41,
+   "t_end": 2375.17,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2372.41,
+   "t_end": 2375.17,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2375.17,
+   "t_end": 2377.93,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2400.0,
+   "t_end": 2402.76,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2402.76,
+   "t_end": 2405.52,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2402.76,
+   "t_end": 2405.52,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2405.52,
+   "t_end": 2408.28,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2408.28,
+   "t_end": 2411.03,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2411.03,
+   "t_end": 2413.79,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2411.03,
+   "t_end": 2413.79,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2413.79,
+   "t_end": 2416.55,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2413.79,
+   "t_end": 2416.55,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2416.55,
+   "t_end": 2419.31,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2416.55,
+   "t_end": 2419.31,
+   "mag": 74.0,
+   "msg": "beat-phase jump +74 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2419.31,
+   "t_end": 2422.07,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2422.07,
+   "t_end": 2424.83,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2424.83,
+   "t_end": 2427.59,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2427.59,
+   "t_end": 2430.34,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2427.59,
+   "t_end": 2430.34,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2430.34,
+   "t_end": 2433.1,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2430.34,
+   "t_end": 2433.1,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2433.1,
+   "t_end": 2435.86,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2433.1,
+   "t_end": 2435.86,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2435.86,
+   "t_end": 2438.62,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2438.62,
+   "t_end": 2441.38,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2441.38,
+   "t_end": 2444.14,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2441.38,
+   "t_end": 2444.14,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2444.14,
+   "t_end": 2446.9,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2444.14,
+   "t_end": 2446.9,
+   "mag": 8.0,
+   "msg": "beat-phase jump -8 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2446.9,
+   "t_end": 2449.66,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2446.9,
+   "t_end": 2449.66,
+   "mag": 58.0,
+   "msg": "beat-phase jump +58 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2449.66,
+   "t_end": 2452.41,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2452.41,
+   "t_end": 2455.17,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2455.17,
+   "t_end": 2457.93,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2455.17,
+   "t_end": 2457.93,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2457.93,
+   "t_end": 2460.69,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2457.93,
+   "t_end": 2460.69,
+   "mag": 66.0,
+   "msg": "beat-phase jump +66 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2460.69,
+   "t_end": 2463.45,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2460.69,
+   "t_end": 2463.45,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2463.45,
+   "t_end": 2466.21,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2466.21,
+   "t_end": 2468.97,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2468.97,
+   "t_end": 2471.72,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2468.97,
+   "t_end": 2471.72,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2471.72,
+   "t_end": 2474.48,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2471.72,
+   "t_end": 2474.48,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2474.48,
+   "t_end": 2477.24,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2474.48,
+   "t_end": 2477.24,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2477.24,
+   "t_end": 2480.0,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2477.24,
+   "t_end": 2480.0,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2480.0,
+   "t_end": 2482.76,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2482.76,
+   "t_end": 2485.52,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2485.52,
+   "t_end": 2488.28,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2485.52,
+   "t_end": 2488.28,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2488.28,
+   "t_end": 2491.03,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2491.03,
+   "t_end": 2493.79,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2491.03,
+   "t_end": 2493.79,
+   "mag": 54.0,
+   "msg": "beat-phase jump +54 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2493.79,
+   "t_end": 2496.55,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2496.55,
+   "t_end": 2499.31,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2499.31,
+   "t_end": 2502.07,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2499.31,
+   "t_end": 2502.07,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2502.07,
+   "t_end": 2504.83,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2502.07,
+   "t_end": 2504.83,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2504.83,
+   "t_end": 2507.59,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2504.83,
+   "t_end": 2507.59,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2507.59,
+   "t_end": 2510.34,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2507.59,
+   "t_end": 2510.34,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2510.34,
+   "t_end": 2513.1,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2513.1,
+   "t_end": 2515.86,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2513.1,
+   "t_end": 2515.86,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2515.86,
+   "t_end": 2518.62,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2515.86,
+   "t_end": 2518.62,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2518.62,
+   "t_end": 2521.38,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2518.62,
+   "t_end": 2521.38,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2521.38,
+   "t_end": 2524.14,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2521.38,
+   "t_end": 2524.14,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2524.14,
+   "t_end": 2526.9,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2526.9,
+   "t_end": 2529.66,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2529.66,
+   "t_end": 2532.41,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2529.66,
+   "t_end": 2532.41,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2560.0,
+   "t_end": 2562.76,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2560.0,
+   "t_end": 2562.76,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2562.76,
+   "t_end": 2565.52,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2562.76,
+   "t_end": 2565.52,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2565.52,
+   "t_end": 2568.28,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2565.52,
+   "t_end": 2568.28,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2568.28,
+   "t_end": 2571.03,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2571.03,
+   "t_end": 2573.79,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2573.79,
+   "t_end": 2576.55,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2573.79,
+   "t_end": 2576.55,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2576.55,
+   "t_end": 2579.31,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2576.55,
+   "t_end": 2579.31,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2579.31,
+   "t_end": 2582.07,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2579.31,
+   "t_end": 2582.07,
+   "mag": 66.0,
+   "msg": "beat-phase jump +66 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2582.07,
+   "t_end": 2584.83,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2582.07,
+   "t_end": 2584.83,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2584.83,
+   "t_end": 2587.59,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2587.59,
+   "t_end": 2590.34,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2587.59,
+   "t_end": 2590.34,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2590.34,
+   "t_end": 2593.1,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2590.34,
+   "t_end": 2593.1,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2593.1,
+   "t_end": 2595.86,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2593.1,
+   "t_end": 2595.86,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2595.86,
+   "t_end": 2598.62,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2595.86,
+   "t_end": 2598.62,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2598.62,
+   "t_end": 2601.38,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2601.38,
+   "t_end": 2604.14,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2604.14,
+   "t_end": 2606.9,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2604.14,
+   "t_end": 2606.9,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2606.9,
+   "t_end": 2609.66,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2606.9,
+   "t_end": 2609.66,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2609.66,
+   "t_end": 2612.41,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2609.66,
+   "t_end": 2612.41,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2612.41,
+   "t_end": 2615.17,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2615.17,
+   "t_end": 2617.93,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2617.93,
+   "t_end": 2620.69,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2617.93,
+   "t_end": 2620.69,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2620.69,
+   "t_end": 2623.45,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2620.69,
+   "t_end": 2623.45,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2623.45,
+   "t_end": 2626.21,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2623.45,
+   "t_end": 2626.21,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2626.21,
+   "t_end": 2628.97,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2626.21,
+   "t_end": 2628.97,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2628.97,
+   "t_end": 2631.72,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2631.72,
+   "t_end": 2634.48,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2634.48,
+   "t_end": 2637.24,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2634.48,
+   "t_end": 2637.24,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2637.24,
+   "t_end": 2640.0,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2637.24,
+   "t_end": 2640.0,
+   "mag": 66.0,
+   "msg": "beat-phase jump +66 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2640.0,
+   "t_end": 2642.76,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2640.0,
+   "t_end": 2642.76,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2642.76,
+   "t_end": 2645.52,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2642.76,
+   "t_end": 2645.52,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2645.52,
+   "t_end": 2648.28,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2648.28,
+   "t_end": 2651.03,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2648.28,
+   "t_end": 2651.03,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2651.03,
+   "t_end": 2653.79,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2651.03,
+   "t_end": 2653.79,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2653.79,
+   "t_end": 2656.55,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2653.79,
+   "t_end": 2656.55,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2656.55,
+   "t_end": 2659.31,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2656.55,
+   "t_end": 2659.31,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2659.31,
+   "t_end": 2662.07,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2662.07,
+   "t_end": 2664.83,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2664.83,
+   "t_end": 2667.59,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2664.83,
+   "t_end": 2667.59,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2667.59,
+   "t_end": 2670.34,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2667.59,
+   "t_end": 2670.34,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2670.34,
+   "t_end": 2673.1,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2670.34,
+   "t_end": 2673.1,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2673.1,
+   "t_end": 2675.86,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2675.86,
+   "t_end": 2678.62,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2678.62,
+   "t_end": 2681.38,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2678.62,
+   "t_end": 2681.38,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2681.38,
+   "t_end": 2684.14,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2681.38,
+   "t_end": 2684.14,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2684.14,
+   "t_end": 2686.9,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2684.14,
+   "t_end": 2686.9,
+   "mag": 66.0,
+   "msg": "beat-phase jump +66 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2686.9,
+   "t_end": 2689.66,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2686.9,
+   "t_end": 2689.66,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2689.66,
+   "t_end": 2692.41,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2692.41,
+   "t_end": 2695.17,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2695.17,
+   "t_end": 2697.93,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2695.17,
+   "t_end": 2697.93,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2697.93,
+   "t_end": 2700.69,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2697.93,
+   "t_end": 2700.69,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2700.69,
+   "t_end": 2703.45,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2700.69,
+   "t_end": 2703.45,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2703.45,
+   "t_end": 2706.21,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2706.21,
+   "t_end": 2708.97,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2744.83,
+   "t_end": 2747.59,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2747.59,
+   "t_end": 2750.34,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2747.59,
+   "t_end": 2750.34,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2753.1,
+   "t_end": 2755.86,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2755.86,
+   "t_end": 2758.62,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2755.86,
+   "t_end": 2758.62,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2758.62,
+   "t_end": 2761.38,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2758.62,
+   "t_end": 2761.38,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2761.38,
+   "t_end": 2764.14,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2761.38,
+   "t_end": 2764.14,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2764.14,
+   "t_end": 2766.9,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2766.9,
+   "t_end": 2769.66,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2769.66,
+   "t_end": 2772.41,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2769.66,
+   "t_end": 2772.41,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2772.41,
+   "t_end": 2775.17,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2772.41,
+   "t_end": 2775.17,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2775.17,
+   "t_end": 2777.93,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2775.17,
+   "t_end": 2777.93,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2777.93,
+   "t_end": 2780.69,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2780.69,
+   "t_end": 2783.45,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2783.45,
+   "t_end": 2786.21,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2783.45,
+   "t_end": 2786.21,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2786.21,
+   "t_end": 2788.97,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2786.21,
+   "t_end": 2788.97,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2788.97,
+   "t_end": 2791.72,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2788.97,
+   "t_end": 2791.72,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2791.72,
+   "t_end": 2794.48,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2791.72,
+   "t_end": 2794.48,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2794.48,
+   "t_end": 2797.24,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2797.24,
+   "t_end": 2800.0,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2800.0,
+   "t_end": 2802.76,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2800.0,
+   "t_end": 2802.76,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2802.76,
+   "t_end": 2805.52,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2802.76,
+   "t_end": 2805.52,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2805.52,
+   "t_end": 2808.28,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2805.52,
+   "t_end": 2808.28,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2808.28,
+   "t_end": 2811.03,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2811.03,
+   "t_end": 2813.79,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2813.79,
+   "t_end": 2816.55,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2813.79,
+   "t_end": 2816.55,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2816.55,
+   "t_end": 2819.31,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2816.55,
+   "t_end": 2819.31,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2819.31,
+   "t_end": 2822.07,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2819.31,
+   "t_end": 2822.07,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2822.07,
+   "t_end": 2824.83,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2822.07,
+   "t_end": 2824.83,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2824.83,
+   "t_end": 2827.59,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2827.59,
+   "t_end": 2830.34,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2830.34,
+   "t_end": 2833.1,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2830.34,
+   "t_end": 2833.1,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2833.1,
+   "t_end": 2835.86,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2833.1,
+   "t_end": 2835.86,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2835.86,
+   "t_end": 2838.62,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2835.86,
+   "t_end": 2838.62,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2838.62,
+   "t_end": 2841.38,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2841.38,
+   "t_end": 2844.14,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2844.14,
+   "t_end": 2846.9,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2846.9,
+   "t_end": 2849.66,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2846.9,
+   "t_end": 2849.66,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2849.66,
+   "t_end": 2852.41,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2849.66,
+   "t_end": 2852.41,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2852.41,
+   "t_end": 2855.17,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2852.41,
+   "t_end": 2855.17,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2855.17,
+   "t_end": 2857.93,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2857.93,
+   "t_end": 2860.69,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2860.69,
+   "t_end": 2863.45,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2860.69,
+   "t_end": 2863.45,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2863.45,
+   "t_end": 2866.21,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2863.45,
+   "t_end": 2866.21,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2866.21,
+   "t_end": 2868.97,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2866.21,
+   "t_end": 2868.97,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2868.97,
+   "t_end": 2871.72,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2868.97,
+   "t_end": 2871.72,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2871.72,
+   "t_end": 2874.48,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2874.48,
+   "t_end": 2877.24,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2874.48,
+   "t_end": 2877.24,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2877.24,
+   "t_end": 2880.0,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2877.24,
+   "t_end": 2880.0,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2880.0,
+   "t_end": 2882.76,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2880.0,
+   "t_end": 2882.76,
+   "mag": 74.0,
+   "msg": "beat-phase jump +74 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2913.1,
+   "t_end": 2915.86,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2915.86,
+   "t_end": 2918.62,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2918.62,
+   "t_end": 2921.38,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2921.38,
+   "t_end": 2924.14,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2921.38,
+   "t_end": 2924.14,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2926.9,
+   "t_end": 2929.66,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2929.66,
+   "t_end": 2932.41,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2929.66,
+   "t_end": 2932.41,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2932.41,
+   "t_end": 2935.17,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2935.17,
+   "t_end": 2937.93,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2937.93,
+   "t_end": 2940.69,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2937.93,
+   "t_end": 2940.69,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2940.69,
+   "t_end": 2943.45,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2940.69,
+   "t_end": 2943.45,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2943.45,
+   "t_end": 2946.21,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2943.45,
+   "t_end": 2946.21,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2946.21,
+   "t_end": 2948.97,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2948.97,
+   "t_end": 2951.72,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2951.72,
+   "t_end": 2954.48,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2951.72,
+   "t_end": 2954.48,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2954.48,
+   "t_end": 2957.24,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2954.48,
+   "t_end": 2957.24,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2957.24,
+   "t_end": 2960.0,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2957.24,
+   "t_end": 2960.0,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2960.0,
+   "t_end": 2962.76,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2960.0,
+   "t_end": 2962.76,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2962.76,
+   "t_end": 2965.52,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2965.52,
+   "t_end": 2968.28,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2971.03,
+   "t_end": 2973.79,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2973.79,
+   "t_end": 2976.55,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2973.79,
+   "t_end": 2976.55,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2976.55,
+   "t_end": 2979.31,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2979.31,
+   "t_end": 2982.07,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2982.07,
+   "t_end": 2984.83,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2982.07,
+   "t_end": 2984.83,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2984.83,
+   "t_end": 2987.59,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2984.83,
+   "t_end": 2987.59,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2987.59,
+   "t_end": 2990.34,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2987.59,
+   "t_end": 2990.34,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2990.34,
+   "t_end": 2993.1,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2993.1,
+   "t_end": 2995.86,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2995.86,
+   "t_end": 2998.62,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2995.86,
+   "t_end": 2998.62,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2998.62,
+   "t_end": 3001.38,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 2998.62,
+   "t_end": 3001.38,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3001.38,
+   "t_end": 3004.14,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3001.38,
+   "t_end": 3004.14,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3004.14,
+   "t_end": 3006.9,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3004.14,
+   "t_end": 3006.9,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3006.9,
+   "t_end": 3009.66,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3009.66,
+   "t_end": 3012.41,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3009.66,
+   "t_end": 3012.41,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3012.41,
+   "t_end": 3015.17,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3012.41,
+   "t_end": 3015.17,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3015.17,
+   "t_end": 3017.93,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3015.17,
+   "t_end": 3017.93,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3017.93,
+   "t_end": 3020.69,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3017.93,
+   "t_end": 3020.69,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3020.69,
+   "t_end": 3023.45,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3023.45,
+   "t_end": 3026.21,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3026.21,
+   "t_end": 3028.97,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3026.21,
+   "t_end": 3028.97,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3028.97,
+   "t_end": 3031.72,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3028.97,
+   "t_end": 3031.72,
+   "mag": 66.0,
+   "msg": "beat-phase jump +66 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3031.72,
+   "t_end": 3034.48,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3031.72,
+   "t_end": 3034.48,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3034.48,
+   "t_end": 3037.24,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3037.24,
+   "t_end": 3040.0,
+   "mag": 8.0,
+   "msg": "beat-phase jump -8 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3040.0,
+   "t_end": 3042.76,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3040.0,
+   "t_end": 3042.76,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3042.76,
+   "t_end": 3045.52,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3042.76,
+   "t_end": 3045.52,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3045.52,
+   "t_end": 3048.28,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3045.52,
+   "t_end": 3048.28,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3048.28,
+   "t_end": 3051.03,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3048.28,
+   "t_end": 3051.03,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3051.03,
+   "t_end": 3053.79,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3053.79,
+   "t_end": 3056.55,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3073.1,
+   "t_end": 3075.86,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3075.86,
+   "t_end": 3078.62,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3075.86,
+   "t_end": 3078.62,
+   "mag": 74.0,
+   "msg": "beat-phase jump +74 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3078.62,
+   "t_end": 3081.38,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3078.62,
+   "t_end": 3081.38,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3081.38,
+   "t_end": 3084.14,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3084.14,
+   "t_end": 3086.9,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3086.9,
+   "t_end": 3089.66,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3086.9,
+   "t_end": 3089.66,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3089.66,
+   "t_end": 3092.41,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3089.66,
+   "t_end": 3092.41,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3092.41,
+   "t_end": 3095.17,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3092.41,
+   "t_end": 3095.17,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3095.17,
+   "t_end": 3097.93,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3097.93,
+   "t_end": 3100.69,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3100.69,
+   "t_end": 3103.45,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3100.69,
+   "t_end": 3103.45,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3103.45,
+   "t_end": 3106.21,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3103.45,
+   "t_end": 3106.21,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3106.21,
+   "t_end": 3108.97,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3106.21,
+   "t_end": 3108.97,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3108.97,
+   "t_end": 3111.72,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3108.97,
+   "t_end": 3111.72,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3111.72,
+   "t_end": 3114.48,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3114.48,
+   "t_end": 3117.24,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3117.24,
+   "t_end": 3120.0,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3117.24,
+   "t_end": 3120.0,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3120.0,
+   "t_end": 3122.76,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3120.0,
+   "t_end": 3122.76,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3122.76,
+   "t_end": 3125.52,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3122.76,
+   "t_end": 3125.52,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3125.52,
+   "t_end": 3128.28,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3128.28,
+   "t_end": 3131.03,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3131.03,
+   "t_end": 3133.79,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3131.03,
+   "t_end": 3133.79,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3133.79,
+   "t_end": 3136.55,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3133.79,
+   "t_end": 3136.55,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3136.55,
+   "t_end": 3139.31,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3136.55,
+   "t_end": 3139.31,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3139.31,
+   "t_end": 3142.07,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3142.07,
+   "t_end": 3144.83,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3144.83,
+   "t_end": 3147.59,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3144.83,
+   "t_end": 3147.59,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3147.59,
+   "t_end": 3150.34,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3147.59,
+   "t_end": 3150.34,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3150.34,
+   "t_end": 3153.1,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3150.34,
+   "t_end": 3153.1,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3153.1,
+   "t_end": 3155.86,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3153.1,
+   "t_end": 3155.86,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3155.86,
+   "t_end": 3158.62,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3158.62,
+   "t_end": 3161.38,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3161.38,
+   "t_end": 3164.14,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3161.38,
+   "t_end": 3164.14,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3164.14,
+   "t_end": 3166.9,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3164.14,
+   "t_end": 3166.9,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3166.9,
+   "t_end": 3169.66,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3166.9,
+   "t_end": 3169.66,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3169.66,
+   "t_end": 3172.41,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3169.66,
+   "t_end": 3172.41,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3172.41,
+   "t_end": 3175.17,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3175.17,
+   "t_end": 3177.93,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3175.17,
+   "t_end": 3177.93,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3177.93,
+   "t_end": 3180.69,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3177.93,
+   "t_end": 3180.69,
+   "mag": 8.0,
+   "msg": "beat-phase jump -8 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3180.69,
+   "t_end": 3183.45,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3180.69,
+   "t_end": 3183.45,
+   "mag": 64.0,
+   "msg": "beat-phase jump +64 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3183.45,
+   "t_end": 3186.21,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3183.45,
+   "t_end": 3186.21,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3186.21,
+   "t_end": 3188.97,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3188.97,
+   "t_end": 3191.72,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3191.72,
+   "t_end": 3194.48,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3191.72,
+   "t_end": 3194.48,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3194.48,
+   "t_end": 3197.24,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3194.48,
+   "t_end": 3197.24,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3197.24,
+   "t_end": 3200.0,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3197.24,
+   "t_end": 3200.0,
+   "mag": 74.0,
+   "msg": "beat-phase jump +74 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3200.0,
+   "t_end": 3202.76,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3200.0,
+   "t_end": 3202.76,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3202.76,
+   "t_end": 3205.52,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3205.52,
+   "t_end": 3208.28,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3208.28,
+   "t_end": 3211.03,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3208.28,
+   "t_end": 3211.03,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3211.03,
+   "t_end": 3213.79,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3211.03,
+   "t_end": 3213.79,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3213.79,
+   "t_end": 3216.55,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3213.79,
+   "t_end": 3216.55,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3216.55,
+   "t_end": 3219.31,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3219.31,
+   "t_end": 3222.07,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3222.07,
+   "t_end": 3224.83,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3222.07,
+   "t_end": 3224.83,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3244.14,
+   "t_end": 3246.9,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3249.66,
+   "t_end": 3252.41,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3252.41,
+   "t_end": 3255.17,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3252.41,
+   "t_end": 3255.17,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3255.17,
+   "t_end": 3257.93,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3255.17,
+   "t_end": 3257.93,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3257.93,
+   "t_end": 3260.69,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3257.93,
+   "t_end": 3260.69,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3260.69,
+   "t_end": 3263.45,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3260.69,
+   "t_end": 3263.45,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3263.45,
+   "t_end": 3266.21,
+   "mag": 8.0,
+   "msg": "beat-phase jump -8 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3266.21,
+   "t_end": 3268.97,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3266.21,
+   "t_end": 3268.97,
+   "mag": 34.0,
+   "msg": "beat-phase jump -34 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3268.97,
+   "t_end": 3271.72,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3271.72,
+   "t_end": 3274.48,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3271.72,
+   "t_end": 3274.48,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3274.48,
+   "t_end": 3277.24,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3274.48,
+   "t_end": 3277.24,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3277.24,
+   "t_end": 3280.0,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3280.0,
+   "t_end": 3282.76,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3282.76,
+   "t_end": 3285.52,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3282.76,
+   "t_end": 3285.52,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3285.52,
+   "t_end": 3288.28,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3285.52,
+   "t_end": 3288.28,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3288.28,
+   "t_end": 3291.03,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3288.28,
+   "t_end": 3291.03,
+   "mag": 74.0,
+   "msg": "beat-phase jump +74 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3291.03,
+   "t_end": 3293.79,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3291.03,
+   "t_end": 3293.79,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3293.79,
+   "t_end": 3296.55,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3296.55,
+   "t_end": 3299.31,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3296.55,
+   "t_end": 3299.31,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3299.31,
+   "t_end": 3302.07,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3299.31,
+   "t_end": 3302.07,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3302.07,
+   "t_end": 3304.83,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3302.07,
+   "t_end": 3304.83,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3304.83,
+   "t_end": 3307.59,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3304.83,
+   "t_end": 3307.59,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3307.59,
+   "t_end": 3310.34,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3310.34,
+   "t_end": 3313.1,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3313.1,
+   "t_end": 3315.86,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3313.1,
+   "t_end": 3315.86,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3315.86,
+   "t_end": 3318.62,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3315.86,
+   "t_end": 3318.62,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3318.62,
+   "t_end": 3321.38,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3318.62,
+   "t_end": 3321.38,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3321.38,
+   "t_end": 3324.14,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3321.38,
+   "t_end": 3324.14,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3324.14,
+   "t_end": 3326.9,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3326.9,
+   "t_end": 3329.66,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3326.9,
+   "t_end": 3329.66,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3329.66,
+   "t_end": 3332.41,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3329.66,
+   "t_end": 3332.41,
+   "mag": 62.0,
+   "msg": "beat-phase jump +62 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3332.41,
+   "t_end": 3335.17,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3332.41,
+   "t_end": 3335.17,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3335.17,
+   "t_end": 3337.93,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3335.17,
+   "t_end": 3337.93,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3337.93,
+   "t_end": 3340.69,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3340.69,
+   "t_end": 3343.45,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3343.45,
+   "t_end": 3346.21,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3343.45,
+   "t_end": 3346.21,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3346.21,
+   "t_end": 3348.97,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3346.21,
+   "t_end": 3348.97,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3348.97,
+   "t_end": 3351.72,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3348.97,
+   "t_end": 3351.72,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3351.72,
+   "t_end": 3354.48,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3354.48,
+   "t_end": 3357.24,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3357.24,
+   "t_end": 3360.0,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3357.24,
+   "t_end": 3360.0,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3360.0,
+   "t_end": 3362.76,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3360.0,
+   "t_end": 3362.76,
+   "mag": 62.0,
+   "msg": "beat-phase jump +62 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3362.76,
+   "t_end": 3365.52,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3362.76,
+   "t_end": 3365.52,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3365.52,
+   "t_end": 3368.28,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3365.52,
+   "t_end": 3368.28,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3368.28,
+   "t_end": 3371.03,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3371.03,
+   "t_end": 3373.79,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3371.03,
+   "t_end": 3373.79,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3373.79,
+   "t_end": 3376.55,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3373.79,
+   "t_end": 3376.55,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3376.55,
+   "t_end": 3379.31,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3376.55,
+   "t_end": 3379.31,
+   "mag": 8.0,
+   "msg": "beat-phase jump -8 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3379.31,
+   "t_end": 3382.07,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3379.31,
+   "t_end": 3382.07,
+   "mag": 60.0,
+   "msg": "beat-phase jump +60 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3382.07,
+   "t_end": 3384.83,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3384.83,
+   "t_end": 3387.59,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3384.83,
+   "t_end": 3387.59,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3387.59,
+   "t_end": 3390.34,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3387.59,
+   "t_end": 3390.34,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3390.34,
+   "t_end": 3393.1,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3390.34,
+   "t_end": 3393.1,
+   "mag": 66.0,
+   "msg": "beat-phase jump +66 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3393.1,
+   "t_end": 3395.86,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3393.1,
+   "t_end": 3395.86,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3395.86,
+   "t_end": 3398.62,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3398.62,
+   "t_end": 3401.38,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3415.17,
+   "t_end": 3417.93,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3415.17,
+   "t_end": 3417.93,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3417.93,
+   "t_end": 3420.69,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3417.93,
+   "t_end": 3420.69,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3423.45,
+   "t_end": 3426.21,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3426.21,
+   "t_end": 3428.97,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3426.21,
+   "t_end": 3428.97,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3428.97,
+   "t_end": 3431.72,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3431.72,
+   "t_end": 3434.48,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3431.72,
+   "t_end": 3434.48,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3434.48,
+   "t_end": 3437.24,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3434.48,
+   "t_end": 3437.24,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3437.24,
+   "t_end": 3440.0,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3437.24,
+   "t_end": 3440.0,
+   "mag": 66.0,
+   "msg": "beat-phase jump +66 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3440.0,
+   "t_end": 3442.76,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3442.76,
+   "t_end": 3445.52,
+   "mag": 28.0,
+   "msg": "beat-phase jump -28 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3445.52,
+   "t_end": 3448.28,
+   "mag": 8.0,
+   "msg": "beat-phase jump -8 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3448.28,
+   "t_end": 3451.03,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3448.28,
+   "t_end": 3451.03,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3451.03,
+   "t_end": 3453.79,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3451.03,
+   "t_end": 3453.79,
+   "mag": 66.0,
+   "msg": "beat-phase jump +66 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3453.79,
+   "t_end": 3456.55,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3453.79,
+   "t_end": 3456.55,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3456.55,
+   "t_end": 3459.31,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3459.31,
+   "t_end": 3462.07,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3464.83,
+   "t_end": 3467.59,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3464.83,
+   "t_end": 3467.59,
+   "mag": 24.0,
+   "msg": "beat-phase jump -24 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3467.59,
+   "t_end": 3470.34,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3467.59,
+   "t_end": 3470.34,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3470.34,
+   "t_end": 3473.1,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3470.34,
+   "t_end": 3473.1,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3473.1,
+   "t_end": 3475.86,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3475.86,
+   "t_end": 3478.62,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3475.86,
+   "t_end": 3478.62,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3478.62,
+   "t_end": 3481.38,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3478.62,
+   "t_end": 3481.38,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3481.38,
+   "t_end": 3484.14,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3481.38,
+   "t_end": 3484.14,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3484.14,
+   "t_end": 3486.9,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3484.14,
+   "t_end": 3486.9,
+   "mag": 8.0,
+   "msg": "beat-phase jump -8 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3486.9,
+   "t_end": 3489.66,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3486.9,
+   "t_end": 3489.66,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3489.66,
+   "t_end": 3492.41,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3492.41,
+   "t_end": 3495.17,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3492.41,
+   "t_end": 3495.17,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3495.17,
+   "t_end": 3497.93,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3495.17,
+   "t_end": 3497.93,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3497.93,
+   "t_end": 3500.69,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3497.93,
+   "t_end": 3500.69,
+   "mag": 76.0,
+   "msg": "beat-phase jump +76 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3500.69,
+   "t_end": 3503.45,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3500.69,
+   "t_end": 3503.45,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3503.45,
+   "t_end": 3506.21,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3506.21,
+   "t_end": 3508.97,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3508.97,
+   "t_end": 3511.72,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3508.97,
+   "t_end": 3511.72,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3511.72,
+   "t_end": 3514.48,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3511.72,
+   "t_end": 3514.48,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3514.48,
+   "t_end": 3517.24,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3514.48,
+   "t_end": 3517.24,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3517.24,
+   "t_end": 3520.0,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3520.0,
+   "t_end": 3522.76,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3522.76,
+   "t_end": 3525.52,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3522.76,
+   "t_end": 3525.52,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3525.52,
+   "t_end": 3528.28,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3525.52,
+   "t_end": 3528.28,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3528.28,
+   "t_end": 3531.03,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3528.28,
+   "t_end": 3531.03,
+   "mag": 74.0,
+   "msg": "beat-phase jump +74 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3531.03,
+   "t_end": 3533.79,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3531.03,
+   "t_end": 3533.79,
+   "mag": 22.0,
+   "msg": "beat-phase jump -22 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3533.79,
+   "t_end": 3536.55,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3536.55,
+   "t_end": 3539.31,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3539.31,
+   "t_end": 3542.07,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3539.31,
+   "t_end": 3542.07,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3542.07,
+   "t_end": 3544.83,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3542.07,
+   "t_end": 3544.83,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3544.83,
+   "t_end": 3547.59,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3544.83,
+   "t_end": 3547.59,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3547.59,
+   "t_end": 3550.34,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3550.34,
+   "t_end": 3553.1,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3553.1,
+   "t_end": 3555.86,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3553.1,
+   "t_end": 3555.86,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3555.86,
+   "t_end": 3558.62,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3555.86,
+   "t_end": 3558.62,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3558.62,
+   "t_end": 3561.38,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3558.62,
+   "t_end": 3561.38,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3561.38,
+   "t_end": 3564.14,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3561.38,
+   "t_end": 3564.14,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3564.14,
+   "t_end": 3566.9,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3566.9,
+   "t_end": 3569.66,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3566.9,
+   "t_end": 3569.66,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3619.31,
+   "t_end": 3622.07,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3622.07,
+   "t_end": 3624.83,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3622.07,
+   "t_end": 3624.83,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3624.83,
+   "t_end": 3627.59,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3627.59,
+   "t_end": 3630.34,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3627.59,
+   "t_end": 3630.34,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3630.34,
+   "t_end": 3633.1,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3630.34,
+   "t_end": 3633.1,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3633.1,
+   "t_end": 3635.86,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3633.1,
+   "t_end": 3635.86,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3635.86,
+   "t_end": 3638.62,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3635.86,
+   "t_end": 3638.62,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3638.62,
+   "t_end": 3641.38,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3641.38,
+   "t_end": 3644.14,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3644.14,
+   "t_end": 3646.9,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3644.14,
+   "t_end": 3646.9,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3646.9,
+   "t_end": 3649.66,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3646.9,
+   "t_end": 3649.66,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3649.66,
+   "t_end": 3652.41,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3649.66,
+   "t_end": 3652.41,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3652.41,
+   "t_end": 3655.17,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3652.41,
+   "t_end": 3655.17,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3655.17,
+   "t_end": 3657.93,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3657.93,
+   "t_end": 3660.69,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3657.93,
+   "t_end": 3660.69,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3660.69,
+   "t_end": 3663.45,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3660.69,
+   "t_end": 3663.45,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3663.45,
+   "t_end": 3666.21,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3663.45,
+   "t_end": 3666.21,
+   "mag": 64.0,
+   "msg": "beat-phase jump +64 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3666.21,
+   "t_end": 3668.97,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3666.21,
+   "t_end": 3668.97,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3668.97,
+   "t_end": 3671.72,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3671.72,
+   "t_end": 3674.48,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3674.48,
+   "t_end": 3677.24,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3674.48,
+   "t_end": 3677.24,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3677.24,
+   "t_end": 3680.0,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3677.24,
+   "t_end": 3680.0,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3680.0,
+   "t_end": 3682.76,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3680.0,
+   "t_end": 3682.76,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3682.76,
+   "t_end": 3685.52,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3685.52,
+   "t_end": 3688.28,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3688.28,
+   "t_end": 3691.03,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3688.28,
+   "t_end": 3691.03,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3691.03,
+   "t_end": 3693.79,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3691.03,
+   "t_end": 3693.79,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3693.79,
+   "t_end": 3696.55,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3693.79,
+   "t_end": 3696.55,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3696.55,
+   "t_end": 3699.31,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3699.31,
+   "t_end": 3702.07,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3702.07,
+   "t_end": 3704.83,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3702.07,
+   "t_end": 3704.83,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3704.83,
+   "t_end": 3707.59,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3704.83,
+   "t_end": 3707.59,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3707.59,
+   "t_end": 3710.34,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3707.59,
+   "t_end": 3710.34,
+   "mag": 66.0,
+   "msg": "beat-phase jump +66 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3710.34,
+   "t_end": 3713.1,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3710.34,
+   "t_end": 3713.1,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3713.1,
+   "t_end": 3715.86,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3715.86,
+   "t_end": 3718.62,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3715.86,
+   "t_end": 3718.62,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3718.62,
+   "t_end": 3721.38,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3718.62,
+   "t_end": 3721.38,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3721.38,
+   "t_end": 3724.14,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3721.38,
+   "t_end": 3724.14,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3724.14,
+   "t_end": 3726.9,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3724.14,
+   "t_end": 3726.9,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3726.9,
+   "t_end": 3729.66,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3729.66,
+   "t_end": 3732.41,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3732.41,
+   "t_end": 3735.17,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3732.41,
+   "t_end": 3735.17,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3735.17,
+   "t_end": 3737.93,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3735.17,
+   "t_end": 3737.93,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3737.93,
+   "t_end": 3740.69,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3737.93,
+   "t_end": 3740.69,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3740.69,
+   "t_end": 3743.45,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3743.45,
+   "t_end": 3746.21,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3746.21,
+   "t_end": 3748.97,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3746.21,
+   "t_end": 3748.97,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3748.97,
+   "t_end": 3751.72,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3748.97,
+   "t_end": 3751.72,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3793.1,
+   "t_end": 3795.86,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3795.86,
+   "t_end": 3798.62,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3795.86,
+   "t_end": 3798.62,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3798.62,
+   "t_end": 3801.38,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3801.38,
+   "t_end": 3804.14,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3804.14,
+   "t_end": 3806.9,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3804.14,
+   "t_end": 3806.9,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3806.9,
+   "t_end": 3809.66,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3806.9,
+   "t_end": 3809.66,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3809.66,
+   "t_end": 3812.41,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3809.66,
+   "t_end": 3812.41,
+   "mag": 66.0,
+   "msg": "beat-phase jump +66 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3812.41,
+   "t_end": 3815.17,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3812.41,
+   "t_end": 3815.17,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3815.17,
+   "t_end": 3817.93,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3817.93,
+   "t_end": 3820.69,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3820.69,
+   "t_end": 3823.45,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3820.69,
+   "t_end": 3823.45,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3823.45,
+   "t_end": 3826.21,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3823.45,
+   "t_end": 3826.21,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3826.21,
+   "t_end": 3828.97,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3826.21,
+   "t_end": 3828.97,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3828.97,
+   "t_end": 3831.72,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3831.72,
+   "t_end": 3834.48,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3834.48,
+   "t_end": 3837.24,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3834.48,
+   "t_end": 3837.24,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3837.24,
+   "t_end": 3840.0,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3837.24,
+   "t_end": 3840.0,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3840.0,
+   "t_end": 3842.76,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3840.0,
+   "t_end": 3842.76,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3842.76,
+   "t_end": 3845.52,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3842.76,
+   "t_end": 3845.52,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3845.52,
+   "t_end": 3848.28,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3848.28,
+   "t_end": 3851.03,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3851.03,
+   "t_end": 3853.79,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3851.03,
+   "t_end": 3853.79,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3853.79,
+   "t_end": 3856.55,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3853.79,
+   "t_end": 3856.55,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3856.55,
+   "t_end": 3859.31,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3856.55,
+   "t_end": 3859.31,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3859.31,
+   "t_end": 3862.07,
+   "mag": 26.0,
+   "msg": "beat-phase jump -26 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3862.07,
+   "t_end": 3864.83,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3864.83,
+   "t_end": 3867.59,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3864.83,
+   "t_end": 3867.59,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3867.59,
+   "t_end": 3870.34,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3867.59,
+   "t_end": 3870.34,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3870.34,
+   "t_end": 3873.1,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3870.34,
+   "t_end": 3873.1,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3873.1,
+   "t_end": 3875.86,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3873.1,
+   "t_end": 3875.86,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3875.86,
+   "t_end": 3878.62,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3878.62,
+   "t_end": 3881.38,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3878.62,
+   "t_end": 3881.38,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3881.38,
+   "t_end": 3884.14,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3881.38,
+   "t_end": 3884.14,
+   "mag": 8.0,
+   "msg": "beat-phase jump -8 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3884.14,
+   "t_end": 3886.9,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3884.14,
+   "t_end": 3886.9,
+   "mag": 64.0,
+   "msg": "beat-phase jump +64 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3886.9,
+   "t_end": 3889.66,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3886.9,
+   "t_end": 3889.66,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3889.66,
+   "t_end": 3892.41,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3892.41,
+   "t_end": 3895.17,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3895.17,
+   "t_end": 3897.93,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3895.17,
+   "t_end": 3897.93,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3897.93,
+   "t_end": 3900.69,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3897.93,
+   "t_end": 3900.69,
+   "mag": 66.0,
+   "msg": "beat-phase jump +66 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3900.69,
+   "t_end": 3903.45,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3900.69,
+   "t_end": 3903.45,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3903.45,
+   "t_end": 3906.21,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3906.21,
+   "t_end": 3908.97,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3908.97,
+   "t_end": 3911.72,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3908.97,
+   "t_end": 3911.72,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3911.72,
+   "t_end": 3914.48,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3911.72,
+   "t_end": 3914.48,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3914.48,
+   "t_end": 3917.24,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3914.48,
+   "t_end": 3917.24,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3917.24,
+   "t_end": 3920.0,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3917.24,
+   "t_end": 3920.0,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3920.0,
+   "t_end": 3922.76,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3922.76,
+   "t_end": 3925.52,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3950.34,
+   "t_end": 3953.1,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3953.1,
+   "t_end": 3955.86,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3953.1,
+   "t_end": 3955.86,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3955.86,
+   "t_end": 3958.62,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3955.86,
+   "t_end": 3958.62,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3958.62,
+   "t_end": 3961.38,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3958.62,
+   "t_end": 3961.38,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3961.38,
+   "t_end": 3964.14,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3961.38,
+   "t_end": 3964.14,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3964.14,
+   "t_end": 3966.9,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3966.9,
+   "t_end": 3969.66,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3969.66,
+   "t_end": 3972.41,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3969.66,
+   "t_end": 3972.41,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3972.41,
+   "t_end": 3975.17,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3972.41,
+   "t_end": 3975.17,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3975.17,
+   "t_end": 3977.93,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3975.17,
+   "t_end": 3977.93,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3977.93,
+   "t_end": 3980.69,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3980.69,
+   "t_end": 3983.45,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3983.45,
+   "t_end": 3986.21,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3983.45,
+   "t_end": 3986.21,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3986.21,
+   "t_end": 3988.97,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3986.21,
+   "t_end": 3988.97,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3988.97,
+   "t_end": 3991.72,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3988.97,
+   "t_end": 3991.72,
+   "mag": 66.0,
+   "msg": "beat-phase jump +66 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3991.72,
+   "t_end": 3994.48,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 3991.72,
+   "t_end": 3994.48,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3994.48,
+   "t_end": 3997.24,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3997.24,
+   "t_end": 4000.0,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4000.0,
+   "t_end": 4002.76,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4000.0,
+   "t_end": 4002.76,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4002.76,
+   "t_end": 4005.52,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4002.76,
+   "t_end": 4005.52,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4005.52,
+   "t_end": 4008.28,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4005.52,
+   "t_end": 4008.28,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4008.28,
+   "t_end": 4011.03,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4011.03,
+   "t_end": 4013.79,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4013.79,
+   "t_end": 4016.55,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4013.79,
+   "t_end": 4016.55,
+   "mag": 22.0,
+   "msg": "beat-phase jump -22 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4016.55,
+   "t_end": 4019.31,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4016.55,
+   "t_end": 4019.31,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4019.31,
+   "t_end": 4022.07,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4019.31,
+   "t_end": 4022.07,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4022.07,
+   "t_end": 4024.83,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4022.07,
+   "t_end": 4024.83,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4024.83,
+   "t_end": 4027.59,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4027.59,
+   "t_end": 4030.34,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4027.59,
+   "t_end": 4030.34,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4030.34,
+   "t_end": 4033.1,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4030.34,
+   "t_end": 4033.1,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4033.1,
+   "t_end": 4035.86,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4033.1,
+   "t_end": 4035.86,
+   "mag": 74.0,
+   "msg": "beat-phase jump +74 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4035.86,
+   "t_end": 4038.62,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4035.86,
+   "t_end": 4038.62,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4038.62,
+   "t_end": 4041.38,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4041.38,
+   "t_end": 4044.14,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4044.14,
+   "t_end": 4046.9,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4044.14,
+   "t_end": 4046.9,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4046.9,
+   "t_end": 4049.66,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4046.9,
+   "t_end": 4049.66,
+   "mag": 66.0,
+   "msg": "beat-phase jump +66 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4049.66,
+   "t_end": 4052.41,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4049.66,
+   "t_end": 4052.41,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4052.41,
+   "t_end": 4055.17,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4055.17,
+   "t_end": 4057.93,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4057.93,
+   "t_end": 4060.69,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4057.93,
+   "t_end": 4060.69,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4060.69,
+   "t_end": 4063.45,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4060.69,
+   "t_end": 4063.45,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4063.45,
+   "t_end": 4066.21,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4063.45,
+   "t_end": 4066.21,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4066.21,
+   "t_end": 4068.97,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4066.21,
+   "t_end": 4068.97,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4068.97,
+   "t_end": 4071.72,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4071.72,
+   "t_end": 4074.48,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4071.72,
+   "t_end": 4074.48,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4074.48,
+   "t_end": 4077.24,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4074.48,
+   "t_end": 4077.24,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4077.24,
+   "t_end": 4080.0,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4077.24,
+   "t_end": 4080.0,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4124.14,
+   "t_end": 4126.9,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4126.9,
+   "t_end": 4129.66,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4129.66,
+   "t_end": 4132.41,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4132.41,
+   "t_end": 4135.17,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4132.41,
+   "t_end": 4135.17,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4135.17,
+   "t_end": 4137.93,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4135.17,
+   "t_end": 4137.93,
+   "mag": 64.0,
+   "msg": "beat-phase jump +64 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4137.93,
+   "t_end": 4140.69,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4137.93,
+   "t_end": 4140.69,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4140.69,
+   "t_end": 4143.45,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4143.45,
+   "t_end": 4146.21,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4146.21,
+   "t_end": 4148.97,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4146.21,
+   "t_end": 4148.97,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4148.97,
+   "t_end": 4151.72,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4148.97,
+   "t_end": 4151.72,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4151.72,
+   "t_end": 4154.48,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4151.72,
+   "t_end": 4154.48,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4154.48,
+   "t_end": 4157.24,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4157.24,
+   "t_end": 4160.0,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4160.0,
+   "t_end": 4162.76,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4160.0,
+   "t_end": 4162.76,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4162.76,
+   "t_end": 4165.52,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4162.76,
+   "t_end": 4165.52,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4165.52,
+   "t_end": 4168.28,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4165.52,
+   "t_end": 4168.28,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4168.28,
+   "t_end": 4171.03,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4168.28,
+   "t_end": 4171.03,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4171.03,
+   "t_end": 4173.79,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4173.79,
+   "t_end": 4176.55,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4173.79,
+   "t_end": 4176.55,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4176.55,
+   "t_end": 4179.31,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4176.55,
+   "t_end": 4179.31,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4179.31,
+   "t_end": 4182.07,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4179.31,
+   "t_end": 4182.07,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4182.07,
+   "t_end": 4184.83,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4182.07,
+   "t_end": 4184.83,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4184.83,
+   "t_end": 4187.59,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4190.34,
+   "t_end": 4193.1,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4193.1,
+   "t_end": 4195.86,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4193.1,
+   "t_end": 4195.86,
+   "mag": 62.0,
+   "msg": "beat-phase jump +62 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4195.86,
+   "t_end": 4198.62,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4195.86,
+   "t_end": 4198.62,
+   "mag": 8.0,
+   "msg": "beat-phase jump -8 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4198.62,
+   "t_end": 4201.38,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4198.62,
+   "t_end": 4201.38,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4201.38,
+   "t_end": 4204.14,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4204.14,
+   "t_end": 4206.9,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4206.9,
+   "t_end": 4209.66,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4206.9,
+   "t_end": 4209.66,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4212.41,
+   "t_end": 4215.17,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4215.17,
+   "t_end": 4217.93,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4217.93,
+   "t_end": 4220.69,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4220.69,
+   "t_end": 4223.45,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4220.69,
+   "t_end": 4223.45,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4223.45,
+   "t_end": 4226.21,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4223.45,
+   "t_end": 4226.21,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4226.21,
+   "t_end": 4228.97,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4226.21,
+   "t_end": 4228.97,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4228.97,
+   "t_end": 4231.72,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4228.97,
+   "t_end": 4231.72,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4237.24,
+   "t_end": 4240.0,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4237.24,
+   "t_end": 4240.0,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4240.0,
+   "t_end": 4242.76,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4240.0,
+   "t_end": 4242.76,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4242.76,
+   "t_end": 4245.52,
+   "mag": 36.0,
+   "msg": "master beats 36 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4242.76,
+   "t_end": 4245.52,
+   "mag": 74.0,
+   "msg": "beat-phase jump +74 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4245.52,
+   "t_end": 4248.28,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4245.52,
+   "t_end": 4248.28,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4248.28,
+   "t_end": 4251.03,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4289.66,
+   "t_end": 4292.41,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4292.41,
+   "t_end": 4295.17,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4292.41,
+   "t_end": 4295.17,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4295.17,
+   "t_end": 4297.93,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4300.69,
+   "t_end": 4303.45,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4303.45,
+   "t_end": 4306.21,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4303.45,
+   "t_end": 4306.21,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4306.21,
+   "t_end": 4308.97,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4306.21,
+   "t_end": 4308.97,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4308.97,
+   "t_end": 4311.72,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4311.72,
+   "t_end": 4314.48,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4314.48,
+   "t_end": 4317.24,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4314.48,
+   "t_end": 4317.24,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4317.24,
+   "t_end": 4320.0,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4317.24,
+   "t_end": 4320.0,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4322.76,
+   "t_end": 4325.52,
+   "mag": 20.0,
+   "msg": "master beats 20 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4325.52,
+   "t_end": 4328.28,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4328.28,
+   "t_end": 4331.03,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4331.03,
+   "t_end": 4333.79,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4331.03,
+   "t_end": 4333.79,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4333.79,
+   "t_end": 4336.55,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4333.79,
+   "t_end": 4336.55,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4336.55,
+   "t_end": 4339.31,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4336.55,
+   "t_end": 4339.31,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4339.31,
+   "t_end": 4342.07,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4347.59,
+   "t_end": 4350.34,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4347.59,
+   "t_end": 4350.34,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4350.34,
+   "t_end": 4353.1,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4350.34,
+   "t_end": 4353.1,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4353.1,
+   "t_end": 4355.86,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4353.1,
+   "t_end": 4355.86,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4355.86,
+   "t_end": 4358.62,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4355.86,
+   "t_end": 4358.62,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4358.62,
+   "t_end": 4361.38,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4361.38,
+   "t_end": 4364.14,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4361.38,
+   "t_end": 4364.14,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4364.14,
+   "t_end": 4366.9,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4364.14,
+   "t_end": 4366.9,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4366.9,
+   "t_end": 4369.66,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4366.9,
+   "t_end": 4369.66,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4369.66,
+   "t_end": 4372.41,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4369.66,
+   "t_end": 4372.41,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4372.41,
+   "t_end": 4375.17,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4375.17,
+   "t_end": 4377.93,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4377.93,
+   "t_end": 4380.69,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4377.93,
+   "t_end": 4380.69,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4380.69,
+   "t_end": 4383.45,
+   "mag": 32.0,
+   "msg": "master beats 32 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4380.69,
+   "t_end": 4383.45,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4383.45,
+   "t_end": 4386.21,
+   "mag": 38.0,
+   "msg": "master beats 38 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4383.45,
+   "t_end": 4386.21,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4386.21,
+   "t_end": 4388.97,
+   "mag": 18.0,
+   "msg": "master beats 18 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4386.21,
+   "t_end": 4388.97,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4388.97,
+   "t_end": 4391.72,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4391.72,
+   "t_end": 4394.48,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4394.48,
+   "t_end": 4397.24,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4394.48,
+   "t_end": 4397.24,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4397.24,
+   "t_end": 4400.0,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4397.24,
+   "t_end": 4400.0,
+   "mag": 68.0,
+   "msg": "beat-phase jump +68 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4400.0,
+   "t_end": 4402.76,
+   "mag": 26.0,
+   "msg": "master beats 26 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4400.0,
+   "t_end": 4402.76,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4402.76,
+   "t_end": 4405.52,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4405.52,
+   "t_end": 4408.28,
+   "mag": 16.0,
+   "msg": "beat-phase jump -16 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4411.03,
+   "t_end": 4413.79,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4413.79,
+   "t_end": 4416.55,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4413.79,
+   "t_end": 4416.55,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4416.55,
+   "t_end": 4419.31,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4416.55,
+   "t_end": 4419.31,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4419.31,
+   "t_end": 4422.07,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4422.07,
+   "t_end": 4424.83,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4422.07,
+   "t_end": 4424.83,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4424.83,
+   "t_end": 4427.59,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4424.83,
+   "t_end": 4427.59,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4427.59,
+   "t_end": 4430.34,
+   "mag": 40.0,
+   "msg": "master beats 40 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4427.59,
+   "t_end": 4430.34,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4430.34,
+   "t_end": 4433.1,
+   "mag": 28.0,
+   "msg": "master beats 28 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4430.34,
+   "t_end": 4433.1,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4463.45,
+   "t_end": 4466.21,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4466.21,
+   "t_end": 4468.97,
+   "mag": 22.0,
+   "msg": "master beats 22 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4468.97,
+   "t_end": 4471.72,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4468.97,
+   "t_end": 4471.72,
+   "mag": 66.0,
+   "msg": "beat-phase jump +66 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4471.72,
+   "t_end": 4474.48,
+   "mag": 34.0,
+   "msg": "master beats 34 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4471.72,
+   "t_end": 4474.48,
+   "mag": 10.0,
+   "msg": "beat-phase jump -10 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4474.48,
+   "t_end": 4477.24,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4474.48,
+   "t_end": 4477.24,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4477.24,
+   "t_end": 4480.0,
+   "mag": 12.0,
+   "msg": "beat-phase jump -12 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4480.0,
+   "t_end": 4482.76,
+   "mag": 16.0,
+   "msg": "master beats 16 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4480.0,
+   "t_end": 4482.76,
+   "mag": 20.0,
+   "msg": "beat-phase jump -20 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4482.76,
+   "t_end": 4485.52,
+   "mag": 30.0,
+   "msg": "master beats 30 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4482.76,
+   "t_end": 4485.52,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4485.52,
+   "t_end": 4488.28,
+   "mag": 42.0,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4485.52,
+   "t_end": 4488.28,
+   "mag": 72.0,
+   "msg": "beat-phase jump +72 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4488.28,
+   "t_end": 4491.03,
+   "mag": 24.0,
+   "msg": "master beats 24 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 4488.28,
+   "t_end": 4491.03,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4491.03,
+   "t_end": 4493.79,
+   "mag": 14.0,
+   "msg": "beat-phase jump -14 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4493.79,
+   "t_end": 4496.55,
+   "mag": 18.0,
+   "msg": "beat-phase jump -18 ms"
+  },
+  {
+   "check": "test_global_grid_no_drift",
+   "t": 0,
+   "t_end": 4500.0,
+   "mag": 0.55,
+   "msg": "189/345 windows >10 ms off the first-phase grid (limit 3%)"
+  },
+  {
+   "check": "energy_drop",
+   "t": 133.79,
+   "t_end": 135.17,
+   "mag": 12.2,
+   "msg": "bar RMS drop 12.2 dB (cut=False)"
+  },
+  {
+   "check": "energy_drop",
+   "t": 135.17,
+   "t_end": 136.55,
+   "mag": 16.6,
+   "msg": "bar RMS drop 16.6 dB (cut=False)"
+  },
+  {
+   "check": "energy_drop",
+   "t": 289.66,
+   "t_end": 291.03,
+   "mag": 14.0,
+   "msg": "bar RMS drop 14.0 dB (cut=False)"
+  },
+  {
+   "check": "energy_drop",
+   "t": 641.38,
+   "t_end": 642.76,
+   "mag": 17.2,
+   "msg": "bar RMS drop 17.2 dB (cut=True)"
+  },
+  {
+   "check": "abrupt_cut",
+   "t": 641.38,
+   "t_end": 642.76,
+   "mag": 17.2,
+   "msg": "bar RMS drop 17.2 dB > 15"
+  },
+  {
+   "check": "energy_drop",
+   "t": 817.93,
+   "t_end": 819.31,
+   "mag": 20.9,
+   "msg": "bar RMS drop 20.9 dB (cut=False)"
+  },
+  {
+   "check": "energy_drop",
+   "t": 994.48,
+   "t_end": 995.86,
+   "mag": 13.2,
+   "msg": "bar RMS drop 13.2 dB (cut=False)"
+  },
+  {
+   "check": "energy_drop",
+   "t": 1524.14,
+   "t_end": 1525.52,
+   "mag": 13.7,
+   "msg": "bar RMS drop 13.7 dB (cut=False)"
+  },
+  {
+   "check": "energy_drop",
+   "t": 1986.21,
+   "t_end": 1987.59,
+   "mag": 12.9,
+   "msg": "bar RMS drop 12.9 dB (cut=False)"
+  },
+  {
+   "check": "energy_drop",
+   "t": 2886.9,
+   "t_end": 2888.28,
+   "mag": 14.7,
+   "msg": "bar RMS drop 14.7 dB (cut=False)"
+  },
+  {
+   "check": "energy_drop",
+   "t": 3401.38,
+   "t_end": 3402.76,
+   "mag": 13.8,
+   "msg": "bar RMS drop 13.8 dB (cut=False)"
+  },
+  {
+   "check": "energy_drop",
+   "t": 3576.55,
+   "t_end": 3577.93,
+   "mag": 13.2,
+   "msg": "bar RMS drop 13.2 dB (cut=False)"
+  },
+  {
+   "check": "energy_drop",
+   "t": 3751.72,
+   "t_end": 3753.1,
+   "mag": 14.0,
+   "msg": "bar RMS drop 14.0 dB (cut=False)"
+  },
+  {
+   "check": "energy_drop",
+   "t": 4084.14,
+   "t_end": 4085.52,
+   "mag": 13.9,
+   "msg": "bar RMS drop 13.9 dB (cut=False)"
+  },
+  {
+   "check": "energy_drop",
+   "t": 4253.79,
+   "t_end": 4255.17,
+   "mag": 15.2,
+   "msg": "bar RMS drop 15.2 dB (cut=False)"
+  },
+  {
+   "check": "energy_drop",
+   "t": 4296.55,
+   "t_end": 4297.93,
+   "mag": 12.9,
+   "msg": "bar RMS drop 12.9 dB (cut=False)"
+  },
+  {
+   "check": "N1_window",
+   "t": 928.9,
+   "t_end": 929.9,
+   "mag": 9.05,
+   "msg": "master level step 9.1 dB within -45..+15 s of listed entry 15:27"
+  },
+  {
+   "check": "N1_window",
+   "t": 1039.07,
+   "t_end": 1040.07,
+   "mag": 9.1,
+   "msg": "master level step 9.1 dB within -45..+15 s of listed entry 18:02"
+  },
+  {
+   "check": "N1_window",
+   "t": 1251.93,
+   "t_end": 1252.93,
+   "mag": 4.3,
+   "msg": "master level step 4.3 dB within -45..+15 s of listed entry 20:59"
+  },
+  {
+   "check": "N1_window",
+   "t": 1435.45,
+   "t_end": 1436.45,
+   "mag": 10.0,
+   "msg": "master level step 10.0 dB within -45..+15 s of listed entry 24:17"
+  },
+  {
+   "check": "N1_window",
+   "t": 1611.45,
+   "t_end": 1612.45,
+   "mag": 6.15,
+   "msg": "master level step 6.2 dB within -45..+15 s of listed entry 27:13"
+  },
+  {
+   "check": "N1_window",
+   "t": 1765.14,
+   "t_end": 1766.14,
+   "mag": 5.1,
+   "msg": "master level step 5.1 dB within -45..+15 s of listed entry 29:46"
+  },
+  {
+   "check": "N1_window",
+   "t": 4013.52,
+   "t_end": 4014.52,
+   "mag": 5.65,
+   "msg": "master level step 5.7 dB within -45..+15 s of listed entry 66:53"
+  },
+  {
+   "check": "N1_window",
+   "t": 4189.52,
+   "t_end": 4190.52,
+   "mag": 4.15,
+   "msg": "master level step 4.2 dB within -45..+15 s of listed entry 69:49"
+  },
+  {
+   "check": "N1_window",
+   "t": 4321.07,
+   "t_end": 4322.07,
+   "mag": 10.15,
+   "msg": "master level step 10.2 dB within -45..+15 s of listed entry 72:44"
+  }
+ ],
+ "entries": [
+  {
+   "t": 221.0,
+   "n1_maxstep_db": 2.5,
+   "n1_at": 197.4,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": []
+  },
+  {
+   "t": 398.0,
+   "n1_maxstep_db": 1.6,
+   "n1_at": 390.9,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": []
+  },
+  {
+   "t": 574.0,
+   "n1_maxstep_db": 2.2,
+   "n1_at": 578.0,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": []
+  },
+  {
+   "t": 751.0,
+   "n1_maxstep_db": 3.05,
+   "n1_at": 721.2,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": []
+  },
+  {
+   "t": 927.0,
+   "n1_maxstep_db": 9.05,
+   "n1_at": 928.9,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "N1_window"
+   ]
+  },
+  {
+   "t": 1082.0,
+   "n1_maxstep_db": 9.1,
+   "n1_at": 1039.1,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "N1_window"
+   ]
+  },
+  {
+   "t": 1259.0,
+   "n1_maxstep_db": 4.3,
+   "n1_at": 1251.9,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1",
+    "N1_window"
+   ]
+  },
+  {
+   "t": 1457.0,
+   "n1_maxstep_db": 10.0,
+   "n1_at": 1435.4,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1",
+    "N1_window"
+   ]
+  },
+  {
+   "t": 1633.0,
+   "n1_maxstep_db": 6.15,
+   "n1_at": 1611.4,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1",
+    "N1_window"
+   ]
+  },
+  {
+   "t": 1786.0,
+   "n1_maxstep_db": 5.1,
+   "n1_at": 1765.1,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1",
+    "N1_window"
+   ]
+  },
+  {
+   "t": 1940.0,
+   "n1_maxstep_db": 2.2,
+   "n1_at": 1939.8,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "E4",
+    "G1",
+    "energy_drop"
+   ]
+  },
+  {
+   "t": 2116.0,
+   "n1_maxstep_db": 2.45,
+   "n1_at": 2112.4,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1"
+   ]
+  },
+  {
+   "t": 2291.0,
+   "n1_maxstep_db": 1.85,
+   "n1_at": 2246.0,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1"
+   ]
+  },
+  {
+   "t": 2466.0,
+   "n1_maxstep_db": 2.35,
+   "n1_at": 2459.6,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1"
+   ]
+  },
+  {
+   "t": 2642.0,
+   "n1_maxstep_db": 2.25,
+   "n1_at": 2614.9,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1"
+   ]
+  },
+  {
+   "t": 2818.0,
+   "n1_maxstep_db": 1.6,
+   "n1_at": 2795.8,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1"
+   ]
+  },
+  {
+   "t": 2993.0,
+   "n1_maxstep_db": 2.45,
+   "n1_at": 2969.4,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1"
+   ]
+  },
+  {
+   "t": 3158.0,
+   "n1_maxstep_db": 2.1,
+   "n1_at": 3158.5,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1"
+   ]
+  },
+  {
+   "t": 3333.0,
+   "n1_maxstep_db": 2.5,
+   "n1_at": 3312.8,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1"
+   ]
+  },
+  {
+   "t": 3509.0,
+   "n1_maxstep_db": 1.65,
+   "n1_at": 3477.1,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1"
+   ]
+  },
+  {
+   "t": 3685.0,
+   "n1_maxstep_db": 1.95,
+   "n1_at": 3699.3,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1"
+   ]
+  },
+  {
+   "t": 3860.0,
+   "n1_maxstep_db": 2.6,
+   "n1_at": 3852.9,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1"
+   ]
+  },
+  {
+   "t": 4013.0,
+   "n1_maxstep_db": 5.65,
+   "n1_at": 4013.5,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1",
+    "N1_window"
+   ]
+  },
+  {
+   "t": 4189.0,
+   "n1_maxstep_db": 4.15,
+   "n1_at": 4189.5,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1",
+    "N1_window"
+   ]
+  },
+  {
+   "t": 4364.0,
+   "n1_maxstep_db": 10.15,
+   "n1_at": 4321.1,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "E1",
+    "G1",
+    "N1_window"
+   ]
+  }
+ ],
+ "n_entries": 25,
+ "hours": 1.25
+}

@@ -1,0 +1,23 @@
+# Mix 11 progress (checkpoint 2026-11-28 07:50 ET)
+- plan_mix11_a rendered (render-mix11-a, gain 9.0, 60:09, -9.6 LUFS): FAILED. Guardrails P1 (tp -0.9; remaster 8.5 is the known fix), L1 @36:09 (tr14 hNV8>1WOi), N1 @42:17 (tr17 Memory Lane>Lilies); pytest: beat-lag tr6 (MoYk>5196, -11ms tail) and tr11 (-Lfw>YFMvng, -1389ms lock) + 2 stale rules.json hash pins (updated to the 11-26 RIDEGATE promotion hash).
+- Root cause of search miss: plan_search.dry is metadata-only; the search never audio-gated the plan. Run BG.gate_plan on the chosen plan BEFORE rendering.
+- RCA N1: Memory Lane (cb2sbJ-ii-I) has a 32-bar mid-track breakdown (src bars 128-160, -12 dB all, -18 dB lows, no drums). Window ['n',160,None,32,32] begins on it -> master -7 dB at entry. plan_search.entry_cliff only looked at the bar BEFORE the blend; fixed (entry_cliff(al,prev,nxt)) + test. Every other exit exposes the breakdown solo (E4/drums_only). N4mz(12B)>Lilies(1A) is not key-compatible, so no direct bridge. Decision: exclude cb2sbJ-ii-I.
+- plan_b (repair r1): fixes tr6, tr11, tr14 windows (insert zEvLsOVhg0I between hNV8 and 1WOi) but still has Memory Lane.
+- Running: search-mix11-d -> src2/plan_mix11_d.json (exclude 3cOEsXf-ic0,cb2sbJ-ii-I). Next: gate_plan, render via mix11/render11.sh (edit plan/name), remaster 8.5 if P1 only, deliver11.py.
+
+## 07:55 ET update
+- search-mix11-d RUNNING (started 07:46:52, NPAR=3, exclude 3cOEsXf-ic0,cb2sbJ-ii-I; log is empty until the first depth lines; check `ps` + jobs/search-mix11-d.status). Output src2/plan_mix11_d.json (+.pool.json).
+- Memory Lane RCA done: deliver/mix11_ml/ (memory_lane_rca.png, clip_A/B/C.mp3, diag/*.png). Cause = the track's 16-bar breakdown (src bars 128-143) + 12 drums/bass-only bars (144-155), measured on the audio; tests are right. Grid/tempo are fine (174.0 BPM, 0.0 ms grid std, phase +/-2 ms).
+- Entry-cliff proxy fixed in plan_search.py (+test_plan_search_n1.py); stale rules.json hash pins updated (test_corpus_v2, test_learned_ranker).
+- NEXT once plan_mix11_d.json exists AND outside 8:45-9:30 daily slot: `bash jobs/runjob.sh render-mix11-d bash mix11/render11d.sh` (gates every blend, renders, remasters 8.5 if only P1, delivers via mix11/deliver11.py). Then sync_icloud, trash mix10 128k on Drive, turntable viz (command in brief), backup_mixer_to_git, cleanup scratch (_bg_*, _ps_*, st clips).
+
+## 08:41 ET update (DJ-13)
+- Box was replaced at ~08:31 (uptime reset; old "running" status files for dead jobs are stale, incl. sx-eval-1128 which was only waiting for the slot). Re-joined the private mesh; the residential machine is reachable again.
+- search-mix11-d DONE: src2/plan_mix11_d.json (26 tracks, 3 dry-verify rounds ALL OK). Its status file still says "running" (the box restore cut the wrapper); the log shows it finished.
+- The residential machine is not a usable render host right now: no repo, no source audio (src2 is 50 GB), no ffmpeg/numpy for system python, ~17 GB RAM shared with the app + openclaw. Not porting a 60-min render there. Render stays on the box.
+- Queued: `render-mix11-d` (jobs/render-mix11-d.*) via mix11/render11d_queued.sh. It waits for the 9 AM daily to finish (starts at the first of: daily done after 09:00, or hard cap 09:35 ET), then runs mix11/render11d.sh (gate every blend -> render gain 9.0 -> remaster 8.5 only if P1/true-peak is the sole fail -> deliver11.py only on all-pass).
+- The box render slot belongs to render-mix11-d after the daily; sx-eval-1128 and DATA_LIMITS evals should queue behind it (or use the residential machine for small evals).
+
+## 09:16 ET update (DJ-13 queue, DJ-17 done)
+- render-mix11-d is queued (status "running" = waiting for the daily; the 9 AM daily_round is running now). It starts when the daily finishes or at 09:35 ET at the latest, then gates every blend, renders at gain 9.0, remasters at 8.5 only if P1 is the sole fail, delivers only on all-pass.
+- DJ-17 blind harness eval done: docs/HARNESS_PRO_EVAL_2026-11-28.md. Suspect checks: E4 (8 -> 12 bars at the pro p95), E1 (6 -> 6.8 dB), N1 (re-measure first), G1/global grid (tempo artifact, not threshold). Nothing changed. Pro pass added: protrans/pro_pass.py.

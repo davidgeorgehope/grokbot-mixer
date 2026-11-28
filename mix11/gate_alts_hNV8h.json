@@ -1,0 +1,54 @@
+[
+ {
+  "window": [
+   "n",
+   208,
+   null,
+   0,
+   32
+  ],
+  "ok": true,
+  "fails": [],
+  "msg": []
+ },
+ {
+  "window": [
+   "n",
+   208,
+   null,
+   16,
+   16
+  ],
+  "ok": false,
+  "fails": [
+   "L1"
+  ],
+  "msg": [
+   "sub sum -36.8 dB is 3.3 dB over the louder deck"
+  ]
+ },
+ {
+  "window": [
+   "n",
+   208,
+   null,
+   32,
+   16
+  ],
+  "ok": true,
+  "fails": [],
+  "msg": []
+ },
+ {
+  "window": [
+   "la",
+   208,
+   192,
+   0,
+   16
+  ],
+  "ok": true,
+  "fails": [],
+  "msg": []
+ }
+]

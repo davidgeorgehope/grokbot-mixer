@@ -1,0 +1,63 @@
+{
+ "n_pairs": 1339,
+ "n_two_drop": 1264,
+ "pre_breakdown_rate_among_2drop": 0.20411392405063292,
+ "pre_breakdown_rate_all": 0.19268110530246452,
+ "in_breakdown_rate_among_2drop": 0.14794303797468356,
+ "exit_frac_quantiles": {
+  "0.05": 0.362,
+  "0.1": 0.45,
+  "0.25": 0.526,
+  "0.5": 0.696,
+  "0.75": 0.93,
+  "0.9": 0.977
+ },
+ "to_outro_quantiles": {
+  "0.05": -13.9,
+  "0.1": -7.6,
+  "0.25": 0.3,
+  "0.5": 44.7,
+  "0.75": 80.2
+ },
+ "exit_before_half": 0.1964152352501867,
+ "by_sect": {
+  "drop": 0.535,
+  "outro": 0.239,
+  "breakdown": 0.132,
+  "build": 0.093,
+  "intro": 0.001
+ },
+ "overlap_quantiles": {
+  "0.05": 3.8,
+  "0.1": 4.5,
+  "0.25": 6.9,
+  "0.5": 12.3,
+  "0.75": 20.1,
+  "0.9": 29.2
+ },
+ "pre_bd_by_dj": {
+  "Alpha Rhythm": 0.068,
+  "Bardie": 0.235,
+  "DnB Portal": 0.533,
+  "Hikari Sakai": 0.115,
+  "John B": 0.143,
+  "Kasger": 0.333,
+  "KushSessions": 0.138,
+  "Liquicity": 0.26,
+  "MrMoMMusic": 0.455,
+  "OffbeatDooter": 0.302,
+  "Outer Bass": 0.125,
+  "PureLiquid:DnB": 0.059,
+  "Shogun Audio": 0.579,
+  "Sound Territory": 0.1,
+  "TheHeshBesh": 0.516,
+  "UKF Drum & Bass": 0.351,
+  "Whosten": 0.647
+ },
+ "section_exit_rate": 0.0837,
+ "section_exit_rate_n": 1027,
+ "section_exit_started_pre_breakdown_rate": 0.2006,
+ "cut_rate_longest_overlap_lt_2bars": 0.0642,
+ "cut_rate_n": 1339,
+ "definition": "section_exit: pro blend (start+overlap) ends at/before breakdown start (end of drop 1), track has drop 2; rows from corpus_v2 features (1339 pairs, 17+ DJs). cut: longest simultaneous overlap < 2 bars (real_blend v3)."
+}

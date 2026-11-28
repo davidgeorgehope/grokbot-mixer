@@ -1,0 +1,37 @@
+[
+ {
+  "window": [
+   "n",
+   128,
+   null,
+   64,
+   32
+  ],
+  "ok": true,
+  "fails": [],
+  "msg": []
+ },
+ {
+  "window": [
+   "n",
+   128,
+   null,
+   64,
+   16
+  ],
+  "ok": true,
+  "fails": [],
+  "msg": []
+ },
+ {
+  "window": [
+   "la",
+   128,
+   112,
+   64,
+   32
+  ],
+  "ok": false,
+  "error": "RuntimeError: mix_simple --dry failed: plan window ['la', 128, 112, 64, 32] for cb2sbJ-ii-I>j9AuFRpLk7U is no longer allowed : re-run plan_search.py"
+ }
+]

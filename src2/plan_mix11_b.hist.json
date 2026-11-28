@@ -1,0 +1,179 @@
+{
+ "hist": [
+  {
+   "pair": "hNV8hn33JUU>1WOi5IRuO7Y",
+   "codes": [
+    "L1"
+   ],
+   "action": "insert",
+   "tries": 1,
+   "candidates": 24,
+   "track": "zEvLsOVhg0I",
+   "order": [
+    "PVa_LRlOqBE",
+    "GSzweUBnRYM",
+    "3BOWFQBhzhU",
+    "GgG1Cd9zITE",
+    "2s3M6oX2lfo",
+    "7Itbo72XEz4",
+    "MoYkYkoeb84",
+    "5196v8VY1LI",
+    "T3deOQPJ2H8",
+    "KDRPfuZfNYw",
+    "rpIpJQ7ujzc",
+    "-Lfw-kqBdwM",
+    "YFMvngI33oE",
+    "SqzxwPEa-DI",
+    "hNV8hn33JUU",
+    "zEvLsOVhg0I",
+    "1WOi5IRuO7Y",
+    "N4mzOUMNsuI",
+    "cb2sbJ-ii-I",
+    "j9AuFRpLk7U",
+    "HpfQ0bus688",
+    "cxS6yd0UAxw",
+    "3f-XOhfDhxk",
+    "F1NCnCxyhqc",
+    "luB7w7JBT14"
+   ],
+   "len_min": 61.63
+  },
+  {
+   "pair": "cb2sbJ-ii-I>j9AuFRpLk7U",
+   "codes": [
+    "N1"
+   ],
+   "action": "budget",
+   "tries": 16,
+   "candidates": 116,
+   "requeued": true,
+   "closest": {
+    "move": "replace_out",
+    "track": "QEg05k1BNaw",
+    "all_ok": false,
+    "len_min": 65.68,
+    "fails": [
+     "E4"
+    ]
+   }
+  },
+  {
+   "pair": "MoYkYkoeb84>5196v8VY1LI",
+   "codes": [
+    "beat_aligned"
+   ],
+   "action": "rewindow",
+   "tries": 1,
+   "candidates": 43,
+   "track": "5196v8VY1LI",
+   "order": [
+    "PVa_LRlOqBE",
+    "GSzweUBnRYM",
+    "3BOWFQBhzhU",
+    "GgG1Cd9zITE",
+    "2s3M6oX2lfo",
+    "7Itbo72XEz4",
+    "MoYkYkoeb84",
+    "5196v8VY1LI",
+    "T3deOQPJ2H8",
+    "KDRPfuZfNYw",
+    "rpIpJQ7ujzc",
+    "-Lfw-kqBdwM",
+    "YFMvngI33oE",
+    "SqzxwPEa-DI",
+    "hNV8hn33JUU",
+    "zEvLsOVhg0I",
+    "1WOi5IRuO7Y",
+    "N4mzOUMNsuI",
+    "cb2sbJ-ii-I",
+    "j9AuFRpLk7U",
+    "HpfQ0bus688",
+    "cxS6yd0UAxw",
+    "3f-XOhfDhxk",
+    "F1NCnCxyhqc",
+    "luB7w7JBT14"
+   ],
+   "len_min": 62.0
+  },
+  {
+   "pair": "-Lfw-kqBdwM>YFMvngI33oE",
+   "codes": [
+    "beat_aligned"
+   ],
+   "action": "rewindow",
+   "tries": 1,
+   "candidates": 56,
+   "track": "YFMvngI33oE",
+   "order": [
+    "PVa_LRlOqBE",
+    "GSzweUBnRYM",
+    "3BOWFQBhzhU",
+    "GgG1Cd9zITE",
+    "2s3M6oX2lfo",
+    "7Itbo72XEz4",
+    "MoYkYkoeb84",
+    "5196v8VY1LI",
+    "T3deOQPJ2H8",
+    "KDRPfuZfNYw",
+    "rpIpJQ7ujzc",
+    "-Lfw-kqBdwM",
+    "YFMvngI33oE",
+    "SqzxwPEa-DI",
+    "hNV8hn33JUU",
+    "zEvLsOVhg0I",
+    "1WOi5IRuO7Y",
+    "N4mzOUMNsuI",
+    "cb2sbJ-ii-I",
+    "j9AuFRpLk7U",
+    "HpfQ0bus688",
+    "cxS6yd0UAxw",
+    "3f-XOhfDhxk",
+    "F1NCnCxyhqc",
+    "luB7w7JBT14"
+   ],
+   "len_min": 62.74
+  },
+  {
+   "pair": "cb2sbJ-ii-I>j9AuFRpLk7U",
+   "codes": [
+    "N1"
+   ],
+   "action": "budget",
+   "tries": 16,
+   "pass": 2,
+   "candidates": 58,
+   "closest": {
+    "move": "insert",
+    "track": "QEg05k1BNaw",
+    "all_ok": false,
+    "len_min": 69.36,
+    "fails": [
+     "drums_only",
+     "E4"
+    ]
+   }
+  }
+ ],
+ "all_ok": true,
+ "len_min": 62.74,
+ "tests": {
+  "beatless": true,
+  "coverage": true,
+  "drums_only": true,
+  "anchors": true,
+  "vocal": true,
+  "keys": true,
+  "E4": true,
+  "entry_cliff": true,
+  "structure": true,
+  "fader_tail": true,
+  "lengths_vary": true,
+  "seesaw": true,
+  "variety": true
+ },
+ "warn": {
+  "bob16": false,
+  "x32": true
+ },
+ "resolved": false
+}

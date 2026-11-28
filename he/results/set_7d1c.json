@@ -1,0 +1,507 @@
+{
+ "sid": "set_7d1c",
+ "info": {
+  "dur_s": 4500.0,
+  "integrated_lufs": -6.4,
+  "true_peak_dbtp": 2.6,
+  "median_short_term_lufs": -6.2,
+  "g1_windows": 1630,
+  "g1_beatless_windows": 168,
+  "g1_abs_fail_windows": 1,
+  "g1_jump_windows": 15,
+  "global_grid_dev_windows": 367,
+  "global_grid_bad_windows": 0,
+  "global_grid_bad_frac": 0.0,
+  "tempo_bpm_by_5min": [
+   165.4,
+   173.7,
+   173.7,
+   173.7,
+   173.7,
+   173.7,
+   173.7,
+   173.7,
+   173.7,
+   173.7,
+   173.7,
+   173.7,
+   173.7,
+   173.7,
+   173.7
+  ]
+ },
+ "events": [
+  {
+   "check": "E1",
+   "t": 8.1,
+   "t_end": 11.9,
+   "mag": 11.7,
+   "msg": "3s loudness -40.3 LUFS, 11.7 dB under the 30s median"
+  },
+  {
+   "check": "E1",
+   "t": 228.7,
+   "t_end": 229.0,
+   "mag": 6.5,
+   "msg": "3s loudness -12.4 LUFS, 6.5 dB under the 30s median"
+  },
+  {
+   "check": "E1",
+   "t": 406.1,
+   "t_end": 406.9,
+   "mag": 6.05,
+   "msg": "3s loudness -17.0 LUFS, 6.1 dB under the 30s median"
+  },
+  {
+   "check": "E1",
+   "t": 407.1,
+   "t_end": 407.5,
+   "mag": 6.5,
+   "msg": "3s loudness -17.4 LUFS, 6.5 dB under the 30s median"
+  },
+  {
+   "check": "E2",
+   "t": 5.1,
+   "t_end": 8.4,
+   "mag": -48.1,
+   "msg": "momentary down to -48.1 LUFS"
+  },
+  {
+   "check": "E2",
+   "t": 9.5,
+   "t_end": 9.6,
+   "mag": -35.5,
+   "msg": "momentary down to -35.5 LUFS"
+  },
+  {
+   "check": "E4",
+   "t": 157.4,
+   "t_end": 170.7,
+   "mag": 9.64,
+   "msg": "10 bars >6 dB under the set median -6.2 (min -18.0)"
+  },
+  {
+   "check": "E4",
+   "t": 501.0,
+   "t_end": 517.5,
+   "mag": 11.96,
+   "msg": "12 bars >6 dB under the set median -6.2 (min -13.5)"
+  },
+  {
+   "check": "E4",
+   "t": 1382.2,
+   "t_end": 1401.8,
+   "mag": 14.21,
+   "msg": "14 bars >6 dB under the set median -6.2 (min -15.1)"
+  },
+  {
+   "check": "P1",
+   "t": 0,
+   "t_end": 4500.0,
+   "mag": 2.6,
+   "msg": "true peak 2.6 dBTP"
+  },
+  {
+   "check": "G1",
+   "t": 372.41,
+   "t_end": 375.17,
+   "mag": 42.21,
+   "msg": "master beats 42 ms off the global grid"
+  },
+  {
+   "check": "G1",
+   "t": 827.59,
+   "t_end": 830.34,
+   "mag": 8.0,
+   "msg": "beat-phase jump -8 ms"
+  },
+  {
+   "check": "G1",
+   "t": 852.41,
+   "t_end": 855.17,
+   "mag": 78.0,
+   "msg": "beat-phase jump +78 ms"
+  },
+  {
+   "check": "G1",
+   "t": 913.1,
+   "t_end": 915.86,
+   "mag": 76.0,
+   "msg": "beat-phase jump -76 ms"
+  },
+  {
+   "check": "G1",
+   "t": 915.86,
+   "t_end": 918.62,
+   "mag": 76.0,
+   "msg": "beat-phase jump +76 ms"
+  },
+  {
+   "check": "G1",
+   "t": 926.9,
+   "t_end": 929.66,
+   "mag": 78.0,
+   "msg": "beat-phase jump -78 ms"
+  },
+  {
+   "check": "G1",
+   "t": 951.72,
+   "t_end": 954.48,
+   "mag": 8.0,
+   "msg": "beat-phase jump +8 ms"
+  },
+  {
+   "check": "G1",
+   "t": 960.0,
+   "t_end": 962.76,
+   "mag": 78.0,
+   "msg": "beat-phase jump +78 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2195.86,
+   "t_end": 2198.62,
+   "mag": 8.0,
+   "msg": "beat-phase jump -8 ms"
+  },
+  {
+   "check": "G1",
+   "t": 2868.97,
+   "t_end": 2871.72,
+   "mag": 70.0,
+   "msg": "beat-phase jump +70 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3188.97,
+   "t_end": 3191.72,
+   "mag": 76.0,
+   "msg": "beat-phase jump +76 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3318.62,
+   "t_end": 3321.38,
+   "mag": 78.0,
+   "msg": "beat-phase jump -78 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3324.14,
+   "t_end": 3326.9,
+   "mag": 78.0,
+   "msg": "beat-phase jump +78 ms"
+  },
+  {
+   "check": "G1",
+   "t": 3851.03,
+   "t_end": 3853.79,
+   "mag": 8.0,
+   "msg": "beat-phase jump -8 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4226.21,
+   "t_end": 4228.97,
+   "mag": 8.0,
+   "msg": "beat-phase jump -8 ms"
+  },
+  {
+   "check": "G1",
+   "t": 4311.72,
+   "t_end": 4314.48,
+   "mag": 8.0,
+   "msg": "beat-phase jump +8 ms"
+  },
+  {
+   "check": "N1_window",
+   "t": 179.83,
+   "t_end": 180.83,
+   "mag": 10.6,
+   "msg": "master level step 10.6 dB within -45..+15 s of listed entry 3:00"
+  },
+  {
+   "check": "N1_window",
+   "t": 294.83,
+   "t_end": 295.83,
+   "mag": 14.35,
+   "msg": "master level step 14.3 dB within -45..+15 s of listed entry 4:55"
+  },
+  {
+   "check": "N1_window",
+   "t": 392.41,
+   "t_end": 393.41,
+   "mag": 4.45,
+   "msg": "master level step 4.4 dB within -45..+15 s of listed entry 6:25"
+  },
+  {
+   "check": "N1_window",
+   "t": 517.07,
+   "t_end": 518.07,
+   "mag": 5.6,
+   "msg": "master level step 5.6 dB within -45..+15 s of listed entry 9:00"
+  },
+  {
+   "check": "N1_window",
+   "t": 671.83,
+   "t_end": 672.83,
+   "mag": 5.25,
+   "msg": "master level step 5.2 dB within -45..+15 s of listed entry 11:12"
+  },
+  {
+   "check": "N1_window",
+   "t": 760.0,
+   "t_end": 761.0,
+   "mag": 5.95,
+   "msg": "master level step 5.9 dB within -45..+15 s of listed entry 13:25"
+  },
+  {
+   "check": "N1_window",
+   "t": 1157.83,
+   "t_end": 1158.83,
+   "mag": 4.0,
+   "msg": "master level step 4.0 dB within -45..+15 s of listed entry 19:18"
+  },
+  {
+   "check": "N1_window",
+   "t": 1422.83,
+   "t_end": 1423.83,
+   "mag": 3.9,
+   "msg": "master level step 3.9 dB within -45..+15 s of listed entry 23:43"
+  },
+  {
+   "check": "N1_window",
+   "t": 1907.83,
+   "t_end": 1908.83,
+   "mag": 8.5,
+   "msg": "master level step 8.5 dB within -45..+15 s of listed entry 31:48"
+  },
+  {
+   "check": "N1_window",
+   "t": 2437.69,
+   "t_end": 2438.69,
+   "mag": 5.65,
+   "msg": "master level step 5.7 dB within -45..+15 s of listed entry 41:22"
+  },
+  {
+   "check": "N1_window",
+   "t": 2768.83,
+   "t_end": 2769.83,
+   "mag": 4.45,
+   "msg": "master level step 4.5 dB within -45..+15 s of listed entry 46:09"
+  },
+  {
+   "check": "N1_window",
+   "t": 3628.83,
+   "t_end": 3629.83,
+   "mag": 5.8,
+   "msg": "master level step 5.8 dB within -45..+15 s of listed entry 60:29"
+  },
+  {
+   "check": "N1_window",
+   "t": 3850.52,
+   "t_end": 3851.52,
+   "mag": 4.6,
+   "msg": "master level step 4.6 dB within -45..+15 s of listed entry 64:10"
+  },
+  {
+   "check": "N1_window",
+   "t": 4070.83,
+   "t_end": 4071.83,
+   "mag": 9.15,
+   "msg": "master level step 9.2 dB within -45..+15 s of listed entry 67:51"
+  },
+  {
+   "check": "N1_window",
+   "t": 4313.76,
+   "t_end": 4314.76,
+   "mag": 4.3,
+   "msg": "master level step 4.3 dB within -45..+15 s of listed entry 72:16"
+  }
+ ],
+ "entries": [
+  {
+   "t": 180.0,
+   "n1_maxstep_db": 10.6,
+   "n1_at": 179.8,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "E1",
+    "E4",
+    "N1_window"
+   ]
+  },
+  {
+   "t": 295.0,
+   "n1_maxstep_db": 14.35,
+   "n1_at": 294.8,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "N1_window"
+   ]
+  },
+  {
+   "t": 385.0,
+   "n1_maxstep_db": 4.45,
+   "n1_at": 392.4,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "E1",
+    "G1",
+    "N1_window"
+   ]
+  },
+  {
+   "t": 540.0,
+   "n1_maxstep_db": 5.6,
+   "n1_at": 517.1,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "E4",
+    "N1_window"
+   ]
+  },
+  {
+   "t": 672.0,
+   "n1_maxstep_db": 5.25,
+   "n1_at": 671.8,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "N1_window"
+   ]
+  },
+  {
+   "t": 805.0,
+   "n1_maxstep_db": 5.95,
+   "n1_at": 760.0,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1",
+    "N1_window"
+   ]
+  },
+  {
+   "t": 1158.0,
+   "n1_maxstep_db": 4.0,
+   "n1_at": 1157.8,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "N1_window"
+   ]
+  },
+  {
+   "t": 1268.0,
+   "n1_maxstep_db": 1.25,
+   "n1_at": 1224.4,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": []
+  },
+  {
+   "t": 1423.0,
+   "n1_maxstep_db": 3.9,
+   "n1_at": 1422.8,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "E4",
+    "N1_window"
+   ]
+  },
+  {
+   "t": 1533.0,
+   "n1_maxstep_db": 2.45,
+   "n1_at": 1532.8,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": []
+  },
+  {
+   "t": 1908.0,
+   "n1_maxstep_db": 8.5,
+   "n1_at": 1907.8,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "N1_window"
+   ]
+  },
+  {
+   "t": 2107.0,
+   "n1_maxstep_db": 1.55,
+   "n1_at": 2063.4,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": []
+  },
+  {
+   "t": 2482.0,
+   "n1_maxstep_db": 5.65,
+   "n1_at": 2437.7,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "N1_window"
+   ]
+  },
+  {
+   "t": 2769.0,
+   "n1_maxstep_db": 4.45,
+   "n1_at": 2768.8,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "N1_window"
+   ]
+  },
+  {
+   "t": 2901.0,
+   "n1_maxstep_db": 3.4,
+   "n1_at": 2869.8,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1"
+   ]
+  },
+  {
+   "t": 3254.0,
+   "n1_maxstep_db": 1.9,
+   "n1_at": 3254.5,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": []
+  },
+  {
+   "t": 3629.0,
+   "n1_maxstep_db": 5.8,
+   "n1_at": 3628.8,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "N1_window"
+   ]
+  },
+  {
+   "t": 3850.0,
+   "n1_maxstep_db": 4.6,
+   "n1_at": 3850.5,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1",
+    "N1_window"
+   ]
+  },
+  {
+   "t": 4071.0,
+   "n1_maxstep_db": 9.15,
+   "n1_at": 4070.8,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "N1_window"
+   ]
+  },
+  {
+   "t": 4336.0,
+   "n1_maxstep_db": 4.3,
+   "n1_at": 4313.8,
+   "c1_longest_low_bars": 0.0,
+   "events_in_window": [
+    "G1",
+    "N1_window"
+   ]
+  }
+ ],
+ "n_entries": 20,
+ "hours": 1.25
+}

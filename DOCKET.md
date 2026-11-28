@@ -66,3 +66,4 @@
   its last intro phrase like the gold blend); FADE=tail crossfader shape (-30*u^1.5 dB); BASS_SWAP_BARS 2->4; blend length chosen per pair.
   Gold reference: Mix05n 55:10 goddard. - Lilies -> Just Hold On 5/5 (planner reproduces it). Lilies in track_prefs.json (LOVEW).
   Tests: tests/test_structure_tail.py. Dry re-plan of the Mix 05 crate: 16/19 outgoing reach outro, 12/19 drops land at blend end, 8x32 + 11x16 bars.
+- 2026-11-27 23:55 ET Mix 11 started: crate_r5 + pair_table_10r6, search11.sh (fresh vs Mix 07-10) -> plan_mix11_a.json. Mix 10 (mix10_r6i) confirmed last delivered.

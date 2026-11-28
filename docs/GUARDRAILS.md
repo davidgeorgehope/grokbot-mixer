@@ -34,3 +34,6 @@ The v1–v3 incidents (echo-outs, dead tails, vocal-mute stabs, drum-only bridge
 
 ## Auto-fix
 `src/autofix.py NAME NUDGE_JSON` re-renders each deck in the flagged F1/N1 transitions on its own and measures each bar's 16th-grid phase. Bars more than 5 ms off get a nudge in ms, written to the nudge JSON. Then re-run `src/render_and_test.sh`.
+
+## Pro pass (2026-11-28)
+Every eval now carries a pro pass: `protrans/pro_pass.py` reports each picker's error against the pro decision on the same pair (with a random-pro null) and the pro fail rate of every check; a check that fails more than 5% of pro blends is flagged SUSPECT. Rates: `protrans/pro_pass_rates.json`. Findings and the proposed (not applied) recalibrations: `docs/HARNESS_PRO_EVAL_2026-11-28.md`.

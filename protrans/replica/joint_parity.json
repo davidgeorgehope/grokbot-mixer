@@ -1,0 +1,49 @@
+{
+ "_note": "Every module whose flag_on()/on() gates default planning in src2/mix_simple.py or src2/plan_search.py must be listed. joint='read' means protrans/replica/joint_picker.py reads the flag (candidates and/or prices); 'exempt' needs a reason. the listener 2026-11-28: any improvement added to the default must also go into JOINT_PICKER. Enforced by src/tests/test_joint_parity.py.",
+ "section_exit": {
+  "joint": "read",
+  "env": "SECTION_EXIT",
+  "where": "joint_picker.triples (exit candidates) + prior_nats (pro-rate price)"
+ },
+ "data_limits": {
+  "joint": "read",
+  "env": "DATA_LIMITS",
+  "where": "joint_picker.triples (24-bar, drop-timed cue) + prior_nats (length and exit-position priors)"
+ },
+ "early_exit": {
+  "joint": "exempt",
+  "reason": "pre-2026-11-28 research flag, off in default planning; classify (read by joint path or keep exempt) before it is turned on by default"
+ },
+ "drop_swap": {
+  "joint": "exempt",
+  "reason": "pre-2026-11-28 research flag, off in default planning; classify (read by joint path or keep exempt) before it is turned on by default"
+ },
+ "energy_stab": {
+  "joint": "exempt",
+  "reason": "pre-2026-11-28 research flag, off in default planning; classify (read by joint path or keep exempt) before it is turned on by default"
+ },
+ "learned_ranker": {
+  "joint": "exempt",
+  "reason": "pre-2026-11-28 research flag, off in default planning; classify (read by joint path or keep exempt) before it is turned on by default"
+ },
+ "level_comp": {
+  "joint": "exempt",
+  "reason": "pre-2026-11-28 research flag, off in default planning; classify (read by joint path or keep exempt) before it is turned on by default"
+ },
+ "pro_fade": {
+  "joint": "exempt",
+  "reason": "pre-2026-11-28 research flag, off in default planning; classify (read by joint path or keep exempt) before it is turned on by default"
+ },
+ "replica_rule": {
+  "joint": "exempt",
+  "reason": "pre-2026-11-28 research flag, off in default planning; classify (read by joint path or keep exempt) before it is turned on by default"
+ },
+ "window_planner": {
+  "joint": "exempt",
+  "reason": "pre-2026-11-28 research flag, off in default planning; classify (read by joint path or keep exempt) before it is turned on by default"
+ },
+ "bass_wait": {
+  "joint": "exempt",
+  "reason": "pre-2026-11-28 research flag, off in default planning; classify (read by joint path or keep exempt) before it is turned on by default"
+ }
+}

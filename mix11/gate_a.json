@@ -1,0 +1,4018 @@
+{
+ "0": {
+  "blend_id": "03869ab665f87378bda2",
+  "trans": 0,
+  "a": "PVa_LRlOqBE",
+  "b": "GSzweUBnRYM",
+  "mix_t": "3:18",
+  "window": [
+   "n",
+   176,
+   null,
+   16,
+   32
+  ],
+  "clip_bars": [
+   128,
+   184
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 4.2,
+   "guardrails": 8.3,
+   "tests": 12.4,
+   "total": 24.8
+  },
+  "code": "b242d913c922621f",
+  "ok": true,
+  "blend_fails": [],
+  "mix_level": [],
+  "n_tests": 31,
+  "n_skip": 5,
+  "warnings": [
+   "BM1"
+  ],
+  "guard_fails": {},
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "pass"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "pass"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   }
+  ],
+  "cached": false
+ },
+ "1": {
+  "blend_id": "e9403b33d7a004f35ebd",
+  "trans": 1,
+  "a": "GSzweUBnRYM",
+  "b": "3BOWFQBhzhU",
+  "mix_t": "6:37",
+  "window": [
+   "n",
+   176,
+   null,
+   64,
+   16
+  ],
+  "clip_bars": [
+   272,
+   312
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 3.6,
+   "guardrails": 7.9,
+   "tests": 11.2,
+   "total": 22.7
+  },
+  "code": "b242d913c922621f",
+  "ok": true,
+  "blend_fails": [],
+  "mix_level": [],
+  "n_tests": 31,
+  "n_skip": 5,
+  "warnings": [],
+  "guard_fails": {},
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "pass"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "pass"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   }
+  ],
+  "cached": false
+ },
+ "2": {
+  "blend_id": "9c576170d01b83f1080b",
+  "trans": 2,
+  "a": "3BOWFQBhzhU",
+  "b": "GgG1Cd9zITE",
+  "mix_t": "9:11",
+  "window": [
+   "n",
+   208,
+   null,
+   80,
+   32
+  ],
+  "clip_bars": [
+   384,
+   440
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 3.9,
+   "guardrails": 7.1,
+   "tests": 12.6,
+   "total": 23.5
+  },
+  "code": "b242d913c922621f",
+  "ok": true,
+  "blend_fails": [],
+  "mix_level": [],
+  "n_tests": 31,
+  "n_skip": 5,
+  "warnings": [
+   "BM1"
+  ],
+  "guard_fails": {},
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "pass"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "pass"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   }
+  ],
+  "cached": false
+ },
+ "3": {
+  "blend_id": "9f57655f77d78b920934",
+  "trans": 3,
+  "a": "GgG1Cd9zITE",
+  "b": "2s3M6oX2lfo",
+  "mix_t": "10:40",
+  "window": [
+   "n",
+   176,
+   null,
+   0,
+   32
+  ],
+  "clip_bars": [
+   448,
+   504
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 3.7,
+   "guardrails": 7.5,
+   "tests": 11.7,
+   "total": 22.9
+  },
+  "code": "b242d913c922621f",
+  "ok": true,
+  "blend_fails": [],
+  "mix_level": [],
+  "n_tests": 31,
+  "n_skip": 5,
+  "warnings": [],
+  "guard_fails": {},
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "pass"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "pass"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   }
+  ],
+  "cached": false
+ },
+ "4": {
+  "blend_id": "c75e507bfac62235129f",
+  "trans": 4,
+  "a": "2s3M6oX2lfo",
+  "b": "7Itbo72XEz4",
+  "mix_t": "13:58",
+  "window": [
+   "la",
+   144,
+   128,
+   64,
+   16
+  ],
+  "clip_bars": [
+   592,
+   632
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 3.0,
+   "guardrails": 6.5,
+   "tests": 10.0,
+   "total": 19.5
+  },
+  "code": "b242d913c922621f",
+  "ok": true,
+  "blend_fails": [],
+  "mix_level": [],
+  "n_tests": 31,
+  "n_skip": 5,
+  "warnings": [],
+  "guard_fails": {},
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "pass"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "pass"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   }
+  ],
+  "cached": false
+ },
+ "5": {
+  "blend_id": "30a21ed279a9c5602cc6",
+  "trans": 5,
+  "a": "7Itbo72XEz4",
+  "b": "MoYkYkoeb84",
+  "mix_t": "15:48",
+  "window": [
+   "n",
+   160,
+   null,
+   32,
+   16
+  ],
+  "clip_bars": [
+   672,
+   712
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 2.9,
+   "guardrails": 6.9,
+   "tests": 9.3,
+   "total": 19.1
+  },
+  "code": "b242d913c922621f",
+  "ok": true,
+  "blend_fails": [],
+  "mix_level": [],
+  "n_tests": 31,
+  "n_skip": 5,
+  "warnings": [],
+  "guard_fails": {},
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "pass"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "pass"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   }
+  ],
+  "cached": false
+ },
+ "6": {
+  "blend_id": "7a43686fe39e34237ba9",
+  "trans": 6,
+  "a": "MoYkYkoeb84",
+  "b": "5196v8VY1LI",
+  "mix_t": "17:39",
+  "window": [
+   "n",
+   128,
+   null,
+   16,
+   16
+  ],
+  "clip_bars": [
+   752,
+   792
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 3.0,
+   "guardrails": 1.5,
+   "tests": 1.0,
+   "total": 5.4
+  },
+  "code": "b242d913c922621f",
+  "ok": false,
+  "blend_fails": [
+   {
+    "check": "guardrails_error",
+    "msg": "_\n    self._file = self._open(file, mode_int, closefd)\n                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/.local/lib/python3.13/site-packages/soundfile.py\", line 1296, in _open\n    raise LibsndfileError(err, prefix=f\"Error opening {self.name!r}: \")\nsoundfile.LibsndfileError: Error opening '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_raw.wav': System error.\n"
+   },
+   {
+    "check": "test_bass_never_doubles",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "check": "test_phrase_swaps_land_on_phrase_boundary",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "check": "test_no_level_dip_at_swap",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "check": "test_eq_lanes_monotonic_in_every_blend",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "check": "test_high_swaps_on_phrase_apart_from_bass",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "check": "test_high_swap_no_doubled_highs",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "check": "test_x1_on_mix",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "check": "test_beat_drift_across_transitions",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "check": "test_downbeats_aligned",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "check": "test_beat_overlap_16_bars",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "check": "test_no_key_clash",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "check": "test_no_unintentional_energy_drops",
+    "msg": "LibsndfileError: Error opening '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_master.wav': System error."
+   },
+   {
+    "check": "test_no_abrupt_cuts",
+    "msg": "LibsndfileError: Error opening '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_master.wav': System error."
+   },
+   {
+    "check": "test_no_vocal_clash",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "check": "test_mixdown_beats_aligned_every_overlap_bar",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "check": "test_no_long_drums_only_stretch",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "check": "test_loops_only_repeat_the_phrase_just_played",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "check": "test_echo_tail_lands_on_phrase_boundary",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "check": "test_echo_tail_clear_of_incoming_kick",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "check": "test_echo_tail_no_level_jump",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "check": "test_echo_tail_decays_within_4_bars",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "check": "test_echo_out_leaves_dry_deck_identical",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   }
+  ],
+  "mix_level": [
+   {
+    "check": "test_global_grid_no_drift",
+    "msg": "LibsndfileError: Error opening '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_master.wav': System error."
+   },
+   {
+    "check": "test_true_peak",
+    "msg": "IndexError: list index out of range"
+   },
+   {
+    "check": "test_every_deck_on_its_planned_bar",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   }
+  ],
+  "n_tests": 31,
+  "n_skip": 6,
+  "warnings": [],
+  "guard_fails": null,
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "skip",
+    "msg": "MIX_NAME/MIX_WAV not set"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "skip",
+    "msg": "mix meta missing"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "error",
+    "msg": "LibsndfileError: Error opening '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_master.wav': System error."
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "error",
+    "msg": "LibsndfileError: Error opening '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_master.wav': System error."
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "error",
+    "msg": "LibsndfileError: Error opening '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_master.wav': System error."
+   },
+   {
+    "test": "test_true_peak",
+    "status": "error",
+    "msg": "IndexError: list index out of range"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "skip",
+    "msg": "MIX_NAME not set: no build under test"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "skip",
+    "msg": "mix meta missing"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "skip",
+    "msg": "mix meta missing"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "skip",
+    "msg": "mix meta missing"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "error",
+    "msg": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/mixes/src2/blend_gate_clips/bg_7a43686fe39e34237ba9_c_meta.json'"
+   }
+  ],
+  "cached": false
+ },
+ "7": {
+  "blend_id": "c1de5f37b5b02a7dde7f",
+  "trans": 7,
+  "a": "5196v8VY1LI",
+  "b": "T3deOQPJ2H8",
+  "mix_t": "20:13",
+  "window": [
+   "n",
+   160,
+   null,
+   48,
+   32
+  ],
+  "clip_bars": [
+   864,
+   920
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 3.9,
+   "guardrails": 7.1,
+   "tests": 12.5,
+   "total": 23.6
+  },
+  "code": "b242d913c922621f",
+  "ok": true,
+  "blend_fails": [],
+  "mix_level": [],
+  "n_tests": 31,
+  "n_skip": 5,
+  "warnings": [],
+  "guard_fails": {},
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "pass"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "pass"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   }
+  ],
+  "cached": false
+ },
+ "8": {
+  "blend_id": "ea57fd0e0a76ce7b3757",
+  "trans": 8,
+  "a": "T3deOQPJ2H8",
+  "b": "KDRPfuZfNYw",
+  "mix_t": "22:04",
+  "window": [
+   "n",
+   160,
+   null,
+   80,
+   32
+  ],
+  "clip_bars": [
+   944,
+   1000
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 3.8,
+   "guardrails": 7.9,
+   "tests": 12.3,
+   "total": 24.0
+  },
+  "code": "b242d913c922621f",
+  "ok": true,
+  "blend_fails": [],
+  "mix_level": [],
+  "n_tests": 31,
+  "n_skip": 5,
+  "warnings": [],
+  "guard_fails": {},
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "pass"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "pass"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   }
+  ],
+  "cached": false
+ },
+ "9": {
+  "blend_id": "64c48378c7a0fe380c12",
+  "trans": 9,
+  "a": "KDRPfuZfNYw",
+  "b": "rpIpJQ7ujzc",
+  "mix_t": "24:16",
+  "window": [
+   "lb",
+   192,
+   null,
+   32,
+   16
+  ],
+  "clip_bars": [
+   1040,
+   1080
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 3.2,
+   "guardrails": 6.1,
+   "tests": 10.9,
+   "total": 20.2
+  },
+  "code": "b242d913c922621f",
+  "ok": true,
+  "blend_fails": [],
+  "mix_level": [],
+  "n_tests": 31,
+  "n_skip": 5,
+  "warnings": [
+   "O1"
+  ],
+  "guard_fails": {},
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "pass"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "pass"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   }
+  ],
+  "cached": false
+ },
+ "10": {
+  "blend_id": "e0937778a8ecad4838e8",
+  "trans": 10,
+  "a": "rpIpJQ7ujzc",
+  "b": "-Lfw-kqBdwM",
+  "mix_t": "26:28",
+  "window": [
+   "n",
+   160,
+   null,
+   48,
+   32
+  ],
+  "clip_bars": [
+   1136,
+   1192
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 3.6,
+   "guardrails": 8.2,
+   "tests": 10.9,
+   "total": 22.8
+  },
+  "code": "b242d913c922621f",
+  "ok": true,
+  "blend_fails": [],
+  "mix_level": [],
+  "n_tests": 31,
+  "n_skip": 5,
+  "warnings": [
+   "F1"
+  ],
+  "guard_fails": {},
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "pass"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "pass"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   }
+  ],
+  "cached": false
+ },
+ "11": {
+  "blend_id": "b965ebf495fc69a5872a",
+  "trans": 1,
+  "a": "-Lfw-kqBdwM",
+  "b": "YFMvngI33oE",
+  "mix_t": "4:24",
+  "window": [
+   "n",
+   128,
+   null,
+   32,
+   16
+  ],
+  "clip_bars": [
+   176,
+   216
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 3.4,
+   "guardrails": 6.5,
+   "tests": 8.7,
+   "total": 18.6
+  },
+  "code": "b242d913c922621f",
+  "ok": false,
+  "blend_fails": [
+   {
+    "check": "test_mixdown_beats_aligned_every_overlap_bar",
+    "msg": "[{'bar': 22, 'deck': 'YFMvngI33oE', 'lag': -1389, 'corr': 0.75, 'beat_off': -4.03, 'lag_0': -11, 'corr_0': 0.73, 'kind': 'mix', 'overlap_start': 16, 'overlap_end': 32, 'tail': False, 'window_bars': 2}]"
+   }
+  ],
+  "mix_level": [
+   {
+    "check": "P1",
+    "t": "0:00",
+    "msg": "true peak -0.8 dBTP"
+   },
+   {
+    "check": "test_true_peak",
+    "msg": "true peak -0.8 dBTP (I=-9.9 LUFS)"
+   }
+  ],
+  "n_tests": 31,
+  "n_skip": 5,
+  "warnings": [],
+  "guard_fails": {
+   "P1": 1
+  },
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "pass"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "fail",
+    "msg": "true peak -0.8 dBTP (I=-9.9 LUFS)"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "fail",
+    "msg": "[{'bar': 22, 'deck': 'YFMvngI33oE', 'lag': -1389, 'corr': 0.75, 'beat_off': -4.03, 'lag_0': -11, 'corr_0': 0.73, 'kind': 'mix', 'overlap_start': 16, 'overlap_end': 32, 'tail': False, 'window_bars': 2}]"
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   }
+  ],
+  "cached": true
+ },
+ "12": {
+  "blend_id": "1a48932109388bd48ee4",
+  "trans": 12,
+  "a": "YFMvngI33oE",
+  "b": "SqzxwPEa-DI",
+  "mix_t": "29:25",
+  "window": [
+   "lb",
+   128,
+   null,
+   48,
+   32
+  ],
+  "clip_bars": [
+   1264,
+   1320
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 3.9,
+   "guardrails": 7.2,
+   "tests": 11.8,
+   "total": 23.0
+  },
+  "code": "b242d913c922621f",
+  "ok": true,
+  "blend_fails": [],
+  "mix_level": [
+   {
+    "check": "P1",
+    "t": "0:00",
+    "msg": "true peak -0.7 dBTP"
+   },
+   {
+    "check": "test_true_peak",
+    "msg": "true peak -0.7 dBTP (I=-10.2 LUFS)"
+   },
+   {
+    "check": "test_every_deck_on_its_planned_bar",
+    "msg": "[('SqzxwPEa-DI', 0.83, {'lag_ms': 1028, 'corr': 0.64})]"
+   }
+  ],
+  "n_tests": 31,
+  "n_skip": 5,
+  "warnings": [],
+  "guard_fails": {
+   "P1": 1
+  },
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "pass"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "fail",
+    "msg": "true peak -0.7 dBTP (I=-10.2 LUFS)"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "fail",
+    "msg": "[('SqzxwPEa-DI', 0.83, {'lag_ms': 1028, 'corr': 0.64})]"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   }
+  ],
+  "cached": false
+ },
+ "13": {
+  "blend_id": "748d0506d9c7058222ad",
+  "trans": 13,
+  "a": "SqzxwPEa-DI",
+  "b": "hNV8hn33JUU",
+  "mix_t": "33:28",
+  "window": [
+   "lb",
+   224,
+   null,
+   96,
+   16
+  ],
+  "clip_bars": [
+   1440,
+   1480
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 3.8,
+   "guardrails": 7.6,
+   "tests": 11.0,
+   "total": 22.4
+  },
+  "code": "b242d913c922621f",
+  "ok": true,
+  "blend_fails": [],
+  "mix_level": [],
+  "n_tests": 31,
+  "n_skip": 5,
+  "warnings": [
+   "O1"
+  ],
+  "guard_fails": {},
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "pass"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "pass"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   }
+  ],
+  "cached": false
+ },
+ "14": {
+  "blend_id": "609e0b5bab41fdcb23be",
+  "trans": 1,
+  "a": "hNV8hn33JUU",
+  "b": "1WOi5IRuO7Y",
+  "mix_t": "7:21",
+  "window": [
+   "la",
+   208,
+   192,
+   16,
+   16
+  ],
+  "clip_bars": [
+   304,
+   344
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 3.6,
+   "guardrails": 7.2,
+   "tests": 9.9,
+   "total": 20.6
+  },
+  "code": "b242d913c922621f",
+  "ok": false,
+  "blend_fails": [
+   {
+    "check": "L1",
+    "t": "0:28",
+    "msg": "sub sum -36.8 dB is 3.3 dB over the louder deck"
+   }
+  ],
+  "mix_level": [],
+  "n_tests": 31,
+  "n_skip": 5,
+  "warnings": [
+   "O1"
+  ],
+  "guard_fails": {
+   "L1": 1
+  },
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "pass"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "pass"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   }
+  ],
+  "cached": true
+ },
+ "15": {
+  "blend_id": "87bc67eb9350286f35f8",
+  "trans": 15,
+  "a": "1WOi5IRuO7Y",
+  "b": "N4mzOUMNsuI",
+  "mix_t": "38:37",
+  "window": [
+   "la",
+   128,
+   112,
+   32,
+   16
+  ],
+  "clip_bars": [
+   1664,
+   1704
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 2.8,
+   "guardrails": 5.7,
+   "tests": 8.7,
+   "total": 17.3
+  },
+  "code": "b242d913c922621f",
+  "ok": true,
+  "blend_fails": [],
+  "mix_level": [],
+  "n_tests": 31,
+  "n_skip": 5,
+  "warnings": [],
+  "guard_fails": {},
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "pass"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "pass"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   }
+  ],
+  "cached": false
+ },
+ "16": {
+  "blend_id": "11465252fdb8f983f88a",
+  "trans": 16,
+  "a": "N4mzOUMNsuI",
+  "b": "cb2sbJ-ii-I",
+  "mix_t": "40:27",
+  "window": [
+   "n",
+   128,
+   null,
+   48,
+   16
+  ],
+  "clip_bars": [
+   1744,
+   1784
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 3.4,
+   "guardrails": 6.8,
+   "tests": 11.6,
+   "total": 21.8
+  },
+  "code": "b242d913c922621f",
+  "ok": true,
+  "blend_fails": [],
+  "mix_level": [],
+  "n_tests": 31,
+  "n_skip": 0,
+  "warnings": [],
+  "guard_fails": {},
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "pass"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "pass"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "pass"
+   }
+  ],
+  "cached": false
+ },
+ "17": {
+  "blend_id": "c3f3107cb1c80f56f155",
+  "trans": 17,
+  "a": "cb2sbJ-ii-I",
+  "b": "j9AuFRpLk7U",
+  "mix_t": "42:17",
+  "window": [
+   "n",
+   160,
+   null,
+   32,
+   32
+  ],
+  "clip_bars": [
+   1824,
+   1880
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 4.0,
+   "guardrails": 7.2,
+   "tests": 12.9,
+   "total": 24.0
+  },
+  "code": "b242d913c922621f",
+  "ok": false,
+  "blend_fails": [
+   {
+    "check": "N1",
+    "t": "0:22",
+    "msg": "master level step -7.2 dB at entry"
+   }
+  ],
+  "mix_level": [],
+  "n_tests": 31,
+  "n_skip": 8,
+  "warnings": [
+   "BM1"
+  ],
+  "guard_fails": {
+   "N1": 1
+  },
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no phrase-snapped swaps in this mix"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "skip",
+    "msg": "no high swaps in this mix"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "skip",
+    "msg": "no high swaps in this mix"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "pass"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   }
+  ],
+  "cached": false
+ },
+ "18": {
+  "blend_id": "1cc90f938ce0818d6e6e",
+  "trans": 18,
+  "a": "j9AuFRpLk7U",
+  "b": "HpfQ0bus688",
+  "mix_t": "44:52",
+  "window": [
+   "n",
+   176,
+   null,
+   32,
+   32
+  ],
+  "clip_bars": [
+   1936,
+   1992
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 3.7,
+   "guardrails": 7.0,
+   "tests": 12.4,
+   "total": 23.1
+  },
+  "code": "b242d913c922621f",
+  "ok": true,
+  "blend_fails": [],
+  "mix_level": [],
+  "n_tests": 31,
+  "n_skip": 5,
+  "warnings": [],
+  "guard_fails": {},
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "pass"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "pass"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   }
+  ],
+  "cached": false
+ },
+ "19": {
+  "blend_id": "e45d0d53992e27d104c8",
+  "trans": 19,
+  "a": "HpfQ0bus688",
+  "b": "cxS6yd0UAxw",
+  "mix_t": "47:48",
+  "window": [
+   "n",
+   176,
+   null,
+   64,
+   16
+  ],
+  "clip_bars": [
+   2064,
+   2104
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 3.5,
+   "guardrails": 6.4,
+   "tests": 11.0,
+   "total": 20.8
+  },
+  "code": "b242d913c922621f",
+  "ok": true,
+  "blend_fails": [],
+  "mix_level": [],
+  "n_tests": 31,
+  "n_skip": 5,
+  "warnings": [],
+  "guard_fails": {},
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "pass"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "pass"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   }
+  ],
+  "cached": false
+ },
+ "20": {
+  "blend_id": "1a8a39f2a73a8ddc4169",
+  "trans": 20,
+  "a": "cxS6yd0UAxw",
+  "b": "3f-XOhfDhxk",
+  "mix_t": "50:01",
+  "window": [
+   "n",
+   192,
+   null,
+   32,
+   32
+  ],
+  "clip_bars": [
+   2160,
+   2216
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 4.2,
+   "guardrails": 8.4,
+   "tests": 14.7,
+   "total": 27.3
+  },
+  "code": "b242d913c922621f",
+  "ok": true,
+  "blend_fails": [],
+  "mix_level": [],
+  "n_tests": 31,
+  "n_skip": 5,
+  "warnings": [
+   "BM1"
+  ],
+  "guard_fails": {},
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "pass"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "pass"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   }
+  ],
+  "cached": false
+ },
+ "21": {
+  "blend_id": "82a0445a6f4fabf9090d",
+  "trans": 21,
+  "a": "3f-XOhfDhxk",
+  "b": "F1NCnCxyhqc",
+  "mix_t": "54:26",
+  "window": [
+   "n",
+   240,
+   null,
+   16,
+   16
+  ],
+  "clip_bars": [
+   2352,
+   2392
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 3.6,
+   "guardrails": 7.2,
+   "tests": 10.9,
+   "total": 21.7
+  },
+  "code": "b242d913c922621f",
+  "ok": true,
+  "blend_fails": [],
+  "mix_level": [],
+  "n_tests": 31,
+  "n_skip": 8,
+  "warnings": [],
+  "guard_fails": {},
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no phrase-snapped swaps in this mix"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "skip",
+    "msg": "no high swaps in this mix"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "skip",
+    "msg": "no high swaps in this mix"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "pass"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "skip",
+    "msg": "no delay-tail exits in this mix"
+   }
+  ],
+  "cached": false
+ },
+ "22": {
+  "blend_id": "9f6ed5f50299aa655b95",
+  "trans": 22,
+  "a": "F1NCnCxyhqc",
+  "b": "luB7w7JBT14",
+  "mix_t": "56:16",
+  "window": [
+   "n",
+   112,
+   null,
+   0,
+   16
+  ],
+  "clip_bars": [
+   2432,
+   2472
+  ],
+  "gain": 9.0,
+  "secs": {
+   "render": 3.2,
+   "guardrails": 5.4,
+   "tests": 10.2,
+   "total": 18.9
+  },
+  "code": "b242d913c922621f",
+  "ok": true,
+  "blend_fails": [],
+  "mix_level": [],
+  "n_tests": 31,
+  "n_skip": 3,
+  "warnings": [],
+  "guard_fails": {},
+  "tests": [
+   {
+    "test": "test_no_bass_gap_in_overlaps",
+    "status": "pass"
+   },
+   {
+    "test": "test_bass_never_doubles",
+    "status": "pass"
+   },
+   {
+    "test": "test_phrase_swaps_land_on_phrase_boundary",
+    "status": "skip",
+    "msg": "no phrase-snapped swaps in this mix"
+   },
+   {
+    "test": "test_no_level_dip_at_swap",
+    "status": "pass"
+   },
+   {
+    "test": "test_eq_lanes_monotonic_in_every_blend",
+    "status": "pass"
+   },
+   {
+    "test": "test_high_swaps_on_phrase_apart_from_bass",
+    "status": "skip",
+    "msg": "no high swaps in this mix"
+   },
+   {
+    "test": "test_high_swap_no_doubled_highs",
+    "status": "skip",
+    "msg": "no high swaps in this mix"
+   },
+   {
+    "test": "test_x1_on_mix",
+    "status": "pass"
+   },
+   {
+    "test": "test_mix_bass_swaps_monotonic_smooth",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_drift_across_transitions",
+    "status": "pass"
+   },
+   {
+    "test": "test_global_grid_no_drift",
+    "status": "pass"
+   },
+   {
+    "test": "test_downbeats_aligned",
+    "status": "pass"
+   },
+   {
+    "test": "test_beat_overlap_16_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_key_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_unintentional_energy_drops",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_abrupt_cuts",
+    "status": "pass"
+   },
+   {
+    "test": "test_true_peak",
+    "status": "pass"
+   },
+   {
+    "test": "test_every_deck_on_its_planned_bar",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_vocal_clash",
+    "status": "pass"
+   },
+   {
+    "test": "test_mixdown_beats_aligned_every_overlap_bar",
+    "status": "pass",
+    "msg": ""
+   },
+   {
+    "test": "test_no_long_drums_only_stretch",
+    "status": "pass"
+   },
+   {
+    "test": "test_loops_only_repeat_the_phrase_just_played",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_seesaw_between_decks",
+    "status": "pass"
+   },
+   {
+    "test": "test_no_half_beat_blends",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_fader_tail_is_gradual",
+    "status": "pass"
+   },
+   {
+    "test": "test_outgoing_audio_tail_never_drops_abruptly",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_lands_on_phrase_boundary",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_clear_of_incoming_kick",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_no_level_jump",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_tail_decays_within_4_bars",
+    "status": "pass"
+   },
+   {
+    "test": "test_echo_out_leaves_dry_deck_identical",
+    "status": "pass"
+   }
+  ],
+  "cached": false
+ }
+}

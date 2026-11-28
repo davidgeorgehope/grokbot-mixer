@@ -1,0 +1,313 @@
+{
+ "E1": {
+  "pro_fail_rate": 0.089,
+  "n": 124,
+  "unit": "pro transition windows (-45..+60 s of the listed entry), no plan excuses",
+  "source": "he/summary.json 2026-11-28 blind eval",
+  "suspect": true,
+  "marginal": false,
+  "note": ""
+ },
+ "E2": {
+  "pro_fail_rate": 0.024,
+  "n": 124,
+  "unit": "pro transition windows (-45..+60 s of the listed entry), no plan excuses",
+  "source": "he/summary.json 2026-11-28 blind eval",
+  "suspect": false,
+  "marginal": false,
+  "note": ""
+ },
+ "E4": {
+  "pro_fail_rate": 0.089,
+  "n": 124,
+  "unit": "pro transition windows (-45..+60 s of the listed entry), no plan excuses",
+  "source": "he/summary.json 2026-11-28 blind eval",
+  "suspect": true,
+  "marginal": false,
+  "note": ""
+ },
+ "energy_drop": {
+  "pro_fail_rate": 0.048,
+  "n": 124,
+  "unit": "pro transition windows (-45..+60 s of the listed entry), no plan excuses",
+  "source": "he/summary.json 2026-11-28 blind eval",
+  "suspect": false,
+  "marginal": false,
+  "note": ""
+ },
+ "abrupt_cut": {
+  "pro_fail_rate": 0.016,
+  "n": 124,
+  "unit": "pro transition windows (-45..+60 s of the listed entry), no plan excuses",
+  "source": "he/summary.json 2026-11-28 blind eval",
+  "suspect": false,
+  "marginal": false,
+  "note": ""
+ },
+ "C1": {
+  "pro_fail_rate": 0.0,
+  "n": 124,
+  "unit": "pro transition windows (-45..+60 s of the listed entry), no plan excuses",
+  "source": "he/summary.json 2026-11-28 blind eval",
+  "suspect": false,
+  "marginal": false,
+  "note": ""
+ },
+ "N1_level_step": {
+  "pro_fail_rate": 0.129,
+  "n": 124,
+  "unit": "pro listed entries, step at the listed time",
+  "source": "he/summary.json",
+  "suspect": true,
+  "marginal": false,
+  "note": "at +-1 bar of the listed time: 26%. Listed times are tracklist times, so treat as an upper bound; the 33-clip aligned measure put p95 at 3.83"
+ },
+ "P1": {
+  "pro_fail_rate": 1.0,
+  "n": 8,
+  "unit": "pro sets (decoded YouTube AAC, true peak > -1 dBTP)",
+  "source": "he/summary.json",
+  "suspect": true,
+  "marginal": false,
+  "note": "delivery policy, not a mixing fault; do not calibrate to pros"
+ },
+ "G1": {
+  "pro_fail_rate": 0.463,
+  "n": 8625,
+  "unit": "pro 2-bar windows with a >8 ms beat-phase jump vs the rigid 174.000 grid",
+  "source": "he/g1_summary.json",
+  "suspect": true,
+  "marginal": false,
+  "note": "only 2.0% of windows fail on the 2 pro sets that really sit at 174 (n=2747); 6 of 8 pro sets run 172-178 BPM or drift, so G1 fails by construction on them (harness assumption, not threshold). Ours: 1.5%"
+ },
+ "test_global_grid_no_drift": {
+  "pro_fail_rate": 0.424,
+  "n": 8625,
+  "unit": "pro 8-bar windows >10 ms off the first-phase grid",
+  "source": "he/g1_summary.json",
+  "suspect": true,
+  "marginal": false,
+  "note": "same cause; stable-174 pro sets 1.7% (limit 3%), ours 0.9%"
+ },
+ "bassgap": {
+  "pro_fail_rate": 0.05,
+  "n": 33,
+  "unit": "33 admitted pro clips, threshold = pro p95 (5% by construction)",
+  "source": "docs/PRO_CALIBRATION_2026-11-10.md",
+  "suspect": false,
+  "marginal": false,
+  "note": ""
+ },
+ "swapdip": {
+  "pro_fail_rate": 0.05,
+  "n": 33,
+  "unit": "33 admitted pro clips, threshold = pro p95 (5% by construction)",
+  "source": "docs/PRO_CALIBRATION_2026-11-10.md",
+  "suspect": false,
+  "marginal": false,
+  "note": ""
+ },
+ "N1_33clip_p95": {
+  "pro_fail_rate": 0.05,
+  "n": 33,
+  "unit": "33 admitted pro clips, threshold = pro p95 (5% by construction)",
+  "source": "docs/PRO_CALIBRATION_2026-11-10.md",
+  "suspect": false,
+  "marginal": false,
+  "note": ""
+ },
+ "ride_tail": {
+  "pro_fail_rate": 0.05,
+  "n": 33,
+  "unit": "33 admitted pro clips, threshold = pro p95 (5% by construction)",
+  "source": "docs/PRO_CALIBRATION_2026-11-11.md",
+  "suspect": false,
+  "marginal": false,
+  "note": ""
+ },
+ "hardcheck_bass_hole": {
+  "pro_fail_rate": 0.061,
+  "n": 33,
+  "unit": "33 pro clips, threshold = pro p95",
+  "source": "protrans/replica/hardcheck_calib.json",
+  "suspect": true,
+  "marginal": true,
+  "note": ""
+ },
+ "hardcheck_pumping": {
+  "pro_fail_rate": 0.061,
+  "n": 33,
+  "unit": "33 pro clips, threshold = pro p95",
+  "source": "protrans/replica/hardcheck_calib.json",
+  "suspect": true,
+  "marginal": true,
+  "note": ""
+ },
+ "hardcheck_incoming_vanish": {
+  "pro_fail_rate": 0.061,
+  "n": 33,
+  "unit": "33 pro clips, threshold = pro p95",
+  "source": "protrans/replica/hardcheck_calib.json",
+  "suspect": true,
+  "marginal": true,
+  "note": ""
+ },
+ "hardcheck_v2_hole": {
+  "pro_fail_rate": 0.061,
+  "n": 33,
+  "unit": "33 pro clips, leave-one-out false-alarm rate",
+  "source": "protrans/replica/hardcheck_v2_calib.json",
+  "suspect": true,
+  "marginal": true,
+  "note": ""
+ },
+ "hardcheck_v2_clash": {
+  "pro_fail_rate": 0.03,
+  "n": 33,
+  "unit": "33 pro clips, leave-one-out false-alarm rate",
+  "source": "protrans/replica/hardcheck_v2_calib.json",
+  "suspect": false,
+  "marginal": false,
+  "note": ""
+ },
+ "X1": {
+  "pro_fail_rate": null,
+  "n": 0,
+  "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
+  "source": "he report",
+  "suspect": false
+ },
+ "F1": {
+  "pro_fail_rate": null,
+  "n": 0,
+  "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
+  "source": "he report",
+  "suspect": false
+ },
+ "L1": {
+  "pro_fail_rate": null,
+  "n": 0,
+  "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
+  "source": "he report",
+  "suspect": false
+ },
+ "K1": {
+  "pro_fail_rate": null,
+  "n": 0,
+  "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
+  "source": "he report",
+  "suspect": false
+ },
+ "V1": {
+  "pro_fail_rate": null,
+  "n": 0,
+  "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
+  "source": "he report",
+  "suspect": false
+ },
+ "R1": {
+  "pro_fail_rate": null,
+  "n": 0,
+  "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
+  "source": "he report",
+  "suspect": false
+ },
+ "T1": {
+  "pro_fail_rate": null,
+  "n": 0,
+  "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
+  "source": "he report",
+  "suspect": false
+ },
+ "S1": {
+  "pro_fail_rate": null,
+  "n": 0,
+  "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
+  "source": "he report",
+  "suspect": false
+ },
+ "E3": {
+  "pro_fail_rate": null,
+  "n": 0,
+  "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
+  "source": "he report",
+  "suspect": false
+ },
+ "J1": {
+  "pro_fail_rate": null,
+  "n": 0,
+  "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
+  "source": "he report",
+  "suspect": false
+ },
+ "O1": {
+  "pro_fail_rate": null,
+  "n": 0,
+  "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
+  "source": "he report",
+  "suspect": false
+ },
+ "C2": {
+  "pro_fail_rate": null,
+  "n": 0,
+  "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
+  "source": "he report",
+  "suspect": false
+ },
+ "bass_swap tests": {
+  "pro_fail_rate": null,
+  "n": 0,
+  "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
+  "source": "he report",
+  "suspect": false
+ },
+ "beat_lag": {
+  "pro_fail_rate": null,
+  "n": 0,
+  "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
+  "source": "he report",
+  "suspect": false
+ },
+ "ears backbeats": {
+  "pro_fail_rate": null,
+  "n": 0,
+  "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
+  "source": "he report",
+  "suspect": false
+ },
+ "halfbeat": {
+  "pro_fail_rate": null,
+  "n": 0,
+  "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
+  "source": "he report",
+  "suspect": false
+ },
+ "drums_only": {
+  "pro_fail_rate": null,
+  "n": 0,
+  "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
+  "source": "he report",
+  "suspect": false
+ },
+ "few_beatless": {
+  "pro_fail_rate": null,
+  "n": 0,
+  "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
+  "source": "he report",
+  "suspect": false
+ },
+ "echo_out tests": {
+  "pro_fail_rate": null,
+  "n": 0,
+  "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
+  "source": "he report",
+  "suspect": false
+ },
+ "variety tests": {
+  "pro_fail_rate": null,
+  "n": 0,
+  "unit": "not runnable on a pro set (needs decks / plan / stems / crossfader log)",
+  "source": "he report",
+  "suspect": false
+ }
+}

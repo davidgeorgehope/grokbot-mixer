@@ -159,3 +159,10 @@ def test_ride_up_is_measured_as_a_boost_not_a_cut_of_the_other_bands():
               mids=dict(a=z, b=[-40.0] * 8 + z[8:]), highs=dict(a=hi, b=[-40.0] * 8 + z[8:]))
     fa, fb, K = B.knob_curves(dl, 8, 22)
     assert K['highs'][0][10:14].max() > 3 and abs(K['mids'][0][10:14]).max() < 1e-6 and abs(fa[10:14]).max() < 1e-6
+
+
+def test_pair_features_identical_on_corpus_and_live_sections():
+    import json
+    sa = json.load(open('/workspace/mixes/protrans/corpus_v2/features/kortoo_zT3_wpFES4k__01.json'))['track_a']['sections']
+    live = {k: sa[k] for k in B.LIVE_KEYS if k in sa}          # what src2/sections.get provides
+    assert np.allclose(B.pair_feats(sa, sa, 40, 0, 16), B.pair_feats(live, live, 40, 0, 16), equal_nan=True)

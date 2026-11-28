@@ -52,6 +52,11 @@ def fail(chk,t0,t1,msg,**kw):(warns if chk in WARN_ONLY else fails).append(dict(
 # moves <=3 dB per beat (floored at -24 dB), comes only from a logged monotonic x(t), and no other automation exists.
 def x1_check(M,fail,BAR,X1_db=3.0,floor_db=-24.0):
   n=0;D=M['decks']
+  BEQ=bool((M.get('eq_mode') or {}).get('BAND_EQ'))
+  if BEQ:  # pro-calibrated limits for learned knobs (2026-11-28); the old one-swap clauses describe the hand-coded EQ
+    import json as _j,os as _o
+    _pk=_j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'..','protrans','replica','band_eq','pack','pack.json')))
+    BEQ_LO=dict(zip(_pk['params'],_pk['p5']));BEQ_HI=dict(zip(_pk['params'],_pk['p95']));BEQ_MAX=10**(6/20)
   for t in M['trans']:
     s,e=t['start_bar'],t['end_bar'];xs=t.get('xfader')
     if not xs:fail('X1',s*BAR,e*BAR,f"{t['a']}->{t['b']} no logged crossfader x(t)");n+=1;continue
@@ -61,8 +66,23 @@ def x1_check(M,fail,BAR,X1_db=3.0,floor_db=-24.0):
     for d in D:
       if d['id'] not in (t['a'],t['b']) or d['end_bar']<=s or d['start_bar']>=e:continue
       for k,v in d['auto'].items():
-        if k not in ('gain','low','high') and any(s<=p[0]<=e for p in v):fail('X1',s*BAR,e*BAR,f"{d['id']} has '{k}' automation inside the blend (crossfader + one bass swap + optional high swap only)");n+=1
-      for lane,name,xr in (('low','bass',(0.2,0.65)),('high','high',(0.1,0.9))):
+        if k not in (('gain','low','mid','high') if BEQ else ('gain','low','high')) and any(s<=p[0]<=e for p in v):fail('X1',s*BAR,e*BAR,f"{d['id']} has '{k}' automation inside the blend (crossfader + one bass swap + optional high swap only)");n+=1
+      if BEQ:  # BAND_EQ: learned mixer knobs; limits = pro p5..p95 of each knob parameter (band_eq pack), kill..+6 dB, same smoothness
+        for lane in ('low','mid','high'):
+          lo=d['auto'].get(lane)
+          if not lo:continue
+          lv=np.interp(bars,[p[0] for p in lo],[p[1] for p in lo]);why=None
+          if lv.min()<-1e-9 or lv.max()>BEQ_MAX+1e-6:why=f'outside kill..+6 dB ({lv.min():.2f}..{lv.max():.2f})'
+          elif np.abs(np.diff(lv)).max()>0.25:why=f'band step {np.abs(np.diff(lv)).max():.2f} per 1/16 bar (not smooth)'
+          elif d['id']==t['a'] and abs(lv[0]-1)>1e-3:why='outgoing knob not at unity when the blend starts'
+          elif d['id']==t['b'] and abs(lv[-1]-1)>1e-3:why='incoming knob not back at unity when the blend ends'
+          if why:fail('X1',s*BAR,e*BAR,f"{d['id']} {lane} knob {why}");n+=1
+        be=t.get('band_eq') or {}
+        if 'params' in be:
+          out_=[k for k,v in be['params'].items() if not BEQ_LO[k]-1e-6<=v<=BEQ_HI[k]+1e-6]
+          if out_:fail('X1',s*BAR,e*BAR,f"{t['a']}->{t['b']} knob params outside pro p5..p95: {out_}");n+=1
+        elif 'skipped' not in be:fail('X1',s*BAR,e*BAR,f"{t['a']}->{t['b']} BAND_EQ run without a learned knob record");n+=1
+      for lane,name,xr in (() if BEQ else (('low','bass',(0.2,0.65)),('high','high',(0.1,0.9)))):
        lo=d['auto'].get(lane)
        if lo and lane=='high' and t.get('high_bar') is None:  # deck's high lane belongs to its other blend: must stay at unity here
          if np.abs(np.interp(bars,[p[0] for p in lo],[p[1] for p in lo])-1).max()>1e-3:fail('X1',s*BAR,e*BAR,f"{d['id']} high EQ moves in a blend without a high swap");n+=1
@@ -84,7 +104,7 @@ def x1_check(M,fail,BAR,X1_db=3.0,floor_db=-24.0):
       if (up and (dg<-1e-6).any()) or (not up and (dg>1e-6).any()):fail('X1',s*BAR,e*BAR,f"{d['id']} gain non-monotonic in blend");n+=1
       step=np.abs(db[4:]-db[:-4]).max() if len(db)>4 else 0  # 4 x 1/16 bar = 1 beat
       if step>X1_db:fail('X1',s*BAR,e*BAR,f"{d['id']} gain moves {step:.1f} dB within 1 beat");n+=1
-  for d,lane in [(d,l) for d in D for l in ('low','high')]:  # outside its blends a deck's low/high band stays at unity
+  for d,lane in [(d,l) for d in D for l in (('low','mid','high') if BEQ else ('low','high'))]:  # outside its blends a deck's EQ bands stay at unity
     lo=d['auto'].get(lane)
     if not lo:continue
     W=[(t['start_bar'],t['end_bar']) for t in M['trans'] if d['id'] in (t['a'],t['b']) and t['end_bar']>d['start_bar'] and t['start_bar']<d['end_bar']]

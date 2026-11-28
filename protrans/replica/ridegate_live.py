@@ -740,7 +740,7 @@ def maybe_take_earlier_exit(pack, r, dec, sa, sb, a_yt=None, b_yt=None):
     return alt
 
 
-def maybe_apply(pack, sa, sb, default_win, cs, a_yt=None, b_yt=None, pid='live', env=None, min_exit_start=None):
+def maybe_apply(pack, sa, sb, default_win, cs, a_yt=None, b_yt=None, pid='live', env=None, min_exit_start=None, n_ranked=12, n_alts=6):
     """Render-time hook: decide a live window from features + the engine default, inject if legal.
 
     Returns (hit_or_None, decision, injected). Abstain leaves the engine pick untouched.
@@ -755,7 +755,7 @@ def maybe_apply(pack, sa, sb, default_win, cs, a_yt=None, b_yt=None, pid='live',
     import joint_picker as JP
     joint_ranked = None
     if JP.flag_on(env):  # JOINT_PICKER: joint exit+cue+length ensemble replaces the factored pick; previews below still apply
-        jd = JP.decide_live(r, env)
+        jd = JP.decide_live(r, env, n_ranked=n_ranked)
         if not JP.fallback_on(env):
             dec = jd; joint_ranked = jd.get('ranked') or [jd]   # always its own pick; vetoes move to its next-best, never the default
         elif not jd.get('is_default'):
@@ -803,7 +803,7 @@ def maybe_apply(pack, sa, sb, default_win, cs, a_yt=None, b_yt=None, pid='live',
             _ci = joint_ranked.index(chosen)
             dec['joint_alts'] = [list(c['win']) for c in joint_ranked[_ci + 1:]
                                  if (min_exit_start is None or int(c['win'][1]) - int(c['win'][4]) >= min_exit_start)
-                                 and list(c['win']) != list(default_win or []) and (any(list(x.get('win') or []) == list(c['win']) for x in cs) or _legal_natural(sa, sb, list(c['win'])))][:6]
+                                 and list(c['win']) != list(default_win or []) and (any(list(x.get('win') or []) == list(c['win']) for x in cs) or _legal_natural(sa, sb, list(c['win'])))][:n_alts]
         dec['joint_vetoes'] = vetoes
         dec.pop('ranked', None)
     else:

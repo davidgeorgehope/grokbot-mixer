@@ -472,31 +472,32 @@ def param_vec(k):
 SECN = ('intro', 'build', 'drop', 'breakdown', 'outro')
 
 
+LIVE_KEYS = ('drop1', 'drops', 'outro_start', 'intro_end', 'music_end', 'n_bars')  # computed the same way on the corpus and live
+
+
 def _sec_at(s, bar):
-    for p in (s or {}).get('phases') or []:
-        if p['start'] <= bar < p['end']:
-            return p['name'] if p['name'] in SECN else 'breakdown'
-    if any(d[0] <= bar < d[1] for d in ((s or {}).get('drops') or [])):
+    """section from drops / drop1 / outro_start only: the live engine's sections.get has no 'phases'."""
+    s = s or {}
+    if any(d[0] <= bar < d[1] for d in (s.get('drops') or [])):
         return 'drop'
-    return 'outro' if bar >= ((s or {}).get('outro_start') or 1e9) else 'intro' if bar < ((s or {}).get('drop1') or 0) else 'breakdown'
-
-
-def _lvl(s, name, key):
-    v = (((s or {}).get('bass_by_section') or {}).get(name) or {}).get(key)
-    return np.nan if v is None else float(v)
+    if bar >= (s.get('outro_start') or 1e9):
+        return 'outro'
+    if bar < (s.get('drop1') or 0):
+        return 'intro' if bar < (s.get('intro_end') or 0) else 'build'
+    return 'breakdown'
 
 
 def pair_feats(sa, sb, a0, b0, X):
-    """a0/b0 = source bars where the blend window starts on each deck; X = window bars."""
+    """a0/b0 = source bars where the blend window starts on each deck; X = window bars. Uses LIVE_KEYS only."""
     X = float(max(1, X)); f = [X]
     for s, z in ((sa, a0), (sb, b0)):
-        n = float(s.get('music_end') or s.get('n_bars') or 0) or np.nan
+        s = s or {}; n = float(s.get('music_end') or s.get('n_bars') or 0) or np.nan
         secs = [_sec_at(s, z + q * X) for q in (0, 0.25, 0.5, 0.75, 1.0)]
         f += [SECN.index(x) for x in secs]
         f += [sum(_sec_at(s, z + k) == nm for k in range(int(X))) / X for nm in SECN]
-        f += [_lvl(s, secs[2], 'bass'), _lvl(s, secs[2], 'energy'), _lvl(s, secs[2], 'drums'), z / n if n == n else np.nan, (n - z - X) if n == n else np.nan]
-        f += [z - float(s.get('drop1') or 0), float(s.get('intro_len') or 0)]
-    f += [f[16] - f[33] if len(f) > 33 else np.nan]  # outgoing minus incoming mid-window bass
+        d1 = float(s.get('drop1') or 0)
+        f += [z / n if n == n else np.nan, (n - z - X) if n == n else np.nan, z - d1, float(s.get('intro_end') or 0),
+              float(len(s.get('drops') or [])), (float(s.get('outro_start')) - z) if s.get('outro_start') is not None else np.nan]
     return np.array(f, float)
 
 
@@ -628,3 +629,62 @@ def build_lanes(params, s, X):
             if not all(np.isfinite(v) for _, v in pts):
                 raise BandEqError(f'non-finite {k} lane')
     return dict(out=out, inn=inn)
+
+
+# ======================= default engine hook (src2/mix_simple.py) =======================
+CONFLICT_FLAGS = ('BASS_WAIT', 'PRO_FADE', 'BASS_FILL', 'MID_HOLD', 'GRAPH_CUT')  # other lane writers: never mix two EQ systems silently
+
+
+def _src_bar(deck, mix_bar):
+    k = int(round(mix_bar - deck['start_bar']))
+    if not 0 <= k < len(deck['full_map']):
+        raise BandEqError(f"{deck['id']}: mix bar {mix_bar} outside its map")
+    v = deck['full_map'][k]
+    return float(v[0] if isinstance(v, (list, tuple)) else v)
+
+
+def _swap_span(out_low, in_low):
+    """bars where either low lane is moving (what guardrails/tests read as trans['bass_swap'])."""
+    mv = [p[0] for pts in (out_low, in_low) for p, q in zip(pts, pts[1:]) if abs(q[1] - p[1]) > 1e-4]
+    return None if not mv else [round(min(mv), 3), round(max(mv) + STEP, 3)]
+
+
+def apply_engine(decks, trans, sections_get, pinned=(), env=None):
+    """Replace every deck's low/mid/high lanes with learned per-pair knob curves. Pinned outgoing tracks keep their lanes
+    for that blend (logged). Returns the run record (per-blend choice + template usage vs pro rates)."""
+    e = env or os.environ
+    bad = [f for f in CONFLICT_FLAGS if _on(e.get(f))] + (['FADE=graphcut'] if e.get('FADE') == 'graphcut' else [])
+    if bad:
+        raise BandEqError(f'BAND_EQ cannot run with {bad}: two lane writers')
+    P = pack(); usage = {}; plan = {}
+    for i, t in enumerate(trans):
+        A, Bd = decks[i], decks[i + 1]; s, e_ = float(t['start_bar']), float(t['end_bar']); X = e_ - s
+        if t['a'] in pinned:
+            t['band_eq'] = dict(skipped='pinned outgoing (plan pin keeps its fader/bass swap)'); continue
+        c = choose(sections_get(t['a']), sections_get(t['b']), _src_bar(A, s), _src_bar(Bd, s), X, usage, P)
+        L = build_lanes(c['params'], s, X); plan[i] = L
+        t['band_eq'] = dict(template=c['template'], score=c['score'], usage_price=c['usage_price'], ranked=c['ranked'][:3],
+                            params={k: round(v, 3) for k, v in c['params'].items()})
+        t['bass_swap'] = _swap_span(L['out']['low'], L['inn']['low']); t['high_bar'] = None; t['swap_phrase'] = False
+        t['tech'] = t['tech'] + f" + learned 3-band EQ (template {c['template']})"
+    for i, d in enumerate(decks):
+        old = d.get('auto') or {}
+        for lane in ('low', 'mid', 'high'):
+            pts = []
+            for j, side in ((i - 1, 'inn'), (i, 'out')):
+                if not 0 <= j < len(trans):
+                    continue
+                if j in plan:
+                    pts += plan[j][side][lane]
+                else:  # pinned blend: keep its own old points inside that blend only
+                    s, e_ = trans[j]['start_bar'], trans[j]['end_bar']
+                    pts += [p for p in (old.get(lane) or []) if s - 1e-6 <= p[0] <= e_ + 1e-6]
+            pts = sorted({round(p[0], 4): p for p in pts}.values(), key=lambda p: p[0])
+            if pts:
+                d['auto'][lane] = pts
+            else:
+                d['auto'].pop(lane, None)
+    rate = P['rates']; n = max(1, sum(usage.values()))
+    return dict(version=P['version'], usage={str(k): usage.get(k, 0) for k in range(P['K'])},
+                share_vs_pro={str(k): [round(usage.get(k, 0) / n, 3), rate[k]] for k in range(P['K'])},
+                n_blends=len(trans), n_learned=len(plan))

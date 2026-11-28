@@ -12,6 +12,7 @@ the engine default is never substituted. Output windows carry step flag 'inject'
 import json, os, sys, copy, time
 sys.path.insert(0, '/workspace/mixes/protrans/replica'); sys.path.insert(0, '/workspace/mixes/protrans'); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ENV = {'JOINT_PICKER': '1', 'RIDEGATE': '1', 'RIDEGATE_LOCK': '1', 'RIDEGATE_PUMP': '1'}   # rules.json promotion flags + the joint arm
+CLASS_MIN = 12
 OWN_PRIMARY = 3   # render-verify budget: the top pick plus its next two own candidates
 
 
@@ -23,7 +24,7 @@ def decide(pack, sections, ids, base, i, ia):
     import ridegate_live as RG
     a, b = ids[i], ids[i + 1]
     cs = []
-    hit, dec, _ = RG.maybe_apply(pack, sections.get(a), sections.get(b), base[i].get('out_win'), cs, a_yt=a, b_yt=b, env=dict(ENV), min_exit_start=ia + 16)
+    hit, dec, _ = RG.maybe_apply(pack, sections.get(a), sections.get(b), base[i].get('out_win'), cs, a_yt=a, b_yt=b, env=dict(ENV), min_exit_start=ia + 16, n_ranked=80, n_alts=79)
     if dec.get('joint_src') == 'all_vetoed' or hit is None:
         return dict(blend=i, a=a, b=b, joint_src='all_vetoed', joint_vetoes=dec.get('joint_vetoes'), win=None, alts=[])
     return dict(blend=i, a=a, b=b, win=list(dec['win']), joint_src=dec.get('joint_src'), joint_margin=dec.get('joint_margin'),
@@ -66,18 +67,23 @@ def cmd_gate(plan_p, dec_p, gain, jobs):
     import blend_gate as BG, ridegate_live as RG, sections
     plan = json.load(open(plan_p)); J = json.load(open(dec_p)); decs = J['decisions']
     base = json.load(open(os.path.join(os.path.dirname(plan_p) or '.', J['base'])))
-    ids = [s['id'] for s in plan]; repairs = []
-    for rnd in range(1, 16):
+    ids = [s['id'] for s in plan]; repairs = []; tally = {}; class_veto = set()   # tally[X] = [blends tried, blends failed]
+    for rnd in range(1, 41):
         ok, R = BG.gate_dry_plan(build_plan(plan, decs), gain, jobs=jobs, tag='jm11')
         for i, r in sorted(R.items()):
             print(f"round {rnd} blend {i} {r['a']}>{r['b']} {'PASS' if r['ok'] else 'FAIL'} {sorted({f['check'] for f in r.get('blend_fails') or []})} mix-level {sorted({f['check'] for f in r.get('mix_level') or []})}", flush=True)
         bad = [i for i, r in R.items() if not r['ok']]
+        for i, r in R.items():   # evidence-based length-class veto: >= CLASS_MIN distinct blends tried at one X and every one failed the gate
+            t = tally.setdefault(int(decs[i]['win'][4]), {}); t[(decs[i]['a'], decs[i]['b'])] = bool(r['ok'])
+        for x, t in tally.items():
+            if x not in class_veto and len(t) >= CLASS_MIN and not any(t.values()):
+                class_veto.add(x); print(f'!!! LENGTH CLASS VETO X={x}: {len(t)}/{len(t)} blends tried at this length failed the audio gate; its remaining windows are skipped (reported)', flush=True)
         if not bad:
-            json.dump(dict(decisions=decs, base=J['base'], repairs=repairs, gate_rounds=rnd), open(dec_p, 'w'), indent=1)
+            json.dump(dict(decisions=decs, base=J['base'], repairs=repairs, gate_rounds=rnd, length_class_veto=sorted(class_veto)), open(dec_p, 'w'), indent=1)
             print(f'GATE ALL PASS after {rnd} round(s); repairs={len(repairs)}'); return 0
         for i in bad:
             d = decs[i]; why = sorted({f['check'] for f in R[i].get('blend_fails') or []})
-            nxt = next((w for w in d['alts'] if w not in d['tried']), None)
+            nxt = next((w for w in d['alts'] if w not in d['tried'] and int(w[4]) not in class_veto), None)
             if nxt is None:
                 d['joint_src'] = 'all_vetoed'; print(f'!!! ALL_VETOED blend {i} {d["a"]}>{d["b"]}: audio gate failed {why}; the joint picker has no further own candidate', flush=True)
                 json.dump(dict(decisions=decs, base=J['base'], repairs=repairs), open(dec_p, 'w'), indent=1); return 4

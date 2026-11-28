@@ -109,7 +109,7 @@ def test_knob_identification_on_a_mixer_move():
     assert v.shape == (len(B.PARAMS),)
 
 
-def test_lanes_are_independent_unity_at_edges_and_never_boost():
+def test_lanes_are_independent_unity_at_edges_and_boost_within_mixer_range():
     p = {n: 0.0 for n in ('.'.join(x) for x in B.PARAMS)}
     p.update({'bass.pair.swap_frac': 0.4, 'bass.pair.both_full_frac': 0.1, 'bass.out.end_db': -40, 'bass.out.centre_frac': 0.3, 'bass.out.width_frac': 0.1,
               'bass.inn.start_db': -40, 'bass.inn.centre_frac': 0.6, 'bass.inn.width_frac': 0.1,
@@ -120,7 +120,7 @@ def test_lanes_are_independent_unity_at_edges_and_never_boost():
     assert set(o) == set(i) == {'low', 'mid', 'high'}
     for side in (o, i):
         for pts in side.values():
-            assert all(0 <= v <= 1 for _, v in pts)
+            assert all(0 <= v <= 10 ** (B.BOOST_DB / 20) + 1e-9 for _, v in pts)
     assert o['low'][0][1] == 1.0 and i['low'][-1][1] == 1.0 and i['high'][-1][1] == 1.0
     # bass: outgoing still up and incoming already open at the learned swap (no hole), swap at 0.4*16 = bar 106.4
     at = lambda pts, bar: float(np.interp(bar, [q[0] for q in pts], [q[1] for q in pts]))
@@ -150,3 +150,12 @@ def test_choose_spreads_templates_by_pro_rate():
         assert set(c['params']) == set(P['params'])
     share = np.array([usage.get(k, 0) for k in range(P['K'])]) / 40
     assert np.all(share <= rate + 0.15)  # one identical pair repeated: no template runs away from its pro rate
+
+
+def test_ride_up_is_measured_as_a_boost_not_a_cut_of_the_other_bands():
+    n = 24; z = [0.0] * n
+    hi = [0.0] * 8 + [4.0] * 8 + [0.0] * 8          # outgoing highs ridden +4 dB while the deck is at full
+    dl = dict(n_bars=n, all=dict(a=z, b=[-40.0] * 8 + z[8:]), bass=dict(a=z, b=[-40.0] * 8 + z[8:]),
+              mids=dict(a=z, b=[-40.0] * 8 + z[8:]), highs=dict(a=hi, b=[-40.0] * 8 + z[8:]))
+    fa, fb, K = B.knob_curves(dl, 8, 22)
+    assert K['highs'][0][10:14].max() > 3 and abs(K['mids'][0][10:14]).max() < 1e-6 and abs(fa[10:14]).max() < 1e-6

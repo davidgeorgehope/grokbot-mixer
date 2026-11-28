@@ -355,6 +355,7 @@ def measure_corpus(features_dir=None, accepted_path=None, excluded=None):
 # p90); each EQ knob = band - fader (<= 0). EQ knobs on a DJ mixer cut (they boost little), so
 # at least one knob sits near unity each bar; that pins the 4 unknowns from 3 band curves.
 KNOB_FLOOR = -40.0
+BOOST_DB = 6.0      # real DJ-mixer EQ boost range (most mixers +6 dB); learned lanes may boost up to this
 ALIVE_DB = -30.0
 MOVE_DB = 3.0
 PRE_BARS = 24.0 / 1.3793  # corpus clips start 24 s before the listed mix-in (extract.PRE)
@@ -368,18 +369,24 @@ def _med3(x):
     return np.median(np.stack([p[:-2], p[1:-1], p[2:]]), axis=0)
 
 
-def knob_curves(dl):
-    """(fader_a, fader_b, {band: (knob_a, knob_b)}) in dB, per bar, or None."""
+def knob_curves(dl, start=None, end=None):
+    """(fader_a, fader_b, {band: (knob_a, knob_b)}) in dB per bar, or None.
+    Each band is referenced to its own level while that deck plays solo at full (outgoing: bars before the blend window,
+    incoming: bars after it; like control_curves' solo calibration), so a ride-up above normal level reads as a boost."""
     if not dl or not all(b in dl for b in BANDS):
         return None
     n = int(dl.get('n_bars') or len(dl['bass']['a']))
+    s0 = 2 if start is None or start < 2 else int(start); e0 = n - 2 if end is None or end > n - 2 else int(end)
     R = {}
     for b in BANDS:
-        ra, _ = _rel(dl[b]['a'][:n]); rb, _ = _rel(dl[b]['b'][:n])
+        xa = np.clip(np.asarray(dl[b]['a'][:n], float), -160, 60); xb = np.clip(np.asarray(dl[b]['b'][:n], float), -160, 60)
+        ra = xa - float(np.median(xa[:s0])); rb = xb - float(np.median(xb[e0:]))
         R[b] = (np.clip(_med3(ra), KNOB_FLOOR, 12), np.clip(_med3(rb), KNOB_FLOOR, 12))
-    fa = np.max(np.stack([R[b][0] for b in BANDS]), axis=0)
-    fb = np.max(np.stack([R[b][1] for b in BANDS]), axis=0)
-    K = {b: (np.clip(R[b][0] - fa, KNOB_FLOOR, 0), np.clip(R[b][1] - fb, KNOB_FLOOR, 0)) for b in BANDS}
+    # fader = loudest band, never above the deck's solo level (0 dB). A band above its solo level while the deck plays
+    # full is a knob boost (ride-up), capped at the real-mixer +BOOST_DB; two-band cuts still read as cuts.
+    fa = np.fmin(np.max(np.stack([R[b][0] for b in BANDS]), axis=0), 0.0)
+    fb = np.fmin(np.max(np.stack([R[b][1] for b in BANDS]), axis=0), 0.0)
+    K = {b: (np.clip(R[b][0] - fa, KNOB_FLOOR, BOOST_DB), np.clip(R[b][1] - fb, KNOB_FLOOR, BOOST_DB)) for b in BANDS}
     return fa, fb, K
 
 
@@ -411,7 +418,7 @@ def _knob_move(k, alive, start, end, out):
 def measure_knobs(dl):
     """Per-band, per-deck knob moves + the bass overlap mode, in the blend window measure_levels uses."""
     base = measure_levels(dl)
-    kc = knob_curves(dl)
+    kc = None if base is None else knob_curves(dl, base['blend_start'], base['blend_end'])
     if base is None or kc is None:
         return None
     fa, fb, K = kc
@@ -594,7 +601,7 @@ STEP = 0.25          # lane points every quarter bar
 
 def build_lanes(params, s, X):
     """{'out': {lane: pts}, 'in': {lane: pts}} for one blend starting at mix bar s, X bars long.
-    Knobs are gains relative to the deck's fader (the crossfader stays separate). Lanes start (outgoing) and end (incoming)
+    Knobs are gains relative to the deck's fader (the crossfader stays separate), -40 dB (kill) .. +BOOST_DB. Lanes start (outgoing) and end (incoming)
     at unity so the deck is untouched outside its blends; the bass keeps an overlap around the learned swap (no bass hole)."""
     if X < 4:
         raise BandEqError(f'blend of {X} bars is too short for knob curves')
@@ -612,7 +619,7 @@ def build_lanes(params, s, X):
         o = _knob_db(t, 0.0, g('out.start_db'), MIN_W / 2, MIN_W) + _knob_db(t, 0.0, g('out.end_db') - g('out.start_db'), oc, ow)
         i = _knob_db(t, g('inn.start_db'), g('inn.end_db'), ic, iw)
         i = i + _knob_db(t, 0.0, -g('inn.end_db'), X - MIN_W / 2, MIN_W)  # back to unity by the blend end
-        o, i = np.fmin(o, 0.0), np.fmin(i, 0.0)
+        o, i = np.fmin(o, BOOST_DB), np.fmin(i, BOOST_DB)
         lin = lambda d: np.where(d <= KNOB_FLOOR + 0.1, 0.0, 10 ** (d / 20))
         out[LANE[b]] = [[round(float(s + a), 4), round(float(v), 5)] for a, v in zip(t, lin(o))]
         inn[LANE[b]] = [[round(float(s + a), 4), round(float(v), 5)] for a, v in zip(t, lin(i))]

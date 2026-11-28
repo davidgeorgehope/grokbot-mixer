@@ -1,12 +1,12 @@
 # Pro mixes: MC dips excluded, anomalies quarantined, pro pass rates re-run (2026-11-28)
 
-Scanned 167 of 172 pro mixes (5 could not be scanned: 3eaok3XEKQA, 9jyBJYxpy4s, m5J1HWZ4csU, pWetjED0C7s, xPGKuWiPWLA). MC dips found: 310 in 107 mixes.
+Scanned 167 of 172 pro mixes (5 could not be scanned: 3eaok3XEKQA, 9jyBJYxpy4s, m5J1HWZ4csU, pWetjED0C7s, xPGKuWiPWLA). MC dips found: 356 in 114 mixes.
 
 ## Corpus transitions dropped (blend window = t_b +-40 s; MC dip +5 s pad)
 
 | source | total | MC dip | quarantined mix | unscanned | kept |
 |---|---|---|---|---|---|
-| accepted | 1339 | 26 | 10 | 50 | 1253 |
+| accepted | 1339 | 28 | 10 | 50 | 1251 |
 | legacy_33 | 33 | 2 | 5 | 3 | 23 |
 | admitted | 33 | 2 | 5 | 3 | 23 |
 
@@ -14,7 +14,7 @@ Exclusions are built INACTIVE (`results/mc_excluded.json` active=false) so no ru
 
 ## Quarantined whole
 
-Rule: alerts per clean hour or per 5 minutes above max(pro p95, Q3+3*IQR) of the pro mixes. Density fence 52.14/h (median 13.9, p95 35.1), burst fence 16.0/5 min. Quarantined (detector + the listener's verdicts): 0yIOFIW4Eow, imZjEt78YXs, lDm7CmhTPzE, Lm2VlTogWvY. Reinstated by listener: Dq1euyltNBs, zYANUM_lubI. E2 counts toward anomaly density only below -45.0 LUFS (10 dB under the E2 line). Review list with clip + PNG per mix: `docs/PRO_QUARANTINE_REVIEW_2026-11-28.md`.
+Rule: alerts per clean hour or per 5 minutes above max(pro p95, Q3+3*IQR) of the pro mixes. Density fence 49.87/h (median 13.87, p95 31.03), burst fence 16.0/5 min. Quarantined (detector + the listener's verdicts): 0yIOFIW4Eow, imZjEt78YXs, lDm7CmhTPzE, Lm2VlTogWvY. Reinstated by listener: Dq1euyltNBs, zYANUM_lubI. E2 counts toward anomaly density only below -45.0 LUFS (10 dB under the E2 line). Review list with clip + PNG per mix: `docs/PRO_QUARANTINE_REVIEW_2026-11-28.md`.
 
 ## Pro fail rate per check, before and after
 
@@ -22,11 +22,11 @@ Rule: alerts per clean hour or per 5 minutes above max(pro p95, Q3+3*IQR) of the
 |---|---|---|
 | E1 | 8.9% | 9.2% SUSPECT |
 | E2 | 2.4% | 2.5%  |
-| E4 | 8.9% | 7.5% SUSPECT |
+| E4 | 8.9% | 6.7% SUSPECT |
 | energy_drop | 4.8% | 4.2%  |
 | abrupt_cut | 1.6% | 1.7%  |
 | C1 | 0.0% | 0.0%  |
-| N1_level_step | 12.9% | 12.5% SUSPECT |
+| N1_level_step | 12.9% | 12.6% SUSPECT |
 | P1 | 28.6% | 28.6% SUSPECT |
 | G1 | 46.3% | 46.3% SUSPECT |
 | test_global_grid_no_drift | 42.4% | 42.4% SUSPECT |

@@ -1,7 +1,7 @@
 {
  "E1": {
   "pro_fail_rate": 0.092,
-  "n": 120,
+  "n": 119,
   "unit": "pro transition windows (-45..+60 s of the listed entry), no plan excuses",
   "source": "he/summary.json 2026-11-28 blind eval",
   "suspect": true,
@@ -11,7 +11,7 @@
  },
  "E2": {
   "pro_fail_rate": 0.025,
-  "n": 120,
+  "n": 119,
   "unit": "pro transition windows (-45..+60 s of the listed entry), no plan excuses",
   "source": "he/summary.json 2026-11-28 blind eval",
   "suspect": false,
@@ -20,8 +20,8 @@
   "rate_before_mc_exclusion": 0.024
  },
  "E4": {
-  "pro_fail_rate": 0.075,
-  "n": 120,
+  "pro_fail_rate": 0.067,
+  "n": 119,
   "unit": "pro transition windows (-45..+60 s of the listed entry), no plan excuses",
   "source": "he/summary.json 2026-11-28 blind eval",
   "suspect": true,
@@ -31,7 +31,7 @@
  },
  "energy_drop": {
   "pro_fail_rate": 0.042,
-  "n": 120,
+  "n": 119,
   "unit": "pro transition windows (-45..+60 s of the listed entry), no plan excuses",
   "source": "he/summary.json 2026-11-28 blind eval",
   "suspect": false,
@@ -41,7 +41,7 @@
  },
  "abrupt_cut": {
   "pro_fail_rate": 0.017,
-  "n": 120,
+  "n": 119,
   "unit": "pro transition windows (-45..+60 s of the listed entry), no plan excuses",
   "source": "he/summary.json 2026-11-28 blind eval",
   "suspect": false,
@@ -51,7 +51,7 @@
  },
  "C1": {
   "pro_fail_rate": 0.0,
-  "n": 120,
+  "n": 119,
   "unit": "pro transition windows (-45..+60 s of the listed entry), no plan excuses",
   "source": "he/summary.json 2026-11-28 blind eval",
   "suspect": false,
@@ -60,8 +60,8 @@
   "rate_before_mc_exclusion": 0.0
  },
  "N1_level_step": {
-  "pro_fail_rate": 0.125,
-  "n": 120,
+  "pro_fail_rate": 0.126,
+  "n": 119,
   "unit": "pro listed entries, step at the listed time",
   "source": "he/summary.json",
   "suspect": true,

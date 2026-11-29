@@ -739,7 +739,7 @@ def fader_lanes(p, s, X, xc, t):
 
 
 # ======================= default engine hook (src2/mix_simple.py) =======================
-CONFLICT_FLAGS = ('BASS_WAIT', 'PRO_FADE', 'BASS_FILL', 'MID_HOLD', 'GRAPH_CUT',   # other lane writers
+CONFLICT_FLAGS = ('BASS_WAIT', 'PRO_FADE',   # other lane writers
                   'EARLY_EXIT', 'LEVEL_COMP', 'TAIL_SHALLOW', 'SNAP_IN')  # other gain (fader) writers (research flags: raise)
 SUPERSEDES = ('TAIL_EXIT',)  # the default's hand-coded outgoing tail (rules.json TAIL_EXIT=6): replaced by the learned
 # outgoing fader when BAND_EQ is on; mix_simple skips it and the run record lists it (BAND_EQ_OFF=1 keeps it as before)  # other lane writers: never mix two EQ systems silently
@@ -779,7 +779,7 @@ def apply_engine(decks, trans, sections_get, pinned=(), env=None):
     """Replace every deck's fader (gain) and low/mid/high lanes with learned per-pair curves. Pinned outgoing tracks keep their lanes
     for that blend (logged). Returns the run record (per-blend choice + template usage vs pro rates)."""
     e = env or os.environ
-    bad = [f for f in CONFLICT_FLAGS if _on(e.get(f))] + (['FADE=graphcut'] if e.get('FADE') == 'graphcut' else [])
+    bad = [f for f in CONFLICT_FLAGS if _on(e.get(f))]
     if bad:
         raise BandEqError(f'BAND_EQ cannot run with {bad}: two lane writers')
     P = pack(); usage = {}; plan = {}

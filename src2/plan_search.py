@@ -7,6 +7,11 @@ The chosen windows are written into the plan as 'out_win' so mix_simple renders 
 Run with the same scorer env as the render (SHORTPEN, BOTHPEN, DRUMPEN, VPEN, ...)."""
 import sys,os,json,glob,time,math,numpy as np
 sys.path.insert(0,'.');sys.path.insert(0,'../src/tests');sys.path.insert(0,'../src/build_qa');os.environ.setdefault('MIX_SRC','.')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'protrans'))
+from rules_env import apply_to_environ
+# Full-mix scripts get rules.json defaults (issue #46). Skip at import under pytest so collection does not pollute later tests.
+if __name__ == '__main__' or 'pytest' not in sys.modules:
+    apply_to_environ()
 os.environ.setdefault('BASS_SWAP_BARS','3')  # nightly protrans hill-climb 2026-11-11: 3-bar bass handoff beat 2 bars on held-out pro DJs (28.47 -> 29.51; 2 bars beat 1 on 2026-11-09, 25.19 -> 26.58); explicit env still wins, render guardrails still judge
 os.environ.setdefault('LINGERW','0.15')  # nightly protrans hill-climb 2026-11-13: soft linger penalty in window picking (held-out pro DJs 32.24 -> 33.84); explicit env still wins
 os.environ.setdefault('HIGH_OFS','8')  # nightly protrans hill-climb 2026-11-10: highs hand over 8 bars after the phrase start instead of 4 (held-out pro DJs 27.97 -> 28.47); explicit env still wins

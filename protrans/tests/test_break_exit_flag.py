@@ -9,7 +9,7 @@ def test_break_exit_default_off(monkeypatch):
     monkeypatch.delenv('BREAK_EXIT', raising=False)
     assert recreate.break_exit_on({}, {}) is False
     assert recreate.break_exit_on({'BREAK_EXIT': 1}, {}) is True
-    src = inspect.getsource(recreate.apply_rules)
+    src = inspect.getsource(recreate.apply_rules) + str(recreate.RULE_KEYS)
     assert "'BREAK_EXIT'" in src
     assert 'BREAK_EXIT' not in recreate.apply_rules({})
     assert recreate.apply_rules({'BREAK_EXIT': 1}).get('BREAK_EXIT') == '1'

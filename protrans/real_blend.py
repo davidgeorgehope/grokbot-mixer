@@ -69,17 +69,16 @@ def check_row(row, force=False):
         return old
     try:
         pro = row.get('pro_clip') or os.path.join(paths.CLIPS, row['split'], row['id'], 'pro.wav')
-        mix = score._load(pro)
-        aligned = []
-        for deck in ('a', 'b'):
-            path = os.path.join(paths.LIB, row[deck]['yt'] + '.m4a')
-            loc = D.version_match.locate_in(mix, score._load(path))
-            if loc.get('track_t') is None:
-                raise ValueError('source_locator_failed_' + deck)
-            y = D.place_source(path, loc['track_t'], loc['mix_t'], len(mix))
-            y, _ = D.refine_lag(mix, y)
-            aligned.append(y)
-        gains, _, times, hop = D.band_gains(mix, *aligned)
+        import deck_sep
+        mix, aligned, locs = deck_sep.align_paths(
+            pro,
+            os.path.join(paths.LIB, row['a']['yt'] + '.m4a'),
+            os.path.join(paths.LIB, row['b']['yt'] + '.m4a'),
+        )
+        if aligned is None:
+            missing = 'a' if not locs else ('b' if len(locs) < 2 else 'a')
+            raise ValueError('source_locator_failed_' + missing)
+        gains, _, times, hop, _meta = deck_sep.fit_gains(mix, *aligned)
         r = assess(gains['all']['a'], gains['all']['b'], hop / D.SR, D.BAR_SEC)
     except Exception as e:
         r = dict(version=VERSION, flagged=True, error=str(e), reason='measurement_failed')

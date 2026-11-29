@@ -20,7 +20,7 @@ def test_bass_wait_default_off(monkeypatch):
     assert bass_wait.on() is False
     monkeypatch.delenv('BASS_WAIT_OFF', raising=False)
     monkeypatch.delenv('BASS_WAIT', raising=False)
-    src = inspect.getsource(recreate.apply_rules)
+    src = inspect.getsource(recreate.apply_rules) + str(recreate.RULE_KEYS)
     assert "'BASS_WAIT'" in src and "'BASS_WAIT_DB'" in src
     assert 'BASS_WAIT' not in recreate.apply_rules({})
     assert recreate.apply_rules({'BASS_WAIT': 1}).get('BASS_WAIT') == '1'

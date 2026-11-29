@@ -17,7 +17,7 @@ def test_every_planning_flag_is_classified():
     assert not missing, f'planning flags with no joint-picker decision in joint_parity.json: {missing}'
 
 def test_flags_marked_read_are_read_by_the_joint_path():
-    jp = open(f'{ROOT}/protrans/replica/joint_picker.py').read(); rc = open(f'{ROOT}/protrans/recreate.py').read()
+    jp = open(f'{ROOT}/protrans/replica/joint_picker.py').read(); rc = open(f'{ROOT}/protrans/recreate.py').read() + open(f'{ROOT}/protrans/rules_env.py').read()
     bad = []
     for k, v in M.items():
         if k.startswith('_'): continue

@@ -1,0 +1,160 @@
+{
+ "blend": 0,
+ "a": "SqzxwPEa-DI",
+ "b": "q3WVxTT01dY",
+ "start_bar": 208.0,
+ "end_bar": 224.0,
+ "png": "/workspace/mixes/deliver/protrans/diagnostics/daily_2026-11-29.png",
+ "halfbeat": {
+  "r0": 0.632,
+  "rh": 0.545,
+  "lag_ms": 0.0,
+  "bars": 6,
+  "phase_fail": false,
+  "lag_fail": false,
+  "fail": false,
+  "phase_a": -0.062,
+  "phase_b": 0.0,
+  "dphase_beats": -0.062,
+  "dphase_ms": -21.6,
+  "strength": 4.538,
+  "basis": "drum-phase+lag"
+ },
+ "pro_lock": {
+  "pro": {
+   "phase_beats": -0.4691,
+   "rate": 0.9999,
+   "r_a": 0.362,
+   "r_b": 0.357
+  },
+  "ours": null,
+  "why": "deck not located (onset r < 0.2)"
+ },
+ "offset_ms_median": 0.2,
+ "offset_panel": "v2",
+ "offset_v2": {
+  "median_ms": 0.2,
+  "worst_half_ms": 0.7,
+  "n_conf": 11,
+  "verdict": "measured"
+ },
+ "offset_bars": 12,
+ "clash_bars": 7.81,
+ "sum_lows_dip_db": 11.7,
+ "bass_swap": [
+  213.0,
+  218.0
+ ],
+ "phrase_cut": null,
+ "spectral": {
+  "diagnostic_only": true,
+  "pcol": 0.041207,
+  "pcty": 1.551567,
+  "Scol": 0.7637,
+  "Scty": 0.8174,
+  "banger_clash_rate": 0.2274,
+  "start_s": 11.034,
+  "end_s": 33.103,
+  "continuity_fallback": false
+ },
+ "pick_id": "joe_syntax_hospital__14",
+ "fam": "nat_short",
+ "win": [
+  "n",
+  224,
+  null,
+  16,
+  16
+ ],
+ "score": 28.87,
+ "score_v2": 28.87,
+ "breakdown": {
+  "stem_curves": 41.53,
+  "deck_curves": 28.18,
+  "beat_align": 36.58,
+  "bass_swap": 2.4,
+  "outgoing_cut": 12.4,
+  "blend_length": 37.6,
+  "stems": {
+   "drums": 39.63,
+   "bass": 59.34,
+   "vocals": 46.42,
+   "melody": 20.71
+  },
+  "beat_off_ms": 14.51,
+  "beat_align_v2": 36.58,
+  "beat_identity": null,
+  "beat_lock": {
+   "pro": {
+    "phase_beats": -0.4691,
+    "rate": 0.9999,
+    "r_a": 0.362,
+    "r_b": 0.357
+   },
+   "ours": null,
+   "why": "deck not located (onset r < 0.2)"
+  },
+  "events_pro": {
+   "bass_swap": 18,
+   "outgoing_cut": null,
+   "blend_length": 2
+  },
+  "events_ours": {
+   "bass_swap": 5,
+   "outgoing_cut": 18,
+   "blend_length": 6
+  },
+  "stem_kind": [
+   "bands",
+   "bands"
+  ],
+  "deck": {
+   "per_stem_deck": 28.18
+  },
+  "align": {
+   "lag_samples": -312320,
+   "lag_ms": -14164.17,
+   "peak": 0.2656,
+   "win_sec": 29.974
+  }
+ },
+ "ours": "/tmp/protrans_bench/diag1614546.mp3",
+ "provsours": {
+  "md": "/workspace/mixes/deliver/protrans/diagnostics/daily_2026-11-29_provsours.md",
+  "png": "/workspace/mixes/deliver/protrans/diagnostics/daily_2026-11-29_provsours.png",
+  "rows": [
+   {
+    "who": "pro",
+    "out_start": 176.3,
+    "out_end": 192.3,
+    "in_start": 35.6,
+    "in_end": 51.6,
+    "out_swap": 177.3,
+    "out_start_section": "drop 2",
+    "in_start_section": "drop 1",
+    "touches_out_slowdown": false,
+    "in_next_drop_vs_blend_end": null,
+    "out_last_drop_played": "cut 48 bars early",
+    "out_time": "4:03",
+    "mix_time": "40:04",
+    "why": "what the DJ did"
+   },
+   {
+    "who": "ours",
+    "out_start": 208,
+    "out_end": 224,
+    "in_start": 16,
+    "in_end": 32,
+    "out_swap": null,
+    "out_start_section": "drop 2",
+    "in_start_section": "intro",
+    "touches_out_slowdown": false,
+    "in_next_drop_vs_blend_end": 0,
+    "out_last_drop_played": "cut 16 bars early",
+    "out_time": "4:46",
+    "mix_time": null,
+    "why": "outro-over-intro bonus window (A plays its outro, B's first drop lands as A ends)"
+   }
+  ]
+ }
+}

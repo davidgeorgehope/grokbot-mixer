@@ -48,3 +48,29 @@ so it shifts the training mix. See the survival table in `quality_v3.json`.
   from curve shape.
 - Re-check rise_tail / overlap_bars / bass_swap_bar on the 19-pair sample after the fix. These were all derived from the
   same gains.
+
+
+## 2026-11-29 adaptive separator test (issue #27)
+
+Prototype: `protrans/deck_sep.py`. Piecewise lag (mid-band xcorr + a short center-hop refine),
+STFT complex Wiener / reference cancellation, deck gating, and a per-bar `residual_frac`.
+Wired into `_real_blend_paths` / `real_blend.check_row`. **Default stays `DECK_SEP=ls`**
+(the original global-lag magnitude NNLS). Opt in with `DECK_SEP=adaptive`. Rollback:
+`DECK_SEP=ls` or `DECK_SEP_OFF=1`. Do not flip the default until a full corpus rebuild of
+EQ / fader / vocal features is re-checked — a few 19-pair blends are still unstable.
+
+Same 19 blends, same 24 s vs 60 s pre-mix-in clips (results in
+`protrans/replica/band_eq/deck_sep_adaptive_1129.json`):
+
+| method | bass both measured | bass within 2 bars | bass max abs diff | fader max abs diff | quality both-ok |
+|---|---:|---:|---:|---:|---:|
+| ls (current) | 13 | 11 | 39.1 | 15.9 | 4 / 19 |
+| lag_nnls (piecewise lag only) | 14 | 11 | 39.1 | 15.9 | 5 / 19 |
+| adaptive (Wiener + lag + gate) | 17 | 14 | 8.1 | 8.1 | 7 / 19 |
+
+The poster-child faults moved a lot: john_b_31 bass −1.4 vs −40.5 became −12.4 vs −8.5
+(3.9 bars); mrmommusic_50 11.1 / 10.1 became 1.1; sound_territory_09's "stable" +24.5
+incoming bass (the early ghost) landed at +0.6 with adaptive. Piecewise lag alone did
+not fix john_b_31 — the gate and complex Wiener did the work. Remaining misses:
+liquiddnbftw_23 (8.1 bars), kushsessions_44 bass (2.9), john_b_06 still unusable on
+the wide clip. Unit tests: `protrans/tests/test_deck_sep.py`.

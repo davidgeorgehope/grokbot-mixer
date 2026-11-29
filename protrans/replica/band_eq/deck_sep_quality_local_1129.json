@@ -1,0 +1,104 @@
+{
+ "measured": 3,
+ "old_ok": 1,
+ "ls_ok": 1,
+ "adaptive_ok": 0,
+ "elapsed_s": 72.3,
+ "rows": [
+  {
+   "id": "mrmommusic_nodB5gqt_mU__50",
+   "old_ok": true,
+   "ls": {
+    "fader_cross": -2.4,
+    "bass_swap": -3.4,
+    "mids_swap": -0.4,
+    "highs_swap": 0.6,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": -11.4,
+    "bass_swap": -11.4,
+    "mids_swap": -11.4,
+    "highs_swap": 0.6,
+    "quality_ok": false,
+    "quality_reasons": [
+     "outgoing back on top after the fader cross"
+    ],
+    "residual_p50": 0.0111,
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "john_b_RyhRkT6DQTQ__06",
+   "old_ok": false,
+   "ls": {
+    "fader_cross": null,
+    "bass_swap": -7.4,
+    "mids_swap": null,
+    "highs_swap": null,
+    "quality_ok": false,
+    "quality_reasons": [
+     "fader cross not observed",
+     "bass handoff contrast < 3.0 dB"
+    ],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": null,
+    "bass_swap": null,
+    "mids_swap": null,
+    "highs_swap": null,
+    "quality_ok": false,
+    "quality_reasons": [
+     "fader cross not observed",
+     "bass swap not observed",
+     "incoming ghost (at full, gone, then back)"
+    ],
+    "residual_p50": 0.728,
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "john_b_RyhRkT6DQTQ__31",
+   "old_ok": false,
+   "ls": {
+    "fader_cross": -2.4,
+    "bass_swap": -1.4,
+    "mids_swap": -1.4,
+    "highs_swap": null,
+    "quality_ok": false,
+    "quality_reasons": [
+     "bass handoff contrast < 3.0 dB"
+    ],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": -12.4,
+    "bass_swap": -12.4,
+    "mids_swap": -12.4,
+    "highs_swap": -12.4,
+    "quality_ok": false,
+    "quality_reasons": [
+     "incoming ghost (at full, gone, then back)",
+     "solo jitter 8.1 dB"
+    ],
+    "residual_p50": 0.7927,
+    "pre_s": 24.0,
+    "flagged": true,
+    "n_bars": 46
+   }
+  }
+ ]
+}

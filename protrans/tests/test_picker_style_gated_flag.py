@@ -9,7 +9,7 @@ def test_picker_style_gated_default_off(monkeypatch):
     monkeypatch.delenv('PICKER_STYLE_GATED', raising=False)
     assert recreate.picker_style_gated_on({}, {}) is False
     assert recreate.picker_style_gated_on({'PICKER_STYLE_GATED': 1}, {}) is True
-    src = inspect.getsource(recreate.apply_rules)
+    src = inspect.getsource(recreate.apply_rules) + str(recreate.RULE_KEYS)
     assert "'PICKER_STYLE_GATED'" in src
     env = recreate.apply_rules({})
     assert 'PICKER_STYLE_GATED' not in env

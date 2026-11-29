@@ -60,25 +60,7 @@ def _reuse(rec, variant, src_variant, why):
     return r
 
 def _lazy(rec, rules):
-    """identical-window shortcut: REPLICA=gated renders exactly the default when the gate abstains; REPLICA=1 renders exactly the
-    gated window when the gate passes (primary detector = same window), and the default when no window exists."""
-    dm = str(rules.get('DROPCAND') or '').lower()
-    if dm in ('exit', 'cue'):  # DROPCAND forced variant: no legal drop window at X 16/32 -> renders exactly the default
-        sys.path.insert(0, paths.SRC2); os.chdir(paths.SRC2)
-        import replica_rule as RR, sections as S
-        sa, sb = S.get(rec['a']), S.get(rec['b'])
-        if not any(RR.drop_window(sa, sb, dm, X=x)[0] for x in (16, 32)): return ('default', 'no legal drop window')
-        return None
-    m = str(rules.get('REPLICA') or '').lower()
-    if m not in ('gated', '1') or len(rules) and any(k for k in rules.get('_extra', [])): return None
-    sys.path.insert(0, paths.SRC2); os.chdir(paths.SRC2)
-    import replica_rule as RR, sections as S
-    sa, sb = S.get(rec['a']), S.get(rec['b'])
-    g, gi = RR.gate(sa, sb, a_id=rec['a'])
-    if m == 'gated': return None if g else ('default', 'gate abstained: ' + gi['why'])
-    w, _ = RR.window(sa, sb, a_id=rec['a'])
-    if g: return ('gated', 'gate passed: same primary window')
-    if not w: return ('default', 'no replica window')
+    """identical-window shortcut for the removed REPLICA / DROPCAND flags. Always render."""
     return None
 
 def _worker(job):

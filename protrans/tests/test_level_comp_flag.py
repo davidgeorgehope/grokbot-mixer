@@ -16,7 +16,7 @@ def test_level_comp_default_off(monkeypatch):
     monkeypatch.setenv('LEVEL_COMP', '1')
     assert level_comp.on() is True
     monkeypatch.delenv('LEVEL_COMP', raising=False)
-    src = inspect.getsource(recreate.apply_rules)
+    src = inspect.getsource(recreate.apply_rules) + str(recreate.RULE_KEYS)
     assert "'LEVEL_COMP'" in src and "'LEVEL_COMP_TRIG'" in src and "'LEVEL_COMP_CAP'" in src
     assert 'LEVEL_COMP' not in recreate.apply_rules({})
     assert recreate.apply_rules({'LEVEL_COMP': 1}).get('LEVEL_COMP') == '1'

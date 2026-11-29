@@ -24,9 +24,7 @@ def test_plan_respects_outro_and_intro():
   import sys as _s;_s.path.insert(0,'/workspace/mixes/src2');import data_limits as _DL
   # 2026-11-28 pro per-blend calibration (approved: calibrate to pro rates, never disable): pros land the incoming drop at the blend end in 16.1% of blends and reach the
   # outgoing outro in 38.2% (data_limits_pro.json land_rate / outro_rate). A mix must reach the 5th percentile of Binomial(n, pro rate): 1 landing and 5 outros in 24 blends.
-  # (was 1/3 and 0.7, hand-set; the per-mix p5 is 0.0 and would silently disable the test). DROP_FRAC_LEGACY=1 restores 1/3 and 0.7.
-  if os.environ.get('DROP_FRAC_LEGACY')=='1':_of=0.7*len(T);_lf=len(T)*(1/4 if os.environ.get('DROP_FRAC')=='0.25' or 'mix05v2' in C.NAME.lower() or 'mix-05-v2' in C.NAME.lower() else 1/3)
-  else:_of=_DL.outro_floor(len(T));_lf=_DL.land_floor(len(T))
+  _of=_DL.outro_floor(len(T));_lf=_DL.land_floor(len(T))
   assert out_ok>=_of,f'outgoing reached its outro in {out_ok}/{len(T)} blends (pro-rate floor {_of})'
   assert drop_ok>=_lf,f'incoming drop landed at the blend end in {drop_ok}/{len(T)} blends (pro-rate floor {_lf})'
 

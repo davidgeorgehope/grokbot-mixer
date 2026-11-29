@@ -1,9 +1,11 @@
-"""BLEND_LOCK (src2/finephase.lock_decks, 2026-11-17 RCA, off by default).
+"""BLEND_LOCK (src2/finephase.lock_decks, 2026-11-17 RCA).
 
-Measure the signed kick+snare lag between the two decks on loud overlap bars and
-nudge only the incoming deck so they lock. Does not move the outgoing track, does
-not loosen F1/X1/GAP_DB, and does not change rules.json unless a later cohort run
-keeps the flag. A lag already under 15 ms, or one near half a beat, is left alone.
+Shipped default is on via protrans/rules.json (BLEND_LOCK=1); full-mix entry
+points load that through rules_env.apply_to_environ(). finephase.lock_flag_on()
+still treats an unset env as off, so unit tests can isolate the lock. Measure
+the signed kick+snare lag between the two decks on loud overlap bars and nudge
+only the incoming deck so they lock. Does not move the outgoing track, does not
+loosen F1/X1/GAP_DB. A lag already under 15 ms, or one near half a beat, is left alone.
 """
 import os, sys, json, copy
 import numpy as np

@@ -42,7 +42,10 @@ def camdist(a, b):
 
 def rough(r):
     """log roughness ratio, mid window (16 bars ending at drop-1 end, cue at default) vs the default (late) window"""
-    import consonance as CO
+    try:
+        import consonance as CO
+    except ImportError:
+        return [np.nan, np.nan, np.nan]
     ya, yb = r['ya'], r['yb']
     if not (TF.get(ya, {}).get('peaks') and TF.get(yb, {}).get('peaks')): return [np.nan, np.nan, np.nan]
     sa = r['sa']; drops = sa.get('drops') or []; ib = int(r['dcue'] - 1)

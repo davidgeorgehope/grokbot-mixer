@@ -1,5 +1,5 @@
-"""TAIL_SHALLOW_CAP / TAIL_SHALLOW_GATE (src2/tail_shape.py, 2026-11-16 research, off by default):
-capped shallow outgoing residual, gated to blends whose exit already sits at the window end."""
+"""TAIL_SHALLOW_CAP (src2/tail_shape.py, 2026-11-16 research, off by default):
+capped shallow outgoing residual."""
 import os, sys, json, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'src2'))
@@ -55,11 +55,10 @@ def test_cap_monotonic_lift_only_and_gradual_everywhere():
 
 def test_cap_x1_still_passes():
     for cap in (4, 8):
-        for gate in (None, 'end'):
-            for name, X, f, sw in E._cases():
-                t = E._trans(X, f, sw); TS.apply_one(t, 1.0, cap=cap, gate=gate)
-                M = E._gain_lanes(E._meta(t))
-                assert U.run(M) == [], (name, X, cap, gate, U.run(M))
+        for name, X, f, sw in E._cases():
+            t = E._trans(X, f, sw); TS.apply_one(t, 1.0, cap=cap)
+            M = E._gain_lanes(E._meta(t))
+            assert U.run(M) == [], (name, X, cap, U.run(M))
 
 
 def test_cap_shorter_than_uncapped_but_still_residual():
@@ -75,25 +74,10 @@ def test_cap_shorter_than_uncapped_but_still_residual():
     assert i1['extended_by'] > 8
 
 
-def test_gate_end_leaves_32_bar_solo_alone():
-    t = _long32_solo(); old = [list(p) for p in t['xfader']]; end0 = t['end_bar']
-    assert not TS.gate_end(t)
-    info = TS.apply_one(t, 1.0, cap=4, gate='end')
-    assert info['gated_out'] and not info['changed']
-    assert t['xfader'] == old and t['end_bar'] == end0
-
-
-def test_gate_end_fires_on_16_bar():
-    t = _long16()
-    assert TS.gate_end(t)
-    info = TS.apply_one(t, 1.0, cap=4, gate='end')
-    assert not info['gated_out'] and info['changed'] and info['cap'] == 4
-
-
-def test_no_cap_no_gate_is_unchanged_behaviour():
+def test_no_cap_is_unchanged_behaviour():
     for name, X, f, sw in E._cases():
         a = E._trans(X, f, sw); b = E._trans(X, f, sw)
-        ia = TS.apply_one(a, 1.0); ib = TS.apply_one(b, 1.0, cap=None, gate=None)
+        ia = TS.apply_one(a, 1.0); ib = TS.apply_one(b, 1.0, cap=None)
         assert a['xfader'] == b['xfader'] and a['end_bar'] == b['end_bar'] and ia == ib
 
 
@@ -103,7 +87,7 @@ def test_apply_respects_next_blend():
     decks = [dict(id='A', start_bar=-10, end_bar=t0['end_bar'], full_map=[[k, 'n'] for k in range(26)], map=[]),
              dict(id='B', start_bar=0, end_bar=t0['end_bar'] + 18, full_map=[[k, 'n'] for k in range(34)], map=[]),
              dict(id='C', start_bar=t0['end_bar'] + 2, end_bar=t0['end_bar'] + 40, full_map=[[k, 'n'] for k in range(38)], map=[])]
-    TS.apply(decks, [t0, nxt], 1.0, cap=8, gate='end', skip={'B'})
+    TS.apply(decks, [t0, nxt], 1.0, cap=8, skip={'B'})
     assert t0['end_bar'] <= nxt['start_bar'] + 1e-9
     assert t0['xfader'][-1][1] == 1.0
 
@@ -111,10 +95,9 @@ def test_apply_respects_next_blend():
 def test_off_by_default():
     src = open(os.path.join(HERE, '..', '..', 'src2', 'mix_simple.py')).read()
     assert "_ts_cap=float(os.environ.get('TAIL_SHALLOW_CAP',0) or 0) or None" in src
-    assert "_ts_gate=os.environ.get('TAIL_SHALLOW_GATE','') or None" in src
     # only reached inside the TAIL_SHALLOW>0 branch
     i = src.index("TS=float(os.environ.get('TAIL_SHALLOW',0) or 0)")
     assert src.index('_ts_cap=') > i
     rules = json.load(open(os.path.join(HERE, '..', '..', 'protrans', 'rules.json')))
-    for k in ('TAIL_SHALLOW', 'TAIL_SHALLOW_CAP', 'TAIL_SHALLOW_GATE'):
+    for k in ('TAIL_SHALLOW', 'TAIL_SHALLOW_CAP'):
         assert k not in rules

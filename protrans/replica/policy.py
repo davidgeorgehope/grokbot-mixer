@@ -16,8 +16,9 @@ import eval_gate as EG
 TOLS = (4, 8, 16)
 
 def feats(a, b):
-    os.chdir(SRC2); import sections as S, replica_rule as RR
-    sa, sb = S.get(a), S.get(b); g, gi = RR.gate(sa, sb, a_id=a); w, wi = RR.window(sa, sb, a_id=a)
+    os.chdir(SRC2); import sections as S
+    sa, sb = S.get(a), S.get(b)
+    g, gi, w, wi = False, {}, None, {}  # replica_rule removed 2026-11-29; historical REPLICA policy features stay inert
     na = sa.get('music_end') or 0; d = sa.get('drops') or []
     f = dict(a_ndrops=len(d), a_bd_len=gi.get('bd_len') or 0, a_dip=gi.get('dip_db') or 0, gate=int(bool(g)),
              fallback=int(bool(w) and not g and isinstance(wi, dict) and wi.get('src') == 'structure_fallback'),

@@ -1,0 +1,266 @@
+{
+  "tag": "d1129",
+  "pick_id": "joe_syntax_hospital__14",
+  "base_variant": "b1129_base",
+  "base": {
+    "n": 33,
+    "n_fail": 0,
+    "train_n": 21,
+    "test_n": 12,
+    "train_mean": 34.17,
+    "test_mean": 33.91,
+    "by_dj": {
+      "Hybrid Minds": {
+        "n": 13,
+        "mean": 32.3,
+        "split": "train"
+      },
+      "Joe Syntax": {
+        "n": 8,
+        "mean": 37.21,
+        "split": "train"
+      },
+      "Maduk": {
+        "n": 3,
+        "mean": 31.22,
+        "split": "test"
+      },
+      "Netsky": {
+        "n": 5,
+        "mean": 29.69,
+        "split": "test"
+      },
+      "Pola & Bryson": {
+        "n": 3,
+        "mean": 46.77,
+        "split": "test"
+      },
+      "Wilkinson": {
+        "n": 1,
+        "mean": 24.43,
+        "split": "test"
+      }
+    },
+    "stem_kind": "bands"
+  },
+  "pick_before": 21.88,
+  "base_pick_row": {
+    "id": "joe_syntax_hospital__14",
+    "split": "train",
+    "dj": "Joe Syntax",
+    "pair": "London Elektricity - Meteorites (Danny Byrd Remix) -> Logistics - Closer",
+    "pick": {
+      "fam": "ridegate_live",
+      "win": [
+        "n",
+        144,
+        null,
+        16,
+        16
+      ],
+      "env": {
+        "FADE": "long",
+        "BASS_SWAP_BARS": "3",
+        "SWAP_POS": "0.21",
+        "HIGH_SWAP": "1",
+        "HIGH_OFS": "8",
+        "STRUCT": "1",
+        "LOOP32": "0",
+        "LONG_XP": "0.45",
+        "LONG_SOLO": "16",
+        "LONG_SWAP": "exit",
+        "LONG_SOLO_STRUCT": "1",
+        "TAIL_EXIT": "6",
+        "BLEND_LOCK": "1",
+        "RIDEGATE": "1",
+        "RIDEGATE_LOCK": "1",
+        "RIDEGATE_PUMP": "1"
+      }
+    },
+    "score": {
+      "score": 21.88,
+      "score_v2": 20.63,
+      "scorer_version": "gain-events-v3-beatid",
+      "breakdown": {
+        "stem_curves": 28.09,
+        "deck_curves": 16.35,
+        "beat_align": 43.83,
+        "bass_swap": 2.65,
+        "outgoing_cut": 10.65,
+        "blend_length": 22.2,
+        "stems": {
+          "drums": 18.98,
+          "bass": 45.14,
+          "vocals": 39.28,
+          "melody": 8.96
+        },
+        "beat_off_ms": 14.51,
+        "beat_align_v2": 35.51,
+        "beat_identity": 52.15,
+        "beat_lock": {
+          "pro": {
+            "phase_beats": -0.471,
+            "rate": 0.9998,
+            "r_a": 0.356,
+            "r_b": 0.359
+          },
+          "ours": {
+            "phase_beats": -0.4238,
+            "rate": 1.0,
+            "r_a": 0.277,
+            "r_b": 0.559
+          },
+          "diff_beats": 0.0472,
+          "diff_ms": 16.3
+        },
+        "events_pro": {
+          "bass_swap": 18,
+          "outgoing_cut": 21,
+          "blend_length": 1
+        },
+        "events_ours": {
+          "bass_swap": 6,
+          "outgoing_cut": null,
+          "blend_length": 8
+        },
+        "stem_kind": [
+          "bands",
+          "bands"
+        ],
+        "deck": {
+          "per_stem_deck": 16.35
+        },
+        "align": {
+          "lag_samples": -282368,
+          "lag_ms": -12805.8,
+          "peak": 0.2687,
+          "win_sec": 31.332
+        }
+      },
+      "weights": {
+        "stem_curves": 0.28,
+        "deck_curves": 0.22,
+        "beat_align": 0.15,
+        "bass_swap": 0.13,
+        "outgoing_cut": 0.12,
+        "blend_length": 0.1
+      },
+      "pro": "/workspace/mixes/protrans/clips/train/joe_syntax_hospital__14/pro.wav",
+      "ours": "/tmp/protrans_bench/b1129_22.mp3"
+    },
+    "ours": "/tmp/protrans_bench/b1129_22.mp3",
+    "pro": "/workspace/mixes/protrans/clips/train/joe_syntax_hospital__14/pro.wav",
+    "created": [],
+    "ts": "2026-11-29 00:11:26 EST"
+  },
+  "tried": [
+    {
+      "name": "data_limits",
+      "delta": {
+        "DATA_LIMITS": 1
+      },
+      "pick_score": 21.88,
+      "pick_fam": "ridegate_live",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "section_exit",
+      "delta": {
+        "SECTION_EXIT": 1
+      },
+      "pick_score": 21.88,
+      "pick_fam": "ridegate_live",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "dl_sx",
+      "delta": {
+        "DATA_LIMITS": 1,
+        "SECTION_EXIT": 1
+      },
+      "pick_score": 21.88,
+      "pick_fam": "ridegate_live",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "drop_swap",
+      "delta": {
+        "DROP_SWAP": 1
+      },
+      "pick_score": 21.88,
+      "pick_fam": "ridegate_live",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "dropcand",
+      "delta": {
+        "DROPCAND": 1
+      },
+      "pick_score": 21.88,
+      "pick_fam": "ridegate_live",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "exitpos",
+      "delta": {
+        "EXITPOS": 1
+      },
+      "pick_score": 21.88,
+      "pick_fam": "ridegate_live",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "hint_005",
+      "delta": {
+        "hint_weight": 0.05
+      },
+      "pick_score": 21.88,
+      "pick_fam": "ridegate_live",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "near_hint_48",
+      "delta": {
+        "near_hint_bars": 48
+      },
+      "pick_score": 21.88,
+      "pick_fam": "ridegate_live",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    }
+  ],
+  "kept": null,
+  "rules_after": {
+    "note": "General engine rules only. Tuning may change these keys, never a per-track pin or timestamp. BLEND_LOCK (2026-11-17 RCA) is on by default: incoming-only lock when loud overlap has a confident 15-150 ms lag. RIDEGATE+RIDEGATE_LOCK+RIDEGATE_PUMP (2026-11-26): on by default \u2014 live ridegate with lock and both-thin pump previews. RIDEGATE_EE and LINGER_GUARD stay off. Rollback: RIDEGATE_OFF=1 (or git revert of this promotion; see docs/PROMOTION_RIDEGATE_2026-11-26.md).",
+    "FADE": "long",
+    "BASS_SWAP_BARS": 3,
+    "SWAP_POS": 0.21,
+    "HIGH_SWAP": 1,
+    "HIGH_OFS": 8,
+    "STRUCT": 1,
+    "LOOP32": 0,
+    "hint_weight": 0.15,
+    "near_hint_bars": 32,
+    "length_pref": 16,
+    "family_prior_w": 0.3,
+    "prefer_family": null,
+    "loop_fam_pen": 1.0,
+    "LONG_SOLO": 16,
+    "LONG_SWAP": "exit",
+    "LONG_SOLO_STRUCT": 1,
+    "linger_pen_w": 0.15,
+    "LONG_XP": 0.45,
+    "TAIL_EXIT": 6,
+    "BLEND_LOCK": 1,
+    "RIDEGATE": 1,
+    "RIDEGATE_LOCK": 1,
+    "RIDEGATE_PUMP": 1
+  }
+}

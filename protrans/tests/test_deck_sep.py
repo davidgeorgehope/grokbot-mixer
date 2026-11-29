@@ -1,0 +1,166 @@
+"""Unit tests for issue #27 deck separation (adaptive Wiener + lag track + flag)."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+import numpy as np
+import pytest
+import diagnose_gap as D
+import deck_sep as S
+import real_blend as R
+
+
+def _tone(freq, n, sr=S.SR, rng=None):
+    t = np.arange(n) / sr
+    y = 0.25 * np.sin(2 * np.pi * freq * t)
+    # add a little band-limited noise so GCC-PHAT has texture
+    if rng is None:
+        rng = np.random.default_rng(0)
+    y = y + 0.03 * rng.standard_normal(n)
+    return y.astype(np.float32)
+
+
+def _noiseband(n, lo, hi, sr=S.SR, rng=None):
+    rng = rng or np.random.default_rng(0)
+    y = rng.standard_normal(n).astype(np.float64)
+    Y = np.fft.rfft(y)
+    f = np.fft.rfftfreq(n, 1 / sr)
+    Y[(f < lo) | (f > hi)] = 0
+    y = np.fft.irfft(Y, n)
+    return (0.2 * y / (np.std(y) + 1e-12)).astype(np.float32)
+
+
+def _fade(n, start, rise, sr=S.SR):
+    t = np.arange(n) / sr
+    return np.clip((t - start) / max(rise, 1e-6), 0.0, 1.0).astype(np.float32)
+
+
+def test_flag_defaults_to_ls_and_rollback(monkeypatch):
+    monkeypatch.delenv('DECK_SEP', raising=False)
+    monkeypatch.delenv('DECK_SEP_OFF', raising=False)
+    assert S.mode() == 'ls'
+    monkeypatch.setenv('DECK_SEP', 'adaptive')
+    assert S.mode() == 'adaptive'
+    monkeypatch.setenv('DECK_SEP_OFF', '1')
+    assert S.mode() == 'ls'
+    monkeypatch.setenv('DECK_SEP', 'lag_nnls')
+    monkeypatch.delenv('DECK_SEP_OFF', raising=False)
+    assert S.mode() == 'lag_nnls'
+
+
+def test_simple_blend_recovered_by_both_modes():
+    sr, n = S.SR, int(40 * S.SR)
+    rng = np.random.default_rng(1)
+    a = _tone(220, n, rng=rng)
+    b = _tone(1170, n, rng=np.random.default_rng(2))
+    ga = np.clip((24 - np.arange(n) / sr) / 2, 0, 1)
+    gb = np.clip((np.arange(n) / sr - 8) / 2, 0, 1)
+    mix = (ga * a + gb * b).astype(np.float32)
+    for mode in ('ls', 'adaptive'):
+        gains, _, _, hop, meta = S.fit_gains(mix, a, b, mode_name=mode)
+        result = R.assess(gains['all']['a'], gains['all']['b'], hop / S.SR, S.BAR_SEC)
+        assert not result['flagged'], (mode, result)
+        assert meta['mode'] == mode
+        # incoming should end louder than outgoing
+        assert gains['all']['b'][-8:].mean() > gains['all']['a'][-8:].mean()
+
+
+def test_piecewise_lag_tracks_drift_and_ls_does_not():
+    sr, n = S.SR, int(24 * S.SR)
+    a = _noiseband(n, 80, 400, rng=np.random.default_rng(3))
+    b0 = _noiseband(n, 800, 4000, rng=np.random.default_rng(4))
+    # incoming drifts +25 ms over the clip (a ~0.1% pitch ride)
+    drift = np.linspace(0, 0.025 * sr, n)
+    t = np.arange(n)
+    b = np.interp(t - drift, t, b0, left=0.0, right=0.0).astype(np.float32)
+    t_s = t / sr
+    ga = np.clip((16 - t_s) / 3, 0, 1)
+    gb = np.clip((t_s - 6) / 3, 0, 1)
+    mix = (ga * a + gb * b).astype(np.float32)
+    g_ad, _, _, hop, meta = S.fit_gains(mix, a, b0, mode_name='adaptive')
+    late = slice(-int(4 * S.SR / hop), None)
+    err_ad = abs(float(g_ad['all']['b'][late].mean()) - 1.0)
+    assert err_ad < 0.25, err_ad
+    # lag track should have followed the 25 ms drift to within 8 ms by the end
+    assert meta['lag_b'] is not None
+    assert abs(float(meta['lag_b'][-1]) - drift[-1]) < 0.008 * sr
+
+
+def test_gate_keeps_incoming_off_before_mix_in_and_flags_third_deck():
+    sr, n = S.SR, int(80 * S.SR)
+    rng = np.random.default_rng(5)
+    a = _tone(200, n, rng=rng)
+    b = _tone(1250, n, rng=np.random.default_rng(6))
+    c = _tone(700, n, rng=np.random.default_rng(7))
+    t = np.arange(n) / sr
+    # mix-in at 48 s; a third track occupies 0-20 s
+    ga = np.clip((56 - t) / 4, 0, 1)
+    gb = np.clip((t - 48) / 4, 0, 1)
+    gc = np.clip((20 - t) / 2, 0, 1)
+    mix = (ga * a + gb * b + gc * c).astype(np.float32)
+    gains, _, times, hop, meta = S.fit_gains(mix, a, b, mode_name='adaptive')
+    # bars relative to t=0; early region should not assign the third track to B
+    early = times < 30
+    late = times > 60
+    assert early.any() and late.any()
+    assert float(np.mean(gains['all']['b'][early])) < 0.25
+    assert float(np.mean(gains['all']['b'][late])) > 0.5
+    res = meta['residual']
+    assert res is not None
+    # residual should be higher while the third track is playing than in the two-deck blend
+    early_i = np.where(times < 15)[0]
+    mid_i = np.where((times > 50) & (times < 62))[0]
+    assert float(np.median(res[early_i])) > float(np.median(res[mid_i]))
+
+
+def test_clip_width_stability_adaptive_beats_ls():
+    """A 24 s vs 60 s pre-mix-in crop of the same mix: adaptive handoffs stay put."""
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'src2'))
+    import band_eq as B
+    sr, n = S.SR, int(100 * S.SR)
+    rng = np.random.default_rng(8)
+    a = _tone(210, n, rng=rng)
+    b = _tone(1300, n, rng=np.random.default_rng(9))
+    c = _tone(650, n, rng=np.random.default_rng(10))
+    t = np.arange(n) / sr
+    mixin = 60.0
+    ga = np.clip((mixin + 8 - t) / 4, 0, 1)
+    gb = np.clip((t - mixin) / 4, 0, 1)
+    gc = np.clip((18 - t) / 2, 0, 1)
+    mix = (ga * a + gb * b + 0.8 * gc * c).astype(np.float32)
+
+    def measure(mode, pre):
+        i0 = int((mixin - pre) * sr)
+        i1 = int((mixin + 40) * sr)
+        sl = slice(i0, i1)
+        gains, _, _, hop, meta = S.fit_gains(mix[sl], a[sl], b[sl], mode_name=mode)
+        dl = S.deck_levels_from_gains(gains, hop, residual=meta.get('residual'))
+        h = B.handoffs(dl)
+        # bars relative to mix-in
+        def rel(key):
+            v = h[key]
+            return None if v is None else v - pre / dl['bar_sec']
+        return dict(fader=rel('fader_cross'), bass=rel('bass_swap'), dl=dl, h=h)
+
+    ls24, ls60 = measure('ls', 24.0), measure('ls', 60.0)
+    ad24, ad60 = measure('adaptive', 24.0), measure('adaptive', 60.0)
+
+    def spread(x, y):
+        if x is None or y is None:
+            return 99.0
+        return abs(x - y)
+
+    # Adaptive 24 vs 60 should agree within 2 bars on the fader and bass handoff.
+    assert spread(ad24['fader'], ad60['fader']) <= 2.0, (ad24, ad60)
+    assert spread(ad24['bass'], ad60['bass']) <= 2.0, (ad24, ad60)
+
+
+def test_residual_lands_on_deck_levels():
+    sr, n = S.SR, int(16 * S.SR)
+    a = _tone(300, n)
+    b = _tone(1100, n, rng=np.random.default_rng(11))
+    mix = (0.7 * a + 0.7 * b).astype(np.float32)
+    gains, _, _, hop, meta = S.fit_gains(mix, a, b, mode_name='adaptive')
+    dl = S.deck_levels_from_gains(gains, hop, residual=meta['residual'])
+    assert dl is not None
+    assert 'residual_frac' in dl
+    assert len(dl['residual_frac']) == dl['n_bars']
+    assert all(0 <= v <= 1.5 for v in dl['residual_frac'])

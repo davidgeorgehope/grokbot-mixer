@@ -26,7 +26,7 @@ def test_ridegate_flag_default_on(monkeypatch):
     assert RG.flag_on({}, {}) is False
     assert recreate.ridegate_live_on({'RIDEGATE': 1}, {}) is False
     monkeypatch.delenv('RIDEGATE_OFF', raising=False)
-    src = inspect.getsource(recreate.apply_rules)
+    src = inspect.getsource(recreate.apply_rules) + str(recreate.RULE_KEYS)
     assert "'RIDEGATE'" in src
     assert "'RIDEGATE_PACK'" in src
     env = recreate.apply_rules({})
@@ -236,7 +236,7 @@ def test_linger_guard_flag_default_off(monkeypatch):
     monkeypatch.setenv('LINGER_GUARD', '1')
     assert RG.linger_guard_on({}, {}) is True
     monkeypatch.delenv('LINGER_GUARD', raising=False)
-    src = inspect.getsource(recreate.apply_rules)
+    src = inspect.getsource(recreate.apply_rules) + str(recreate.RULE_KEYS)
     assert "'LINGER_GUARD'" in src
     env = recreate.apply_rules({})
     assert 'LINGER_GUARD' not in env
@@ -394,7 +394,7 @@ def test_ride_preview_flags_in_defaults(monkeypatch):
     monkeypatch.setenv('RIDEGATE_LOCK', '1')
     assert RP.lock_preview_on({}, {}) is True
     monkeypatch.delenv('RIDEGATE_LOCK', raising=False)
-    src = inspect.getsource(recreate.apply_rules)
+    src = inspect.getsource(recreate.apply_rules) + str(recreate.RULE_KEYS)
     assert "'RIDEGATE_LOCK'" in src and "'RIDEGATE_PUMP'" in src and "'RIDEGATE_EE'" in src
     env = recreate.apply_rules({})
     assert env.get('RIDEGATE_LOCK') == '1' and env.get('RIDEGATE_PUMP') == '1'
@@ -477,7 +477,7 @@ def test_linger_shift_flag_default_off(monkeypatch):
     monkeypatch.setenv('LINGER_SHIFT', '1')
     assert RG.linger_shift_on({}, {}) is True
     monkeypatch.delenv('LINGER_SHIFT', raising=False)
-    src = inspect.getsource(recreate.apply_rules)
+    src = inspect.getsource(recreate.apply_rules) + str(recreate.RULE_KEYS)
     assert "'LINGER_SHIFT'" in src
     env = recreate.apply_rules({})
     assert 'LINGER_SHIFT' not in env

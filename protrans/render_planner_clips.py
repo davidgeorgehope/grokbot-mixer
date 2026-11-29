@@ -155,7 +155,7 @@ def main():
     recs = {r['id']: r for r in T.load_recs()}
     rules = json.load(open(paths.RULES))
     trial = copy.deepcopy(rules)
-    trial['window_planner'] = 1
+    pass  # window_planner flag removed 2026-11-29
     os.makedirs(OUT_DIR, exist_ok=True)
     out = []
     if args.ukf25_v2:

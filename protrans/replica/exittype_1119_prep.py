@@ -5,7 +5,10 @@ the pair roughness feature). Writes exittype_1119_work/trackfeat.json. Safe to r
 import json, os, sys
 H = os.path.dirname(os.path.abspath(__file__)); P = os.path.dirname(H); SRC2 = os.path.join(os.path.dirname(P), 'src2')
 sys.path.insert(0, SRC2); sys.path.insert(0, H)
-import consonance as CO
+try:
+    import consonance as CO
+except ImportError as e:
+    raise SystemExit("consonance was removed 2026-11-29; this one-shot prep script is historical") from e
 out_p = os.path.join(H, 'exittype_1119_work', 'trackfeat.json')
 out = json.load(open(out_p)) if os.path.exists(out_p) else {}
 ids = []

@@ -613,35 +613,13 @@ def process_pair_v2(c, mix_audio):
 
 
 def _real_blend_paths(pro, sa, sb):
-    """real_blend.assess on explicit paths; does not write official caches."""
-    import score
-    import diagnose_gap as D
-    try:
-        mix = score._load(pro)
-        aligned = []
-        for path in (sa, sb):
-            loc = D.version_match.locate_in(mix, score._load(path))
-            if loc.get('track_t') is None:
-                return dict(version=real_blend.VERSION, flagged=True, reason='source_locator_failed')
-            y = D.place_source(path, loc['track_t'], loc['mix_t'], len(mix))
-            y, _ = D.refine_lag(mix, y)
-            aligned.append(y)
-        gains, _, times, hop = D.band_gains(mix, *aligned)
-        r = real_blend.assess(gains['all']['a'], gains['all']['b'], hop / D.SR, D.BAR_SEC)
-        r['gains'] = _curve_summary(gains, times, hop, D)
-        try:
-            swap = bass_swap_bar_from_gains(gains, hop, D)
-            r['bass_swap_bar'] = None if swap is None else round(float(swap), 2)
-        except Exception:
-            r['bass_swap_bar'] = None
-        try:
-            r['_deck_levels'] = per_bar_deck_levels(gains, hop, D)
-        except Exception:
-            r['_deck_levels'] = None
-        return r
-    except Exception as e:
-        return dict(version=real_blend.VERSION, flagged=True, reason='measurement_failed',
-                    error=str(e)[-200:])
+    """real_blend.assess on explicit paths; does not write official caches.
+
+    Deck separation is `deck_sep` (default global-lag NNLS; DECK_SEP=adaptive
+    for piecewise-lag STFT Wiener). Rollback: DECK_SEP=ls or DECK_SEP_OFF=1.
+    """
+    import deck_sep
+    return deck_sep.real_blend_paths(pro, sa, sb)
 
 
 def _curve_summary(gains, times, hop, D):
@@ -903,7 +881,7 @@ def extract_features(row, rec, sa, sb):
         if sec_a and sec_b:
             import sys
             sys.path.insert(0, paths.SRC2)
-            import window_planner as WP
+            import window_cands as WP
             for c in WP.nominate(sec_a, sec_b, X=16):
                 feat_c = dict(type=c['type'], win=list(c['win']),
                               in_drop=c.get('in_drop'), ib_is_start=c.get('ib_is_start'))

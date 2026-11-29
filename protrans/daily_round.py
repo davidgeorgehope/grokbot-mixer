@@ -69,21 +69,22 @@ def main(pick_id, base_variant, cands):
         print('DIAG skipped:', type(e).__name__, str(e)[-200:], flush=True)
 
 if __name__ == '__main__':
-    # 2026-11-28 list (base lcb_1127: current ridegate+LOCK+PUMP default, 34.17/33.91, 33 admitted, 0 fails; rules.json unchanged since).
-    # Pick joe_syntax_hospital__09 (Camo & Krooked - Dusk To Dawn -> Danny Byrd - B.R.I.S.T.O.L ft. MC Risky): next unused TRAIN
-    # in load_recs order (hybrid_minds_ukf__00 was already heard in the 11-19 A/B). Ours (default) nat_short ['n',192,None,16,16]:
-    # A 176-192 (end of drop 2, skips A's 7-bar outro), cue B 16, 16 bars; score 28.36 (v2 30.42).
-    # Pro: A plays to its end (A 194.9-198.9, outro), B from its very start (bar -0.4, intro), ~4-bar blend; B's drop 28 bars later.
-    # r1: general knobs toward shorter / tail-of-track blends plus exit-placement flags; one pick render each.
-    # r1 result (results/daily_2026-11-28_r1.json): length_pref_8 lifted the pick 28.36->33.52 (nat_long, B from bar 0) but the
-    # full cohort dropped train 34.17->33.41 and held-out 33.91->31.90 (overfit, reverted). PRO_FADE 26.70; the other 8 knobs left
-    # the pick at 28.36 (BASS_SWAP_BARS/SECTION_EXIT/OUTRO_QC/EXITPOS/hint/RIDEGATE renders bit-identical to base on this window).
-    # r2: milder length / structure / family-weight knobs.
+    # 2026-11-29 list (base b1129_base: current ridegate+LOCK+PUMP default, 34.17/33.91, 33 admitted, 0 fails; rules.json unchanged).
+    # Pick joe_syntax_hospital__14 (London Elektricity - Meteorites (Danny Byrd Remix) -> Logistics - Closer): next unused TRAIN in
+    # load_recs order (hybrid_minds_ukf__00 already heard 11-19). Ours (default) ridegate_live ['n',144,None,16,16]: A 144-160
+    # (A's breakdown, right at the hint), cue B 16, 16 bars; 21.88. Pro: drop-over-drop, A 176-192 (16 bars into A's drop 2),
+    # B in at bar ~36 (4 bars into B's drop 1), bass swap 1 bar after entry, 16-bar overlap.
+    # r1: general knobs toward drop-over-drop / mid-drop exits / looser hint, all existing off-by-default flags.
+    # r1 result (results/daily_2026-11-29_r1.json): all 8 (DATA_LIMITS, SECTION_EXIT, both, DROP_SWAP, DROPCAND, EXITPOS,
+    # hint 0.05, near_hint 48) left the pick at 21.88 (ridegate_live keeps its own window). Diag: ours A 128-144 = A's
+    # breakdown (touches A's slowdown/half-time), B 16-32 intro.
+    # r2: knobs that reach the ridegate path or the render: early exit / linger shift+guard, slow-pair exit, bass swap timing,
+    # pro fade, BAND_EQ, rate-limited level comp.
+    # r2 result (results/daily_2026-11-29_r2.json): LINGER_SHIFT lifted the pick 21.88->32.81 but full cohort train
+    # 34.17->36.09, held-out 33.91->32.76 (overfit, reverted). LINGER_GUARD 28.87 (nat_short), PRO_FADE 25.45, BAND_EQ 25.13;
+    # RIDEGATE_EE / SLOWPAIR_EXIT / BASS_SWAP_BARS 1 / SWAP_POS 0.05 / LEVEL_COMP+RATE left it at 21.88.
+    # r3: give the runner-up (LINGER_GUARD) its own full-cohort held-out check.
     CANDS = [
-        ('length_pref_12', {'length_pref': 12}),
-        ('near_hint_16', {'near_hint_bars': 16}),
-        ('fam_prior_06', {'family_prior_w': 0.6}),
-        ('long_solo_8', {'LONG_SOLO': 8}),
-        ('struct_0', {'STRUCT': 0}),
+        ('linger_guard', {'LINGER_GUARD': 1}),
     ]
     main(sys.argv[1], sys.argv[2], CANDS)

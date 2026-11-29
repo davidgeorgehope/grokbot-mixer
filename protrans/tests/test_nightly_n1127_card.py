@@ -43,7 +43,7 @@ def test_n1127_shadow_deltas_and_rules_untouched():
     assert ex['PRO_FADE'] == 1 and ex['PRO_FADE_EXIT_SLOPE'] == 3.5
     assert ex['PRO_FADE_RESPECT_EXIT'] == 1
     assert ex['PICKER_STYLE_GATED_MAP'] == 'replica/picker_early_exit_r7_windows.json'
-    src = inspect.getsource(recreate.apply_rules)
+    src = inspect.getsource(recreate.apply_rules) + str(recreate.RULE_KEYS)
     for k in list(card['ridegate_lock_pump_ee']['delta']) + list(ex):
         assert f"'{k}'" in src
     env = recreate.apply_rules({})

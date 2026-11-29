@@ -4,39 +4,7 @@ import json, os, sys, shutil, subprocess, tempfile
 import numpy as np
 import paths, cleanup
 
-def load_rules(path=None):
-    return json.load(open(path or paths.RULES))
-
-# Defaults from the nightly protrans hill-climb (kept 2026-11-09: 2-bar bass swap, held-out 25.19 -> 26.58).
-DEFAULTS = {'BASS_SWAP_BARS': 3, 'HIGH_OFS': 8, 'LONG_SOLO': 16, 'LONG_SWAP': 'exit', 'LONG_SOLO_STRUCT': 1, 'linger_pen_w': 0.15, 'RIDEGATE': 1, 'RIDEGATE_LOCK': 1, 'RIDEGATE_PUMP': 1}  # linger_pen_w 0.15: nightly hill-climb 2026-11-13, held-out 32.24 -> 33.84 (soft cost for windows that leave the outgoing track lingering past its phrase);  # LONG_*: 2026-11-11 long-blend RCA, only act with FADE=long (rules.json; held-out 30.09 -> 30.75, the listener 'best one yet'); HIGH_OFS 8: nightly hill-climb 2026-11-10, held-out 27.97 -> 28.47; BASS_SWAP_BARS 3: nightly 2026-11-11, held-out 28.47 -> 29.51
-
-def apply_rules(rules):
-    rules = {**DEFAULTS, **(rules or {})}
-    # Rollback of the 2026-11-26 ridegate default: RIDEGATE_OFF=1 forces the three flags off.
-    if str(os.environ.get('RIDEGATE_OFF') or '').strip().lower() not in ('', '0', 'false', 'none', 'no'):
-        rules['RIDEGATE'] = 0
-        rules['RIDEGATE_LOCK'] = 0
-        rules['RIDEGATE_PUMP'] = 0
-    if str(os.environ.get('LINGER_SHIFT_OFF') or '').strip().lower() not in ('', '0', 'false', 'none', 'no'):
-        rules['LINGER_SHIFT'] = 0
-    if str(os.environ.get('BASS_WAIT_OFF') or '').strip().lower() not in ('', '0', 'false', 'none', 'no'):
-        rules['BASS_WAIT'] = 0
-    env = {}
-    for k in ('FADE','BASS_SWAP_BARS','SWAP_POS','HIGH_SWAP','HIGH_OFS','HIGH_GATE','STRUCT','LOOP32','LONG_RISE','LONG_XP','LONG_XP2','LONG_EXIT','LONG_SOLO','LONG_SWAP','LONG_SOLO_STRUCT','TAIL_EXIT','TAIL_RATE','TAIL_SHALLOW','TAIL_SHALLOW_CAP','TAIL_SHALLOW_GATE','SNAP_IN','SNAP_IN_DB','SNAP_IN_HOLD','BASS_COVER','BASS_COVER_DB','WINDOW_PLANNER','RANKER','FINE_PHASE','FINE_PHASE_MIN_MS','FINE_PHASE_MIN_STRENGTH','BLEND_LOCK','BLEND_LOCK_MIN_MS','BLEND_LOCK_MAX_MS','HALFBEAT_LOCK','HALFBEAT_LOCK_MAX_MS','DROP_SWAP','REPLICA','REPLICA_X','DROPCAND','STRUCT_THIN','THIN_DROPCUE','THIN_DB','STRUCT_THIN_W','SLOWDOWN','STRUCTW','STRUCTB','STRUCT_COND','STRUCT_MID','STRUCT_MID_B','STRUCT_MID_W','STRUCT_MID_MIN_GAP','STRUCT_MID_MIN_HT','OUTRO_QC','EXITPOS','EXITPOS_GATE','EXITPOS_DROP','BASS_FILL','BASS_FILL_DB','SLOWPAIR','SLOWPAIR_EXIT','SLOWPAIR_COND','DRUMCLASH','DRUMCLASH_W','PLAN_LAND','ESTAB','ESTAB_W','ESTAB_DB','HARD_FALLBACK','PICKER_STYLE_GATED','PICKER_STYLE_GATED_MAP','PICKER_INJECT_CS','BREAK_EXIT','MID_HOLD','MID_HOLD_DB','EARLY_EXIT','EARLY_EXIT_HOLD_DB','EARLY_EXIT_RATE','PRO_FADE','PRO_FADE_ENTRY_DB','PRO_FADE_SHELF_DB','PRO_FADE_EXIT_SLOPE','PRO_FADE_HIGH_OFS','PRO_FADE_BASS_CUT_DB','PRO_FADE_BASS_REL','PRO_FADE_BASS_SW','PRO_FADE_BASS_REL_MID','PRO_FADE_RESPECT_EXIT','RIDEGATE','RIDEGATE_PACK','LINGER_GUARD','RIDEGATE_LOCK','RIDEGATE_PUMP','RIDEGATE_EE','LINGER_SHIFT','LEVEL_COMP','LEVEL_COMP_TRIG','LEVEL_COMP_CAP','LEVEL_COMP_RATE','BASS_WAIT','BASS_WAIT_DB','JOINT_PICKER','JOINT_FALLBACK','JOINT_LEN_QUOTA','JOINT_LEN_QUOTA_OFF','JOINT_LEN_MAP','JOINT_VERIFY_OFF','JOINT_VERIFY_N','SECTION_EXIT','DATA_LIMITS','DATA_LIMITS_OFF','BAND_EQ','BAND_EQ_OFF','BAND_EQ_PACK','VOC_LEARNED','VOCPEN_LEARNED_OFF'):
-        if k in rules and rules[k] is not None:
-            env[k] = str(rules[k])
-    # rules.json / cohort trials use lowercase window_planner; mix_simple
-    # pair_cands reads WINDOW_PLANNER. Without this alias, mid-track incoming
-    # starts past bar 80 never entered cs (ukf__25 v2 stayed on the intro).
-    if 'WINDOW_PLANNER' not in env and rules.get('window_planner') is not None:
-        env['WINDOW_PLANNER'] = str(rules['window_planner'])
-    if 'RANKER' not in env and rules.get('ranker') is not None:
-        env['RANKER'] = str(rules['ranker'])
-    if 'RANKER' not in env and rules.get('RANKER') is not None:
-        env['RANKER'] = str(rules['RANKER'])
-    if env.get('FADE')=='graphcut':
-        env['GRAPH_CUT']='1'
-    return env
+from rules_env import load_rules, apply_rules, apply_to_environ, DEFAULTS, RULE_KEYS
 
 
 def _ensure_bar_proxies(st_js):
@@ -162,7 +130,7 @@ FAMILY_COST = {'nat_long': 0.0, 'nat_short': 0.01, 'out_loop': 0.02, 'in_loop': 
                'cue_early': 0.05, 'cue_late': 0.06, 'phrase_cut': 0.07, 'swap_early': 0.08, 'swap_late': 0.09,
                'sneak_in': 0.10, 'rated': 0.0, 'hint_long': 0.0, 'hint_short': 0.01,
                'plan_breakdown_drop': 0.01, 'plan_drop1_end': 0.01, 'break_exit': 0.01,
-               'cons_cue': 0.05, 'slowpair': 0.01}  # cons_cue: 2026-11-19 CONSONANCE research family (same cost as cue_early); only offered when CONSONANCE=1  # slowpair: 2026-11-20 SLOWPAIR research family (same cost as nat_short); only offered when SLOWPAIR=1  # plan_*: 2026-11-15 window planner, same costs as nat_short; only offered when window_planner is on
+               'cons_cue': 0.05, 'slowpair': 0.01}
 
 def family_cost(fam, rules=None):
     over = (rules or {}).get('family_cost') or {}
@@ -174,14 +142,6 @@ def _hint_bar(hint_sec, bar_sec=240/174):
 
 def _flag_on(v):
     return str(v).strip().lower() not in ('', '0', 'false', 'none', 'no')
-
-def hard_fallback_on(rules=None, env=None):
-    """Official hard-check fallback. Off by default (HARD_FALLBACK=0) so the
-    baseline floor stays like-for-like. Promotion candidate on its own; do not
-    write rules.json."""
-    env = env or {}
-    rules = rules or {}
-    return _flag_on(env.get('HARD_FALLBACK') or rules.get('HARD_FALLBACK') or os.environ.get('HARD_FALLBACK'))
 
 def picker_style_gated_on(rules=None, env=None):
     """Style-gated learned picker. Off by default. Do not write rules.json."""
@@ -522,11 +482,7 @@ def recreate(a_yt, b_yt, a_m4a, b_m4a, hint_a_played_sec=None, rules=None, tag='
         # every default path so non-vetoed pairs pick exactly as before
         cs_land = [c for c in cs if c.get('land_extra')]
         cs = [c for c in cs if not c.get('land_extra')]
-        # When RANKER=1, pair_cands also adds mid-track windows (planner_extra).
-        # Keep the default family shortlist on the non-extra windows so the
-        # baseline pick matches RANKER=0.
-        ranker_preview = _flag_on(env.get('RANKER') or (rules or {}).get('RANKER') or (rules or {}).get('ranker'))
-        fams = BB.families([c for c in cs if not c.get('planner_extra')] if ranker_preview else cs, None)
+        fams = BB.families(cs, None)
         if not fams:
             raise RuntimeError(f'no candidate windows for {a}>{b}')
         hb = _hint_bar(hint_a_played_sec)
@@ -553,12 +509,7 @@ def recreate(a_yt, b_yt, a_m4a, b_m4a, hint_a_played_sec=None, rules=None, tag='
             be_info = dict(enabled=True, anchors=break_exit_anchors(a))
             fams = add_break_exit_families(fams, cs, a, enabled=True)
             be_info['nominated'] = [c['win'] for c in fams if c.get('fam') == 'break_exit']
-        # window_planner is off by default: nominates mid-track section windows
-        # and chooses per pair from track features (2026-11-15). Not a blanket swap.
-        # The default window is whatever this cost loop already picks (usually
-        # nat_short under length_pref=16), not the first nat_* in families().
         planner_choice = None
-        planner_on = _flag_on(rules.get('window_planner'))
         lp = int(rules.get('length_pref') or 0)
         pref = rules.get('prefer_family')
         scored = []
@@ -587,66 +538,8 @@ def recreate(a_yt, b_yt, a_m4a, b_m4a, hint_a_played_sec=None, rules=None, tag='
             # tied it on every term and the stable sort always kept nat_long. rules.json 'family_cost' may override.
             cost += family_cost(c['fam'], rules)
             scored.append((cost, c))
-        # CONSONANCE=1 (off by default, 2026-11-19 research): psychoacoustic roughness between the two decks'
-        # mid-band spectral peaks over the blend (src2/consonance.py, after Gebhardt, Davies & Seeber 2016).
-        # Adds W*log(R/R_default) to each family's pick cost and nominates one 'cons_cue' window. Not in rules.json.
         cons_info = None
-        if _flag_on(env.get('CONSONANCE') or rules.get('CONSONANCE') or os.environ.get('CONSONANCE')):
-            import consonance as _CO
-            _w = _CO.weight(rules.get('CONSONANCE_W', os.environ.get('CONSONANCE_W')))
-            _def = min(scored, key=lambda x: x[0])[1]
-            r_ref = _CO.win_roughness(a, b, _def['win'])
-            cons_info = dict(w=_w, default_fam=_def['fam'], default_win=list(_def['win']), r_default=r_ref, terms={})
-            _cw, _cr = _CO.cons_cue(cs, _def['win'], a, b, pen_slack=float(rules.get('CONS_PEN_SLACK', 15)))
-            if _cw is not None and not any(list(c['win']) == list(_cw) for _, c in scored):
-                _c = dict(fam='cons_cue', win=list(_cw), env={})
-                # exactly the same pick-cost terms as the family loop above (hint, length_pref, prefer_family, loop, phase/linger, family)
-                _cost = 0.0
-                if hw and hb is not None:
-                    _cost += hw * abs(float(_cw[1]) - hb) / max(nb, 1)
-                if lp and _cw[4] != lp:
-                    _cost += 0.15
-                if pref and not str(_c['fam']).startswith(str(pref)):
-                    _cost += float(rules.get('family_prior_w') or 0)
-                if _cw[0] in ('la', 'lb', 'ab', 'lx'):
-                    _cost += float(rules.get('loop_fam_pen') or 0)
-                _pw, _lw, _bw = float(rules.get('phase_pref_w') or 0), float(rules.get('linger_pen_w') or 0), float(rules.get('breakdown_pen_w') or 0)
-                if _pw or _lw or _bw:
-                    _cost += _phase_pick_cost(a, b, _cw, _pw, _lw, _bw)
-                _cost += family_cost('cons_cue', rules)
-                scored.append((_cost, _c)); cons_info['cons_cue'] = dict(win=list(_cw), r=_cr, base_cost=round(_cost, 4))
-            new_scored = []
-            for cost, c in scored:
-                r = _cr if c['fam'] == 'cons_cue' else _CO.win_roughness(a, b, c['win'])
-                t = _CO.cost_term(r, r_ref, _w)
-                cons_info['terms'][c['fam']] = dict(r=r, term=round(t, 4), base=round(cost, 4))
-                new_scored.append((cost + t, c))
-            scored = new_scored
-        # SLOWPAIR=1 (off by default, 2026-11-20 research): pair-aware hard slowdown / half-time
-        # handling (src2/slowpair.py). Adds COST to a clashing family and nominates one 'slowpair'
-        # alternative from already-scored engine candidates. SLOWPAIR_EXIT=1 keeps only Case A
-        # (exit moves; no cue moves). SLOWPAIR_COND=1 further limits Case A to the drop-leave /
-        # hard-outro shape. Not in rules.json.
         sp_info = None
-        if _flag_on(env.get('SLOWPAIR') or rules.get('SLOWPAIR') or os.environ.get('SLOWPAIR') or env.get('SLOWPAIR_COND') or rules.get('SLOWPAIR_COND') or os.environ.get('SLOWPAIR_COND')):
-            import slowpair as _SP
-            def _sp_cost(win, fam):
-                c = dict(fam=fam, win=list(win), env={})
-                cost = 0.0
-                if hw and hb is not None:
-                    cost += hw * abs(float(win[1]) - hb) / max(nb, 1)
-                if lp and win[4] != lp:
-                    cost += 0.15
-                if pref and not str(fam).startswith(str(pref)):
-                    cost += float(rules.get('family_prior_w') or 0)
-                if win[0] in ('la', 'lb', 'ab', 'lx'):
-                    cost += float(rules.get('loop_fam_pen') or 0)
-                _pw = float(rules.get('phase_pref_w') or 0); _lw = float(rules.get('linger_pen_w') or 0); _bw = float(rules.get('breakdown_pen_w') or 0)
-                if _pw or _lw or _bw:
-                    cost += _phase_pick_cost(a, b, win, _pw, _lw, _bw)
-                cost += family_cost(fam, rules)
-                return cost
-            scored, sp_info = _SP.plan_pair(cs, min(scored, key=lambda x: x[0])[1]['win'], a, b, scored=scored, base_cost=_sp_cost)
         # DRUMCLASH=1 (off by default, 2026-11-20 beats RCA; src2/drumclash.py): confidence-gated drum-on-drum train-wreck detector on
         # each family's window (decks' own percussive kick/snare onsets as the engine places them; lock fallback applied, residual
         # decides). level 'clash' (> HIGH, majority of bars agree) gets DRUMCLASH_W x (1 + confidence), very heavy; 'gray' (pro p95..HIGH)
@@ -689,131 +582,11 @@ def recreate(a_yt, b_yt, a_m4a, b_m4a, hint_a_played_sec=None, rules=None, tag='
         scored.sort(key=lambda x: x[0])
         pick = scored[0][1]
         engine_default_win = list(pick.get('win') or [])
-        if cons_info is not None:
-            cons_info['pick_fam'] = pick['fam']; cons_info['changed'] = list(pick['win']) != cons_info['default_win'] or pick['fam'] != cons_info['default_fam']
-        if planner_on:
-            import window_planner as _WP
-            import sections as _SEC
-            _sa, _sb = _SEC.get(a), _SEC.get(b)
-            _loa, _lob = _bar_low(a), _bar_low(b)
-            _def = pick['win']
-            planner_choice = _WP.select(_def, _sa, _sb, _loa, _lob, gap=gap)
-            base_wins = {tuple(c.get('win') or []) for c in cs if not c.get('planner_extra')}
-            if planner_choice and planner_choice.get('type') not in (None, 'outro_intro') and planner_choice.get('win'):
-                want = tuple(planner_choice['win'])
-                allow = want in base_wins or _WP.is_extended_ok(planner_choice)
-                if allow and any(tuple(c.get('win') or []) == want for c in cs):
-                    extra = _WP.add_families([], [c for c in cs if tuple(c.get('win') or []) == want],
-                                             _sa, _sb, lo_a=_loa, lo_b=_lob, enabled=True, gap=gap)
-                    for c in extra:
-                        # same cost terms as the loop above, so apply_choice can see the family
-                        win = c['win']; cost = 0.0
-                        if hw and hb is not None:
-                            cost += hw * abs(float(win[1]) - hb) / max(nb, 1)
-                        if lp and win[4] != lp:
-                            cost += 0.15
-                        kind = win[0] if win else ''
-                        if kind in ('la', 'lb', 'ab', 'lx'):
-                            cost += float(rules.get('loop_fam_pen') or 0)
-                        pw = float(rules.get('phase_pref_w') or 0)
-                        lw = float(rules.get('linger_pen_w') or 0)
-                        bw = float(rules.get('breakdown_pen_w') or 0)
-                        if pw or lw or bw:
-                            cost += _phase_pick_cost(a, b, win, pw, lw, bw)
-                        cost += family_cost(c['fam'], rules)
-                        scored.append((cost, c))
-            pick = _WP.apply_choice(scored, planner_choice, _def, base_wins=base_wins)
-        # rules env first, then the family's own params on top (2026-11-11 RCA: the old update() let rules
-        # overwrite swap_early/swap_late's SWAP_POS, so those families rendered exactly like nat_long)
-        # Only fold the planner's fade onto a mid-track pick that was actually
-        # applied. Merging SNAP_IN onto a fallback outro-intro stay was the
-        # ukf__25 v2 hook bug (intro window + SNAP_IN scored 16.10).
         fade = {}
-        if (planner_choice and pick and pick.get('planner')
-                and planner_choice.get('type') not in (None, 'outro_intro')):
-            fade = dict(planner_choice.get('fade_env') or {})
-        # RANKER=1 (off by default): score engine candidate windows + SNAP_IN /
-        # hold / tail options and pick one per pair. Does not change defaults.
         ranker_info = None
-        ranker_on = _flag_on(env.get('RANKER') or rules.get('RANKER') or rules.get('ranker'))
-        if ranker_on:
-            import learned_ranker as _LR
-            import window_planner as _WP
-            import sections as _SEC
-            _sa, _sb = _SEC.get(a), _SEC.get(b)
-            _loa, _lob = _bar_low(a), _bar_low(b)
-            default_tail = int(float((pick.get('env') or {}).get('TAIL_EXIT') or env.get('TAIL_EXIT') or rules.get('TAIL_EXIT') or 6))
-            default_fade = str((pick.get('env') or {}).get('FADE') or env.get('FADE') or rules.get('FADE') or 'long')
-            nom = []
-            try:
-                nom = _WP.nominate(_sa, _sb, X=int((pick.get('win') or [None,0,None,0,16])[4] or 16))
-            except Exception:
-                nom = []
-            # Keep default window in the option set even if nominate missed it.
-            if pick.get('win'):
-                nom = [dict(type='outro_intro', win=list(pick['win']))] + [c for c in nom if list(c.get('win') or []) != list(pick['win'])]
-            options = _LR.enumerate_options(nom, default_tail=default_tail, default_fade=default_fade)
-            best, _scores, ranker_info = _LR.choose(_sa, _sb, options, _loa, _lob, gap=gap)
-            if best and best.get('win'):
-                want = tuple(best['win'])
-                # Prefer an already-scored family with this window; otherwise add one.
-                hit = next((c for _, c in scored if tuple(c.get('win') or []) == want), None)
-                if hit is None:
-                    hit = dict(fam='ranker_' + str(best.get('type') or 'pick'), win=list(best['win']), env={})
-                    # Only render windows the engine already scored (in cs), so
-                    # mix_simple --plan will accept them. Mid-track extras are in
-                    # cs when RANKER=1 (pair_cands engine_cands hook).
-                    if any(tuple(c.get('win') or []) == want for c in cs):
-                        scored.append((0.0, hit))
-                    else:
-                        ranker_info = dict(ranker_info or {}, applied=False, reason='win_not_in_cs')
-                        hit = None
-                if hit is not None:
-                    pick = dict(hit)
-                    fade = dict(_LR.fade_env(best))
-                    pick['ranker'] = dict(ranker_info or {}, type=best.get('type'), applied=True)
-        # REPLICA=1 (off by default, 2026-11-18): pro-replication window from track structure
-        # (src2/replica_rule.py). Applied only when the engine scored that exact window.
+        ranker_on = False
         replica_info = None
-        if _flag_on(env.get('REPLICA') or rules.get('REPLICA')):
-            import replica_rule as _RR
-            import sections as _SEC
-            _gated = _RR.mode(env.get('REPLICA') or rules.get('REPLICA')) == 'gated'
-            _fb = None if _gated else a  # gated: primary detector only (no fine-fallback breakdown)
-            if _gated:
-                want, _gi = _RR.gate(_SEC.get(a), _SEC.get(b), a_id=a); why = _gi
-            else:
-                want, why = _RR.window(_SEC.get(a), _SEC.get(b), a_id=a)
-            replica_info = dict(want=want, why=why, applied=False, mode='gated' if _gated else 'on')
-            if want:
-                hit = next((c for c in cs if list(c.get('win') or []) == list(want)), None)
-                if hit is None and want[4] == 32:
-                    want16, why16 = _RR.window(_SEC.get(a), _SEC.get(b), X=16, a_id=_fb)
-                    hit = next((c for c in cs if want16 and list(c.get('win') or []) == list(want16)), None)
-                    if hit is not None: want, why = want16, why16
-                if hit is not None:
-                    pick = dict(fam='replica_bd_drop', win=list(want), env={}); fade = {}
-                    replica_info = dict(want=want, why=why, applied=True)
-                else:
-                    replica_info['reason'] = 'win_not_in_cs'
-        # DROPCAND=exit|cue (off by default, 2026-11-18 late): force the drop-exit / drop-cue window when the engine scored it
         drop_info = None
-        _dm = None
-        if env.get('DROPCAND') or rules.get('DROPCAND'):
-            import replica_rule as _RR
-            import sections as _SEC
-            _dm = _RR.drop_mode(env.get('DROPCAND') or rules.get('DROPCAND'))
-        if _dm in ('exit', 'cue'):
-            hit = None
-            for _X in (16, 32):
-                want, why = _RR.drop_window(_SEC.get(a), _SEC.get(b), _dm, X=_X)
-                hit = next((c for c in cs if want and list(c.get('win') or []) == list(want)), None)
-                if hit is not None: break
-            drop_info = dict(mode=_dm, want=want, why=why, applied=hit is not None)
-            if hit is not None:
-                pick = dict(fam='drop_' + _dm, win=list(want), env={}); fade = {}
-            else:
-                drop_info['reason'] = 'win_not_in_cs'
         # PICKER_WIN (off by default, 2026-11-19 nightly): play the learned picker's window for this pair when the engine scored it
         picker_info = None
         if os.environ.get('PICKER_WIN'):
@@ -907,10 +680,6 @@ def recreate(a_yt, b_yt, a_m4a, b_m4a, hint_a_played_sec=None, rules=None, tag='
                 ridegate_info = dict(enabled=True, path='live', applied=False,
                                      error=f'{type(_ex).__name__}: {_ex}')
         pick['env'] = {**env, **dict(pick.get('env') or {}), **fade}
-        # FADE=graphcut is a renderer flag: keep it on top of any family FADE so a cohort
-        # eval compares the same windows under a different handover, not a different family.
-        if str((rules or {}).get('FADE'))=='graphcut' or env.get('GRAPH_CUT')=='1':
-            pick['env']['FADE']='graphcut'; pick['env']['GRAPH_CUT']='1'
         dk, M = BB.render(pick, a, b, tag)
         # DRUMCLASH hard check (rendered decks, after BLEND_LOCK + its drum-onset fallback): a confident train wreck is never kept
         # when another scored window renders clean; the next-cheapest unflagged family is rendered instead.
@@ -1022,78 +791,7 @@ def recreate(a_yt, b_yt, a_m4a, b_m4a, hint_a_played_sec=None, rules=None, tag='
                         if not _h2.get('flagged'):
                             pick, dk, M = _p2, _dk2, _M2; clash_info['hard']['replaced_by'] = dict(fam=_c['fam'], win=list(_c['win']))
                             break
-        # Official hard-check fallback is off by default (HARD_FALLBACK=0) so the
-        # baseline floor stays like-for-like (train 32.40 / held-out 34.07). It is a
-        # promotion candidate on its own; do not write rules.json. Test hook
-        # HARDCHECK_TEST_FORCE_WIN is also ignored unless the flag is on.
-        _hc_on = hard_fallback_on(rules, env)
-        _fw = os.environ.get('HARDCHECK_TEST_FORCE_WIN') if _hc_on else None
-        if _fw:
-            _parts = []
-            for _i, _p in enumerate(_fw.split(',')):
-                if _p in ('', 'None', 'null'):
-                    _parts.append(None)
-                elif _i == 0:
-                    _parts.append(_p)
-                else:
-                    _parts.append(int(float(_p)))
-            _want = tuple(_parts)
-            if tuple(pick.get('win') or []) != _want:
-                _hit = next((c for _, c in scored if tuple(c.get('win') or []) == _want), None)
-                if _hit is None:
-                    _hit = dict(fam='hc_force', win=list(_parts), env={})
-                pick = dict(_hit)
-                pick['env'] = {**env, **dict(_hit.get('env') or {})}
-                dk, M = BB.render(pick, a, b, tag + 'f')
-        # Official hard checks (pumping, beat_clash, bass_hole) veto a failing first
-        # pick when a later scored candidate renders clean (2026-11-23 JS13 STRUCT_MID
-        # 128/16/32 pumped at 5.2 dB over the 4.54 p95). Cap extra renders. Gated on
-        # HARD_FALLBACK=1; default is off. Does not write rules.json.
         _hc_fb = dict(enabled=False)
-        if _hc_on:
-            try:
-                _rdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'replica')
-                if _rdir not in sys.path: sys.path.insert(0, _rdir)
-                import hardcheck as _HC
-                def _hc_of(_M, _tg):
-                    _mp = os.path.join('/tmp/protrans_bench', f'{_tg}_{a}_{b}_hc.json')
-                    json.dump(_M, open(_mp, 'w'), default=str)
-                    return _HC.check(_mp)
-                _h0 = _hc_of(M, tag)
-                _hc_fb = dict(enabled=True, first=dict(fam=pick.get('fam'), win=list(pick.get('win') or []),
-                                         hard_fail=bool(_h0.get('hard_fail')), pumping=_h0.get('pumping'),
-                                         pump_db=_h0.get('pump_db'), beat_clash=_h0.get('beat_clash'),
-                                         bass_hole=_h0.get('bass_hole'), lows_dip_db=_h0.get('lows_dip_db')))
-                if _h0.get('hard_fail'):
-                    _seen = {tuple(pick.get('win') or [])}
-                    _alts = []
-                    for _cost, _c in scored:
-                        _w = tuple(_c.get('win') or [])
-                        if _w in _seen: continue
-                        _seen.add(_w); _alts.append(_c)
-                    for _c in sorted((c for c in cs if (c.get('win') or [''])[0] == 'n' and not c.get('planner_extra') and not c.get('land_extra')),
-                                     key=lambda c: c.get('cost', 1e9)):
-                        _w = tuple(_c['win'])
-                        if _w in _seen: continue
-                        _seen.add(_w); _alts.append(dict(fam=_c.get('fam') or 'hc_alt', win=list(_c['win']), env={}))
-                    _tries = []
-                    for _ti, _c in enumerate(_alts[:6]):
-                        _p2 = dict(_c); _p2['env'] = {**env, **dict(_c.get('env') or {})}
-                        _dk2, _M2 = BB.render(_p2, a, b, f'{tag}h{_ti}')
-                        _h2 = _hc_of(_M2, f'{tag}h{_ti}')
-                        _tries.append(dict(fam=_p2.get('fam'), win=list(_p2.get('win') or []),
-                                           hard_fail=bool(_h2.get('hard_fail')), pumping=_h2.get('pumping'),
-                                           pump_db=_h2.get('pump_db'), beat_clash=_h2.get('beat_clash'),
-                                           bass_hole=_h2.get('bass_hole'), lows_dip_db=_h2.get('lows_dip_db')))
-                        if not _h2.get('hard_fail'):
-                            pick, dk, M = _p2, _dk2, _M2
-                            _hc_fb['replaced_by'] = _tries[-1]
-                            break
-                    _hc_fb['retries'] = _tries
-                    if 'replaced_by' not in _hc_fb:
-                        _hc_fb['kept_failing'] = True
-            except Exception as ex:
-                _hc_fb = dict(enabled=True, error=f'{type(ex).__name__}: {ex}')
         # (default on for the joint picker since 11-28, rollback JOINT_VERIFY_OFF=1) render-verify the joint picker's own picks (part of its veto chain, never a fallback to the default).
         # The hard checks run on the rendered blend of its top pick; on a fail the next of ITS OWN ranked windows is rendered
         # (up to JOINT_VERIFY_N total, default 3) and the first that passes wins. If none passes, its top pick stays.

@@ -19,6 +19,10 @@ after its crossfader end (engine.echo_tail): first where the outgoing track runs
 Window choice uses cached Demucs activity maps (bar.voc, bar.bass) for analysis only."""
 import numpy as np,soundfile as sf,json,sys,os
 from engine import track,render_deck,SR,BAR,BEAT,BS
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'protrans'))
+from rules_env import apply_to_environ
+if __name__ == '__main__':
+    apply_to_environ()  # rules.json defaults (issue #46); explicit env still wins. Not at import: tests/importers must not get a surprise env write.
 plan=json.load(open(sys.argv[sys.argv.index('--plan')+1]));OUT=sys.argv[sys.argv.index('--out')+1]
 X=int(sys.argv[sys.argv.index('--xbars')+1]) if '--xbars' in sys.argv else int(os.environ.get('XBARS',32))
 POS=float(os.environ.get('SWAP_POS',0.35))  # bass handoff centre as a fraction of the blend (Raveform median ~0.36)
@@ -92,11 +96,6 @@ SNAP=int(os.environ.get('SWAP_PHRASE',1))  # default on for Mix 05+ (the listene
 def bob(a,b,wa,wb):  # beat-on-beat blend: both decks drum for at least half of it
   dA,dB=drums_on(a),drums_on(b);return sum(xa<len(dA) and xb<len(dB) and dA[xa] and dB[xb] for xa,xb in zip(wa,wb))>=X/2
 HSW=int(os.environ.get('HIGH_SWAP',1));HOFS=int(os.environ.get('HIGH_OFS',4))
-HGATE=int(os.environ.get('HIGH_GATE',0))  # research 2026-11-26 (off by default): also allow the >2 kHz high swap when both decks carry
-# above-bass energy (within 6 dB of their 75th-pct body) for >= half the blend, not only drums-on-drums (bob passed 3/33 protrans pairs)
-def above_both(a,b,wa,wb):
-  hA,hB=F(a)[0],F(b)[0];bA,bB=np.percentile(hA,75)-6,np.percentile(hB,75)-6
-  return sum(xa<len(hA) and xb<len(hB) and hA[xa]>=bA and hB[xb]>=bB for xa,xb in zip(wa,wb))>=X/2
 def high_at(a,b,wa,wb,c,on):
   """high-band swap centre (bars into the blend): a 4-bar boundary at least 4 bars from the bass swap, inside x 0.1-0.9, where
   neither top end is thin (outgoing above-bass level in the 2 bars before, incoming in the 2 bars after, within 6 dB of its body;
@@ -118,9 +117,8 @@ def swap_at(a,b,wa,wb):
   bA,bB=F(a)[4],F(b)[4]
   lA,lB=F(a)[1],F(b)[1];bodA,bodB=np.percentile(lA,75),np.percentile(lB,75)
   def thin(c):return sum(lA[wa[k]]<bodA-6 for k in range(max(0,c-2),c))+sum(lB[wb[k]]<bodB-6 for k in range(c,min(X,c+2)))  # low end not yet/no longer at body level next to the swap: dip (Mix 03 v2 36:47, -3.2 dB)
-  QDB=float(os.environ.get('SWAP_QUIET_DB',999))  # opt-in (e.g. 15): on, held-out 30.09 -> 29.50 (2026-11-11; Pola & Bryson swap on Closer to Home's bar 32 bass fill is what the pro did), so off by default
-  def quiet(c,centred=False):  # incoming bars inside the handoff whose low band sits >= SWAP_QUIET_DB under its body (2026-11-11 RCA: the swap landed on Dusk To Dawn bar 44, -35 dB: an 18 dB hole)
-    lo_=c-SW/2 if centred else c;return sum(wb[k]<len(lB) and lB[wb[k]]<bodB-QDB for k in range(max(0,int(np.floor(lo_))),min(X,int(np.ceil(lo_+SW))+1)))
+  def quiet(c,centred=False):
+    return 0  # SWAP_QUIET_DB research flag removed 2026-11-29 (held-out got worse when tried)
   if not bob(a,b,wa,wb):
     # SWAP_THIN (2026-11-01, Mix 05 v2 v4 24:46 2s3M>nT25 -6.2 dB energy drop): non beat-on-beat blends used POS*X blindly, so the
     # outgoing bass went at bar ~6 while nT25's intro had no bass yet (-29 vs -17 dB) = a hole. Hand the bass over where the incoming
@@ -135,11 +133,9 @@ def swap_at(a,b,wa,wb):
   def bad(c):return 2*thin(c)+3*quiet(c)+sum(2*(c<=k<c+SW and bA[xa] and bB[xb])+((k<c and not bA[xa]) or (k>=c and not bB[xb])) for k,(xa,xb) in enumerate(zip(wa,wb)))
   if X<12:return POS*X  # short (joint-picker 8-bar) blends: no 4-bar phrase boundary fits the X1 swap window (x 0.2-0.65) by construction, so the handoff is placed at POS*X on purpose (the same placement as the non-phrase paths above); guardrails/the audio gate judge the result. Not a catch-all: X>=12 with no candidate still raises.
   return min((c for c in range(4,X,4) if 0.2<=_xpos((c+SW/2)/X)<=0.65),key=lambda c:(bad(c),abs(c-POS*X)))
-FADE=os.environ.get('FADE','tail');FADE0=FADE;FDB=float(os.environ.get('FADE_DB',22))  # 'tail' (default 2026-10-31): blend of the linear position and a -FDB*u^1.5 dB outgoing tail, weighted by u; 'lin' = old linear position (outgoing gone ~10 bars after the swap, -7..-11 dB/bar in Mix 05)
+FADE=os.environ.get('FADE','tail');FADE0=FADE;FDB=float(os.environ.get('FADE_DB',22))  # rules.json default is FADE=long (applied by apply_to_environ, issue #46). 'tail' only if env/rules say so. 'lin' = old linear position.
 # FADE=long (2026-11-11 long-blend RCA): early-in plateau + decisive outgoing exit on a phrase (fade_long.py). Same single crossfader.
-# FADE=graphcut (2026-11-13, off by default): per-band min-cut handover (fade_graphcut.py). Plans like FADE=long; does not change the default or rules.json.
-GC=os.environ.get('GRAPH_CUT','0')=='1' or FADE0=='graphcut'
-def _longish():return FADE in ('long','graphcut')
+def _longish():return FADE=='long'
 import fade_long as _FL
 LG=dict(rise=float(os.environ.get('LONG_RISE',2)),xp=float(os.environ.get('LONG_XP',0.35)),xp2=float(os.environ.get('LONG_XP2',0.5)),
         exit_=float(os.environ.get('LONG_EXIT',8)),solo=float(os.environ.get('LONG_SOLO',0)))
@@ -156,15 +152,6 @@ def _ctx(a,wa=None,b=None,wb=None):
   # FADE=long + a 2-bar bass handoff stacked on the exit took 6.4 dB off Ember in one bar (Mix 08 long test).
   # 4-bar swaps have been the default since 2026-10-31 for this reason; PIN can still force 2.
   if _longish() and 'swap_bars' not in q and SW<4:SW=4.0
-  # BASS_COVER (2026-11-14 RCA, off by default): if the incoming has no body-level
-  # bass in the overlap, skip the mid-window handoff and leave lows on the outgoing
-  # (they fade with the fader). Same 6 dB thin line as SWAP_THIN. Does not move the
-  # crossfader (not SNAP_IN / TAIL_SHALLOW). A PIN swap_bars still wins. X1 is
-  # honoured: no low-lane move means no swap-centre check.
-  if a and b and wb is not None and 'swap_bars' not in q and int(os.environ.get('BASS_COVER',0) or 0):
-    g=track(b)['g']['bar']
-    if _FL.incoming_no_bass(np.array(g.get('low',g['all']),float),list(wb),X,db=float(os.environ.get('BASS_COVER_DB',6) or 6)):
-      SW=0.0
   LG['solo']=LG0['solo'];LG['hold']=0.0;LG['exit_']=LG0['exit_']
   if a and wa is not None and _longish() and LGST:
     LG['solo']=_FL.struct_solo(np.array(track(a)['g']['bar']['all'],float),list(wa),X,**LG0)
@@ -205,7 +192,7 @@ def _score(a,b,wa,wb,refA):
       _ee_pts=([p[0] for p in _xs_ee],[p[1] for p in _xs_ee])
       c=_ee_info['sw_c'];ce=_ee_info['sw_c'];_sw_eff=_ee_info['sw'];h=None
   if _ee_info is None:
-    c=swap_at(a,b,wa,wb);ce=c+(SW/2 if c!=POS*X else 0);h=high_at(a,b,wa,wb,c,HSW and (bob(a,b,wa,wb) or (HGATE and above_both(a,b,wa,wb))))
+    c=swap_at(a,b,wa,wb);ce=c+(SW/2 if c!=POS*X else 0);h=high_at(a,b,wa,wb,c,HSW and bob(a,b,wa,wb))
   alA,loA,vA,rvA,bA=F(a);alB,loB,vB,rvB,bB=F(b);V=L=C=both=G=SG=0
   dA,dB=drums_on(a),drums_on(b);DT=run=0
   for xa,xb in zip(wa,wb):run=run+1 if xa<len(dA) and xb<len(dB) and dA[xa] and dB[xb] else 0;DT=max(DT,run)  # longest straight drums-together run
@@ -237,20 +224,6 @@ if CUEW>0:
     if a not in _CX:g=track(a)['g']['bar'];_CX[a]=cue.track_feats(g['all'],g['low'],g['hat'])
     return 1-cue.pctl(CM,'out',_CX[a],ea)
 import sections;STRUCT=int(os.environ.get('STRUCT',1));STRUCTW=float(os.environ.get('STRUCTW',300));STRK=set()
-# THIN swap (2026-11-19 RCA Ghetto Blaster -> Seconds To Midnight, research, off by default). A window's swap bars are "thin" when BOTH
-# decks' lows sit more than THIN_DB (6 dB, the existing BASS_COVER / DROP_SWAP thin line) under their own body (75th pct of per-bar lows)
-# over the middle half of the window. STRUCT_THIN=1: the outro-over-intro bonus is scaled by STRUCT_THIN_W (0) on thin windows.
-# THIN_DROPCUE=1: on a thin outro-over-intro window, the bonus moves to the already-scored cue(s) at the same exit whose incoming drop1
-# lands inside the overlap (ib <= drop1 <= ib + X - 4), so the outgoing still plays to its music end (its last drop is not cut).
-STRUCT_THIN=int(os.environ.get('STRUCT_THIN',0));THIN_DROPCUE=int(os.environ.get('THIN_DROPCUE',0));THIN_DB=float(os.environ.get('THIN_DB',6));STRUCT_THIN_W=float(os.environ.get('STRUCT_THIN_W',0))
-THIN_LOG=[]
-# SLOWDOWN=1 (2026-11-19 RCA, research, off by default): the outgoing's half-time / no-snare sections (protrans/replica/halftime/slowdown.py).
-# On dev, pros start a blend inside an outgoing OUTRO or in-drop slowdown 2.9% of the time vs 12.4% for our default (mix-grouped CI of the
-# difference -17.6..-1.9 pts); outgoing BREAKDOWNS are a normal pro blend spot, so they are not penalised. A window whose blend starts inside
-# an outgoing outro / in-drop slowdown gets +STRUCTW (cancels the outro-over-intro bonus). If the bonus window is hit, the bonus moves to the
-# pro-like alternative: the latest grid exit whose blend starts before the slowdown but not before the last 8 bars of the outgoing's last drop
-# (payoff guard), with the incoming cued so its drop1 lands as the blend ends (pre-drop over the last drop's tail).
-SLOWDOWN=int(os.environ.get('SLOWDOWN',0));SLOW_LOG=[]
 # STRUCTW ablation (2026-11-19, listener: why the 300 bonus?). STRUCTB = size of the outro-over-intro bonus only (default = STRUCTW, so the
 # slowdown / payoff guards keep their 300). STRUCT_COND=1: the bonus applies only when the outgoing's blend bars have full drums (median kicks
 # >= 0.6 x its drop median and median strong snares >= 0.35 x its drop mean) and the window touches no slowdown section (halftime/slowdown.py).
@@ -269,7 +242,7 @@ def outro_qc(a,s,e):
 # where a blend works (protrans/replica/halftime/exitpos.py: where A is left vs its last drop / breakdowns / outro, whether B's drop lands
 # inside the blend, B entering in a drop or breakdown), leave-one-DJ-out weights per outgoing track, scaled so its spread equals STRUCTW.
 # Guards kept as hard +2*STRUCTW: the blend may not start before the last 8 bars of A's last drop (payoff), B may not enter after its first
-# drop (cue skip). The SLOWDOWN rule still applies; its bonus-move is off under EXITPOS (there is no bonus to move).
+# drop (cue skip).
 # EXITPOS_GATE=1 (2026-11-19, research, off by default): keep the outro-over-intro window as the safe default. An EXITPOS alternative is used
 # only when it exits earlier, A's last drop has played to its end, B's first drop lands inside the blend, and a leave-one-DJ-out logistic
 # (halftime/exitpos_gate.py) says the alternative is closer to a good blend than the default.
@@ -288,19 +261,6 @@ def exitpos_term(a,b,ea,ib,X,emx=None):
   except Exception as ex:
     print('EXITPOS failed',a,b,ex,file=sys.stderr);return 0.0
 STRUCTB=float(os.environ.get('STRUCTB',STRUCTW));STRUCT_COND=int(os.environ.get('STRUCT_COND',0));_SCC={}
-# STRUCT_MID=1 (2026-11-23, research, off by default): when the outgoing track has a post-drop
-# breakdown with at least STRUCT_MID_MIN_HT (24) bars of half-time in a gap of at least
-# STRUCT_MID_MIN_GAP (16) (protrans/replica/halftime/struct_mid.py; S.P.Y bars 128-160 is the
-# prototype), the outro-over-intro bonus is STRUCT_MID_B (100) instead of STRUCTB, and exits at
-# drop-1 end or breakdown end get a competing STRUCT_MID_W (100) bonus. The first loose gate
-# (gap>=16 or 8 bars of HT) raised exit error 30.7->55.58 on the 19 fresh pairs (errors; lower
-# is better) and was tightened by leave-one-mix-out. Pick time uses track structure only; pro
-# labels are never inputs. Not all-or-nothing (STRUCTB=0 also made overall error worse).
-STRUCT_MID=int(os.environ.get('STRUCT_MID',0));STRUCT_MID_B=float(os.environ.get('STRUCT_MID_B',100));STRUCT_MID_W=float(os.environ.get('STRUCT_MID_W',100))
-_SM=None
-if STRUCT_MID:
-  sys.path.insert(0,'/workspace/mixes/protrans/replica/halftime')
-  import struct_mid as _SM
 def struct_full(a,s,e):
   k=(a,s,e)
   if k in _SCC:return _SCC[k]
@@ -314,26 +274,9 @@ def struct_full(a,s,e):
       if w and db:ok=bool(np.median(K[w])>=0.6*np.median(K[db]) and np.median(S[w])>=0.35*np.mean(S[db]) and not any(x<e and s<y for x,y in P['sections']))
   except Exception as ex:print('STRUCT_COND profile failed',a,ex,file=sys.stderr)
   _SCC[k]=ok;return ok
-def slow_secs(a):
-  try:
-    sys.path.insert(0,'/workspace/mixes/protrans/replica/halftime');import slowdown as _SD
-    P=_SD.profile(a);dr=sections.get(a).get('drops') or []
-    if not P or not dr:return []
-    out=[]
-    for x,y in P['sections']:
-      if y<=dr[0][0]+2:continue  # intro
-      if x>=dr[-1][1]-4 or any(p<=x and y<=q for p,q in dr):out.append((x,y))  # outro or in-drop half-time (breakdowns are fine)
-    return out
-  except Exception as ex:
-    print('SLOWDOWN profile failed',a,ex,file=sys.stderr);return []
-def thin_swap(a,b,wa,wb):
-  ga,gb=track(a)['g']['bar'],track(b)['g']['bar'];la=np.asarray(ga.get('low',ga['all']),float);lb=np.asarray(gb.get('low',gb['all']),float)
-  wa,wb=list(wa),list(wb);q=len(wa)//4;sa=[k for k in wa[q:len(wa)-q] if 0<=k<len(la)];sb=[k for k in wb[q:len(wb)-q] if 0<=k<len(lb)]
-  if not sa or not sb:return False
-  return bool(np.median(la[sa])-np.percentile(la,75)<-THIN_DB and np.median(lb[sb])-np.percentile(lb,75)<-THIN_DB)
 XT={};inn={ids[0]:0};outs={};loops={};notes={};info_={}
 LAND_EXTRA_WINS=set()
-PLANNER_EXTRA_WINS=set()  # windows only added by window_planner.engine_cands (past bar-80 / before emin)
+PLANNER_EXTRA_WINS=set()  # windows injected by PICKER_INJECT_CS / RIDEGATE_WIN
 SECTX=set()  # (a,b,e,ib,X) windows added by SECTION_EXIT (section_exit.py): exit at the end of a drop before a breakdown, below emin
 _EE_PICKER_WINS=set()
 def pair_cands(i,ia0):
@@ -383,12 +326,6 @@ def pair_cands(i,ia0):
       if STRUCT:  # outro-over-intro (default 2026-10-31): outgoing plays its whole outro to its music end; incoming starts so its drop lands there
         SA,SB=sections.get(a),sections.get(b);es=min(e_max,(SA['music_end']//8)*8);ibs=SB['drop1']-X
         if ibs>=0 and es-X>=ia+16 and ibs+X<nb:cands.append(('n',es,ibs));STRK.add(('n',a,b,es,ibs,X))
-        if __import__('drop_swap').flag_on() and ibs>=0 and es-X>=ia+16:  # DROP_SWAP (2026-11-18 research, off by default): incoming intro has no bass -> also try the cue whose drop lands on the bass swap
-          import drop_swap as _DS;_wa=list(range(es-X,es));_wb=list(range(ibs,ibs+X));_ctx(a,_wa,b,_wb)
-          try:_c=swap_at(a,b,_wa,_wb);_sw=SW
-          finally:_ctx(None)
-          _gb=track(b)['g']['bar'];_ibd=_DS.recue(np.array(_gb.get('low',_gb['all']),float),SB['drop1'],X,ibs,_c,_sw,nb)
-          if _ibd is not None:cands.append(('n',es,_ibd));STRK.add(('n',a,b,es,_ibd,X));print('DROP_SWAP',a,b,'X',X,'cue',ibs,'->',_ibd,'swap',round(_c,2),file=sys.stderr)
         if SB['drop1']-16>=16 and es-X>=ia+16:cands.append(('lb',es,SB['drop1']-16));STRK.add(('lb',a,b,es,SB['drop1']-16,X))  # gold (the listener 5/5, Mix 05 55:10 -> Just Hold On): incoming loops its last intro phrase, drop lands as the outgoing's music ends
       if __import__('section_exit').flag_on():  # SECTION_EXIT (2026-11-28, off by default): data-weighted early exit at the end of a drop before a breakdown
         import section_exit as _SX
@@ -397,26 +334,6 @@ def pair_cands(i,ia0):
           for _ib in sorted(set(range(0,min(81,nb-3*X),16))|({_SB2['drop1']-X} if 0<=_SB2['drop1']-X<nb-X else set())):
             if ('n',_e,_ib) not in _have:cands.append(('n',_e,_ib));_have.add(('n',_e,_ib))
             SECTX.add((a,b,_e,_ib,X))
-      if __import__('window_planner').flag_on(os.environ.get('WINDOW_PLANNER')) or __import__('learned_ranker').flag_on(os.environ.get('RANKER')):  # mid-track section windows: planner or RANKER=1 (both off by default)
-        import window_planner as _WP, sections as _SEC
-        have=set(cands)
-        for kind,e,ib in _WP.engine_cands(_SEC.get(a), _SEC.get(b), X, e_max=e_max, ia=ia):
-          if (kind,e,ib) not in have:
-            cands.append((kind,e,ib)); have.add((kind,e,ib))
-            # win_key form for kind 'n': [kind, e, None, ib, X]
-            PLANNER_EXTRA_WINS.add((kind, e, None, ib, X))
-      if __import__('replica_rule').flag_on():  # REPLICA v1 pro-replication window (2026-11-18, off by default)
-        import replica_rule as _RR, sections as _SEC
-        have=set(cands)
-        for kind,e,ib in _RR.engine_cands(_SEC.get(a), _SEC.get(b), X, e_max=e_max, ia=ia, a_id=a):
-          if (kind,e,ib) not in have:
-            cands.append((kind,e,ib)); have.add((kind,e,ib)); PLANNER_EXTRA_WINS.add((kind, e, None, ib, X))
-      if __import__('replica_rule').drop_mode()!='off':  # DROPCAND drop-exit / drop-cue windows (2026-11-18, off by default)
-        import replica_rule as _RR, sections as _SEC
-        have=set(cands)
-        for kind,e,ib in _RR.drop_engine_cands(_SEC.get(a), _SEC.get(b), X, e_max=e_max, ia=ia):
-          if (kind,e,ib) not in have:
-            cands.append((kind,e,ib)); have.add((kind,e,ib)); PLANNER_EXTRA_WINS.add((kind, e, None, ib, X))
       if os.environ.get('PLAN_LAND','0') not in ('','0'):  # PLAN_LAND (2026-11-20 beats RCA, off by default): 'landing' breakdown fades for the DRUMCLASH veto fallback only
         # outgoing exits where one of its breakdowns ends (= start of a drop, the X bars before it outside every drop); incoming cue =
         # one of its drop starts minus X (the X bars before it outside every drop). 8-bar phrase granularity, may be off the 16-bar grid
@@ -480,37 +397,6 @@ def pair_cands(i,ia0):
     if b in ANCH and b not in NOIN:  # incoming anchor: start early enough to keep >=160 bars of its own music
       bmx=min(tail0(alb,bb),nb)-160;cands=[c for c in cands if c[2]<=max(0,bmx)] or cands
     LW=float(os.environ.get('LW',0.4))
-    THINK=set();DCUE=set();LDE=None
-    if STRUCT_THIN or THIN_DROPCUE:
-      for (k_,a_,b_,es_,ib_,X_) in list(STRK):
-        if a_!=a or b_!=b or X_!=X:continue
-        wa_=range(es_-X,es_);wb_=[ib_+(k%16) for k in range(X)] if k_=='lb' else range(ib_,ib_+X)
-        if thin_swap(a,b,wa_,wb_):
-          THINK.add((k_,a,b,es_,ib_,X));d1_=sections.get(b)['drop1']
-          if THIN_DROPCUE:
-            for (kk,ee,qq) in cands:
-              if kk=='n' and ee==es_ and qq<=d1_<=qq+X-4 and ('n',a,b,ee,qq,X) not in STRK:DCUE.add(('n',a,b,ee,qq,X))
-      THIN_LOG.append(dict(a=a,b=b,X=X,thin=sorted(map(str,THINK)),dropcue=sorted(map(str,DCUE))))
-      _dra=sections.get(a).get('drops') or [];LDE=(_dra[-1][1]-8) if (_dra and THINK and STRUCT_THIN) else None  # payoff guard: with the bonus gone, never trade the outgoing's last drop for it
-      if THINK:print('THIN',a,b,'X',X,'thin',sorted(THINK),'dropcue',sorted(DCUE),file=sys.stderr)
-    SLOWS=[];SLOWALT=set();LDE2=None
-    if SLOWDOWN:
-      SLOWS=slow_secs(a);_dra=sections.get(a).get('drops') or []
-      if SLOWS and _dra:
-        LDE2=_dra[-1][1]-8;d1b_=sections.get(b)['drop1']
-        hit=[k6 for k6 in STRK if k6[1]==a and k6[2]==b and k6[5]==X and any(x<=k6[3]-X<y for x,y in SLOWS)]
-        if hit:
-          s0=min(x for x,y in SLOWS if x>=LDE2) if any(x>=LDE2 for x,y in SLOWS) else None
-          if s0 is not None:
-            alts=[ee for (kk,ee,qq) in cands if kk=='n' and LDE2<=ee-X<s0]
-            ib_=d1b_-X
-            if alts and ib_>=0 and ib_+X<nb:
-              ee=max(alts)
-              if ('n',ee,ib_) not in set(cands):cands.append(('n',ee,ib_))
-              SLOWALT.add(('n',a,b,ee,ib_,X))
-        if not hit:LDE2=None  # payoff guard only where the slowdown actually displaced the bonus window
-        SLOW_LOG.append(dict(a=a,b=b,X=X,slow=SLOWS,hit=[str(h) for h in hit],alt=[str(h) for h in SLOWALT]))
-        print('SLOWDOWN',a,b,'X',X,'slow',SLOWS,'bonus window hit',hit,'alt',sorted(SLOWALT),file=sys.stderr)
     for kind,e,ib in cands:
       if kind=='lx':e,p=e;wa=lx_wa(a,p,X);ea=e;NOVOC.add(a)
       elif kind in('la','ab'):e,p=e;wa=[p+(k%16) for k in range(X)];ea=e
@@ -538,22 +424,12 @@ def pair_cands(i,ia0):
       if kind=='n' and (a,b,ea,ib,X) in SECTX:sc=(sc[0]+__import__('section_exit').cost(),)+sc[1:]
       if __import__('energy_stab').on():  # ESTAB (2026-11-24 midnight research, off by default): predicted energy-dip cost, src2/energy_stab.py
         _ec,_ed=__import__('energy_stab').cost(track(a)['g']['bar'],track(b)['g']['bar'],list(wa),list(wb));r['estab_dip']=round(_ed,2);sc=(sc[0]+_ec,)+sc[1:]
-      if SLOWS and kind in ('n','lb') and any(x<=ea-X<y for x,y in SLOWS):sc=(sc[0]+STRUCTW,)+sc[1:]  # SLOWDOWN: blend may not start inside the outgoing's outro / in-drop slowdown
-      if SLOWALT and _k6 in SLOWALT and not EXITPOS:sc=(sc[0]-STRUCTW,)+sc[1:]
       if EXITPOS:sc=(sc[0]+exitpos_term(a,b,ea,ib,X,e_max),)+sc[1:]
-      if LDE2 is not None and ea-X<LDE2:sc=(sc[0]+STRUCTW,)+sc[1:]  # SLOWDOWN payoff guard: never start before the last 8 bars of A's last drop  # SLOWDOWN: pro-like alternative inherits the outro-over-intro bonus
-      if LDE is not None and ea-X<LDE:sc=(sc[0]+STRUCTW,)+sc[1:]  # STRUCT_THIN payoff guard (2026-11-19): blend may not start before A's last drop has played (its last 8 bars may overlap)
       if _k6 in STRK:
         _bw=STRUCTB if not (STRUCT_COND and not struct_full(a,ea-X,ea)) else 0.0
-        if STRUCT_MID and _SM is not None and _SM.pocket(a) is not None and _bw>0:_bw=STRUCT_MID_B
         if EXITPOS:_bw=0.0
         if OUTRO_QC and _bw>0:_bw*=1-outro_qc(a,ea-X,ea)
-        if _k6 in THINK and THIN_DROPCUE and DCUE:_bw=0.0  # THIN_DROPCUE: the bonus moves to the drop-in-overlap cue(s)
-        elif _k6 in THINK and STRUCT_THIN:_bw=STRUCTW*STRUCT_THIN_W
         sc=(sc[0]-_bw-(float(os.environ.get('LOOPPEN',40)) if kind=='lb' and _bw>0 else 0),)+sc[1:]
-      elif _k6 in DCUE and not EXITPOS:sc=(sc[0]-STRUCTW,)+sc[1:]  # blend length chosen per pair from structure + fit (the listener 2026-10-31)
-      if STRUCT_MID and _SM is not None and kind in ('n','lb') and _SM.mid_exit(a,ea):
-        sc=(sc[0]-STRUCT_MID_W,)+sc[1:]
       res.append((sc,kind,(e,p) if kind in('la','ab','lx') else e,ib,r,X))
   X=XMAX;res.sort(key=lambda t:t[0])
   if EXITPOS and EXITPOS_GATE and EXITPOS_DROP and res:
@@ -795,20 +671,12 @@ for i,d in enumerate(decks):
     # mid-cross is not two equal plateau faders (Mix 08 long1e L1). Phrase-snapped unchanged.
     # A thin incoming stretch is handled by moving the swap earlier (swap_before_thin in _ctx),
     # not by delaying the outgoing down-ramp (that was Mix 08 long1g's X1/L1 regression).
-    return _FL.bass_lead(BLEAD,phrase=bool(t.get('swap_phrase')),fade='long' if (t.get('fade',FADE) in ('long','graphcut') or _longish()) else t.get('fade',FADE))
-  # Low lanes follow each blend's own swap_w (BASS_COVER may set swap_w=0 after _ctx resets the global SW).
+    return _FL.bass_lead(BLEAD,phrase=bool(t.get('swap_phrase')),fade='long' if (t.get('fade',FADE)=='long' or _longish()) else t.get('fade',FADE))
+  # Low lanes follow each blend's own swap_w.
   lo=[]
   if i>0 and trans[i-1]['swap_w']>0:lo+=ramp(at(trans[i-1])+lead(trans[i-1])[1],True,trans[i-1]['swap_w'])
   if i<len(decks)-1 and trans[i]['swap_w']>0:lo+=ramp(at(trans[i])-lead(trans[i])[0],False,trans[i]['swap_w'])
   if lo:d['auto']['low']=lo
-  # MID_HOLD (2026-11-25 midnight research, off by default): incoming 150 Hz-2 kHz band held MID_HOLD_DB under the
-  # crossfader until the bass swap, then opened on the SAME raised cosine as the incoming low lane, so melody/vocal
-  # mids land with the bassline on the phrase instead of creeping in at the plateau (RCA 2026-11-23 'random piano').
-  # Pro corpus (860 corpus_v2 deck-gain curves): incoming mids reach full level with the bass (median 0 bars, IQR -1..+3)
-  # and sit ~2.6 dB under the incoming highs before that. Kim, Yang & Nam (NIME 2021): DJs ride EQs in ~72% of transitions.
-  if os.environ.get('MID_HOLD','0')=='1' and i>0 and trans[i-1]['swap_w']>0:
-    _g0=10**(-float(os.environ.get('MID_HOLD_DB',6))/20)
-    d['auto']['mid']=[[p[0],round(_g0+(1-_g0)*p[1],5)] for p in ramp(at(trans[i-1])+lead(trans[i-1])[1],True,trans[i-1]['swap_w'])]
   hi=([] if i==0 or trans[i-1]['high_bar'] is None else ramp(trans[i-1]['high_bar']+1,True,2))+([] if i==len(decks)-1 or trans[i]['high_bar'] is None else ramp(trans[i]['high_bar']+1,False,2))
   if hi:d['auto']['high']=hi
   if i in EOS:d['echo_out']=dict(EOUT)
@@ -824,7 +692,7 @@ for t in trans:
 import band_eq as _BEQ;BEQ_RUN=None
 if _BEQ.flag_on():  # BAND_EQ (2026-11-28, off by default; BAND_EQ_OFF=1 rolls back): every deck's low/mid/high lanes = learned per-pair mixer knobs (band_eq.py); crossfader unchanged; no phrase snap
   BEQ_RUN=_BEQ.apply_engine(decks,trans,sections.get,pinned=set(PIN));print('BAND_EQ',json.dumps(BEQ_RUN),file=sys.stderr)
-if __import__('bass_wait').on() and not GC:  # 2026-11-27 research, off by default: hold the outgoing low cut until incoming sub-bass is present (bass_wait.py)
+if __import__('bass_wait').on():  # 2026-11-27 research, off by default: hold the outgoing low cut until incoming sub-bass is present (bass_wait.py)
   import bass_wait as _BW
   def _bw_lows(x):
     g=track(x)['g']['bar'];return g.get('low',g['all'])
@@ -833,33 +701,32 @@ if __import__('bass_wait').on() and not GC:  # 2026-11-27 research, off by defau
     except Exception:return {}
   for _r in _BW.apply(decks,trans,_bw_lows,skip=set(PIN),secs_of=_bw_sec):print('BASS_WAIT',_r,file=sys.stderr)
 TE=float(os.environ.get('TAIL_EXIT',0) or 0)  # 2026-11-15 research, off by default: outgoing gone N bars after the bass swap (tail_exit.py)
-if TE>0 and not GC and BEQ_RUN is None:  # BAND_EQ supersedes the hand-coded tail (band_eq.SUPERSEDES; logged in meta band_eq.superseded)
+if TE>0 and BEQ_RUN is None:  # BAND_EQ supersedes the hand-coded tail (band_eq.SUPERSEDES; logged in meta band_eq.superseded)
   import tail_exit as _TE
   _TE.apply(decks,trans,TE,rate=float(os.environ.get('TAIL_RATE',2.75)),skip=set(PIN))
 TS=float(os.environ.get('TAIL_SHALLOW',0) or 0)  # 2026-11-15 research, off by default: max outgoing fall (dB/bar) after the exit starts; residual extends past the window (tail_shape.py)
-if TS>0 and not GC:
+if TS>0:
   import tail_shape as _TS
   _ts_cap=float(os.environ.get('TAIL_SHALLOW_CAP',0) or 0) or None  # 2026-11-16 research, off by default: residual gone by window end + N bars
-  _ts_gate=os.environ.get('TAIL_SHALLOW_GATE','') or None  # 2026-11-16 research, off by default: 'end' = only blends whose exit already sits at the window end
-  _TS.apply(decks,trans,TS,skip=set(PIN),cap=_ts_cap,gate=_ts_gate)
+  _TS.apply(decks,trans,TS,skip=set(PIN),cap=_ts_cap)
 SI=float(os.environ.get('SNAP_IN',0) or 0)  # 2026-11-15 research, off by default: late legal incoming snap + shallow outgoing hold (snap_in.py)
-if SI>0 and not GC:
+if SI>0:
   import snap_in as _SI
   _si_hold=float(os.environ.get('SNAP_IN_DB',12) or 12)
   _si_rate=float(os.environ.get('TAIL_SHALLOW',0) or 0) or _SI.RATE
   _si_extra=float(os.environ.get('SNAP_IN_HOLD',0) or 0)
   _SI.apply(decks,trans,hold_db=_si_hold,rate=_si_rate,skip=set(PIN),hold_extra=_si_extra)
-if __import__('early_exit').flag_on() and not GC:
+if __import__('early_exit').flag_on():
   import early_exit as _EE
   EE_LOG=_EE.apply(decks,trans,secs_of=sections.get,skip=set(PIN))
   for _r in EE_LOG:print('EARLY_EXIT',_r,file=sys.stderr)
-if __import__('pro_fade').flag_on() and not GC:
+if __import__('pro_fade').flag_on():
   import pro_fade as _PF
   def _pf_lows(x):
     g=track(x)['g']['bar'];return g.get('low',g['all'])
   PF_LOG=_PF.apply(decks,trans,skip=set(PIN),lows_of=_pf_lows)
   for _r in PF_LOG:print('PRO_FADE',_r,file=sys.stderr)
-if __import__('level_comp').on() and not GC:  # 2026-11-27 research, off by default: incoming pull-forward through predicted summed-level V-dips (level_comp.py)
+if __import__('level_comp').on():  # 2026-11-27 research, off by default: incoming pull-forward through predicted summed-level V-dips (level_comp.py)
   import level_comp as _LC
   def _lc_lv(x):return track(x)['g']['bar']['all']
   for _r in _LC.apply(decks,trans,_lc_lv,skip=set(PIN)):print('LEVEL_COMP',_r,file=sys.stderr)
@@ -872,20 +739,10 @@ for i in range(len(trans)):
   if f:
     try:_BMX.apply(_BMM,i,f)
     except ValueError as ex:print('bm_fix skipped',trans[i]['a'],'>',trans[i]['b'],ex,file=sys.stderr)
-if GC:
-  import fade_graphcut as _GC
-  _GC.apply(decks,trans)
 # BLEND_LOCK must run before --dry exits: blend_bench.render (official recreate/eval)
 # always plans with --dry and then engine.render_deck. If the lock is only applied
 # on the full-mix path, dry_meta never gets blend_lock_ms and the official clip
 # is a no-op (2026-11-17 RCA, We Are One -> Ghetto Blaster stayed 123 ms apart).
-# BASS_FILL (2026-11-20 midnight research, off by default): src2/bass_fill.py. Render-only; windows, swap and fader unchanged.
-if int(os.environ.get('BASS_FILL',0) or 0) and not GC:
-  import bass_fill as _BF
-  def _bf_lows(x):
-    g=track(x)['g']['bar'];return g.get('low',g['all'])
-  BF_LOG=_BF.apply(decks,trans,_bf_lows,db=float(os.environ.get('BASS_FILL_DB',6) or 6),skip=set(PIN),secs_of=lambda x:sections.get(x))
-  for _r in BF_LOG:print('BASS_FILL',_r,file=sys.stderr)
 import finephase as _FP
 if _FP.lock_flag_on():
   _FP.lock_decks(decks,trans)

@@ -97,6 +97,8 @@ def _save(dec_p, J, decs, repairs, class_veto, **kw):
 
 def _setup():
     import ridegate_live as RG, sections
+    from rules_env import apply_to_environ
+    apply_to_environ()  # rules.json defaults (issue #46); explicit env still wins
     os.environ.update(ENV)   # ride_preview reads its lock/pump flags from the process env (recreate.py exports rules.json the same way)
     return RG.load_pack(RG.pack_path(dict(ENV))), sections
 

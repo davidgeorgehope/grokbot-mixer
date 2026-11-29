@@ -27,7 +27,7 @@ def test_n1128_card_includes_skipped_shadows_and_bass_wait():
     assert card['bass_wait']['delta'] == {'BASS_WAIT': 1}
     assert card['bass_wait']['shadow'] is True
     assert card['bass_wait']['flags_off_by_default'] is True
-    src = inspect.getsource(recreate.apply_rules)
+    src = inspect.getsource(recreate.apply_rules) + str(recreate.RULE_KEYS)
     assert "'BASS_WAIT'" in src
     env = recreate.apply_rules({})
     assert not recreate._flag_on(env.get('BASS_WAIT'))

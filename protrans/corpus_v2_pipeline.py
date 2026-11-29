@@ -615,8 +615,8 @@ def process_pair_v2(c, mix_audio):
 def _real_blend_paths(pro, sa, sb):
     """real_blend.assess on explicit paths; does not write official caches.
 
-    Deck separation is `deck_sep` (default global-lag NNLS; DECK_SEP=adaptive
-    for piecewise-lag STFT Wiener). Rollback: DECK_SEP=ls or DECK_SEP_OFF=1.
+    Deck separation is `deck_sep` (default piecewise-lag STFT Wiener;
+    DECK_SEP=adaptive). Rollback to global-lag NNLS: DECK_SEP=ls or DECK_SEP_OFF=1.
     """
     import deck_sep
     return deck_sep.real_blend_paths(pro, sa, sb)

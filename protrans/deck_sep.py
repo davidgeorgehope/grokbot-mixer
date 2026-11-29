@@ -1,11 +1,9 @@
 """Adaptive frequency-domain deck separation (issue #27).
 
-Today's default is the original global-lag magnitude NNLS (`DECK_SEP=ls`).
-`DECK_SEP=adaptive` turns on piecewise-lag STFT complex Wiener filtering
-(reference cancellation), deck gating, and a per-bar fit residual.
+Default is piecewise-lag STFT complex Wiener filtering (`DECK_SEP=adaptive`):
+reference cancellation, deck gating, and a per-bar fit residual.
 
-Rollback: DECK_SEP=ls or DECK_SEP_OFF=1.
-Do not change the default until the 24 s vs 60 s stability check wins.
+Rollback to the original global-lag magnitude NNLS: DECK_SEP=ls or DECK_SEP_OFF=1.
 """
 from __future__ import annotations
 
@@ -45,7 +43,7 @@ def mode(env=None):
     e = env or os.environ
     if _on(e.get('DECK_SEP_OFF')):
         return 'ls'
-    m = str(e.get('DECK_SEP') or 'ls').strip().lower()
+    m = str(e.get('DECK_SEP') or 'adaptive').strip().lower()
     if m in ('1', 'true', 'on', 'yes', 'adaptive', 'aec', 'wiener'):
         return 'adaptive'
     if m in ('lag_nnls', 'piecewise', 'lag'):

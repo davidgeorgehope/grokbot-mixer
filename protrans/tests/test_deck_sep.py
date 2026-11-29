@@ -33,12 +33,13 @@ def _fade(n, start, rise, sr=S.SR):
     return np.clip((t - start) / max(rise, 1e-6), 0.0, 1.0).astype(np.float32)
 
 
-def test_flag_defaults_to_ls_and_rollback(monkeypatch):
+def test_flag_defaults_to_adaptive_and_rollback(monkeypatch):
     monkeypatch.delenv('DECK_SEP', raising=False)
     monkeypatch.delenv('DECK_SEP_OFF', raising=False)
+    assert S.mode() == 'adaptive'
+    monkeypatch.setenv('DECK_SEP', 'ls')
     assert S.mode() == 'ls'
     monkeypatch.setenv('DECK_SEP', 'adaptive')
-    assert S.mode() == 'adaptive'
     monkeypatch.setenv('DECK_SEP_OFF', '1')
     assert S.mode() == 'ls'
     monkeypatch.setenv('DECK_SEP', 'lag_nnls')

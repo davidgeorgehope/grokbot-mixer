@@ -134,3 +134,20 @@ a fake reentry, without putting third-track pre-roll back into the handoff.
 
 Do not flip the default. Downstream EQ / fader / vocal features would need a
 rebuild, and adaptive currently keeps fewer quality rows.
+
+## 2026-11-29 default promoted to adaptive
+
+After the residual-gate / presence-hold fixes and the second 824-row recount
+(`protrans/results/deck_sep_quality_1016_v2.json`), the default is now
+`DECK_SEP=adaptive`. Rollback: `DECK_SEP=ls` or `DECK_SEP_OFF=1`.
+
+| method | quality-ok | incoming ghosts |
+|---|---:|---:|
+| stored v3 | 489/824 (59.3%) | — |
+| LS + locate fix | 516/824 (62.6%) | 17 |
+| old adaptive | 454/824 (55.1%) | 185 |
+| new adaptive (`2057b84`) | 553/824 (67.1%) | 69 |
+
+19-pair 24 s vs 60 s bass still 17/17 within 2 bars. Remaining work (issue #27
+stays open): 69 incoming ghosts, and a rebuild of downstream EQ / fader / vocal
+features on adaptive decks.

@@ -14,7 +14,12 @@ def plan(meta_path, repack=True):
         M = copy.deepcopy(M); t = M['trans'][0]
         if 'xfader_planned' in t:
             t['xfader'] = t['xfader_planned']
-        B.apply_engine(M['decks'], M['trans'], S.get, env={})
+        def _lows(tid):
+            st = json.load(open(f'/workspace/mixes/src2/st/{tid}.json'))
+            if 'low' not in st['bar']:
+                raise B.BandEqError(f'{tid}: no per-bar low-band energy')
+            return st['bar']['low']
+        B.apply_engine(M['decks'], M['trans'], S.get, env={}, lows_of=_lows)
     return M
 
 

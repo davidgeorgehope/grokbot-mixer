@@ -215,22 +215,27 @@ def _two_decks():
     return [A, Bd], [t], sec
 
 
+def _loud_lows(_id):
+    """Incoming already at body (flat 0 dB): cut stays on the fader-cross anchor."""
+    return np.zeros(256, float)
+
+
 def test_engine_renders_the_joint_pickers_record_exactly_and_fails_on_a_stale_one():
     decks, trans, sec = _two_decks(); P = B.pack()
     ch = B.choose(sec('A'), sec('B'), 148.0, 0.0, 16.0, {}, P)
     rec = dict(template=ch['template'], score=ch['score'], params=ch['params'], version=P['version'])
     env = {'BAND_EQ_PICK': json.dumps({'A>B': rec})}
-    run = B.apply_engine(decks, trans, sec, env=env)
+    run = B.apply_engine(decks, trans, sec, env=env, lows_of=_loud_lows)
     assert trans[0]['band_eq']['src'] == 'joint' and trans[0]['band_eq']['template'] == ch['template']
     assert run['n_learned'] == 1 and 'xfader_planned' in trans[0]
     assert {'gain', 'low', 'mid', 'high'} <= set(decks[0]['auto']) and {'gain', 'low'} <= set(decks[1]['auto'])
     x = [q[1] for q in trans[0]['xfader']]; assert x[0] == 0.0 and x[-1] == 1.0 and all(b_ >= a_ for a_, b_ in zip(x, x[1:]))
     decks, trans, sec = _two_decks()
     with pytest.raises(B.BandEqError):   # record for a blend that is not in this run
-        B.apply_engine(decks, trans, sec, env={'BAND_EQ_PICK': json.dumps({'A>C': rec})})
+        B.apply_engine(decks, trans, sec, env={'BAND_EQ_PICK': json.dumps({'A>C': rec})}, lows_of=_loud_lows)
     decks, trans, sec = _two_decks()
     with pytest.raises(B.BandEqError):   # record from another pack version
-        B.apply_engine(decks, trans, sec, env={'BAND_EQ_PICK': json.dumps({'A>B': dict(rec, version='old')})})
+        B.apply_engine(decks, trans, sec, env={'BAND_EQ_PICK': json.dumps({'A>B': dict(rec, version='old')})}, lows_of=_loud_lows)
 
 
 def test_joint_picker_attaches_a_learned_record_to_every_ranked_window():
@@ -281,6 +286,57 @@ def test_v4_joint_record_renders_exactly(monkeypatch):
     decks, trans, sec = _two_decks(); P = B.pack()
     ch = B.choose(sec('A'), sec('B'), 148.0, 0.0, 16.0, {}, P)
     rec = dict(template=ch['template'], score=ch['score'], params=ch['params'], version=P['version'])
-    run = B.apply_engine(decks, trans, sec, env={'BAND_EQ_PICK': json.dumps({'A>B': rec})})
+    run = B.apply_engine(decks, trans, sec, env={'BAND_EQ_PICK': json.dumps({'A>B': rec})}, lows_of=_loud_lows)
     assert run['version'] == P['version'] and trans[0]['band_eq']['src'] == 'joint'
     assert trans[0]['band_eq']['params'] == {k: round(v, 3) for k, v in ch['params'].items()}
+
+
+def test_source_bass_entry_finds_liquid23_drop_after_the_quiet_predrop():
+    # YaDwXxH-b4A, the incoming track on liquiddnbftw_m6m836_Ic7M__23: cued at source bar 32,
+    # quiet pre-drop at 44-46, drop body at 48. The v4 cut landed on bars 44-46 and pumped.
+    lo = np.array(json.load(open('/workspace/mixes/src2/st/YaDwXxH-b4A.json'))['bar']['low'], float)
+    bar, kind = B.source_bass_entry(lo, 32, 64)
+    assert kind == 'first' and bar == 48
+    # already in the drop
+    bar, kind = B.source_bass_entry(lo, 48, 80)
+    assert kind == 'already' and bar == 48
+    # window that never reaches the drop
+    bar, kind = B.source_bass_entry(lo, 0, 16)
+    assert kind == 'never' and bar is None
+
+
+def test_outgoing_bass_cut_waits_for_a_mid_window_incoming_entry():
+    p = {n: 0.0 for n in ('.'.join(x) for x in B.PARAMS)}
+    # 32-bar v4-like long blend: fader crosses at bar 8, v4 would cut outgoing bass ~1-4 bars after that
+    p.update({'bass.pair.swap_vs_fader': 0.0, 'bass.pair.both_full_bars': 3.55, 'bass.out.end_db': -13.54,
+              'bass.out.centre_rel': 0.99, 'bass.out.width_bars': 3.0, 'bass.inn.start_db': -5.59,
+              'bass.inn.end_db': 0.0, 'bass.inn.centre_rel': 0.0, 'bass.inn.width_bars': 1.0,
+              'fader.out.hold_db': -0.23, 'fader.out.centre_rel': 20.0, 'fader.out.width_bars': 1.0,
+              'fader.inn.hold_db': -5.76, 'fader.inn.centre_rel': -8.0, 'fader.inn.width_bars': 1.0})
+    at = lambda pts, bar: float(np.interp(bar, [q[0] for q in pts], [q[1] for q in pts]))
+    # without a mid-window entry (already-present): cut still follows the fader-cross (bar 8 + overlap)
+    L0 = B.build_lanes(p, 160, 32, 8.0, in_bass=dict(kind='already', at=0.0, src_bar=32.0))
+    assert L0['cut_anchor'] == 'fader_cross'
+    # mid-window entry at blend bar 16 (liquid__23 drop): outgoing lows must still be up through the
+    # quiet pre-drop (bars 12-15) and only fall after the entry + learned overlap
+    L = B.build_lanes(p, 160, 32, 8.0, in_bass=dict(kind='first', at=16.0, src_bar=48.0))
+    assert L['cut_anchor'] == 'in_bass'
+    for b in (160 + 12, 160 + 14, 160 + 15, 160 + 16):
+        assert at(L['out']['low'], b) > 0.9, (b, at(L['out']['low'], b))
+    # after entry + both_full_bars (~3.55) + half width, outgoing bass is down
+    assert at(L['out']['low'], 160 + 16 + 3.55 + 2.0) < 0.5
+    # never: stays on the fader-cross anchor (explicit, not a swallowed error)
+    Ln = B.build_lanes(p, 160, 32, 8.0, in_bass=dict(kind='never', at=None, src_bar=None))
+    assert Ln['cut_anchor'] == 'fader_cross'
+
+
+def test_apply_engine_requires_lows_and_logs_the_in_bass_anchor():
+    decks, trans, sec = _two_decks(); P = B.pack()
+    with pytest.raises(B.BandEqError, match='lows_of'):
+        B.apply_engine(decks, trans, sec, env={})
+    # incoming lows quiet until source bar 16 of this 16-bar blend (deck B maps mix 48 -> source 0)
+    lo = np.full(96, -40.0); lo[16:] = 0.0
+    run = B.apply_engine(decks, trans, sec, env={}, lows_of=lambda _id: lo)
+    be = trans[0]['band_eq']
+    assert run['n_learned'] == 1
+    assert be['in_bass']['kind'] == 'first' and be['in_bass']['at'] == 16 and be['in_bass']['cut_anchor'] == 'in_bass'

@@ -164,6 +164,9 @@ def test_residual_lands_on_deck_levels():
     assert 'residual_frac' in dl
     assert len(dl['residual_frac']) == dl['n_bars']
     assert all(0 <= v <= 1.5 for v in dl['residual_frac'])
+    assert 'fit_confidence' in dl
+    assert len(dl['fit_confidence']) == dl['n_bars']
+    assert all(0 <= v <= 1 for v in dl['fit_confidence'])
 
 
 def test_infer_mixin_uses_canonical_overlap():
@@ -198,12 +201,80 @@ def test_residual_gate_floors_only_unexplained_bars():
     mix = (0.7 * a + 0.7 * b).astype(np.float32)
     gains, _, _, hop, meta = S.fit_gains(mix, a, b, mode_name='adaptive')
     res = np.asarray(meta['residual'], float).copy()
-    # Force the first quarter of frames to look unexplained.
+    # Force the first quarter of frames to look unexplained (touches the start).
     res[: max(1, len(res) // 4)] = 0.99
     dl = S.deck_levels_from_gains(gains, hop, residual=res)
     assert dl['residual_gate'] == S.RESIDUAL_GATE
+    assert 'fit_confidence' in dl and len(dl['fit_confidence']) == dl['n_bars']
     n_floor = sum(1 for x, y, r in zip(dl['all']['a'], dl['all']['b'], dl['residual_frac'])
                   if r > S.RESIDUAL_GATE and x == -80.0 and y == -80.0)
     n_keep = sum(1 for r in dl['residual_frac'] if r <= S.RESIDUAL_GATE)
     assert n_floor >= 1
     assert n_keep >= 1
+    # Start run is floored; later explained bars keep their fitted levels.
+    assert dl['residual_floored'][0] is True
+    assert any(not f for f in dl['residual_floored'])
+
+
+def test_start_unexplained_mask_is_start_only():
+    mask = S._start_unexplained_mask([1, 1, 0, 1, 0, 1, 1])
+    assert list(mask.astype(int)) == [1, 1, 0, 0, 0, 0, 0]
+    assert list(S._start_unexplained_mask([0, 1, 0]).astype(int)) == [0, 0, 0]
+    assert list(S._start_unexplained_mask([1, 1, 1]).astype(int)) == [1, 1, 1]
+    assert list(S._start_unexplained_mask([0, 0, 1, 1]).astype(int)) == [0, 0, 0, 0]
+    assert list(S._start_unexplained_mask([]).astype(int)) == []
+
+
+def test_midclip_residual_keeps_levels_and_does_not_invent_a_ghost():
+    """A mid-blend residual spike must not punch a -80 dB hole."""
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'src2'))
+    import band_eq as B
+    sr, n = S.SR, int(24 * S.SR)
+    a = _tone(300, n)
+    b = _tone(1100, n, rng=np.random.default_rng(12))
+    t = np.arange(n) / sr
+    ga = np.clip((16 - t) / 4, 0, 1)
+    gb = np.clip((t - 8) / 4, 0, 1)
+    mix = (ga * a + gb * b).astype(np.float32)
+    gains, _, _, hop, meta = S.fit_gains(mix, a, b, mode_name='adaptive')
+    res = np.asarray(meta['residual'], float).copy()
+    # Spike residual in the middle third of frames only.
+    i0, i1 = len(res) // 3, 2 * len(res) // 3
+    res[i0:i1] = 0.99
+    dl = S.deck_levels_from_gains(gains, hop, residual=res)
+    mid_high = [i for i, r in enumerate(dl['residual_frac']) if r > S.RESIDUAL_GATE]
+    assert mid_high, 'expected a mid-clip unexplained run'
+    # None of the mid-clip unexplained bars are floored.
+    assert not any(dl['residual_floored'][i] for i in mid_high)
+    assert all(dl['all']['a'][i] > -80.0 and dl['all']['b'][i] > -80.0 for i in mid_high)
+    # Confidence is low on those bars, high elsewhere if residual is small.
+    assert all(dl['fit_confidence'][i] < 0.2 for i in mid_high)
+    q = B.quality(dl)
+    assert 'incoming ghost (at full, gone, then back)' not in (q.get('reasons') or [])
+
+
+def test_tail_residual_does_not_floor_or_invent_a_ghost():
+    """A high-residual last bar must not be floored; that poisons _reentry."""
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'src2'))
+    import band_eq as B
+    sr, n = S.SR, int(24 * S.SR)
+    a = _tone(300, n)
+    b = _tone(1100, n, rng=np.random.default_rng(13))
+    t = np.arange(n) / sr
+    ga = np.clip((16 - t) / 4, 0, 1)
+    gb = np.clip((t - 8) / 4, 0, 1)
+    mix = (ga * a + gb * b).astype(np.float32)
+    gains, _, _, hop, meta = S.fit_gains(mix, a, b, mode_name='adaptive')
+    res = np.asarray(meta['residual'], float).copy()
+    # Spike only the last eighth of frames (touches the end, not the start).
+    res[-(max(1, len(res) // 8)):] = 0.99
+    dl = S.deck_levels_from_gains(gains, hop, residual=res)
+    tail_high = [i for i, r in enumerate(dl['residual_frac']) if r > S.RESIDUAL_GATE]
+    assert tail_high, 'expected a tail unexplained run'
+    assert tail_high[-1] == dl['n_bars'] - 1
+    assert not any(dl['residual_floored'][i] for i in tail_high)
+    assert dl['all']['b'][-1] > -80.0
+    q = B.quality(dl)
+    assert 'incoming ghost (at full, gone, then back)' not in (q.get('reasons') or [])

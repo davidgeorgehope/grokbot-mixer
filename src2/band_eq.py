@@ -8,6 +8,14 @@ EQ curves learned from that distribution. Hard checks still only veto.
 
 Do not turn the flag on until the pro-blend + fresh-pair eval wins.
 Pro tables: protrans/replica/band_eq/band_eq_pro.json (written by measure_corpus).
+
+2026-11-29: when the incoming track's own low band enters mid-blend (first bars
+that sit at the track's loud lows — 80th percentile, same body idea as sections.py),
+the outgoing bass cut is anchored on that entry, then delayed by the already-learned
+both_full_bars overlap. The extra delay after entry is 0 (pro median of
+max(0, bass_swap - entry) on mid-window st-backed pro blends). If the incoming
+bass is already present at the window start, or never reaches body in/just after
+the window, the cut stays on the fader-cross + swap_vs_fader anchor (logged).
 """
 from __future__ import annotations
 import json, os, math
@@ -667,16 +675,111 @@ MIN_W = 1.0          # bars: a knob turn shorter than one bar steps > 0.25 per 1
 STEP = 0.25          # lane points every quarter bar
 
 
-def build_lanes(params, s, X, xc):
+
+# Incoming source bass entry (2026-11-29). Live and corpus use the same detector:
+# first sustained bars at the track's own loud lows (80th percentile of the whole
+# track's <150 Hz bar energy — the same body idea sections.py uses for drops).
+# Not a hand-coded dB gap. Cut delay after a mid-window entry is 0 (pro median of
+# max(0, swap - entry)); the learned overlap is bass.pair.both_full_bars.
+IN_BASS_HOLD = 2
+IN_BASS_PAST = 8          # bars after the window still count (drop just past the end)
+IN_BASS_BODY_PCT = 80
+IN_BASS_DELAY = 0.0       # learned: median extra delay after entry, floored at 0
+
+
+def source_bass_entry(lo, start, end, hold=IN_BASS_HOLD, past=IN_BASS_PAST, body_pct=IN_BASS_BODY_PCT):
+    """First source bar in [start, end+past] where `hold` consecutive bars sit at the
+    track's own loud lows. Returns (bar, kind) with kind 'already' | 'first' | 'never'
+    (bar is None when never)."""
+    lo = np.asarray(lo, float)
+    n = len(lo)
+    if n < 8:
+        raise BandEqError('incoming source lows are too short to find a bass entry')
+    fin = lo[np.isfinite(lo)]
+    if fin.size < 8:
+        raise BandEqError('incoming source lows have too few finite bars to find a bass entry')
+    start = int(np.floor(max(0, start)))
+    end = int(np.ceil(end))
+    hi = min(n, max(start + hold, end + past))
+    if hi - start < hold:
+        return None, 'never'
+    body = float(np.percentile(fin, body_pct))
+
+    def at_body(k):
+        sl = lo[k:k + hold]
+        sl = sl[np.isfinite(sl)]
+        return sl.size >= hold and float(np.min(sl)) >= body
+
+    if at_body(start):
+        return float(start), 'already'
+    for k in range(start, hi - hold + 1):
+        if at_body(k):
+            return float(k), 'first'
+    return None, 'never'
+
+
+def incoming_bass_in_blend(deck, lo, s, X, hold=IN_BASS_HOLD, past=IN_BASS_PAST):
+    """Where the incoming source bass enters, in bars from the blend start.
+    Walks the incoming deck's full_map so loops stay correct. Raises if lows are missing."""
+    if lo is None:
+        raise BandEqError(f"{deck.get('id')}: BAND_EQ needs per-bar incoming source lows")
+    lo = np.asarray(lo, float)
+    if lo.size < 8 or np.isfinite(lo).sum() < 8:
+        raise BandEqError(f"{deck.get('id')}: incoming source lows are too short or empty")
+    n = int(np.ceil(X + past)) + 1
+    src = []
+    for i in range(n):
+        try:
+            src.append(_src_bar(deck, s + i))
+        except BandEqError:
+            if i == 0:
+                raise
+            break
+    if len(src) < hold + 1:
+        raise BandEqError(f"{deck.get('id')}: blend map is too short to find a bass entry")
+    # body from the whole source track; search along the mapped mix bars
+    fin = lo[np.isfinite(lo)]
+    body = float(np.percentile(fin, IN_BASS_BODY_PCT))
+
+    def mapped_at_body(i0):
+        vals = []
+        for j in range(hold):
+            if i0 + j >= len(src):
+                return False
+            sb = src[i0 + j]
+            if sb is None or not np.isfinite(sb):
+                return False
+            k = int(np.floor(sb))
+            if not 0 <= k < len(lo) or not np.isfinite(lo[k]):
+                return False
+            vals.append(float(lo[k]))
+        return min(vals) >= body
+
+    if mapped_at_body(0):
+        return dict(kind='already', at=0.0, src_bar=float(src[0]))
+    for i in range(0, len(src) - hold + 1):
+        if mapped_at_body(i):
+            return dict(kind='first', at=float(i), src_bar=float(src[i]))
+    return dict(kind='never', at=None, src_bar=None)
+
+
+def build_lanes(params, s, X, xc, in_bass=None):
     """{'out': {lane: pts}, 'in': {lane: pts}} for one blend starting at mix bar s, X bars long.
     Knobs are gains relative to the deck's fader (the crossfader stays separate), -40 dB (kill) .. +BOOST_DB. Lanes start (outgoing) and end (incoming)
-    at unity so the deck is untouched outside its blends; the bass keeps an overlap around the learned swap (no bass hole)."""
+    at unity so the deck is untouched outside its blends; the bass keeps an overlap around the learned swap (no bass hole).
+    in_bass: result of incoming_bass_in_blend (kind already|first|never). A mid-window 'first' entry
+    re-anchors the outgoing bass cut on that entry (plus IN_BASS_DELAY and both_full_bars). already/never
+    keep the fader-cross anchor and are logged; in_bass is required by apply_engine (no silent skip)."""
     if X < 4:
         raise BandEqError(f'blend of {X} bars is too short for knob curves')
     p = params; t = np.arange(0, X + 1e-9, STEP)
     if not 0 <= xc <= X:
         raise BandEqError(f'crossfader cross {xc} outside the {X}-bar blend')
     sw = float(np.clip(xc + p['bass.pair.swap_vs_fader'], 0.5, X - 0.5))  # xc = this blend's crossfader cross (bars from s)
+    cut_anchor = 'fader_cross'
+    if in_bass is not None and in_bass.get('kind') == 'first' and in_bass.get('at') is not None:
+        sw = float(np.clip(float(in_bass['at']) + IN_BASS_DELAY, 0.5, X - 0.5))
+        cut_anchor = 'in_bass'
     at = lambda rel, w: float(np.clip(xc + rel, w / 2, X - w / 2))
     out, inn = {}, {}
     for b in BANDS:
@@ -699,7 +802,7 @@ def build_lanes(params, s, X, xc):
         for k, pts in side.items():
             if not all(np.isfinite(v) for _, v in pts):
                 raise BandEqError(f'non-finite {k} lane')
-    return dict(out=out, inn=inn, fader=fx)
+    return dict(out=out, inn=inn, fader=fx, cut_anchor=cut_anchor, in_bass=in_bass)
 
 
 X1_DB_PER_BEAT = 3.0   # guardrails.x1_check: a deck's gain may move at most 3 dB per beat (levels floored at -24 dB)
@@ -775,13 +878,16 @@ def _swap_span(out_low, in_low):
     return None if not mv else [round(min(mv), 3), round(max(mv) + STEP, 3)]
 
 
-def apply_engine(decks, trans, sections_get, pinned=(), env=None):
+def apply_engine(decks, trans, sections_get, pinned=(), env=None, lows_of=None):
     """Replace every deck's fader (gain) and low/mid/high lanes with learned per-pair curves. Pinned outgoing tracks keep their lanes
-    for that blend (logged). Returns the run record (per-blend choice + template usage vs pro rates)."""
+    for that blend (logged). lows_of(track_id) must return the incoming source's per-bar low-band dB (no fallback).
+    Returns the run record (per-blend choice + template usage vs pro rates)."""
     e = env or os.environ
     bad = [f for f in CONFLICT_FLAGS if _on(e.get(f))]
     if bad:
         raise BandEqError(f'BAND_EQ cannot run with {bad}: two lane writers')
+    if lows_of is None:
+        raise BandEqError('BAND_EQ needs lows_of (per-bar incoming source lows); no silent fallback')
     P = pack(); usage = {}; plan = {}
     picks = json.loads(e.get('BAND_EQ_PICK') or '{}')
     for i, t in enumerate(trans):
@@ -797,9 +903,19 @@ def apply_engine(decks, trans, sections_get, pinned=(), env=None):
             c = dict(template=jp['template'], score=jp['score'], usage_price=0.0, ranked=[], params=jp['params'], src='joint')
         else:
             c = choose(sections_get(t['a']), sections_get(t['b']), _src_bar(A, s), _src_bar(Bd, s), X, usage, P); c['src'] = 'engine'
-        L = build_lanes(c['params'], s, X, xcross(t)); plan[i] = L
+        try:
+            lo = lows_of(t['b'])
+        except BandEqError:
+            raise
+        except Exception as ex:
+            raise BandEqError(f"{t['b']}: lows_of failed: {ex}") from ex
+        ib = incoming_bass_in_blend(Bd, lo, s, X)
+        L = build_lanes(c['params'], s, X, xcross(t), in_bass=ib); plan[i] = L
         t['band_eq'] = dict(src=c['src'], template=c['template'], score=c['score'], usage_price=c['usage_price'], ranked=c['ranked'][:3],
-                            params={k: round(v, 3) for k, v in c['params'].items()})
+                            params={k: round(v, 3) for k, v in c['params'].items()},
+                            in_bass=dict(kind=ib['kind'], at=None if ib['at'] is None else round(float(ib['at']), 3),
+                                         src_bar=None if ib['src_bar'] is None else round(float(ib['src_bar']), 3),
+                                         cut_anchor=L['cut_anchor']))
         t['bass_swap'] = _swap_span(L['out']['low'], L['inn']['low']); t['high_bar'] = None; t['swap_phrase'] = False
         t['band_eq']['fader'] = L['fader']
         # the rendered faders ARE the crossfade now: log the virtual crossfader x = atan2(gB, gA) so every check that reads

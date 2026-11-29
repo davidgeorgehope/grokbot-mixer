@@ -478,6 +478,26 @@ def align_paths(pro, sa, sb, mixin=None):
     return mix, aligned, locs
 
 
+def _start_unexplained_mask(high):
+    """True only for a high-residual run that touches the start of the clip.
+
+    Mid-clip residual spikes are noisy cancellation, not silence. Flooring
+    those bars to -80 dB punches a hole that quality._reentry reads as an
+    incoming ghost (at full, gone, then back). A high-residual tail is also
+    left alone: flooring the last bars poisons the incoming "at full"
+    reference that _reentry uses. Only a start-touching run is floored, so a
+    third track in the pre-roll cannot become a fake early handoff.
+    """
+    high = np.asarray(high, bool)
+    mask = np.zeros(high.shape, bool)
+    n = int(high.size)
+    i = 0
+    while i < n and high[i]:
+        mask[i] = True
+        i += 1
+    return mask
+
+
 def deck_levels_from_gains(gains, hop, residual=None, max_bars=400):
     import corpus_v2_pipeline as CP
     dl = CP.per_bar_deck_levels(gains, hop, D, max_bars=max_bars)
@@ -493,17 +513,24 @@ def deck_levels_from_gains(gains, hop, residual=None, max_bars=400):
             e = int(round((i + 1) * frames_per_bar))
             bars.append(round(float(np.mean(res[s:e])) if e > s and s < len(res) else 0.0, 4))
         dl['residual_frac'] = bars
+        # Per-bar fit confidence, independent of the floor: 1 = the two refs
+        # explain the bar, 0 = they explain none of it.
+        dl['fit_confidence'] = [round(float(np.clip(1.0 - r, 0.0, 1.0)), 4) for r in bars]
         # High residual means the two references did not explain the mix
-        # (a third track, or a locate miss). Those bars are not a real fader
-        # position; treat both decks as quiet so handoffs ignore them.
+        # (a third track, or a locate miss). Floor only a start-touching
+        # unexplained run; keep mid-clip and tail fitted levels and
+        # surface the low confidence instead of inventing silence.
+        high = [r > RESIDUAL_GATE for r in bars]
+        floor_mask = _start_unexplained_mask(high)
         floor = -80.0
-        for i, r in enumerate(bars):
-            if r > RESIDUAL_GATE:
+        for i, do_floor in enumerate(floor_mask):
+            if do_floor:
                 for band in ('all', 'bass', 'mids', 'highs', 'drums'):
                     if band in dl:
                         dl[band]['a'][i] = floor
                         dl[band]['b'][i] = floor
         dl['residual_gate'] = RESIDUAL_GATE
+        dl['residual_floored'] = [bool(x) for x in floor_mask]
     return dl
 
 

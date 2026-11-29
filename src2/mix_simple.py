@@ -692,7 +692,11 @@ for t in trans:
   if t['a'] in VOCOFF or t['b'] in VOCOFF:t['notes']=list(t['notes'])+['vocal overlap not checked: no vocal data for '+', '.join(x for x in (t['a'],t['b']) if x in VOCOFF)]
 import band_eq as _BEQ;BEQ_RUN=None
 if _BEQ.flag_on():  # BAND_EQ (2026-11-28, off by default; BAND_EQ_OFF=1 rolls back): every deck's low/mid/high lanes = learned per-pair mixer knobs (band_eq.py); crossfader unchanged; no phrase snap
-  BEQ_RUN=_BEQ.apply_engine(decks,trans,sections.get,pinned=set(PIN));print('BAND_EQ',json.dumps(BEQ_RUN),file=sys.stderr)
+  def _beq_lows(x):
+    g=track(x)['g']['bar']
+    if 'low' not in g: raise _BEQ.BandEqError(f'{x}: no per-bar low-band energy')
+    return g['low']
+  BEQ_RUN=_BEQ.apply_engine(decks,trans,sections.get,pinned=set(PIN),lows_of=_beq_lows);print('BAND_EQ',json.dumps(BEQ_RUN),file=sys.stderr)
 if __import__('bass_wait').on():  # 2026-11-27 research, off by default: hold the outgoing low cut until incoming sub-bass is present (bass_wait.py)
   import bass_wait as _BW
   def _bw_lows(x):

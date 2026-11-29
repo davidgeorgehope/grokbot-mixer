@@ -19,6 +19,7 @@ DEFAULTS = {
     'BASS_SWAP_BARS': 3, 'HIGH_OFS': 8, 'LONG_SOLO': 16, 'LONG_SWAP': 'exit',
     'LONG_SOLO_STRUCT': 1, 'linger_pen_w': 0.15,
     'RIDEGATE': 1, 'RIDEGATE_LOCK': 1, 'RIDEGATE_PUMP': 1,
+    'BAND_EQ': 1,  # 2026-11-29: pack_v4 + incoming-bass-timed cut; rollback BAND_EQ_OFF=1
 }
 
 # Keys forwarded from a rules dict into the process env. Dead flags removed 2026-11-29
@@ -74,6 +75,8 @@ def _apply_off_flags(rules, environ):
         rules['LINGER_SHIFT'] = 0
     if _on(environ.get('BASS_WAIT_OFF')):
         rules['BASS_WAIT'] = 0
+    if _on(environ.get('BAND_EQ_OFF')):
+        rules['BAND_EQ'] = 0
     return rules
 
 
@@ -113,4 +116,6 @@ def apply_to_environ(rules=None, environ=None):
         environ['LINGER_SHIFT'] = '0'
     if _on(environ.get('BASS_WAIT_OFF')):
         environ['BASS_WAIT'] = '0'
+    if _on(environ.get('BAND_EQ_OFF')):
+        environ['BAND_EQ'] = '0'
     return {k: environ.get(k) for k in resolved}

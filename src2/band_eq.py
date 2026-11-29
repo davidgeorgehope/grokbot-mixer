@@ -1,4 +1,4 @@
-"""BAND_EQ (2026-11-28, off by default; rollback BAND_EQ_OFF=1 or unset).
+"""BAND_EQ (2026-11-29, on by default with pack_v4 + incoming-bass-timed cut; rollback BAND_EQ_OFF=1 or BAND_EQ=0).
 
 A DJ mixer has four independent automations per deck: the channel fader plus
 three EQ knobs (low <150 Hz, mid 150-2000 Hz, high >2000 Hz — the same split
@@ -6,7 +6,9 @@ as engine.py). This module measures those curves on pro transitions and, when
 the flag is on, both the default engine and the joint picker choose per-blend
 EQ curves learned from that distribution. Hard checks still only veto.
 
-Do not turn the flag on until the pro-blend + fresh-pair eval wins.
+Promoted 2026-11-29 after dev27 + fresh18 (default + joint, 16- and 32-bar) on real audible faults
+(hard fails, lows-hole, pump, bass handoff). Rollback: BAND_EQ_OFF=1 or BAND_EQ=0. The v3 8-template
+pack stays at pack/ (BAND_EQ_PACK) because 16-bar v3 still beats v4+in-bass on hard fails and v2.
 Pro tables: protrans/replica/band_eq/band_eq_pro.json (written by measure_corpus).
 
 2026-11-29: when the incoming track's own low band enters mid-blend (first bars
@@ -34,8 +36,13 @@ def _on(v):
 
 
 def flag_on(env=None):
+    """On by default. Rollback: BAND_EQ_OFF=1, or an explicit BAND_EQ=0."""
     e = env or os.environ
-    return _on(e.get('BAND_EQ')) and not _on(e.get('BAND_EQ_OFF'))
+    if _on(e.get('BAND_EQ_OFF')):
+        return False
+    if 'BAND_EQ' in e and not _on(e.get('BAND_EQ')):
+        return False
+    return True
 
 
 def _rel(x, floor=-80.0):
@@ -583,7 +590,9 @@ class BandEqError(RuntimeError):
     """Raised (never swallowed) when BAND_EQ is on and a curve cannot be produced."""
 
 
-PACK_DIR = os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', 'protrans', 'replica', 'band_eq', 'pack')  # realpath: the st_pin shadow src2 symlinks this file
+_PACK_ROOT = os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', 'protrans', 'replica', 'band_eq')  # realpath: the st_pin shadow src2 symlinks this file
+PACK_V3_DIR = os.path.join(_PACK_ROOT, 'pack')  # 8-template pack; kept — 16-bar v3 still beats v4+in-bass on hf / v2
+PACK_DIR = os.path.join(_PACK_ROOT, 'pack_v4')  # default after 2026-11-29 promotion
 _PK = {}
 
 

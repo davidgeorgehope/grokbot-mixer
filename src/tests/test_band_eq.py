@@ -1,13 +1,15 @@
-"""BAND_EQ measurer: synthetic mixer curves plus the off-by-default flag."""
+"""BAND_EQ measurer: synthetic mixer curves plus the on-by-default flag and rollback."""
 import os, sys, json, pytest, numpy as np
 sys.path.insert(0, '/workspace/mixes/src2')
 import band_eq as B
 
 
-def test_off_by_default_and_rollback_wins():
-    assert not B.flag_on({})
+def test_on_by_default_and_rollback_wins():
+    assert B.flag_on({})
     assert B.flag_on({'BAND_EQ': '1'})
+    assert not B.flag_on({'BAND_EQ_OFF': '1'})
     assert not B.flag_on({'BAND_EQ': '1', 'BAND_EQ_OFF': '1'})
+    assert not B.flag_on({'BAND_EQ': '0'})
 
 
 def _ramp(n, start, width, up, hold=0.0, floor=-40.0):
@@ -153,8 +155,11 @@ def test_missing_pack_fails_loudly(tmp_path):
         B.pack(str(tmp_path))
 
 
-def test_choose_spreads_templates_by_pro_rate():
+def test_choose_spreads_templates_by_pro_rate(monkeypatch):
     import json
+    # v3 8-template pack only (default pack is now length-aware v4, which has no rates)
+    monkeypatch.setenv('BAND_EQ_PACK', B.PACK_V3_DIR)
+    B._PK.clear()
     P = B.pack(); rate = np.array(P['rates'])
     sa = json.load(open('/workspace/mixes/protrans/corpus_v2/features/kortoo_zT3_wpFES4k__01.json'))['track_a']['sections']
     sb = json.load(open('/workspace/mixes/protrans/corpus_v2/features/kortoo_zT3_wpFES4k__01.json'))['track_b']['sections']
@@ -164,6 +169,7 @@ def test_choose_spreads_templates_by_pro_rate():
         assert set(c['params']) == set(P['params'])
     share = np.array([usage.get(k, 0) for k in range(P['K'])]) / 40
     assert np.all(share <= rate + 0.15)  # one identical pair repeated: no template runs away from its pro rate
+    B._PK.clear()
 
 
 def test_ride_up_is_measured_as_a_boost_not_a_cut_of_the_other_bands():
@@ -242,8 +248,8 @@ def test_joint_picker_attaches_a_learned_record_to_every_ranked_window():
     sys.path[:0] = ['/workspace/mixes/protrans/replica', '/workspace/mixes/protrans']
     import ridegate_live as R, joint_picker as JP
     r = next(r for r in R.load_all_built() if r['id'] == 'joe_syntax_hospital__09')
-    assert 'band_eq' not in JP.decide_live(r, {})
-    d = JP.decide_live(r, {'BAND_EQ': '1'})
+    assert 'band_eq' not in JP.decide_live(r, {'BAND_EQ_OFF': '1'})
+    d = JP.decide_live(r, {})  # on by default
     assert all(c['band_eq']['version'] == B.pack()['version'] and set(c['band_eq']['params']) == set(B.pack()['params']) for c in d['ranked'])
 
 

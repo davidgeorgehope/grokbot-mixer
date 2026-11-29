@@ -20,11 +20,12 @@ SHIPPED = {
     'LONG_SOLO': '16',
     'LONG_SWAP': 'exit',
     'LONG_SOLO_STRUCT': '1',
+    'BAND_EQ': '1',
 }
 
 
 def _clear_keys(monkeypatch):
-    for k in list(RE.RULE_KEYS) + ['RIDEGATE_OFF', 'LINGER_SHIFT_OFF', 'BASS_WAIT_OFF']:
+    for k in list(RE.RULE_KEYS) + ['RIDEGATE_OFF', 'LINGER_SHIFT_OFF', 'BASS_WAIT_OFF', 'BAND_EQ_OFF']:
         monkeypatch.delenv(k, raising=False)
 
 
@@ -75,6 +76,18 @@ def test_ridegate_off_rollback_wins_on_both_paths(monkeypatch):
     assert filled['RIDEGATE'] == filled['RIDEGATE_LOCK'] == filled['RIDEGATE_PUMP'] == '0'
 
 
+def test_band_eq_off_rollback_wins_on_both_paths(monkeypatch):
+    _clear_keys(monkeypatch)
+    official = RE.apply_rules()
+    assert official['BAND_EQ'] == '1'
+    monkeypatch.setenv('BAND_EQ_OFF', '1')
+    official = RE.apply_rules()
+    assert official['BAND_EQ'] == '0'
+    env = {'BAND_EQ': '1', 'BAND_EQ_OFF': '1'}
+    filled = RE.apply_to_environ(environ=env)
+    assert filled['BAND_EQ'] == '0' and env['BAND_EQ'] == '0'
+
+
 def test_fullmix_entry_points_call_apply_to_environ_before_reading_defaults():
     """mix_simple, plan_search and joint_plan must load rules before they read FADE / SWAP_POS / BLEND_LOCK."""
     for rel, needles in (
@@ -96,3 +109,4 @@ def test_rules_json_matches_shipped_defaults():
     assert float(rules['SWAP_POS']) == 0.21
     assert int(rules['HIGH_OFS']) == 8
     assert int(rules['RIDEGATE']) == 1
+    assert int(rules['BAND_EQ']) == 1

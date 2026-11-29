@@ -209,9 +209,10 @@ def _score(a,b,wa,wb,refA):
   alA,loA,vA,rvA,bA=F(a);alB,loB,vB,rvB,bB=F(b);V=L=C=both=G=SG=0
   dA,dB=drums_on(a),drums_on(b);DT=run=0
   for xa,xb in zip(wa,wb):run=run+1 if xa<len(dA) and xb<len(dB) and dA[xa] and dB[xb] else 0;DT=max(DT,run)  # longest straight drums-together run
+  _ga,_gb=[],[]
   for k,(xa,xb) in enumerate(zip(wa,wb)):
     x=float(np.interp(k+0.5,_ee_pts[0],_ee_pts[1])) if _ee_pts is not None else _xpos((k+0.5)/X)
-    ga,gb=np.cos(x*np.pi/2),np.sin(x*np.pi/2);da,dbb=20*np.log10(ga+1e-9),20*np.log10(gb+1e-9)
+    ga,gb=np.cos(x*np.pi/2),np.sin(x*np.pi/2);_ga.append(ga);_gb.append(gb);da,dbb=20*np.log10(ga+1e-9),20*np.log10(gb+1e-9)
     LA,LB=alA[xa]+da,alB[xb]+dbb
     if LA>refA-12 and LB>refA-12:both+=1
     if k<X/2 and LA<refA-10:C+=1
@@ -225,7 +226,10 @@ def _score(a,b,wa,wb,refA):
   _pvd=None;_pld=None;_dpen=DRUMPEN*max(0,16-DT)
   if _ee_info is not None:
     _pvd,_pld=__import__('early_exit').predict_dips(alA,loA,alB,loB,wa,wb,_ee_pts,_ee_info)
-  return dict(c=c,h=h,V=V,L=L,C=C,both=both,G=G,SG=SG,early_exit=int(_ee_info is not None),pred_vdip=_pvd,pred_ldip=_pld,drum_pen=round(_dpen,2),pen=float(os.environ.get('SGPEN',15))*SG+float(os.environ.get('VPEN',100))*V+4*L+float(os.environ.get('BOTHPEN',15))*max(0,10-both)+3*C+float(os.environ.get('GAPPEN',0.5))*G+_dpen,DT=DT)
+  import voc_overlap as _VO
+  _vf=_VO.features(vA,rvA,wa,vB,rvB,wb,gains=(_ga,_gb))
+  _vc=_VO.cost_from_feat(_vf) if _VO.flag_on() else float(os.environ.get('VPEN',100))*V
+  return dict(c=c,h=h,V=V,L=L,C=C,both=both,G=G,SG=SG,early_exit=int(_ee_info is not None),pred_vdip=_pvd,pred_ldip=_pld,drum_pen=round(_dpen,2),pen=float(os.environ.get('SGPEN',15))*SG+_vc+4*L+float(os.environ.get('BOTHPEN',15))*max(0,10-both)+3*C+float(os.environ.get('GAPPEN',0.5))*G+_dpen,DT=DT,voc_lead=int(_vf['both_lead']),voc_nodata=int(_vf['no_data']),voc_class=_vf['bclass'])
 CUEW=float(os.environ.get('CUEW',0))  # pro cue-point term (cue.py, Raveform-trained); 0 = off until the listener hears the A/B
 if CUEW>0:
   import cue;CM=cue.load();_CX={}

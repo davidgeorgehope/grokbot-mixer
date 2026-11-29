@@ -58,5 +58,11 @@
   "env": "JOINT_LEN_QUOTA",
   "where": "joint_picker.decide_live (len_map_x reorders the model's own ranking: assigned length first) + joint_len_quota.py (per-mix Hungarian assignment at the DJ-balanced pro length rate)",
   "default_engine": "n/a: the default (ridegate) engine has no length choice (always 16 bars); the quota only applies where an engine chooses blend length. Off by default (n1129), rollback JOINT_LEN_QUOTA_OFF=1."
+ },
+ "voc_overlap": {
+  "joint": "read",
+  "env": "VOC_LEARNED",
+  "where": "joint_picker.prior_nats (voc_overlap.nats_for_triple: -ln pro share of both-lead-vocal bins) + src2/mix_simple.py window pen + src2/plan_search.py soft_cost / search veto",
+  "default_engine": "off by default (2026-11-29); rollback VOCPEN_LEARNED_OFF=1. Replaces hand VOCPEN/VPEN and the SOFT=0 zero-bar vocal ban with a pro-rate price; hard V1 veto stays at checks.V1_MAX_BARS."
  }
 }

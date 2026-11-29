@@ -174,21 +174,26 @@ def len_price(dest=None):
 
 
 def prior_nats(r, t, env=None):
-    """pro-rate price (nats, >= 0) of one triple: blend length given the incoming intro, exit position, and a section early exit.
-    Zero when neither flag is on. The default window is priced the same way, so the prior never favours the engine pick."""
+    """pro-rate price (nats, >= 0) of one triple: blend length given the incoming intro, exit position, a section early exit, and (VOC_LEARNED) simultaneous lead-vocal overlap.
+    Zero when no priced flag is on. The default window is priced the same way, so the prior never favours the engine pick."""
     SXON, DLON, _SX, _DLM = _dl_flags(env)
     lp = len_price().get(int(t['X']), 0.0)   # per-length price refit with the pack (pack.json 'len_price'); zero for packs without one
-    if not (SXON or DLON):
-        return lp
-    sa, sb = r['sa'], r['sb']
-    na = int(sa.get('music_end') or sa.get('n_bars'))
-    X = int(t['X']); e = int(t['win'][1]); n = 0.0
-    if DLON:
-        n += _DLM.nats_len(X, sb) + _DLM.nats_skip(na - e)
-    if SXON:
-        emax = (na // 16) * 16; emin = max(96 - X, int(emax * 0.5)); emin += (-emin) % 16; emin = min(emin, emax)
-        if e < emin and e in _SX.exit_ends(sa, X, 0, 10 ** 6):
-            n += _DLM.nats_sx()
+    n = 0.0
+    if SXON or DLON:
+        sa, sb = r['sa'], r['sb']
+        na = int(sa.get('music_end') or sa.get('n_bars'))
+        X = int(t['X']); e = int(t['win'][1])
+        if DLON:
+            n += _DLM.nats_len(X, sb) + _DLM.nats_skip(na - e)
+        if SXON:
+            emax = (na // 16) * 16; emin = max(96 - X, int(emax * 0.5)); emin += (-emin) % 16; emin = min(emin, emax)
+            if e < emin and e in _SX.exit_ends(sa, X, 0, 10 ** 6):
+                n += _DLM.nats_sx()
+    if '/workspace/mixes/src2' not in sys.path:
+        sys.path.insert(0, '/workspace/mixes/src2')
+    import voc_overlap as _VO
+    if _VO.flag_on(env or os.environ):
+        n += _VO.nats_for_triple(r, t, env)
     return n + lp
 
 

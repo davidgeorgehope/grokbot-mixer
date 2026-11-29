@@ -137,7 +137,7 @@ def _ps_ok():
   BADW=PS.bad_windows();PR=PS.prefs()
   def ok(T,a,b,w,ia):
     k=f'{a}>{b}';kind,e,p,ib,X=w['w']
-    if w['voc'] or w['both']<PS.BOTHMIN or (w['R']<0.2 and k not in PS.RELAXR) or w['mel']>PS.MELMAX or w['boff']>PS.BOFFMAX:return False
+    if __import__('voc_overlap').search_veto(w) or w['both']<PS.BOTHMIN or (w['R']<0.2 and k not in PS.RELAXR) or w['mel']>PS.MELMAX or w['boff']>PS.BOFFMAX:return False
     if w['step']>PS.STEPMAX and PR.get(k,3)<4:return False
     if w['w'] in BADW.get(k,[]) or ib>IBMAX:return False
     if not PS._valid({**T['tracks'][a],'id':a},w['w'],ia):return False

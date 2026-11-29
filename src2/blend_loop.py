@@ -39,7 +39,7 @@ def pref_tiebreak(P,w=None,eps=None,scorer=None):
   return tie+rest
 def strict_ok(k,w):
   import plan_search as PS
-  return not(w['voc'] or w['both']<PS.BOTHMIN or w['R']<0.2 or w['mel']>PS.MELMAX or w['boff']>PS.BOFFMAX or w['step']>PS.STEPMAX)
+  return not(__import__('voc_overlap').search_veto(w) or w['both']<PS.BOTHMIN or w['R']<0.2 or w['mel']>PS.MELMAX or w['boff']>PS.BOFFMAX or w['step']>PS.STEPMAX)
 def human_picks():
   """the listener's blind A/B winners (ratings.jsonl type=ab): {pair: win}; they beat the model unless they fail a strict test"""
   B=json.load(open(f'{R}/eval/blend_bench_results.json'));H={}

@@ -65,7 +65,7 @@ def prev_used():
     q=[p['id'] for p in json.load(open(f))];T|=set(q);P|={f'{a}>{b}' for a,b in zip(q,q[1:])}
   return T,P
 def suspects(PR):return {f"{r['a']}>{r['b']}" for r in ears_gate() if r['status']=='suspect' and PR.get(f"{r['a']}>{r['b']}",5)<=3}
-SCORER_ENV=('XBARS','SWAP_POS','SWAP_PHRASE','HEAVY','BASS_SWAP_BARS','DRUMPEN','SGPEN','VPEN','BOTHPEN','GAPPEN','CUEW','LW','SEAMPEN','RPEN','HOLE_DB','HOLEPEN','SEAMMAX','BOTHMIN','HARDPEN','SHORTPEN','LOOPPEN','STRUCT','STRUCTW','LOOP32','SECTION_EXIT','DATA_LIMITS','DATA_LIMITS_OFF')
+SCORER_ENV=('XBARS','SWAP_POS','SWAP_PHRASE','HEAVY','BASS_SWAP_BARS','DRUMPEN','SGPEN','VPEN','BOTHPEN','GAPPEN','CUEW','LW','SEAMPEN','RPEN','HOLE_DB','HOLEPEN','SEAMMAX','BOTHMIN','HARDPEN','SHORTPEN','LOOPPEN','STRUCT','STRUCTW','LOOP32','SECTION_EXIT','DATA_LIMITS','DATA_LIMITS_OFF','VOC_LEARNED','VOCPEN_LEARNED_OFF')
 E4_DB,E4_BARS=10,12  # E4 on predicted (pre-master) levels: calibrated on 12 renders by `validate` (the master compresses dips, so 6 dB/8 bars in LUFS ~ 10 dB/12 bars here)
 E4X={k:float(v) for k,v in (x.split(':') for x in os.environ.get('E4_RELAX','').split(',') if x)}  # per-track predicted-lull limit (bars); the render's E4 guardrail stays the judge
 E4_REF_OFS=1.0  # whole-mix median sits ~0.7 dB above the median of the tracks' own medians (blends sum two decks); measured on a dry plan
@@ -255,7 +255,7 @@ def _pair_row(X,a,b,K,ia=0):
       none=sum(not(xa<len(dA) and dA[xa]) and not(xb<len(dB) and dB[xb]) for xa,xb in zip(wa,wb))
       x=(np.arange(Xn)+.5)/Xn;lv=10*np.log10(np.cos(x*np.pi/2)**2*10**(alA[wa]/10)+np.sin(x*np.pi/2)**2*10**(alB[np.clip(wb,None,len(alB)-1)]/10))
       row['wins'].append(dict(w=[kind,int(e),None if p is None else int(p),int(ib),int(Xn)],pen=round(float(r['pen']),1),bob=int(r['DT']),beatless=int(none),
-        voc=int(r['V']),both=int(r['both']),L=int(r['L']),R=r['R'],dip=round(float(tr[a]['body']-lv.min()),1),lv=[round(float(x),1) for x in lv],cue=round(1-cue.pctl(CM,'out',tr[a]['cuef'],e),3),**clash(FT[a],FT[b],wa,wb),step=entry_step(BT[a],wa,e-1 if kind in('la','ab','lx') else wa[0]-1),boff=beat_off_bars(PT[a],PT[b],DA[a],DA[b],wa,wb)))
+        voc=int(r['V']),voc_lead=int(r.get('voc_lead',0)),voc_nodata=int(r.get('voc_nodata',0)),both=int(r['both']),L=int(r['L']),R=r['R'],dip=round(float(tr[a]['body']-lv.min()),1),lv=[round(float(x),1) for x in lv],cue=round(1-cue.pctl(CM,'out',tr[a]['cuef'],e),3),**clash(FT[a],FT[b],wa,wb),step=entry_step(BT[a],wa,e-1 if kind in('la','ab','lx') else wa[0]-1),boff=beat_off_bars(PT[a],PT[b],DA[a],DA[b],wa,wb)))
   return row
 _RX={}
 def pair_rows(base,pairs,K=400,ia=None):
@@ -408,7 +408,9 @@ def phase_pair_cost(a,b,w):
     return 0.0
 def soft_cost(k,w,PR):
   """search cost for what used to be a pre-reject"""
-  c=VOCPEN*w['voc']+BOTHSPEN*max(0,BOTHMIN-w['both'])+(RSPEN*max(0,0.2-w['R']) if k not in RELAXR else 0)+MELSPEN*max(0,w['mel']-MELMAX)+(STEPSPEN*max(0,w['step']-STEPMAX) if PR.get(k,3)<4 else 0)
+  import voc_overlap as _VO
+  _vc=_VO.cost_from_window(w) if _VO.flag_on() else VOCPEN*w['voc']
+  c=_vc+BOTHSPEN*max(0,BOTHMIN-w['both'])+(RSPEN*max(0,0.2-w['R']) if k not in RELAXR else 0)+MELSPEN*max(0,w['mel']-MELMAX)+(STEPSPEN*max(0,w['step']-STEPMAX) if PR.get(k,3)<4 else 0)
   if k in PREFWIN and w['w']!=PREFWIN[k]:c+=PREFPEN  # soft preference (Mix 05 blends / closed-loop strategy): a cost to deviate, never a lock
   return c
 DBG=collections.Counter() if os.environ.get('PSDBG') else None
@@ -432,12 +434,12 @@ def search(base,lo=58,hi=62,beam=300,BW=(0,60,200),fix_open=True,exclude=(),ban=
           if DBG is not None:DBG[(a[:4],b[:4],'wins',len(row['wins']),row['key_ok'])]+=1
           _ck=f'{a}>{b}'
           if _ck not in _TOPW:  # ranked shortlist per pair (score order, nothing filtered by rule): soft costs + pro_shape + render pen
-            _TOPW[_ck]=sorted(row['wins'],key=lambda w:(soft_cost(_ck,w,PR) if SOFT else 0)+PROW*100*pro_shape(w)+phase_pair_cost(_ck.split('>')[0],_ck.split('>')[1],w)+w['pen']/100+_xpen(w)+DROPPEN*(not _drop_ok(dict(a=_ck.split('>')[0],b=_ck.split('>')[1],**w))))[:WIN_TOPK] if WIN_TOPK and _ck not in PINW else row['wins']
+            _TOPW[_ck]=sorted(row['wins'],key=lambda w:(soft_cost(_ck,w,PR) if (SOFT or __import__('voc_overlap').flag_on()) else 0)+PROW*100*pro_shape(w)+phase_pair_cost(_ck.split('>')[0],_ck.split('>')[1],w)+w['pen']/100+_xpen(w)+DROPPEN*(not _drop_ok(dict(a=_ck.split('>')[0],b=_ck.split('>')[1],**w))))[:WIN_TOPK] if WIN_TOPK and _ck not in PINW else row['wins']
           for w in _TOPW[_ck]:
             if f'{a}>{b}' in PINW and w['w']!=PINW[f'{a}>{b}']:continue  # pinned window (the 5/5 gold blend)
             kind,e,p,ib,X=w['w']
             _k=f'{a}>{b}';_bc=badw_cost(_k,w['w']) if SOFT else (None if w['w'] in BADW.get(_k,[]) else 0)
-            _why=('boff' if w['boff']>BOFFMAX else 'badw' if _bc is None else 'valid' if not _valid(tr[a],w['w'],ia) else None) if SOFT else ('voc' if w['voc'] else 'both' if w['both']<BOTHMIN else 'R' if (w['R']<0.2 and _k not in RELAXR) else 'mel' if w['mel']>MELMAX else 'boff' if w['boff']>BOFFMAX else 'badw' if _bc is None else 'step' if (w['step']>STEPMAX and PR.get(_k,3)<4) else 'cliff' if entry_cliff(K.al[a],entry_prev(kind,e,windows(kind,e,p,ib,X,a)[0]),_cliff_next(kind,windows(kind,e,p,ib,X,a)[0]))>ENTRY_CLIFF_DB else 'valid' if not _valid(tr[a],w['w'],ia) else None)
+            _why=('boff' if w['boff']>BOFFMAX else 'badw' if _bc is None else 'valid' if not _valid(tr[a],w['w'],ia) else None) if SOFT else ('voc' if __import__('voc_overlap').search_veto(w) else 'both' if w['both']<BOTHMIN else 'R' if (w['R']<0.2 and _k not in RELAXR) else 'mel' if w['mel']>MELMAX else 'boff' if w['boff']>BOFFMAX else 'badw' if _bc is None else 'step' if (w['step']>STEPMAX and PR.get(_k,3)<4) else 'cliff' if entry_cliff(K.al[a],entry_prev(kind,e,windows(kind,e,p,ib,X,a)[0]),_cliff_next(kind,windows(kind,e,p,ib,X,a)[0]))>ENTRY_CLIFF_DB else 'valid' if not _valid(tr[a],w['w'],ia) else None)
             if KILL is not None:KILL[(a[:4]+'>'+b[:4],'seen')]+=1
             _pin=f'{a}>{b}' in PINW or PREFWIN.get(f'{a}>{b}')==w['w']  # pinned = already proven by a render (Mix 05 anchor / gold / closed-loop strategy): table filters don't apply
             if _pin:_why=None
@@ -542,7 +544,7 @@ def nudge_log(d,out):
   with open(L,'a') as f:
     for w in d['bl']:
       k=f"{w['a']}>{w['b']}";W=T['pairs'][k]['wins'];w0=min(W,key=lambda x:x['pen'])
-      stuck=bool(w0['voc'] or w0['both']<BOTHMIN or w0['R']<0.2 or w0['mel']>MELMAX or w0['step']>STEPMAX or badw_cost(k,w0['w']))
+      stuck=bool(__import__('voc_overlap').search_veto(w0) or w0['both']<BOTHMIN or w0['R']<0.2 or w0['mel']>MELMAX or w0['step']>STEPMAX or badw_cost(k,w0['w']))
       f.write(json.dumps(dict(t=time.strftime('%H:%M'),plan=out,pair=k,first=w0['w'],chosen=w['w'],stuck=stuck,nudge=nudge_kind(w0['w'],w['w']),soft=round(soft_cost(k,w,{}),1),pro_shape=round(pro_shape(w),2)))+'\n')
 def to_plan(d,base):
   B={p['id']:p for p in json.load(open(base))};out=[]
@@ -567,7 +569,7 @@ def dry(plan,tag):
       if os.path.exists(x):os.remove(x)
 def report_missing(done,K):
   """what the crate lacks: tracks no window can bring in or take out, and how many pairs offer a 16+ bar beat-on-beat window"""
-  T=K.T;tr=K.tr;ok=lambda w:not(w['voc'] or w['both']<8 or w['R']<0.2 or w['mel']>MELMAX or w['boff']>BOFFMAX)
+  T=K.T;tr=K.tr;ok=lambda w:not(__import__('voc_overlap').search_veto(w) or w['both']<8 or w['R']<0.2 or w['mel']>MELMAX or w['boff']>BOFFMAX)
   inn={b:sum(any(ok(w) for w in T['pairs'][f'{a}>{b}']['wins']) for a in tr if a!=b) for b in tr}
   out={a:sum(any(ok(w) for w in T['pairs'][f'{a}>{b}']['wins']) for b in tr if a!=b) for a in tr}
   bob={b:sum(any(ok(w) and w['bob']>=16 for w in T['pairs'][f'{a}>{b}']['wins']) for a in tr if a!=b) for b in tr}

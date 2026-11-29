@@ -1,0 +1,64 @@
+{
+ "n": 49,
+ "excluded": [
+  "alpha_rhythm_u3OiUhgnfkE__14"
+ ],
+ "measured": "demucs htdemucs vocal-stem bar energy (v1_pro_check / checks.vocal_bars) + corpus_v2 mid/high deck levels; MC/quarantine/unscanned dropped via pro_exclusions.excluded_ids(force=True)",
+ "date": "2026-11-29",
+ "lead_db": 6.0,
+ "rel_db": 12.0,
+ "gain_min": 0.3,
+ "floor_db": -45.0,
+ "bins_both_lead": [
+  {
+   "lo": 0,
+   "hi": 0,
+   "n": 27,
+   "p": 0.55102
+  },
+  {
+   "lo": 1,
+   "hi": 2,
+   "n": 11,
+   "p": 0.22449
+  },
+  {
+   "lo": 3,
+   "hi": 7,
+   "n": 6,
+   "p": 0.122449
+  },
+  {
+   "lo": 8,
+   "hi": null,
+   "n": 5,
+   "p": 0.102041
+  }
+ ],
+ "class_counts": {
+  "no_overlap": 18,
+  "call_response": 14,
+  "mixed_overlap": 4,
+  "both_lead": 7,
+  "ducked_only": 6
+ },
+ "class_rates": {
+  "no_overlap": 0.3673,
+  "call_response": 0.2857,
+  "mixed_overlap": 0.0816,
+  "both_lead": 0.1429,
+  "ducked_only": 0.1224
+ },
+ "notes": {
+  "v1_any_rate": 0.51,
+  "v1_p95": 13.999999999999972,
+  "both_lead_p95": 10.399999999999977,
+  "xor_frac_p50_when_overlap": 0.8,
+  "share_of_v1_bars": {
+   "both_lead": 0.572,
+   "lead_backing": 0.0,
+   "both_present": 0.428
+  },
+  "unit_engine": 8
+ }
+}

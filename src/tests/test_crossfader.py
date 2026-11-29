@@ -3,7 +3,7 @@ import os,json,re,sys,numpy as np,pytest
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC=os.environ.get('MIX_SRC','/workspace/mixes/src2');NAME=os.environ.get('MIX_NAME','mixS');BAR=4*60/174.0
 src=open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'guardrails.py')).read()
-ns={'np':np};exec(src[src.index('def x1_check'):src.index('x1_check(M,fail,BAR)')],ns);x1=ns['x1_check']
+ns={'np':np,'__file__':os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'guardrails.py')};exec(src[src.index('def x1_check'):src.index('x1_check(M,fail,BAR)')],ns);x1=ns['x1_check']
 def run(M):
   f=[];x1(M,lambda *a,**k:f.append(a),BAR);return f
 def synth(xs):

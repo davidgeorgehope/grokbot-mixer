@@ -265,6 +265,26 @@ def test_fader_with_no_room_to_hold_is_one_legal_move():
         g = np.interp(bars, [q[0] for q in L[side]['gain']], [q[1] for q in L[side]['gain']])
         db = np.maximum(20 * np.log10(np.maximum(g, 1e-6)), -24.0)
         assert np.abs(db[4:] - db[:-4]).max() <= 3.0
+    # 3 dB/bar gradual-tail rule (issue #50): Mix 11 late-hold faders used to dump 6-10 dB in one bar
+    db_bar = np.abs(db[16:] - db[:-16]) if len(db) > 16 else np.abs(np.diff(db))
+    assert db_bar.max() <= 3.0 + 1e-6
+
+
+def test_fader_lanes_never_exceed_three_db_per_bar():
+    """Late or narrow learned faders are stretched / recentred so the outgoing fall stays <= 3 dB/bar above -24 dB."""
+    p = {n: 0.0 for n in ('.'.join(x) for x in B.PARAMS)}
+    p.update({'fader.out.hold_db': -0.23, 'fader.out.centre_rel': 20.0, 'fader.out.width_bars': 1.0,
+              'fader.inn.hold_db': -6.03, 'fader.inn.centre_rel': -8.0, 'fader.inn.width_bars': 1.0,
+              'bass.pair.both_full_bars': 3.748, 'bass.out.width_bars': 3.0, 'bass.inn.width_bars': 1.0})
+    for X, xc in ((16.0, 8.0), (32.0, 9.0)):
+        L = B.build_lanes(p, 100.0, X, xc, in_bass=dict(kind='never', at=None, src_bar=None))
+        assert L['fader']['out']['width'] >= min(B.fader_wmin(B.FADER_SPAN), X - 2.0) - 0.01
+        assert L['bass_cut'][1] - L['bass_cut'][0] <= X / 2 + 1e-6
+        bars = np.arange(100.0, 100.0 + X + 1e-9, 1.0)
+        g = np.interp(bars, [q[0] for q in L['out']['gain']], [q[1] for q in L['out']['gain']])
+        db = 20 * np.log10(np.maximum(g, 1e-9))
+        steep = [float(x) for x, v in zip(np.diff(db), db[1:]) if v > -24 and x < -3 - 1e-6]
+        assert not steep, (X, steep, L['fader'])
 
 
 V4 = '/workspace/mixes/protrans/replica/band_eq/pack_v4'

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Mix 11 (plan d, Memory Lane excluded): audio-gate every blend, render at gain 9.0, remaster at 8.5 only if true peak is the sole fail, deliver on all-pass.
-# usage (via runjob): bash mix11/render11d.sh [plan_mix11_d.json]
+# usage (via runjob): bash mix11/render11d.sh [plan_mix11_d6.json]
 set -uo pipefail
 export PYTHONUNBUFFERED=1
-PLAN=${1:-plan_mix11_d.json}; NAME=mix11_d
+PLAN=${1:-plan_mix11_d6.json}; NAME=mix11_d
 cd /workspace/mixes/src2
 . /workspace/mixes/mix10/env10.sh
 export CRATE_FILE=/workspace/mixes/mix10/crate_r5.txt PAIR_TABLE=pair_table_10r6.json NUDGE=nudge08_r9c.json BLEND_AUDIO_GATE=1 MIX_NAME=$NAME

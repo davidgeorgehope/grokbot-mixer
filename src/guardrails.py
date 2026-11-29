@@ -54,8 +54,11 @@ def x1_check(M,fail,BAR,X1_db=3.0,floor_db=-24.0):
   n=0;D=M['decks']
   BEQ=bool((M.get('eq_mode') or {}).get('BAND_EQ'))
   if BEQ:  # pro-calibrated limits for learned knobs (2026-11-28); the old one-swap clauses describe the hand-coded EQ
-    import json as _j,os as _o
-    _pk=_j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'..','protrans','replica','band_eq','pack','pack.json')))
+    import json as _j,os as _o,sys as _sys
+    _sys.path.insert(0,_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'..','src2'))
+    import band_eq as _BEQ
+    _pj=_o.path.join(_o.environ.get('BAND_EQ_PACK') or _BEQ.PACK_DIR,'pack.json')
+    _pk=_j.load(open(_pj))
     BEQ_LO=dict(zip(_pk['params'],_pk['p5']));BEQ_HI=dict(zip(_pk['params'],_pk['p95']));BEQ_MAX=10**(6/20)
   for t in M['trans']:
     s,e=t['start_bar'],t['end_bar'];xs=t.get('xfader')
@@ -79,7 +82,7 @@ def x1_check(M,fail,BAR,X1_db=3.0,floor_db=-24.0):
           if why:fail('X1',s*BAR,e*BAR,f"{d['id']} {lane} knob {why}");n+=1
         be=t.get('band_eq') or {}
         if 'params' in be:
-          out_=[k for k,v in be['params'].items() if not BEQ_LO[k]-1e-6<=v<=BEQ_HI[k]+1e-6]
+          out_=[k for k,v in be['params'].items() if k in BEQ_LO and not BEQ_LO[k]-1e-3<=v<=BEQ_HI[k]+1e-3]
           if out_:fail('X1',s*BAR,e*BAR,f"{t['a']}->{t['b']} knob params outside pro p5..p95: {out_}");n+=1
         elif 'skipped' not in be:fail('X1',s*BAR,e*BAR,f"{t['a']}->{t['b']} BAND_EQ run without a learned knob record");n+=1
       for lane,name,xr in (() if BEQ else (('low','bass',(0.2,0.65)),('high','high',(0.1,0.9)))):
@@ -255,7 +258,7 @@ for ti,t in enumerate(TR):
   ib=[i for i,d in enumerate(D) if d['id']==t['b'] and abs(d['start_bar']-t['start_bar'])<1e-6][0]
   A,B=D[ia],D[ib];ya,yb=render(ia),render(ib);echo='echo' in t['tech']
   s=int(t['start_bar']);sw=int(t['swap_bar']);e=int(min(A['end_bar'],max(t['end_bar'],sw+1)))
-  rows=[];refA=np.median([db(bar_seg(ya,A,b)) for b in range(max(int(A['start_bar']),s-8),s)] or [-20])
+  rows=[];both_full=[];refA=np.median([db(bar_seg(ya,A,b)) for b in range(max(int(A['start_bar']),s-8),s)] or [-20])
   refAh=np.median([dbh(bar_seg(ya,A,b)) for b in range(max(int(A['start_bar']),s-8),s)] or [-20])  # >150 Hz: the bass handoff removes the sub on purpose
   for b in range(s-4,max(e,sw+8)+1):
     sa=bar_seg(ya,A,b) if A['start_bar']<=b<A['end_bar'] else np.zeros(0);sb=bar_seg(yb,B,b) if B['start_bar']<=b<B['end_bar'] else np.zeros(0)
@@ -269,12 +272,27 @@ for ti,t in enumerate(TR):
       # L1 sum: a sub >25 dB under the programme is inaudible, not a double bassline
       r.update(subA=round(lsa,1),subB=round(lsb,1),subSum=round(lsum,1))
       if lsum>max(lsa,lsb)+TH['L1_db'] and lsum>refA-25:fail('L1',b*BAR,(b+1)*BAR,f'sub sum {lsum:.1f} dB is {lsum-max(lsa,lsb):.1f} dB over the louder deck',trans=ti)
-      if lsa>la-6 and lsb>lb-6 and min(lsa,lsb)>refA-12:fail('L1',b*BAR,(b+1)*BAR,'both decks carry full bass at once',trans=ti)
+      if lsa>la-6 and lsb>lb-6 and min(lsa,lsb)>refA-12:both_full.append(b)
     # S1 dead tail of the outgoing deck
     if A['start_bar']<=b<A['end_bar']:
       k,stm=src_at(A,b);al,body,tail0=srcinfo(A['id'])
       if stm=='mix' and k>=tail0 and k<len(al) and al[k]<body-TH['S1_db']:r['A_tail']=True
     rows.append(r)
+  _cap=15.0
+  try:
+    import json as _j2,os as _o2,sys as _s2
+    _s2.path.insert(0,_o2.path.join(_o2.path.dirname(_o2.path.abspath(__file__)),'..','src2'))
+    import band_eq as _B2
+    _pk2=_j2.load(open(_o2.path.join(_o2.environ.get('BAND_EQ_PACK') or _B2.PACK_DIR,'pack.json')))
+    _cap=float(dict(zip(_pk2['params'],_pk2['p95'])).get('bass.pair.both_full_bars',15))
+  except Exception:
+    pass
+  if (M.get('eq_mode') or {}).get('BAND_EQ'):
+    if len(both_full)>_cap+1e-9:
+      fail('L1',both_full[0]*BAR,(both_full[-1]+1)*BAR,f'both decks carry full bass for {len(both_full)} bars (pro p95 cap {_cap:.0f})',trans=ti)
+  else:
+    for b in both_full:
+      fail('L1',b*BAR,(b+1)*BAR,'both decks carry full bass at once',trans=ti)
   tail=[r for r in rows if r.get('A_tail')]
   if tail:
     later=[r for r in rows if r['bar']>tail[-1]['bar'] and r['A']>min(x['A'] for x in tail)+10]

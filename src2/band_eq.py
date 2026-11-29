@@ -791,6 +791,7 @@ def build_lanes(params, s, X, xc, in_bass=None):
         cut_anchor = 'in_bass'
     at = lambda rel, w: float(np.clip(xc + rel, w / 2, X - w / 2))
     out, inn = {}, {}
+    bass_cut = [round(float(s + sw - 1.0), 3), round(float(s + sw + 1.0), 3)]
     for b in BANDS:
         g = lambda f: p[f'{b}.{f}']
         ow, iw = min(X / 2, max(MIN_W, g('out.width_bars'))), min(X / 2, max(MIN_W, g('inn.width_bars')))
@@ -799,6 +800,7 @@ def build_lanes(params, s, X, xc, in_bass=None):
             ov = p['bass.pair.both_full_bars']
             ic = max(iw / 2, min(ic, sw - iw / 2))
             oc = min(max(oc, sw + ov + ow / 2), X - ow / 2)
+            bass_cut = [round(float(s + oc - ow / 2), 3), round(float(s + oc + ow / 2), 3)]
         o = _knob_db(t, 0.0, g('out.start_db'), MIN_W / 2, MIN_W) + _knob_db(t, 0.0, g('out.end_db') - g('out.start_db'), oc, ow)
         i = _knob_db(t, g('inn.start_db'), g('inn.end_db'), ic, iw)
         i = i + _knob_db(t, 0.0, -g('inn.end_db'), X - MIN_W / 2, MIN_W)  # back to unity by the blend end
@@ -811,32 +813,53 @@ def build_lanes(params, s, X, xc, in_bass=None):
         for k, pts in side.items():
             if not all(np.isfinite(v) for _, v in pts):
                 raise BandEqError(f'non-finite {k} lane')
-    return dict(out=out, inn=inn, fader=fx, cut_anchor=cut_anchor, in_bass=in_bass)
+    return dict(out=out, inn=inn, fader=fx, cut_anchor=cut_anchor, in_bass=in_bass, bass_cut=bass_cut)
 
 
 X1_DB_PER_BEAT = 3.0   # guardrails.x1_check: a deck's gain may move at most 3 dB per beat (levels floored at -24 dB)
+FADER_DB_PER_BAR = 3.0  # test_outgoing_fader_tail / the listener's abrupt-fade rule; tighter than 3 dB/beat (~12 dB/bar)
+
+
+def fader_wmin(span_db):
+    """Narrowest raised-cosine width (bars) whose max slope stays within 3 dB/bar and 3 dB/beat."""
+    span = abs(float(span_db))
+    # max slope of a raised cosine over `span` dB and width w is span*pi/(2w) dB/bar (= /4 dB/beat)
+    per_bar = span * np.pi / (2 * FADER_DB_PER_BAR) * 1.1
+    per_beat = span * np.pi / (8 * X1_DB_PER_BEAT) * 1.1
+    return max(per_bar, per_beat, 1.0)
 
 
 def fader_lanes(p, s, X, xc, t):
     """learned channel faders: outgoing 0 dB -> -24 dB -> off, incoming off -> -24 dB -> 0 dB, raised cosine in dB centred
-    at xc + centre_rel. A width the X1 rate limit cannot pass is stretched to the narrowest legal one (logged)."""
-    wmin = FADER_SPAN * np.pi / (8 * X1_DB_PER_BEAT) * 1.1      # raised cosine max slope = span*pi/(2w) per bar = /4 per beat
+    at xc + centre_rel. A width the gradual-tail (3 dB/bar) or X1 (3 dB/beat) limit cannot pass is stretched to the
+    narrowest legal one (logged), and the centre is pulled earlier/later so the move still fits."""
     rec = {}
     def one(side):
-        w0 = p[f'fader.{side}.width_bars']; w = min(max(w0, wmin), X - 2.0)
+        w0 = p[f'fader.{side}.width_bars']
         hold = float(np.clip(p[f'fader.{side}.hold_db'], -FADER_SPAN / 2, 0.0))
-        w1 = max(1.0, -hold * np.pi / (8 * X1_DB_PER_BEAT) * 1.1)         # stage 1 at the cross: 0 dB <-> hold, legal speed
+        wcap = max(2.0, X - 2.0)
+        w = min(max(w0, fader_wmin(FADER_SPAN)), wcap)
+        w1 = max(1.0, fader_wmin(-hold) if hold < -1e-6 else 1.0)
         lo, hi = (xc + w1 / 2 + w / 2, X - w / 2 - 1.0) if side == 'out' else (w / 2 + 1.0, xc - w1 / 2 - w / 2)
         merged = lo > hi
         if merged:  # no room for a hold between the stage-1 move at the cross and the final move: ONE legal 24 dB move
             # (two overlapping moves add their slopes: Mix 11 dry I9QG incoming hit 3.2 dB/beat against X1's 3)
             hold = 0.0
+            w = min(max(w0, fader_wmin(FADER_SPAN)), wcap)
             lo, hi = (w / 2, X - w / 2 - 1.0) if side == 'out' else (w / 2 + 1.0, X - w / 2)
+        k = FADER_SPAN + hold   # remaining dB from hold down to the -24 dB floor
+        w = min(max(w, fader_wmin(k)), wcap)
+        if side == 'out':
+            lo, hi = (xc + w1 / 2 + w / 2, X - w / 2 - 1.0) if not merged else (w / 2, X - w / 2 - 1.0)
+        else:
+            lo, hi = (w / 2 + 1.0, xc - w1 / 2 - w / 2) if not merged else (w / 2 + 1.0, X - w / 2)
+        if lo > hi:
+            hold = 0.0; merged = True; w = min(max(w, fader_wmin(FADER_SPAN)), wcap)
+            lo, hi = (w / 2, X - w / 2 - 1.0) if side == 'out' else (w / 2 + 1.0, X - w / 2)
+            k = FADER_SPAN
         c = float(np.clip(xc + p[f'fader.{side}.centre_rel'], lo, hi))
         rec[side] = dict(hold_db=round(hold, 2), centre=round(c, 3), width=round(w, 3), stretched=bool(w > w0 + 1e-9),
                          learned_width=round(w0, 3), merged=merged)
-        k = FADER_SPAN + hold   # remaining dB from hold down to the -24 dB floor
-        w = max(w, k * np.pi / (8 * X1_DB_PER_BEAT) * 1.1)
         if side == 'out':
             db = _knob_db(t, 0.0, hold, float(np.clip(xc, w1 / 2, X)), w1) + _knob_db(t, 0.0, -k, c, w)
             g = 10 ** (db / 20)
@@ -925,7 +948,7 @@ def apply_engine(decks, trans, sections_get, pinned=(), env=None, lows_of=None):
                             in_bass=dict(kind=ib['kind'], at=None if ib['at'] is None else round(float(ib['at']), 3),
                                          src_bar=None if ib['src_bar'] is None else round(float(ib['src_bar']), 3),
                                          cut_anchor=L['cut_anchor']))
-        t['bass_swap'] = _swap_span(L['out']['low'], L['inn']['low']); t['high_bar'] = None; t['swap_phrase'] = False
+        t['bass_swap'] = L.get('bass_cut') or _swap_span(L['out']['low'], L['inn']['low']); t['high_bar'] = None; t['swap_phrase'] = False
         t['band_eq']['fader'] = L['fader']
         # the rendered faders ARE the crossfade now: log the virtual crossfader x = atan2(gB, gA) so every check that reads
         # t['xfader'] sees where the learned faders actually cross; the planned one is kept for the record

@@ -54,8 +54,8 @@ def run_quality_ids(ids, modes=('ls', 'adaptive')):
 
 def main():
     os.environ.setdefault('DECK_SEP', 'ls')
-    dest_stab = os.path.join(HERE, 'deck_sep_adaptive_1129d.json')
-    dest_qual = os.path.join(HERE, 'deck_sep_quality_local_1129d.json')
+    dest_stab = os.path.join(HERE, 'deck_sep_adaptive_1129e.json')
+    dest_qual = os.path.join(HERE, 'deck_sep_quality_local_1129e.json')
 
     print('=== 19-pair 24s vs 60s ===', flush=True)
     report = B.run_19()

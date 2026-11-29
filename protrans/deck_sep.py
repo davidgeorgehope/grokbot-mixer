@@ -33,6 +33,7 @@ RIDGE = 1e-4
 Z_ON, Z_FULL = 3.5, 7.0
 NC_ON, NC_FULL = 0.12, 0.45   # waveform corr at the chosen lag (presence)
 GATE_FORCE = 0.2           # presence below this is treated as off
+GATE_HOLD_S = 2.5          # stay on this long after a brief presence dip
 MODES = ('ls', 'adaptive', 'lag_nnls')
 
 
@@ -140,6 +141,9 @@ def lag_track(mix, src, win_s=LAG_WIN_S, hop_s=LAG_HOP_S, search_s=LAG_SEARCH_S)
         a1 = min(n, a0 + win)
         if a1 - a0 < win // 2:
             lags[i] = lag
+            # Carry the last presence rather than leave a hard 0 at the clip
+            # tail (the centered window hangs off the end).
+            pres[i] = pres[i - 1] if i else 0.0
             continue
         mw = mix[a0:a1]
         s0 = a0 - int(round(lag))
@@ -262,6 +266,40 @@ def _interp_to_hop(t_stft, val, n_out, hop, sr=SR):
     return np.interp(tt, t_stft, val, left=val[0], right=val[-1])
 
 
+def hold_presence(pres, hop_s, hold_s=GATE_HOLD_S, on_th=GATE_FORCE):
+    """Latch a deck on once presence crosses on_th; keep it on for hold_s.
+
+    Presence is a short-center-hop waveform correlation, so a brief lag-track
+    lock loss (or a window hanging off the clip tail) can drop it below
+    GATE_FORCE even when the source is still in the mix. Hard-zeroing the
+    Wiener gain in those hops punches a hole that quality._reentry reads as
+    an incoming ghost. Holding the gate on lets the filter keep estimating.
+    A deck that has never crossed on_th (pre-roll / third track) stays off.
+    """
+    pres = np.asarray(pres, float)
+    if pres.size == 0 or hold_s <= 0:
+        return pres
+    hold_hops = max(1, int(round(float(hold_s) / max(float(hop_s), 1e-6))))
+    out = pres.copy()
+    on = False
+    remaining = 0
+    for i, p in enumerate(pres):
+        if p >= on_th:
+            on = True
+            remaining = hold_hops
+            out[i] = p
+        elif on and remaining > 0:
+            remaining -= 1
+            # Keep the solver in the on branch for the hold window.
+            out[i] = max(p, on_th)
+            if remaining == 0:
+                on = False
+        else:
+            on = False
+            out[i] = p
+    return out
+
+
 def adaptive_band_gains(mix, a, b, pres_a=None, pres_b=None, hop_s=HOP_S):
     """Per-band |gain| curves from a per-bin adaptive complex Wiener filter.
 
@@ -287,6 +325,9 @@ def adaptive_band_gains(mix, a, b, pres_a=None, pres_b=None, hop_s=HOP_S):
 
     wa = to_frames(pres_a)
     wb = to_frames(pres_b)
+    stft_hop_s = float(t_stft[1] - t_stft[0]) if len(t_stft) > 1 else (STFT_HOP / float(SR))
+    wa = hold_presence(wa, stft_hop_s)
+    wb = hold_presence(wb, stft_hop_s)
 
     R00 = np.zeros(F, np.float64)
     R11 = np.zeros(F, np.float64)

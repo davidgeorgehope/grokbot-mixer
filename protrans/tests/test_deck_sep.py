@@ -278,3 +278,65 @@ def test_tail_residual_does_not_floor_or_invent_a_ghost():
     assert dl['all']['b'][-1] > -80.0
     q = B.quality(dl)
     assert 'incoming ghost (at full, gone, then back)' not in (q.get('reasons') or [])
+
+
+def test_hold_presence_latches_on_and_leaves_pre_roll_off():
+    hop_s = 0.5
+    # Never crossed the threshold: stays off, including a mid-clip blip below GATE_FORCE.
+    off = [0.0, 0.05, 0.19, 0.0, 0.1, 0.0]
+    out = S.hold_presence(off, hop_s, hold_s=2.5)
+    assert list(out) == off
+    # Crosses on, dips for 2 s (4 hops), then returns: hold keeps every dip on.
+    on = [0.0, 0.0, 0.5, 0.8, 0.0, 0.0, 0.0, 0.0, 0.7, 0.8]
+    held = S.hold_presence(on, hop_s, hold_s=2.5)
+    assert held[0] == 0.0 and held[1] == 0.0
+    assert held[2] >= S.GATE_FORCE and held[3] >= S.GATE_FORCE
+    assert all(held[i] >= S.GATE_FORCE for i in range(4, 8))
+    assert held[8] >= S.GATE_FORCE
+
+
+
+def test_presence_hold_covers_brief_lock_loss():
+    """A 1.5 s mid-blend presence dip must not punch an incoming-ghost hole."""
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'src2'))
+    import band_eq as B
+    sr, n = S.SR, int(32 * S.SR)
+    a = _tone(300, n)
+    b = _tone(1100, n, rng=np.random.default_rng(14))
+    t = np.arange(n) / sr
+    ga = np.clip((20 - t) / 4, 0, 1)
+    gb = np.clip((t - 8) / 4, 0, 1)
+    mix = (ga * a + gb * b).astype(np.float32)
+    hop_s = 0.25
+    n_h = int(n / (hop_s * sr))
+    tt = (np.arange(n_h) + 0.5) * hop_s
+    pa = np.clip((20 - tt) / 4, 0, 1)
+    pb = np.clip((tt - 8) / 4, 0, 1)
+    pb[(tt >= 16) & (tt < 17.5)] = 0.0
+    gains, rec, times, hop, residual = S.adaptive_band_gains(
+        mix, a, b, pres_a=pa, pres_b=pb, hop_s=hop_s)
+    dl = S.deck_levels_from_gains(gains, hop, residual=residual)
+    n_bars = dl['n_bars']
+    Bv = np.clip(np.asarray(dl['all']['b'][:n_bars], float), -60, 20)
+    bar_t = (np.arange(n_bars) + 0.5) * dl['bar_sec']
+    dip = (bar_t >= 16) & (bar_t < 17.5)
+    full = (bar_t >= 14) & (bar_t < 16)
+    assert dip.any() and full.any()
+    ref = float(np.median(Bv[full]))
+    assert ref > -25, ref
+    assert float(np.min(Bv[dip])) > ref - 15.0, (ref, Bv[dip])
+    q = B.quality(dl)
+    assert 'incoming ghost (at full, gone, then back)' not in (q.get('reasons') or [])
+
+
+def test_lag_track_carries_presence_at_clip_tail():
+    sr, n = S.SR, int(8 * S.SR)
+    rng = np.random.default_rng(15)
+    src = _noiseband(n, 200, 3000, rng=rng)
+    mix = src.copy()
+    lags, pres, hop = S.lag_track(mix, src)
+    assert pres.size > 0
+    # The last hop used to be left at 0 when the centered window ran off the end.
+    assert float(pres[-1]) > 0.0
+    assert float(pres[-1]) >= 0.5 * float(np.median(pres[pres > 0])) if np.any(pres > 0) else True

@@ -1,0 +1,59 @@
+{
+ "mix": "b23best",
+ "mp3": "b23best.mp3",
+ "thresholds": {
+  "E1_db": 7.65,
+  "E2_lufs": -35,
+  "N1_ms": 10,
+  "N1_db": 3.83,
+  "F1_ms": 15,
+  "G1_jit_ms": 8,
+  "G1_abs_ms": 15,
+  "K1_steps": 2,
+  "L1_db": 3,
+  "P1_tp": -1.0,
+  "P1_dc": 0.005,
+  "S1_db": 20,
+  "R1_xcorr": 0.2,
+  "T1_dnb_min": 0.45,
+  "T1_breaks_min": 0.5,
+  "J1_db": 6.5,
+  "E4_db": 6,
+  "E4_bars": 11.82
+ },
+ "info": {
+  "integrated_lufs": -8.6,
+  "true_peak_dbtp": -1.4,
+  "dc": 3.3494825402158312e-06,
+  "grid": []
+ },
+ "n_fail": 1,
+ "by_check": {
+  "V1": 1
+ },
+ "failures": [
+  {
+   "check": "V1",
+   "t": "0:00",
+   "t_end": "0:00",
+   "sec": 0,
+   "msg": "5gFutO20uKA & VdyXzg3nxfU both singing 1 bars from 0:37",
+   "t_hint": "0:37"
+  }
+ ],
+ "warnings": [],
+ "n_warn": 0,
+ "transitions": [
+  {
+   "i": 0,
+   "t": "0:22",
+   "swap": "0:27",
+   "a": "5gFutO20uKA",
+   "b": "VdyXzg3nxfU",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+   "keys": "8A->7A",
+   "flam_max": 8.0,
+   "fails": []
+  }
+ ]
+}

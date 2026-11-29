@@ -113,7 +113,7 @@ def predict(name):
   p=dict(blends=n,bob16=sum(b>=16 for b,_,_ in r),beatless=sum(nn>x/2 for _,nn,x in r),x32=sum(x>=32 for x in lens),
     cov_mean=round(float(np.mean(list(cov.values()))),3),cov_min=min(cov.values()),cov_low=[k for k,v in cov.items() if v<0.5],
     drums_only_ok=ok(T2.test_no_long_drums_only_stretch),anchors_ok=ok(TM.test_anchor_tracks_long_enough),
-    vocal_clash=[c for c in C.vocal_clashes() if not c['whitelisted'] and c['bars']>=1],key_clash=keyclash,E4=e4,
+    vocal_clash=[c for c in C.vocal_clashes() if not c['whitelisted'] and c['bars']>C.V1_MAX_BARS],key_clash=keyclash,E4=e4,
     entry_cliffs=plan_entry_cliffs(M),
     len_min=round(max(d['end_bar'] for d in D)*C.BAR/60,2),drum_runs=[b for b,_,_ in r])
   # bob16/x32 >= half are warnings (test_release_mix02_traits, the listener 2026-11-01), not all_ok gates; Mix 07 r17 shipped at 6/22 x32.

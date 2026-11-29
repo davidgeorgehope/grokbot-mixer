@@ -204,7 +204,7 @@ else:
     prev=p
 # V1 vocal clash
 for c in C.vocal_clashes():
-  if not c['whitelisted'] and c['bars']>=1:fail('V1',0,0,f"{c['a']} & {c['b']} both singing {c['bars']} bars from {c['t']}",t_hint=c['t'])
+  if not c['whitelisted'] and c['bars']>C.V1_MAX_BARS:fail('V1',0,0,f"{c['a']} & {c['b']} both singing {c['bars']} bars from {c['t']}",t_hint=c['t'])
 # K1 keys
 K=C.keys()
 def cam_dist(x,y):

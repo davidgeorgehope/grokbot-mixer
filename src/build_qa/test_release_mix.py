@@ -45,7 +45,7 @@ def test_every_deck_on_its_planned_bar():
     if abs(a['lag_ms'])>C.TOL_DRIFT_MS:bad.append((d['id'],round(mid*C.BAR/60,2),a))
   assert not bad,bad
 def test_no_vocal_clash():
-  bad=[c for c in C.vocal_clashes() if not c['whitelisted'] and c['bars']>=1];assert not bad,bad
+  bad=[c for c in C.vocal_clashes() if not c['whitelisted'] and c['bars']>C.V1_MAX_BARS];assert not bad,bad
 def test_mixdown_beats_aligned_every_overlap_bar():
   R=C.bar_alignment_report();bad=C.alignment_failures(R)
   mix_rows=[r for r in R if r.get('kind')!='interdeck']

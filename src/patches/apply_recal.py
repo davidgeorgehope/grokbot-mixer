@@ -65,9 +65,34 @@ def apply(confirm):
 def revert():
     for p in (GR, BQ):
         if os.path.exists(p + '.pre_recal'): shutil.copy(p + '.pre_recal', p); print('restored', p)
+
+# ---- V1 recal (2026-11-28, approved by the parent for the listener's standing rule: calibrate to the pro p95 only) ----------------------------
+# V1 (two decks singing in the same bar) was "any bar". Pros: protrans/v1_pro_check.py measures it on real pro blends with the harness's own vocal rule;
+# the pro per-blend p95 of both-singing bars is the allowed tolerance. One constant, checks.V1_MAX_BARS, read by guardrails V1, test_no_vocal_clash and plan_search.
+# Rollback: `apply_recal.py v1-rollback` (restores the .pre_v1 backups) or, with no file change, V1_MAX_BARS=0 in the environment.
+V1_FILES = {'checks': os.path.join(SRC, 'tests', 'checks.py'), 'gr': GR, 'bq': BQ, 'ps': os.path.join(ROOT, 'src2', 'plan_search.py')}
+def v1_value():
+    r = json.load(open(os.path.join(ROOT, 'protrans', 'results', 'v1_pro_check.json'))); return round(float(r['p95']), 2), r
+def v1_apply():
+    v, r = v1_value()
+    for p in V1_FILES.values():
+        if not os.path.exists(p + '.pre_v1'): shutil.copy(p, p + '.pre_v1')
+    c = open(V1_FILES['checks']).read()
+    if 'V1_MAX_BARS' not in c:
+        a = "VOC_GAIN=0.3    # ...and the deck's effective vocal gain is above this\n"; assert a in c
+        c = c.replace(a, a + f"V1_MAX_BARS=float(os.environ.get('V1_MAX_BARS','{v}'))  # pro p95 of both-singing bars per blend (n={r['n']}, protrans/results/v1_pro_check.json; was 0 = any bar). V1_MAX_BARS=0 rolls back\n"); open(V1_FILES['checks'], 'w').write(c)
+    for k in ('gr', 'bq', 'ps'):
+        t = open(V1_FILES[k]).read(); n = t.count("c['bars']>=1")
+        if n: open(V1_FILES[k], 'w').write(t.replace("c['bars']>=1", "c['bars']>C.V1_MAX_BARS" if k != 'ps' else "c['bars']>C.V1_MAX_BARS"))
+    print('V1 applied: tolerance', v, 'bars (pro p95, n=%d)' % r['n'])
+def v1_rollback():
+    for p in V1_FILES.values():
+        if os.path.exists(p + '.pre_v1'): shutil.copy(p + '.pre_v1', p); print('restored', p)
 if __name__ == '__main__':
     a = sys.argv[1:] or ['check']
-    if a[0] == 'build': print(json.dumps(build(), indent=1))
+    if a[0] == 'apply-v1': v1_apply() if '--approved-pro-p95' in a else sys.exit('refusing: pass --approved-pro-p95')
+    elif a[0] == 'v1-rollback': v1_rollback()
+    elif a[0] == 'build': print(json.dumps(build(), indent=1))
     elif a[0] == 'apply' and '--rollback' in a: revert()
     elif a[0] == 'apply': apply('--mix11-passed' in a)
     elif a[0] in ('revert', 'rollback'): revert()

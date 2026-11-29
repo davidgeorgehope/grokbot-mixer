@@ -40,7 +40,8 @@ TESTS=[('test_release_bassgap','test_no_bass_gap_in_overlaps'),
   ('test_release_structure_tail','test_outgoing_fader_tail_is_gradual'),('test_release_structure_tail','test_outgoing_audio_tail_never_drops_abruptly'),
   ('test_release_echo_out','test_echo_tail_lands_on_phrase_boundary'),('test_release_echo_out','test_echo_tail_clear_of_incoming_kick'),
   ('test_release_echo_out','test_echo_tail_no_level_jump'),('test_release_echo_out','test_echo_tail_decays_within_4_bars'),
-  ('test_release_echo_out','test_echo_out_leaves_dry_deck_identical')]
+  ('test_release_echo_out','test_echo_out_leaves_dry_deck_identical'),
+  ('test_release_ears','test_backbeats_line_up_through_every_blend')]   # 2026-11-28: blend-local (scores() is per transition); was missing, so Mix 11 ML blend 14 (22 beat-off bars) passed the gate and failed release QA
 # size guards inside a test that assume a whole hour-long mix; on a clip they say nothing about the blend
 SIZE_GUARDS=('too few measurable overlap bars',)
 # Mix-level: reported, not a blend verdict. P1/test_true_peak -> master gain (gain_step.py); E4 compares to the WHOLE-mix median;
@@ -171,7 +172,7 @@ def _run_checks(name):
 def check_clip(name,nudge):
   """guardrails.py (all fail-checks, per-deck renders) + blend-local release tests on the clip build"""
   t0=time.time();env=dict(os.environ,NUDGE=nudge,MIX_SRC=HERE,MIX_NAME=name,MIX_WAV=os.path.join(HERE,f'{name}_master.wav'),
-    MIX_MP3=os.path.join(HERE,f'{name}.mp3'),MIX_DIAG='0',PYTHONWARNINGS='ignore')
+    MIX_MP3=os.path.join(HERE,f'{name}.mp3'),MIX_DIAG='0',PYTHONWARNINGS='ignore',GATE_ALIGN_GUARD_MS=os.environ.get('GATE_ALIGN_GUARD_MS','3'))  # clip-vs-full render margin, see checks.GATE_ALIGN_GUARD_MS
   gdir=os.path.join(HERE,f'{name}_guard');os.makedirs(gdir,exist_ok=True)
   g=subprocess.run([sys.executable,os.path.join(ROOT,'src/guardrails.py'),'--src',HERE,'--name',name,'--mp3',f'{name}.mp3','--nudge',nudge,'--out',gdir],
     capture_output=True,text=True,cwd=HERE,env=env)
@@ -181,6 +182,30 @@ def check_clip(name,nudge):
   js=[l for l in p.stdout.splitlines() if l.startswith('@@JSON@@')]
   P=json.loads(js[-1][8:]) if js else [dict(test='_runner',status='error',msg=p.stderr[-400:])]
   return G,P,tg,time.time()-t0-tg
+
+E4_REF=float(os.environ.get('GATE_E4_REF','-9.8'))   # the whole-mix median S (LUFS) of a Mix 11 master at gain 8.5 (ML render 8:48 PM: -9.8; d6 -9.8 at 8.5)
+def e4_blend(name,s0,M):
+  """guardrails E4 on the clip, but against the WHOLE-mix median (E4_REF) instead of the clip's own: the clip holds the blend with 16 bars of the outgoing deck before it and 8 after, mastered at the planned gain,
+  so a lull that plays out in it (outgoing breakdown solo, incoming still ducked) is the lull the full mix will have. Same threshold (guardrails TH E4_db / E4_bars, pro p95), same ffmpeg ebur128 S (3 s).
+  Skips the first/last 45 s of the mix like guardrails, and the first 3 s of the clip (S warm-up). Returns a list of failure dicts."""
+  import re,numpy as np
+  sys.path.insert(0,os.path.join(ROOT,'src'))
+  o=subprocess.run(['ffmpeg','-nostats','-i',os.path.join(HERE,f'{name}.mp3'),'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr.replace('-inf','-120')
+  L=np.array([(float(t),float(x)) for t,x in re.findall(r't:\s*([\d.]+)\s+TARGET.*?S:\s*(-?[\d.]+)',o)])
+  if not len(L):return [dict(check='E4',msg='clip loudness unreadable')]
+  TH=dict(E4_db=6,E4_bars=11.82);gr=open(os.path.join(ROOT,'src/guardrails.py')).read()   # read the live thresholds so a recal flows through
+  m=re.search(r'E4_db=([\d.]+)',gr);m2=re.search(r'E4_bars=([\d.]+)',gr)
+  if m:TH['E4_db']=float(m.group(1))
+  if m2:TH['E4_bars']=float(m2.group(1))
+  BAR=M['bar_sec'];tm=L[:,0]+s0*BAR;dur=M['len_sec'];ok=(L[:,0]>3)&(tm>45)&(tm<dur-45);low=(L[:,1]<E4_REF-TH['E4_db'])&ok;out=[];i=0
+  while i<len(low):
+    if low[i]:
+      j=i
+      while j<len(low) and low[j]:j+=1
+      if L[j-1,0]-L[i,0]>TH['E4_bars']*BAR:out.append(dict(check='E4',msg=f"{(L[j-1,0]-L[i,0])/BAR:.0f} bars more than {TH['E4_db']:g} dB under the whole-mix median {E4_REF:.1f} LUFS at mix {int(tm[i]//60)}:{int(tm[i]%60):02d} (min {L[i:j,1].min():.1f})"))
+      i=j
+    else:i+=1
+  return out
 
 def verdict(G,P):
   gf=[dict(check=f['check'],t=f.get('t'),msg=f.get('msg','')[:200]) for f in G.get('failures',[])] if 'error' not in G else [dict(check='guardrails_error',msg=G['error'])]
@@ -195,11 +220,12 @@ def gate_blend(M,i,gain,nudge,use_cache=True,keep=False):
   if use_cache and os.path.exists(cf):
     r=json.load(open(cf));r['cached']=True;return r
   os.makedirs(os.path.join(HERE,CLIPS),exist_ok=True);name=f'{CLIPS}/bg_{key}_c'
-  _,rs=render_clip(M,i,gain,nudge,name);G,P,tg,tp=check_clip(name,nudge)
+  _,rs=render_clip(M,i,gain,nudge,name);G,P,tg,tp=check_clip(name,nudge);e4=e4_blend(name,s0,M)
   t=M['trans'][i];r=dict(key=key,trans=i,a=t['a'],b=t['b'],mix_t=f"{int(t['start_bar']*M['bar_sec']//60)}:{int(t['start_bar']*M['bar_sec']%60):02d}",
     window=(M.get('plan') or [{}]*(i+1))[i].get('out_win') if len(M.get('plan') or [])>i else None,clip_bars=[s0,s1],gain=gain,
     secs=dict(render=round(rs,1),guardrails=round(tg,1),tests=round(tp,1),total=round(rs+tg+tp,1)),code=code_hash(),**verdict(G,P),
     guard_fails=G.get('by_check'),tests=P,cached=False)
+  if e4:r['blend_fails']=r['blend_fails']+e4;r['ok']=False;r['e4_whole_mix_median']=E4_REF   # E4 vs the whole-mix median is a blend verdict now (it was mix-level and uncheckable on a clip)
   json.dump(r,open(cf,'w'),indent=1,default=str)
   if not keep:
     for f in glob.glob(os.path.join(HERE,name+'*')):

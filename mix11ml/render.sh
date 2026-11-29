@@ -4,8 +4,10 @@
 set -uo pipefail
 cd /workspace/mixes/src2; . ../mix11ml/env.sh
 PLAN=plan_mix11_ml.json; NAME=mix11_ml; export MIX_NAME=$NAME DELIVER_TAG=ml
-bash /workspace/mixes/mix10/render10.sh "$PLAN" $NAME $NAME.mp3 9.0; rc=$?
-if [ $rc = 0 ]; then python3 /workspace/mixes/mix11/deliver11.py 9.0; exit $?; fi
+G=${GAIN:-8.5}   # 2026-11-28: master at 8.5 from the start (9.0 gave -0.8 dBTP true peak twice); same chain, one render
+bash /workspace/mixes/mix10/render10.sh "$PLAN" $NAME $NAME.mp3 $G; rc=$?
+if [ $rc = 0 ]; then python3 /workspace/mixes/mix11/deliver11.py $G; exit $?; fi
+[ "$G" = "8.5" ] && { echo "RENDER FAILED at 8.5: not delivering"; exit 1; }
 python3 - <<'PY'
 import json,re,sys
 from pathlib import Path

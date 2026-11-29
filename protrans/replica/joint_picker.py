@@ -138,7 +138,17 @@ def triples(r, env=None):
             if d1 is not None and 0 <= d1 - X:
                 for c in r['E']:
                     add(c['v'], d1 - X + 1, X)
+    if _wide_on(env):  # JOINT_WIDE (generator widening, off by default): every 8-bar exit end x every 8-bar incoming cue x the same lengths
+        for X in XSS:
+            for e in range(16 + X + (-(16 + X)) % 8, na + 1, 8):
+                for ib in range(0, nb - X - 16 + 1, 8):
+                    add(e - X + 1, ib + 1, X)
     return out
+
+
+def _wide_on(env=None):
+    v = (env or {}).get('JOINT_WIDE', os.environ.get('JOINT_WIDE'))
+    return v is not None and str(v).strip().lower() not in ('', '0', 'false', 'none', 'no')
 
 
 def _dl_flags(env=None):

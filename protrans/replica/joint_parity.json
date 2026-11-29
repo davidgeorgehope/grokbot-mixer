@@ -51,5 +51,6 @@
   "joint": "read",
   "env": "BAND_EQ",
   "where": "joint_picker._band_eq (per-candidate learned channel faders + low/mid/high knobs from each window's exit/cue/length) -> ridegate_live band_eq_by_win -> recreate._beq_pick -> BAND_EQ_PICK, applied exactly by src2/band_eq.apply_engine"
- }
+ },
+ "_joint_wide": "JOINT_WIDE=1 (protrans/replica/joint_picker.triples, off by default, 2026-11-28 5 PM ET): joint-only generator widening (every 8-bar exit x every 8-bar cue) used only to repair a blend whose shipped candidate list is exhausted in a full-mix build (src2/joint_plan.py widen). Not a planning flag read from mix_simple/plan_search, so no default-engine counterpart is needed (the default engine already scores its own 16-bar grid and DATA_LIMITS cue list)."
 }

@@ -4,7 +4,10 @@ from scipy.signal import butter,sosfiltfilt
 SRC=os.environ.get('MIX_SRC','/workspace/mixes/src2');NAME=os.environ.get('MIX_NAME','mixS')
 WAV=os.environ.get('MIX_WAV',f'{SRC}/{NAME}_master.wav');MP3=os.environ.get('MIX_MP3','/workspace/mixes/dj-mix-03-60.mp3')
 T=174.0;BEAT=60/T;BAR=4*BEAT;SR=44100
-TOL_DRIFT_MS=10;MIN_ANCHOR_S=210;MIN_OVERLAP=16;CUT_DB=15;TP_MAX=-1.0
+TOL_DRIFT_MS=10;MIN_ANCHOR_S=210;
+# blend audio gate only (src2/blend_gate.py sets it; release QA leaves it 0): a 1-minute clip is mastered on its own, and the same bar's lag moves vs the
+# full-mix render (Mix 11 ML blend 19: |delta lag| p50 2, p95 3 ms over 43 bars; bar 2227 -8 ms on the clip, -11 ms in the mix). The gate keeps that margin.
+GATE_ALIGN_GUARD_MS=float(os.environ.get('GATE_ALIGN_GUARD_MS','0'));MIN_OVERLAP=16;CUT_DB=15;TP_MAX=-1.0
 # 2026-11-07 pro calibration (37 admitted clips in protrans/results/admitted.json):
 # non-phrase energy_events at 6.0 dB passed only 27/37 (73%). the listener confirmed the
 # Mix 07 r12 Just Hold On→Solitude 6.2 dB dip is fine, so 6 dB was over-strict.
@@ -242,6 +245,7 @@ def src_voc(b):
   return v,float(np.percentile(v,95))
 VOC_REL_DB=12   # a bar "has vocal" if its vocal-stem energy is within 12 dB of the track's own loud-vocal level
 VOC_GAIN=0.3    # ...and the deck's effective vocal gain is above this
+V1_MAX_BARS=float(os.environ.get('V1_MAX_BARS','13.75'))  # pro p95 of both-singing bars per blend (n=50, protrans/results/v1_pro_check.json; was 0 = any bar). V1_MAX_BARS=0 rolls back
 def vocal_bars(d):
   v,ref=src_voc(d['id']);out=set()
   for i,(k,stem) in enumerate(d['full_map']):
@@ -356,7 +360,7 @@ def alignment_failures(rows=None):
     floor=TAIL_CORR_MIN if tail else CORR_MIN
     if c0<floor:
       continue  # no-info (search miss / other deck dominating / dissimilar patterns)
-    if abs(l0)>TOL_DRIFT_MS:
+    if abs(l0)>TOL_DRIFT_MS-GATE_ALIGN_GUARD_MS:
       bad.append(r)
       continue
     # A stronger odd-beat xcorr peak while |lag_0| <= 10 ms is a DnB alias

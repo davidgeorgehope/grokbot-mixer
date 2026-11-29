@@ -42,6 +42,13 @@ def cue_list(nb, X, d1):
   return sorted(s)
 def outro_frac(): return float(pro()['outro_frac_p5'])
 def drop_frac(): return float(pro()['land_frac_p5'])
+def binom_floor(n, p, q=0.05):
+  """per-blend pro rate -> the count a mix of n blends must reach: the q-quantile of Binomial(n, p) (a mix drawn at the pro rate falls below it only q of the time).
+  Used by the plan tests for drop landing and outro reach instead of a per-mix p5 (which is 0.0 because some pro mixes land nothing: that would disable the check)."""
+  from scipy.stats import binom
+  return int(binom.ppf(q, int(n), float(p)))
+def land_floor(n): return binom_floor(n, pro()['land_rate'])
+def outro_floor(n): return binom_floor(n, pro()['outro_rate'])
 
 # ---- joint (ML) picker port, 2026-11-28 (standing rule: every default improvement also goes into JOINT_PICKER) -------------------------
 # The joint picker scores (exit, cue, length) triples with an ensemble of LambdaMART rankers. Its score is a ranking score; one nat of pro

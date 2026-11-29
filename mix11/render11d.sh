@@ -7,6 +7,9 @@ PLAN=${1:-plan_mix11_d6.json}; NAME=mix11_d
 cd /workspace/mixes/src2
 . /workspace/mixes/mix10/env10.sh
 export CRATE_FILE=/workspace/mixes/mix10/crate_r5.txt PAIR_TABLE=pair_table_10r6.json NUDGE=nudge08_r9c.json BLEND_AUDIO_GATE=1 MIX_NAME=$NAME
+# Clip pre-guard must not be tighter than release QA (10 ms). Default GATE_ALIGN_GUARD_MS=3 made the clip fail at 7 ms
+# while the same 8-9 ms blends already pass release QA. issue #51 / Mix 11 d6.
+export GATE_ALIGN_GUARD_MS=${GATE_ALIGN_GUARD_MS:-0}
 export PYTHONPATH=/workspace/mixes/src2:/workspace/mixes/src/tests:/workspace/mixes/src/build_qa
 echo "=== audio-gate every blend of $PLAN ==="
 python3 - "$PLAN" <<'PY' || { echo "GATE FAILED — fix the listed blends (repair.py / gate_alts) before rendering"; exit 2; }

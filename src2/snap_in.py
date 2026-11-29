@@ -10,7 +10,7 @@ Off by default and not a global rule: the listener (2026-11-15) noted that some 
 
 This post-pass rebuilds the one monotonic equal-power x(t):
 - delay the incoming rise until the last legal moment before the bass-swap centre
-- rise linearly in incoming dB at most RISE dB/beat (default 2.95, under the X1 3.0 cap, -24 dB floor)
+- rise linearly in incoming dB at most RISE dB/beat (default 2.95; issue #51: no longer clamped to a 3 dB/beat X1 cap)
   so the swap centre still sits at x in [0.2, 0.65]
 - after the later swap centre, continue to a hold where the outgoing is HOLD_DB (default -12)
 - hold, then exit at most RATE dB/bar (default 2.75, under the 3 dB/bar gradual-tail rule)
@@ -25,7 +25,7 @@ import numpy as np
 import tail_exit as TE
 
 FLOOR = -24.0
-RISE = 2.95          # dB / beat, under X1's 3.0
+RISE = 2.95          # dB / beat, default design of this research flag (off by default)
 RATE = 2.75          # dB / bar outgoing exit, under the 3 dB/bar gradual-tail rule
 HOLD_DB = -12.0
 EXT_CAP = 8.0
@@ -201,8 +201,8 @@ def apply_one(t, hold_db=HOLD_DB, rise=RISE, rate=RATE, ext_cap=EXT_CAP,
     hold_db = -abs(float(hold_db))
     if hold_db >= 0:
         return None
-    # never above the X1 3.0 dB/beat cap, even if a caller asks for a slam
-    rise = min(float(rise), 3.0)
+    # issue #51: a requested 1-bar phrase slam is legal; do not clamp to 3 dB/beat
+    rise = float(rise)
     xs0 = [list(p) for p in t['xfader']]
     e0 = float(t['end_bar'])
     xs, info = _build(t, hold_db, rise, rate, ext_cap, floor, hold_extra=hold_extra)

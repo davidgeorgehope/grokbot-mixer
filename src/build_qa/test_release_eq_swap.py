@@ -7,10 +7,8 @@ import checks as C,deckpair as P
 pytestmark=pytest.mark.skipif(not os.path.exists(f'{C.SRC}/{C.NAME}_meta.json'),reason='mix meta missing')
 LP=butter(4,150,'low',fs=P.SR,output='sos');HP=butter(4,2000,'high',fs=P.SR,output='sos');BAR=P.BAR;SR=P.SR
 DOUBLE_DB=6;DOUBLE_MAX=2;DIP_DB=4.41  # pro p95 of 33 admitted blends, 2026-11-10 (was 3; src/calib/guard_vs_pro_results.json depth p95=4.414). the listener heard the flagged Mix 08 r11c blends and said they were fine. See docs/PRO_CALIBRATION_2026-11-10.md.
-# BAND_EQ both-full overlap is learned from pro (pack p95 of bass.pair.both_full_bars, ~15). DOUBLE_MAX=2 describes the hand-coded 2-bar swap only.
+# issue #51: both-full cap is pack p95 (~15) on every path. DOUBLE_MAX=2 failed 75% of pack_v4 blends (448/597).
 def _double_max(M):
-  if not (M.get('eq_mode') or {}).get('BAND_EQ'):
-    return DOUBLE_MAX
   try:
     import sys as _s
     _s.path.insert(0,'/workspace/mixes/src2');import band_eq as _B,os
@@ -36,7 +34,7 @@ def blends():
 def _doubled(B):
   ref=max(max(x) for x in B);return sum(min(x)>ref-12 and abs(x[0]-x[1])<DOUBLE_DB for x in B)
 def test_bass_never_doubles():
-  """Both decks' low bands loud and within 6 dB of each other for at most 2 blend bars (the swap itself)."""
+  """Both decks' low bands loud and within 6 dB of each other for at most the pack p95 of pro both-full bars (~15)."""
   M=P.meta();cap=_double_max(M);bad=[]
   for r in blends():
     k=_doubled(r['bars'])

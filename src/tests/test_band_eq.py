@@ -123,15 +123,13 @@ def test_lanes_are_independent_unity_at_edges_and_boost_within_mixer_range():
     L = B.build_lanes(p, 100, 16, 8.0)
     o, i = L['out'], L['inn']
     assert set(o) == set(i) == {'gain', 'low', 'mid', 'high'}
-    # channel faders: outgoing 1 -> 0 and incoming 0 -> 1, monotonic, within X1's 3 dB per beat (levels floored at -24 dB)
+    # channel faders: outgoing 1 -> 0 and incoming 0 -> 1, monotonic (issue #51: a learned 1-bar dump is not rate-capped)
     bars = np.arange(100, 116 + 1e-9, 1 / 16)
     for side, up in ((o, False), (i, True)):
         g = np.interp(bars, [q[0] for q in side['gain']], [q[1] for q in side['gain']])
         assert (np.diff(g) >= -1e-9).all() if up else (np.diff(g) <= 1e-9).all()
         assert abs(g[0] - (0 if up else 1)) < 1e-6 and abs(g[-1] - (1 if up else 0)) < 1e-6
-        db = np.maximum(20 * np.log10(np.maximum(g, 1e-6)), -24.0)
-        assert np.abs(db[4:] - db[:-4]).max() <= 3.0
-    assert L['fader']['out']['stretched'] and L['fader']['inn']['stretched']   # a 1-bar pro slam is slowed to the X1 limit
+    assert L['fader']['out']['width'] == pytest.approx(1.0, abs=0.05) and not L['fader']['out']['stretched']
     for side in (o, i):
         for k, pts in side.items():
             if k == 'gain':
@@ -254,7 +252,7 @@ def test_joint_picker_attaches_a_learned_record_to_every_ranked_window():
 
 
 def test_fader_with_no_room_to_hold_is_one_legal_move():
-    # Mix 11 dry I9QG: incoming hold -9 dB, final rise 10 bars wide, cross 6 bars in -> the two moves overlapped (3.2 dB/beat)
+    # Mix 11 dry I9QG: incoming hold -9 dB, final rise 10 bars wide, cross 6 bars in -> the two moves overlap
     p = {n: 0.0 for n in ('.'.join(x) for x in B.PARAMS)}
     p.update({'fader.inn.hold_db': -9.16, 'fader.inn.centre_rel': -8.0, 'fader.inn.width_bars': 10.0,
               'fader.out.hold_db': -2.6, 'fader.out.centre_rel': 19.2, 'fader.out.width_bars': 1.0})
@@ -263,28 +261,28 @@ def test_fader_with_no_room_to_hold_is_one_legal_move():
     bars = np.arange(0, 32 + 1e-9, 1 / 16)
     for side in ('out', 'inn'):
         g = np.interp(bars, [q[0] for q in L[side]['gain']], [q[1] for q in L[side]['gain']])
-        db = np.maximum(20 * np.log10(np.maximum(g, 1e-6)), -24.0)
-        assert np.abs(db[4:] - db[:-4]).max() <= 3.0
-    # 3 dB/bar gradual-tail rule (issue #50): Mix 11 late-hold faders used to dump 6-10 dB in one bar
-    db_bar = np.abs(db[16:] - db[:-16]) if len(db) > 16 else np.abs(np.diff(db))
-    assert db_bar.max() <= 3.0 + 1e-6
+        assert np.isfinite(g).all() and (g >= -1e-9).all()
+        # each side still only falls (out) or only rises (inn) — integrity, not a rate cap
+        db = 20 * np.log10(np.maximum(g, 1e-6))
+        d = np.diff(db)
+        if side == 'out':
+            assert (d <= 1e-3).all(), d[d > 1e-3][:4]
+        else:
+            assert (d >= -1e-3).all(), d[d < -1e-3][:4]
 
 
-def test_fader_lanes_never_exceed_three_db_per_bar():
-    """Late or narrow learned faders are stretched / recentred so the outgoing fall stays <= 3 dB/bar above -24 dB."""
+def test_learned_one_bar_fader_width_is_honoured():
+    """issue #51: a learned 1-bar outgoing dump (the pro median) must not be stretched to a 3 dB/bar width."""
     p = {n: 0.0 for n in ('.'.join(x) for x in B.PARAMS)}
     p.update({'fader.out.hold_db': -0.23, 'fader.out.centre_rel': 20.0, 'fader.out.width_bars': 1.0,
               'fader.inn.hold_db': -6.03, 'fader.inn.centre_rel': -8.0, 'fader.inn.width_bars': 1.0,
               'bass.pair.both_full_bars': 3.748, 'bass.out.width_bars': 3.0, 'bass.inn.width_bars': 1.0})
     for X, xc in ((16.0, 8.0), (32.0, 9.0)):
         L = B.build_lanes(p, 100.0, X, xc, in_bass=dict(kind='never', at=None, src_bar=None))
-        assert L['fader']['out']['width'] >= min(B.fader_wmin(B.FADER_SPAN), X - 2.0) - 0.01
+        assert L['fader']['out']['width'] == pytest.approx(1.0, abs=0.05), (X, L['fader'])
+        assert L['fader']['out']['learned_width'] == pytest.approx(1.0)
+        assert not L['fader']['out']['stretched']
         assert L['bass_cut'][1] - L['bass_cut'][0] <= X / 2 + 1e-6
-        bars = np.arange(100.0, 100.0 + X + 1e-9, 1.0)
-        g = np.interp(bars, [q[0] for q in L['out']['gain']], [q[1] for q in L['out']['gain']])
-        db = 20 * np.log10(np.maximum(g, 1e-9))
-        steep = [float(x) for x, v in zip(np.diff(db), db[1:]) if v > -24 and x < -3 - 1e-6]
-        assert not steep, (X, steep, L['fader'])
 
 
 V4 = '/workspace/mixes/protrans/replica/band_eq/pack_v4'

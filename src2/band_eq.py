@@ -816,50 +816,32 @@ def build_lanes(params, s, X, xc, in_bass=None):
     return dict(out=out, inn=inn, fader=fx, cut_anchor=cut_anchor, in_bass=in_bass, bass_cut=bass_cut)
 
 
-X1_DB_PER_BEAT = 3.0   # guardrails.x1_check: a deck's gain may move at most 3 dB per beat (levels floored at -24 dB)
-FADER_DB_PER_BAR = 3.0  # test_outgoing_fader_tail / the listener's abrupt-fade rule; tighter than 3 dB/beat (~12 dB/bar)
-
-
-def fader_wmin(span_db):
-    """Narrowest raised-cosine width (bars) whose max slope stays within 3 dB/bar and 3 dB/beat."""
-    span = abs(float(span_db))
-    # max slope of a raised cosine over `span` dB and width w is span*pi/(2w) dB/bar (= /4 dB/beat)
-    per_bar = span * np.pi / (2 * FADER_DB_PER_BAR) * 1.1
-    per_beat = span * np.pi / (8 * X1_DB_PER_BEAT) * 1.1
-    return max(per_bar, per_beat, 1.0)
+# issue #51: do not stretch learned fader widths to a 3 dB/bar or 3 dB/beat cap.
+# 83.2% of measured pro outgoing faders in pack_v4 (268/322) dump in <= 1 bar (~4.5 dB/beat on the -3..-21 dB span).
 
 
 def fader_lanes(p, s, X, xc, t):
     """learned channel faders: outgoing 0 dB -> -24 dB -> off, incoming off -> -24 dB -> 0 dB, raised cosine in dB centred
-    at xc + centre_rel. A width the gradual-tail (3 dB/bar) or X1 (3 dB/beat) limit cannot pass is stretched to the
-    narrowest legal one (logged), and the centre is pulled earlier/later so the move still fits."""
+    at xc + centre_rel. Learned width is honoured (clipped only so the move fits in the window)."""
     rec = {}
     def one(side):
         w0 = p[f'fader.{side}.width_bars']
         hold = float(np.clip(p[f'fader.{side}.hold_db'], -FADER_SPAN / 2, 0.0))
         wcap = max(2.0, X - 2.0)
-        w = min(max(w0, fader_wmin(FADER_SPAN)), wcap)
-        w1 = max(1.0, fader_wmin(-hold) if hold < -1e-6 else 1.0)
+        w = min(max(float(w0), 1.0), wcap)
+        w1 = 1.0  # stage-1 at the cross: 0 dB <-> hold, one bar (pro median dump)
         lo, hi = (xc + w1 / 2 + w / 2, X - w / 2 - 1.0) if side == 'out' else (w / 2 + 1.0, xc - w1 / 2 - w / 2)
         merged = lo > hi
-        if merged:  # no room for a hold between the stage-1 move at the cross and the final move: ONE legal 24 dB move
-            # (two overlapping moves add their slopes: Mix 11 dry I9QG incoming hit 3.2 dB/beat against X1's 3)
+        if merged:  # no room for a hold between the stage-1 move at the cross and the final move: one 24 dB move
             hold = 0.0
-            w = min(max(w0, fader_wmin(FADER_SPAN)), wcap)
             lo, hi = (w / 2, X - w / 2 - 1.0) if side == 'out' else (w / 2 + 1.0, X - w / 2)
-        k = FADER_SPAN + hold   # remaining dB from hold down to the -24 dB floor
-        w = min(max(w, fader_wmin(k)), wcap)
-        if side == 'out':
-            lo, hi = (xc + w1 / 2 + w / 2, X - w / 2 - 1.0) if not merged else (w / 2, X - w / 2 - 1.0)
-        else:
-            lo, hi = (w / 2 + 1.0, xc - w1 / 2 - w / 2) if not merged else (w / 2 + 1.0, X - w / 2)
         if lo > hi:
-            hold = 0.0; merged = True; w = min(max(w, fader_wmin(FADER_SPAN)), wcap)
+            hold = 0.0; merged = True
             lo, hi = (w / 2, X - w / 2 - 1.0) if side == 'out' else (w / 2 + 1.0, X - w / 2)
-            k = FADER_SPAN
         c = float(np.clip(xc + p[f'fader.{side}.centre_rel'], lo, hi))
         rec[side] = dict(hold_db=round(hold, 2), centre=round(c, 3), width=round(w, 3), stretched=bool(w > w0 + 1e-9),
                          learned_width=round(w0, 3), merged=merged)
+        k = FADER_SPAN + hold   # remaining dB from hold down to the -24 dB floor
         if side == 'out':
             db = _knob_db(t, 0.0, hold, float(np.clip(xc, w1 / 2, X)), w1) + _knob_db(t, 0.0, -k, c, w)
             g = 10 ** (db / 20)

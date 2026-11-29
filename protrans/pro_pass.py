@@ -75,7 +75,7 @@ def annotate(check_fails):
     """check_fails: {check_id: n_fails_in_this_run} -> same plus the pro fail rate and a SUSPECT flag, so a fail on a check that also fails >5% of pros is read as weak evidence."""
     R = rates(); out = {}
     ALIAS = {'N1': 'N1_level_step', 'test_true_peak': 'P1', 'G1': 'G1', 'test_no_unintentional_energy_drops': 'energy_drop', 'test_no_abrupt_cuts': 'abrupt_cut',
-             'test_no_bass_gap_in_overlaps': 'bassgap', 'test_no_level_dip_at_swap': 'swapdip', 'test_outgoing_fader_tail_is_gradual': 'ride_tail',
+             'test_no_bass_gap_in_overlaps': 'bassgap', 'test_no_level_dip_at_swap': 'swapdip', 'test_outgoing_fader_still_rides': 'ride_tail',
              'bass_hole': 'hardcheck_bass_hole', 'pumping': 'hardcheck_pumping', 'incoming_vanish': 'hardcheck_incoming_vanish', 'beat_clash': 'hardcheck_v2_clash'}
     for c, n in check_fails.items():
         r = R.get(c) or R.get(ALIAS.get(c, '')) or {}

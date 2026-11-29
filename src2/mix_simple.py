@@ -416,8 +416,8 @@ def pair_cands(i,ia0):
       _jp=float(os.environ.get('SEAMPEN',8))*max(0,jump-3);r['jump_pen']=round(_jp,2);r['pen']+=_jp
       hole=int(any(alb[k]<float(os.environ.get('HOLE_DB',-31)) for k in range(q+X,min(q+X+96,tail0(alb,bb)))))  # incoming would play a near-silent bar of its own (guardrail E2)
       r['pen']+=float(os.environ.get('HOLEPEN',0))*hole
-      _sf=int(step>float(os.environ.get('SEAMMAX',2)));r['seam_fail']=_sf;_bm=min(8,int(os.environ.get('BOTHMIN',11))) if r.get('early_exit') else int(os.environ.get('BOTHMIN',11))
-      if _sf or r['both']<_bm:r['pen']+=float(os.environ.get('HARDPEN',60))  # hard limits: guardrail N1 (3 dB step) and O1 (>=8 bars)
+      _sf=int(step>float(os.environ.get('SEAMMAX',2)));r['seam_fail']=_sf
+      if _sf:r['pen']+=float(os.environ.get('HARDPEN',60))  # seam/N1 only; O1/BOTHMIN is not a hard veto (issue #51)
       if CUEW>0:r['cue']=round(cue_pen(a,ea),3);r['pen']+=CUEW*r['cue']
       if _DL:_dlx=__import__('data_limits');_skA=0 if (a,b,ea,ib,X) in SECTX else (e_max-ea);_xl=_dlx.len_cost(X,sections.get(b))+_dlx.skip_cost(_skA)+LW*ib;r['dl_len']=round(_dlx.len_cost(X,sections.get(b)),2);r['dl_skip']=round(_dlx.skip_cost(_skA),2)
       sc=(r['pen']+((_xl) if _DL else ((float(os.environ.get('SHORTPEN',6)) if X<XMAX else 0)+LW*skipped))+float(os.environ.get('LOOPPEN',40))*{'n':0,'la':1,'lb':1,'ab':2,'lx':0}[kind]+(LXPEN if kind=='lx' else 0),-ea,str(ib))

@@ -11,7 +11,7 @@ swap.
 
 Guards are honoured, never loosened. The target exit G = swap_end + N is pushed later (0.25-bar steps) until:
 - ride: outgoing above -20 dB for >= RIDE_FRAC*X - 1 bars after the bass swap ends (+0.5 bar margin),
-  RIDE_FRAC 0.15 as in test_release_structure_tail.test_outgoing_fader_tail_is_gradual
+  RIDE_FRAC 0.15 as in test_release_structure_tail.test_outgoing_fader_still_rides
 - the high-swap centre (high_bar + 2) still sits at crossfader x <= 0.9 (X1)
 - both bass-swap lane centres still sit at crossfader x <= 0.65 (X1)
 - the incoming gain still moves <= 3 dB per beat (X1, -24 dB floor)

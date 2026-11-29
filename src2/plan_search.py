@@ -124,7 +124,7 @@ def predict(name):
   # bob16/x32 >= half are warnings (test_release_mix02_traits, the listener 2026-11-01), not all_ok gates; Mix 07 r17 shipped at 6/22 x32.
   p['tests']=dict(beatless=p['beatless']<=n/3,coverage=p['cov_mean']>=0.8 and p['cov_min']>=0.5,
     drums_only=p['drums_only_ok'],anchors=p['anchors_ok'],vocal=not p['vocal_clash'],keys=not keyclash,E4=not e4,entry_cliff=not p['entry_cliffs'],
-    structure=ok(TS.test_plan_respects_outro_and_intro),fader_tail=ok(TS.test_outgoing_fader_tail_is_gradual),lengths_vary=ok(TS.test_blend_lengths_vary),seesaw=not any(r['fails'] for r in __import__('seesaw').check(M)),variety=all(ok(getattr(TV,f)) for f in dir(TV) if f.startswith('test_') and f!='test_menu_lists_supported'))
+    structure=ok(TS.test_plan_respects_outro_and_intro),fader_tail=ok(TS.test_outgoing_fader_still_rides),lengths_vary=ok(TS.test_blend_lengths_vary),seesaw=not any(r['fails'] for r in __import__('seesaw').check(M)),variety=all(ok(getattr(TV,f)) for f in dir(TV) if f.startswith('test_') and f!='test_menu_lists_supported'))
   p['warn']=dict(bob16=p['bob16']<n/2,x32=p['x32']<n/2)
   p['seesaw_fail']=[f"{r['a']}>{r['b']}" for r in __import__('seesaw').check(M) if r['fails']]
   p['all_ok']=all(p['tests'].values());return p
@@ -444,7 +444,7 @@ def search(base,lo=58,hi=62,beam=300,BW=(0,60,200),fix_open=True,exclude=(),ban=
             if f'{a}>{b}' in PINW and w['w']!=PINW[f'{a}>{b}']:continue  # pinned window (the 5/5 gold blend)
             kind,e,p,ib,X=w['w']
             _k=f'{a}>{b}';_bc=badw_cost(_k,w['w']) if SOFT else (None if w['w'] in BADW.get(_k,[]) else 0)
-            _why=('boff' if w['boff']>BOFFMAX else 'badw' if _bc is None else 'valid' if not _valid(tr[a],w['w'],ia) else None) if SOFT else ('voc' if __import__('voc_overlap').search_veto(w) else 'both' if w['both']<BOTHMIN else 'R' if (w['R']<0.2 and _k not in RELAXR) else 'mel' if w['mel']>MELMAX else 'boff' if w['boff']>BOFFMAX else 'badw' if _bc is None else 'step' if (w['step']>STEPMAX and PR.get(_k,3)<4) else 'cliff' if entry_cliff(K.al[a],entry_prev(kind,e,windows(kind,e,p,ib,X,a)[0]),_cliff_next(kind,windows(kind,e,p,ib,X,a)[0]))>ENTRY_CLIFF_DB else 'valid' if not _valid(tr[a],w['w'],ia) else None)
+            _why=('boff' if w['boff']>BOFFMAX else 'badw' if _bc is None else 'valid' if not _valid(tr[a],w['w'],ia) else None) if SOFT else ('voc' if __import__('voc_overlap').search_veto(w) else 'R' if (w['R']<0.2 and _k not in RELAXR) else 'mel' if w['mel']>MELMAX else 'boff' if w['boff']>BOFFMAX else 'badw' if _bc is None else 'step' if (w['step']>STEPMAX and PR.get(_k,3)<4) else 'cliff' if entry_cliff(K.al[a],entry_prev(kind,e,windows(kind,e,p,ib,X,a)[0]),_cliff_next(kind,windows(kind,e,p,ib,X,a)[0]))>ENTRY_CLIFF_DB else 'valid' if not _valid(tr[a],w['w'],ia) else None)
             if KILL is not None:KILL[(a[:4]+'>'+b[:4],'seen')]+=1
             _pin=f'{a}>{b}' in PINW or PREFWIN.get(f'{a}>{b}')==w['w']  # pinned = already proven by a render (Mix 05 anchor / gold / closed-loop strategy): table filters don't apply
             if _pin:_why=None
@@ -549,7 +549,7 @@ def nudge_log(d,out):
   with open(L,'a') as f:
     for w in d['bl']:
       k=f"{w['a']}>{w['b']}";W=T['pairs'][k]['wins'];w0=min(W,key=lambda x:x['pen'])
-      stuck=bool(__import__('voc_overlap').search_veto(w0) or w0['both']<BOTHMIN or w0['R']<0.2 or w0['mel']>MELMAX or w0['step']>STEPMAX or badw_cost(k,w0['w']))
+      stuck=bool(__import__('voc_overlap').search_veto(w0) or w0['R']<0.2 or w0['mel']>MELMAX or w0['step']>STEPMAX or badw_cost(k,w0['w']))
       f.write(json.dumps(dict(t=time.strftime('%H:%M'),plan=out,pair=k,first=w0['w'],chosen=w['w'],stuck=stuck,nudge=nudge_kind(w0['w'],w['w']),soft=round(soft_cost(k,w,{}),1),pro_shape=round(pro_shape(w),2)))+'\n')
 def to_plan(d,base):
   B={p['id']:p for p in json.load(open(base))};out=[]

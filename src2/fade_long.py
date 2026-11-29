@@ -8,7 +8,7 @@ Still the ONE monotonic equal-power crossfader x(u) 0->1 (deck gains cos/sin of 
 - incoming rises linearly in dB from -24 dB (first beat) to sin(xp) at `rise` bars (<= 3 dB/beat, guardrail X1)
 - plateau: x goes xp -> xp2 (both decks in; outgoing ~-1.4 .. -3 dB, incoming ~-5.6 .. -3 dB)
 - decisive exit: the outgoing falls linearly in dB from cos(xp2) to -24 dB over `exit_` bars (<= 3 dB/bar while above -24 dB:
-  test_outgoing_fader_tail_is_gradual) and is gone (x=1) `solo` bars before the window end, on a 4-bar boundary, so the
+  test_outgoing_fader_still_rides (ride half; 3 dB/bar clause removed, issue #51)) and is gone (x=1) `solo` bars before the window end, on a 4-bar boundary, so the
   incoming plays its own phrase solo up to its drop (STRUCT windows end on the incoming drop).
 `solo` is clipped so rise + exit + 4 plateau bars always fit (a 16-bar window gets solo 0)."""
 import numpy as np

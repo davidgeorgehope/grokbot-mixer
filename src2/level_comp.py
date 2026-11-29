@@ -7,7 +7,8 @@ Per blend: predict the per-bar summed level from both decks' stored per-bar leve
 V-shaped dip (same definition as replica/hardcheck.vdip: bar below both the 2 bars before and the 2 after) exceeds TRIG dB,
 raise the INCOMING deck's gain just enough to refill it (never above unity gain, never above +CAP dB over plan), then hold
 that level until the planned curve overtakes it, so the incoming lane stays monotone and the outgoing lane is untouched.
-No test, threshold or rules.json is changed; with LEVEL_COMP unset the engine is untouched."""
+No test, threshold or rules.json is changed; with LEVEL_COMP unset the engine is untouched.
+2026-11-29: LEVEL_COMP_RATE=<dB per beat> (unset = 11-27 behaviour) ramps the refill in earlier so X1 (3 dB per beat) is not tripped."""
 import os, numpy as np
 
 def on():
@@ -79,6 +80,17 @@ def apply(decks, trans, lv_of, skip=(), trig=None, cap=None):
         rep = np.interp(grid, rep_x, rep_y)
         new = np.maximum(base, np.where(rep > base * 1.0001, rep, 0))
         new = np.maximum.accumulate(new) if np.all(np.diff(base) >= -1e-9) else new
+        rate = os.environ.get('LEVEL_COMP_RATE')  # 2026-11-29 follow-up (off unless set): beat-rate-limited pull-forward
+        if rate not in (None, ''):
+            # The 11-27 cohort failed X1 ('gain moves 4.6 dB within 1 beat') on 10/33 pairs: the refill jumped in one beat.
+            # Start the refill earlier instead: walking backwards on the 1-beat grid, no point may sit more than RATE dB
+            # (on X1's own -24 dB floor) under the next one. Only raises gain (never above unity), so the lane stays
+            # monotone and every refilled bar keeps at least its refill level.
+            r = float(rate); fl = 10 ** (-24 / 20)
+            for j in range(len(new) - 2, -1, -1):
+                need = max(new[j + 1], fl) * 10 ** (-r / 20)
+                if new[j + 1] > fl and new[j] < need: new[j] = min(1.0, max(new[j], need))
+            t['level_comp_rate'] = r
         keep = [p for p in gB if p[0] < s or p[0] > e]
         lane = sorted(keep + [[round(float(x), 5), round(float(y), 5)] for x, y in zip(grid, new)])
         dB['auto']['gain'] = lane

@@ -1,0 +1,52 @@
+"""DRUM_PULL (2026-11-29 midnight research, OFF by default; unset = engine untouched).
+
+the listener (2026-11-26): an audible fault is the outgoing track's drums running on at low volume under the incoming
+track's breakdown; pros pull the old drums out cleanly. On a 3-band DJ mixer that is a top (hi-EQ) kill on the old
+deck as the new track's breakdown starts (the old kick/bass already left at the bass swap or leaves with it).
+Stem/EQ-wise handover literature: Vande Veire & De Bie 2018 (DnB auto-DJ, separate bass/treble switches on phrase
+boundaries), Sowula & Knees ISMIR 2024 (Mosaikbox, rule-based stem modification), Zhou et al. ISMIR 2026 (MixWeaver,
+stem-overlap control).
+
+Rule (per blend, only when the default engine chose no high swap):
+  * k = first blend bar >= DP_MIN_K where the incoming is drumless (drums > DP_OFF_DB under its p75 body) for
+    DP_RUN bars (or to the blend end), the incoming had its drums on in >= 2 of the 4 bars before k (a real breakdown
+    start, not a beatless intro), and the outgoing still drums (mix_simple.drums_on) in the 2 bars before k.
+  * the outgoing high-band lane (the existing >HIGH_XO lane) goes 1->0 over 2 bars at a legal high-swap bar h
+    (same legality as mix_simple.high_at: 4-bar boundary, >= 4 bars from the bass swap, centre x in 0.1-0.9) with
+    |h+2-k| <= DP_TOL (default 2).  The incoming deck's highs are NOT touched (no incoming lane is written).
+  * otherwise nothing fires and the reason is logged.  No fallback to another bar: either it lands on the breakdown or no pull.
+No test, threshold or rules.json is changed. Refuses to run with BAND_EQ (its learned knobs own the EQ lanes there)."""
+import os, json, numpy as np
+
+def on(env=None):
+    e = env or os.environ
+    return str(e.get('DRUM_PULL', '0')).strip().lower() not in ('', '0', 'false', 'off', 'no')
+
+P = dict(DP_OFF_DB=float(os.environ.get('DP_OFF_DB', 14)), DP_RUN=int(os.environ.get('DP_RUN', 4)),
+         DP_MIN_K=int(os.environ.get('DP_MIN_K', 4)), DP_TOL=float(os.environ.get('DP_TOL', 2)))
+_D = {}
+def drums_off(b):
+    if b not in _D:
+        d = np.array(json.load(open(f'st/{b}.json'))['bar']['drums'], float); _D[b] = d < np.percentile(d, 75) - P['DP_OFF_DB']
+    return _D[b]
+
+def onset(a, b, wa, wb, drums_on):
+    """first blend bar k of an incoming breakdown under still-drumming outgoing, else (None, reason)"""
+    X = len(wa); offB = drums_off(b); onA = drums_on(a); onB = drums_on(b)
+    ok = lambda arr, i: 0 <= i < len(arr) and bool(arr[i])
+    for k in range(P['DP_MIN_K'], X - 1):
+        run = range(k, min(X, k + P['DP_RUN']))
+        if len(run) < 2 or not all(ok(offB, wb[j]) for j in run): continue
+        if sum(ok(onB, wb[j]) for j in range(max(0, k - 4), k)) < 2: continue
+        if not all(ok(onA, wa[j]) for j in (k - 2, k - 1)): continue
+        return k, 'breakdown_onset'
+    return None, 'no incoming breakdown under outgoing drums'
+
+def pick_h(a, b, wa, wb, c, xpos, drums_on):
+    X = len(wa); k, why = onset(a, b, wa, wb, drums_on)
+    if k is None: return None, dict(fired=False, why=why)
+    legal = [h for h in range(4, X, 4) if abs(h - c) >= 4 and 0.1 <= xpos((h + 2) / X) <= 0.9]
+    near = [h for h in legal if abs(h + 2 - k) <= P['DP_TOL']]
+    if not near: return None, dict(fired=False, k=k, why='no legal high-lane bar within tolerance of the breakdown onset', legal=legal)
+    h = min(near, key=lambda h: (abs(h + 2 - k), h))
+    return h, dict(fired=True, k=k, h=h, c=c)

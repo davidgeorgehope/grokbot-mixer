@@ -44,8 +44,24 @@ echo "=== dev27 joint VOC_LEARNED ==="
 ARM_DELTA='{"JOINT_PICKER":1,"VOC_LEARNED":1}' nice -n 5 python3 measure_sx_n29.py voclearnj
 
 echo "=== fresh18 both engines ==="
+# Official fresh18 sources live in src2/*.m4a; eval_gate.pairs() does not search src2 unless EXTRA_SRC is set (yt-dj-crate #47).
+export EXTRA_SRC="${EXTRA_SRC:-/workspace/mixes/src2}"
 FRESH_IDS="$(python3 -c 'import json; print(",".join(json.loads(l)["id"] for l in open("/workspace/mixes/protrans/replica/gate_ckpt/n1127f_joint_r1fix.jsonl")))')"
 export ONLY="$FRESH_IDS"
+python3 - <<'PY'
+import json, os, sys, importlib
+sys.path.insert(0,'/workspace/mixes/protrans/replica')
+os.environ.setdefault('EXTRA_SRC','/workspace/mixes/src2')
+import eval_gate
+importlib.reload(eval_gate)
+fresh=[json.loads(l)['id'] for l in open('/workspace/mixes/protrans/replica/gate_ckpt/n1127f_joint_r1fix.jsonl')]
+ids={r['id'] for r in eval_gate.pairs()}
+miss=[i for i in fresh if i not in ids]
+if miss:
+    print('fresh18 missing from eval_gate.pairs(); set EXTRA_SRC (see yt-dj-crate #47):', miss, file=sys.stderr)
+    sys.exit(1)
+print('fresh18 in pairs()', len(fresh), 'ok')
+PY
 rm -f gate_ckpt/vocf_def.jsonl gate_ckpt/vocf_learn.jsonl gate_ckpt/vocf_j.jsonl gate_ckpt/vocf_jL.jsonl
 nice -n 5 python3 eval_gate.py \
   'vocf_def={}' \

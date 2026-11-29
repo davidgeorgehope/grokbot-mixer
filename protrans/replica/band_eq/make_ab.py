@@ -8,18 +8,16 @@ J = '/workspace/mixes/protrans/replica/joint_work'; KEEP = '/workspace/mixes/pro
 OUT = '/workspace/mixes/deliver/ab/band_eq_1128'; os.makedirs(OUT, exist_ok=True)
 off = {r['id']: r for r in json.load(open(f'{J}/measure_dev27_sx_b0.json'))['rows'] if 'error' not in r}
 on = {r['id']: r for r in json.load(open(f'{J}/measure_dev27_sx_b1.json'))['rows'] if 'error' not in r}
-both = [i for i in off if i in on and off[i]['se'] == on[i]['se'] and not off[i]['hc']['hard_fail'] and not on[i]['hc']['hard_fail']]
 src = lambda r: os.path.join(KEEP, os.path.basename(r['ours'])); msrc = lambda r: os.path.join(KEEP, os.path.basename(r['meta']))
-both = [i for i in both if os.path.exists(src(off[i])) and os.path.exists(src(on[i]))]
-# 3 blends with different learned templates, largest v2 change first (audible difference), ties by id
-tmpl = {i: (json.load(open(msrc(on[i])))['trans'][0].get('band_eq') or {}).get('template') for i in both}
-picked, seen = [], set()
-for i in sorted(both, key=lambda i: (-abs(on[i]['v2'] - off[i]['v2']), i)):
-    if tmpl[i] not in seen:
-        picked.append(i); seen.add(tmpl[i])
-    if len(picked) == 3:
-        break
-random.seed(20261128); key = {}
+# pairs chosen by ab_audible.py: >= 4 bars with a >= 2 dB difference in EVERY band, no hard fail or lows-hole flag in either arm,
+# three DJs (2026-11-29 review; the first auto-pick had near-identical mids/highs on both pairs and an empty-clip bug)
+picked = sys.argv[1:]
+for i in picked:
+    assert off[i]['se'] == on[i]['se'] and not off[i]['hc']['hard_fail'] and not on[i]['hc']['hard_fail'], i
+tmpl = {i: (json.load(open(msrc(on[i])))['trans'][0].get('band_eq') or {}).get('template') for i in picked}
+random.seed(20261129); key = {}
+for f in os.listdir(OUT):
+    os.remove(os.path.join(OUT, f))   # replace the first (broken) set
 
 
 def lanes_png(M, path, title):
@@ -41,12 +39,13 @@ for n, i in enumerate(picked, 1):
     arms = [('current', off[i]), ('learned', on[i])]; random.shuffle(arms)
     key[f'pair{n}'] = dict(id=i, A=arms[0][0], B=arms[1][0], template=tmpl[i], v2=dict(current=off[i]['v2'], learned=on[i]['v2']))
     for lab, (arm, r) in zip('AB', arms):
-        M = json.load(open(msrc(r))); t = M['trans'][0]; bar = M['bar_sec']
-        s0 = M['decks'][0]['start_bar']   # clip time 0 = first deck start in this render
-        t0 = max(0.0, (t['start_bar'] - 8 - s0) * bar); dur = (t['end_bar'] - t['start_bar'] + 16) * bar
-        base = f'{OUT}/pair{n}_{lab}'
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{t0:.3f}', '-t', f'{dur:.3f}', '-i', src(r), '-af',
-                        'afade=t=in:d=0.5,areverse,afade=t=in:d=0.8,areverse', '-b:a', '256k', base + '.mp3'], check=True)
+        M = json.load(open(msrc(r))); t = M['trans'][0]
+        base = f'{OUT}/pair{n}_{lab}'   # blend_bench clip = 8 bars before + blend + 8 bars after: use it whole, both sides identical span
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src(r), '-af', 'afade=t=in:d=0.5,areverse,afade=t=in:d=0.8,areverse',
+                        '-b:a', '256k', base + '.mp3'], check=True)
+        dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', base + '.mp3'],
+                                   capture_output=True, text=True).stdout or 0)
+        assert dur > 30, f'{base}.mp3 is {dur:.1f} s'
         lanes_png(M, base + '.png', f'pair {n} {lab}: {t["a"]} -> {t["b"]} ({t["end_bar"] - t["start_bar"]:g}-bar blend)')
 json.dump(key, open('/workspace/private/band_eq_ab_key_1128.json', 'w'), indent=1)
 print('picked', picked); print(sorted(os.listdir(OUT)))

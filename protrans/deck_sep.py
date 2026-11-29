@@ -19,7 +19,9 @@ SR = D.SR
 BAR_SEC = D.BAR_SEC
 HOP_S = 0.25
 LOCATE_PRE, LOCATE_POST = 24.0, 40.0
-RESIDUAL_GATE = 0.5   # bars above this residual are treated as "other" / untrusted
+RESIDUAL_GATE = 0.85  # floor bars the two refs clearly did not explain (third track / miss)
+REFINE_WIN_S = 8.0
+REFINE_MAX_S = 0.25   # local kick-env search; a cap hit is treated as a miss
 STFT_NPER = 2048
 STFT_HOP = 512
 LAG_WIN_S = 1.0
@@ -402,6 +404,28 @@ def fit_gains(mix, a, b, mode_name=None, hop_s=HOP_S):
     return gains, rec, times, hop, meta
 
 
+
+def refine_lag_local(mix, y, mix_t, win_s=REFINE_WIN_S, max_s=REFINE_MAX_S):
+    """Kick-env lag refine on a short window around the locate hit.
+
+    Refining on the whole overlap lets kicks from a later or earlier track
+    pull the lag to the 1.25 s search cap, which then wrecks cancellation.
+    A lag at the search cap is treated as a miss and left at 0.
+    """
+    if mix_t is None:
+        return 0
+    i0 = max(0, int((float(mix_t) - win_s / 2.0) * SR))
+    i1 = min(len(mix), int((float(mix_t) + win_s / 2.0) * SR))
+    if i1 - i0 < SR:
+        return 0
+    _, lag = D.refine_lag(mix[i0:i1], y[i0:i1], max_s=max_s)
+    lag = 0 if lag is None else int(lag)
+    cap = int(max_s * SR)
+    if cap > 0 and abs(lag) >= cap - 256:
+        return 0
+    return lag
+
+
 def infer_mixin(n_mix, mixin=None, sr=SR):
     """Listed mix-in, in seconds from the start of this clip.
 
@@ -445,9 +469,9 @@ def align_paths(pro, sa, sb, mixin=None):
         loc['locate_w0'] = w0
         loc['mixin'] = mixin
         y = place_array(src, loc['track_t'], loc['mix_t'], len(mix))
-        _, lag = D.refine_lag(mix_w, y[i0:i1])
+        lag = refine_lag_local(mix, y, loc['mix_t'])
         y = apply_fixed_lag(y, lag)
-        loc['refine_lag'] = int(round(lag)) if lag is not None else 0
+        loc['refine_lag'] = int(lag)
         aligned.append(y)
         locs.append(loc)
         del src

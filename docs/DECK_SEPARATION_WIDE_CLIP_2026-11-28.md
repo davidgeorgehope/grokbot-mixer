@@ -74,3 +74,63 @@ incoming bass (the early ghost) landed at +0.6 with adaptive. Piecewise lag alon
 not fix john_b_31 — the gate and complex Wiener did the work. Remaining misses:
 liquiddnbftw_23 (8.1 bars), kushsessions_44 bass (2.9), john_b_06 still unusable on
 the wide clip. Unit tests: `protrans/tests/test_deck_sep.py`.
+
+
+## 2026-11-29 locate window and lag refine
+
+The three leftovers were alignment bugs, not Wiener bugs.
+
+- `locate_in` / `refine_lag` now run only on the canonical two-track overlap
+  around the listed mix-in (`[mix-in − 24 s, mix-in + 40 s]`). A wider pre-roll
+  (and a third track in it) can no longer pick a different chorus.
+- Kick-env lag refine is a short window around the locate hit (±4 s, search
+  ±0.25 s). A full-overlap refine was locking onto later kicks and hitting the
+  1.25 s cap, which then wrecked cancellation (liquiddnbftw_23).
+- Bars whose two-deck residual is above 0.85 are treated as quiet, so a third
+  track in the pre-roll cannot become a fake early handoff.
+
+Re-run of the same 19 blends (`deck_sep_adaptive_1129b.json`):
+
+| method | bass both measured | bass within 2 bars | bass max abs diff | fader max abs diff | quality both-ok |
+|---|---:|---:|---:|---:|---:|
+| ls | 16 | 15 | 39.1 | 2.1 | 6 / 19 |
+| lag_nnls | 8 | 8 | 1.9 | 0.1 | 2 / 19 |
+| adaptive | 17 | 17 | 1.1 | 0.9 | 7 / 19 |
+
+Adaptive 24 s vs 60 s: every pair that reports a bass or fader handoff on both
+widths agrees within 2 bars (max 1.1 / 0.9). liquiddnbftw_23 is now −0.4 vs
+−0.5 and quality-ok on both widths; kushsessions_44 fader 0.6 vs 0.5, bass
+−8.4 vs −8.5, also both quality-ok; john_b_06 stays unobserved on both widths
+(the outgoing source never locates in the first half — not a width disagreement).
+john_b_31 (the original −1.4 vs −40.5) is −13.4 vs −12.5 with adaptive; ls is
+still −1.4 vs −40.5 on that pair. Adaptive quality: 13 / 19 narrow, 8 / 19 wide,
+7 / 19 both-ok. Least-squares gained from the shared locate fix (fader max 15.9 →
+2.1) but the john_b_31 bass miss remains a least-squares failure.
+
+Default stays `DECK_SEP=ls`. Rollback: `DECK_SEP=ls` or `DECK_SEP_OFF=1`.
+
+## 2026-11-29 quality recount (1,016 rows)
+
+Re-measured 24 s quality for least-squares vs adaptive after the locate-window
+and residual-gate changes (`protrans/replica/band_eq/deck_sep_quality_1016.json`).
+824 rows had mix + both sources on disk; 192 were skipped (`missing_audio`).
+Elapsed 2,612 s.
+
+| method | quality-ok / measured | rate |
+|---|---:|---:|
+| stored v3 (old_ok among measured) | 489 / 824 | 59.3% |
+| ls (current default) | 516 / 824 | 62.6% |
+| adaptive | 454 / 824 | 55.1% |
+
+Adaptive is behind because of 185 "incoming ghost (at full, gone, then back)"
+flags (least-squares has 17). 106 of the 168 rows that pass least-squares and
+fail adaptive carry that flag. Ghost rows have a higher adaptive residual
+(median 0.56 vs 0.18 on quality-ok rows), which fits the 0.85 residual gate
+flooring mid-clip bars to −80 dB and looking like a dropout. 21 ghost rows
+still have residual_p50 ≤ 0.2 (e.g. `whosten_wyDq3ysHQYo__35` at 0.018, least-squares
+ok, handoffs still observed), so short residual spikes or presence-gating
+holes can trip the same check. Next step: stop the residual gate from punching
+a fake reentry, without putting third-track pre-roll back into the handoff.
+
+Do not flip the default. Downstream EQ / fader / vocal features would need a
+rebuild, and adaptive currently keeps fewer quality rows.

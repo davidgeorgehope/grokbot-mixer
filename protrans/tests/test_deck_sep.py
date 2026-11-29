@@ -164,3 +164,46 @@ def test_residual_lands_on_deck_levels():
     assert 'residual_frac' in dl
     assert len(dl['residual_frac']) == dl['n_bars']
     assert all(0 <= v <= 1.5 for v in dl['residual_frac'])
+
+
+def test_infer_mixin_uses_canonical_overlap():
+    sr = S.SR
+    assert S.infer_mixin(int(64 * sr)) == 24.0
+    assert S.infer_mixin(int(100 * sr)) == 60.0
+    assert S.infer_mixin(int(100 * sr), mixin=48.0) == 48.0
+
+
+def test_refine_lag_local_uses_the_locate_hit_not_the_whole_clip():
+    """A later conflicting kick pattern must not pull lag to the search cap."""
+    sr, n = S.SR, int(64 * S.SR)
+    rng = np.random.default_rng(21)
+    src = rng.standard_normal(n).astype(np.float32)
+    # True placement: src delayed 8 ms, present around t=8 s.
+    true_lag = int(0.008 * sr)
+    mix = S.apply_fixed_lag(src, true_lag)
+    # After mix-in, overwrite with a 1.0 s-shifted copy so a full-clip refine misses.
+    t1 = int(24 * sr)
+    mix[t1:] = S.apply_fixed_lag(src, int(1.0 * sr))[t1:]
+    local = S.refine_lag_local(mix, src, mix_t=8.0)
+    full, _ = __import__('diagnose_gap', fromlist=['refine_lag']).refine_lag(mix, src, max_s=1.25)
+    # Local refine should stay near the 8 ms truth, not jump toward 1 s.
+    assert abs(local - true_lag) < int(0.03 * sr), local
+    assert abs(local) < int(0.2 * sr)
+
+
+def test_residual_gate_floors_only_unexplained_bars():
+    sr, n = S.SR, int(16 * S.SR)
+    a = _tone(300, n)
+    b = _tone(1100, n, rng=np.random.default_rng(11))
+    mix = (0.7 * a + 0.7 * b).astype(np.float32)
+    gains, _, _, hop, meta = S.fit_gains(mix, a, b, mode_name='adaptive')
+    res = np.asarray(meta['residual'], float).copy()
+    # Force the first quarter of frames to look unexplained.
+    res[: max(1, len(res) // 4)] = 0.99
+    dl = S.deck_levels_from_gains(gains, hop, residual=res)
+    assert dl['residual_gate'] == S.RESIDUAL_GATE
+    n_floor = sum(1 for x, y, r in zip(dl['all']['a'], dl['all']['b'], dl['residual_frac'])
+                  if r > S.RESIDUAL_GATE and x == -80.0 and y == -80.0)
+    n_keep = sum(1 for r in dl['residual_frac'] if r <= S.RESIDUAL_GATE)
+    assert n_floor >= 1
+    assert n_keep >= 1

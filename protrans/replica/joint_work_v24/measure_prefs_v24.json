@@ -1,0 +1,358 @@
+{
+ "work": "/workspace/mixes/protrans/replica/joint_work_v24",
+ "pack": "/workspace/mixes/protrans/replica/joint_pack_v24",
+ "live": "/workspace/mixes/protrans/replica/joint_pack",
+ "note": "v24 listener prefs: engine A/B + Mix 11 verdicts in training (issue #24). r1 hparams (32 seeds, leaves 7, mcs 100, 150 trees, l2 5, len_w 4). pref_weight usable=6 -> 5.0 * strength (ours 5.0, tiny 1.25, mild 2.5). Rollback: unset JOINT_PACK or JOINT_PACK=joint_pack (live r1).",
+ "sets": {
+  "fresh100": {
+   "pro": {
+    "8": 0.4,
+    "16": 0.4,
+    "32": 0.2
+   },
+   "live": {
+    "n": 100,
+    "len_mix": {
+     "8": 0.96,
+     "16": 0.01,
+     "32": 0.03
+    },
+    "counts": {
+     "8": 96,
+     "16": 1,
+     "32": 3
+    },
+    "exit_err": 38.69,
+    "cue_err": 24.86,
+    "place": 63.56,
+    "len_hit": 0.4
+   },
+   "new": {
+    "n": 100,
+    "len_mix": {
+     "8": 0.95,
+     "16": 0.01,
+     "32": 0.04
+    },
+    "counts": {
+     "8": 95,
+     "16": 1,
+     "32": 4
+    },
+    "exit_err": 39.45,
+    "cue_err": 24.58,
+    "place": 64.03,
+    "len_hit": 0.4
+   }
+  },
+  "official33": {
+   "pro": {
+    "8": 0.121,
+    "16": 0.242,
+    "32": 0.636
+   },
+   "live": {
+    "n": 33,
+    "len_mix": {
+     "8": 0.848,
+     "16": 0.061,
+     "32": 0.091
+    },
+    "counts": {
+     "8": 28,
+     "16": 2,
+     "32": 3
+    },
+    "exit_err": 38.47,
+    "cue_err": 34.77,
+    "place": 73.23,
+    "len_hit": 0.212
+   },
+   "new": {
+    "n": 33,
+    "len_mix": {
+     "8": 0.848,
+     "16": 0.061,
+     "32": 0.091
+    },
+    "counts": {
+     "8": 28,
+     "16": 2,
+     "32": 3
+    },
+    "exit_err": 38.47,
+    "cue_err": 35.25,
+    "place": 73.72,
+    "len_hit": 0.212
+   }
+  },
+  "dev27": {
+   "pro": {
+    "8": 0.333,
+    "16": 0.556,
+    "32": 0.111
+   },
+   "live": {
+    "n": 27,
+    "len_mix": {
+     "8": 0.926,
+     "16": 0.0,
+     "32": 0.074
+    },
+    "counts": {
+     "8": 25,
+     "16": 0,
+     "32": 2
+    },
+    "exit_err": 31.06,
+    "cue_err": 26.21,
+    "place": 57.27,
+    "len_hit": 0.296
+   },
+   "new": {
+    "n": 27,
+    "len_mix": {
+     "8": 0.852,
+     "16": 0.037,
+     "32": 0.111
+    },
+    "counts": {
+     "8": 23,
+     "16": 1,
+     "32": 3
+    },
+    "exit_err": 31.19,
+    "cue_err": 25.32,
+    "place": 56.51,
+    "len_hit": 0.296
+   }
+  },
+  "fresh18": {
+   "pro": {
+    "8": 0.389,
+    "16": 0.333,
+    "32": 0.278
+   },
+   "live": {
+    "n": 18,
+    "len_mix": {
+     "8": 1.0,
+     "16": 0.0,
+     "32": 0.0
+    },
+    "counts": {
+     "8": 18,
+     "16": 0,
+     "32": 0
+    },
+    "exit_err": 39.21,
+    "cue_err": 27.54,
+    "place": 66.75,
+    "len_hit": 0.389
+   },
+   "new": {
+    "n": 18,
+    "len_mix": {
+     "8": 1.0,
+     "16": 0.0,
+     "32": 0.0
+    },
+    "counts": {
+     "8": 18,
+     "16": 0,
+     "32": 0
+    },
+    "exit_err": 42.32,
+    "cue_err": 27.54,
+    "place": 69.86,
+    "len_hit": 0.389
+   }
+  }
+ },
+ "pref_self": {
+  "live": [
+   {
+    "id": "joe_syntax_hospital__00#pref",
+    "kind": "ours_vs_pro",
+    "strength": 1.0,
+    "want_X": 16,
+    "got_X": 8,
+    "length_match": false,
+    "win": [
+     "n",
+     104,
+     null,
+     32,
+     8
+    ]
+   },
+   {
+    "id": "joe_syntax_hospital__00#ab",
+    "kind": "engine_ab",
+    "strength": 0.25,
+    "want_X": 8,
+    "got_X": 8,
+    "length_match": true,
+    "win": [
+     "n",
+     104,
+     null,
+     32,
+     8
+    ]
+   },
+   {
+    "id": "mix11_engines_pair1_blend20#ab",
+    "kind": "engine_ab",
+    "strength": 0.5,
+    "want_X": 32,
+    "got_X": 8,
+    "length_match": false,
+    "win": [
+     "n",
+     136,
+     null,
+     32,
+     8
+    ]
+   },
+   {
+    "id": "mix11_engines_pair2_blend8#ab",
+    "kind": "engine_ab",
+    "strength": 0.5,
+    "want_X": 32,
+    "got_X": 8,
+    "length_match": false,
+    "win": [
+     "n",
+     168,
+     null,
+     48,
+     8
+    ]
+   },
+   {
+    "id": "mix11_engines_pair3_blend0#ab",
+    "kind": "engine_ab",
+    "strength": 0.5,
+    "want_X": 16,
+    "got_X": 8,
+    "length_match": false,
+    "win": [
+     "n",
+     104,
+     null,
+     32,
+     8
+    ]
+   },
+   {
+    "id": "mix11_engines_pair4_blend3#ab",
+    "kind": "engine_ab",
+    "strength": 0.5,
+    "want_X": 32,
+    "got_X": 8,
+    "length_match": false,
+    "win": [
+     "n",
+     168,
+     null,
+     48,
+     8
+    ]
+   }
+  ],
+  "new": [
+   {
+    "id": "joe_syntax_hospital__00#pref",
+    "kind": "ours_vs_pro",
+    "strength": 1.0,
+    "want_X": 16,
+    "got_X": 8,
+    "length_match": false,
+    "win": [
+     "n",
+     104,
+     null,
+     32,
+     8
+    ]
+   },
+   {
+    "id": "joe_syntax_hospital__00#ab",
+    "kind": "engine_ab",
+    "strength": 0.25,
+    "want_X": 8,
+    "got_X": 8,
+    "length_match": true,
+    "win": [
+     "n",
+     104,
+     null,
+     32,
+     8
+    ]
+   },
+   {
+    "id": "mix11_engines_pair1_blend20#ab",
+    "kind": "engine_ab",
+    "strength": 0.5,
+    "want_X": 32,
+    "got_X": 8,
+    "length_match": false,
+    "win": [
+     "n",
+     136,
+     null,
+     32,
+     8
+    ]
+   },
+   {
+    "id": "mix11_engines_pair2_blend8#ab",
+    "kind": "engine_ab",
+    "strength": 0.5,
+    "want_X": 32,
+    "got_X": 8,
+    "length_match": false,
+    "win": [
+     "n",
+     104,
+     null,
+     48,
+     8
+    ]
+   },
+   {
+    "id": "mix11_engines_pair3_blend0#ab",
+    "kind": "engine_ab",
+    "strength": 0.5,
+    "want_X": 16,
+    "got_X": 8,
+    "length_match": false,
+    "win": [
+     "n",
+     168,
+     null,
+     32,
+     8
+    ]
+   },
+   {
+    "id": "mix11_engines_pair4_blend3#ab",
+    "kind": "engine_ab",
+    "strength": 0.5,
+    "want_X": 32,
+    "got_X": 8,
+    "length_match": false,
+    "win": [
+     "n",
+     160,
+     null,
+     48,
+     8
+    ]
+   }
+  ]
+ }
+}

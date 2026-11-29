@@ -14,7 +14,12 @@ for i, p in b0.items():
     w = list(p['win']); assert w[0] == 'n', w
     w[4] = 32; picks[i] = dict(fam=p['fam'], win=w, rg=None)
 pairs = [p for p in M.DEV_PAIRS if p['id'] in picks]
-for name, delta in (('x32off', {}), ('x32on', {'BAND_EQ': 1})):
+PK = '/workspace/mixes/protrans/replica/band_eq/'
+ARMS = {'x32off': {}, 'x32on': {'BAND_EQ': 1},                                    # 2026-11-29 01:00 run (v3 pack)
+        'z32off': {}, 'z32v3': {'BAND_EQ': 1, 'BAND_EQ_PACK': PK + 'pack'},        # 2026-11-29 08:00 rerun, same code for all three
+        'z32v4': {'BAND_EQ': 1, 'BAND_EQ_PACK': PK + 'pack_v4'}}
+for name in (sys.argv[1:] or ['x32off', 'x32on']):
+    delta = ARMS[name]
     summ, rows = M.run_arm(name, delta, pairs, picks)
     json.dump(dict(picks=picks, summary=summ, rows=rows), open(f'{OUT}/measure_dev27_{name}.json', 'w'), indent=1, default=str)
     os.system(f'mkdir -p /workspace/mixes/protrans/replica/band_eq/ab_src && cp /tmp/protrans_bench/n28{name[:6]}_* /workspace/mixes/protrans/replica/band_eq/ab_src/ 2>/dev/null')

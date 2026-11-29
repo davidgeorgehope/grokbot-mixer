@@ -587,10 +587,24 @@ def pack(dest=None):
             raise BandEqError(f'BAND_EQ on but no pack at {pj} (run protrans/replica/band_eq/fit.py)')
         import lightgbm as lgb
         P = json.load(open(pj))
-        P['_clf'] = lgb.Booster(model_file=os.path.join(dest, 'template_clf.txt'))
+        if P.get('kind') == 'length':  # v4: length-aware pro medians (+ refiners), no templates
+            P['_L'] = np.array(P['pro_L'], float); P['_V'] = np.array([[np.nan if v is None else v for v in r] for r in P['pro_V']], float)
+        else:
+            P['_clf'] = lgb.Booster(model_file=os.path.join(dest, 'template_clf.txt'))
         P['_ref'] = {j: lgb.Booster(model_file=os.path.join(dest, f'ref_{j}.txt')) for j, r in enumerate(P['refine']) if r}
         _PK[dest] = P
     return _PK[dest]
+
+
+def wmedian(v, L, x, h):
+    """pro median of v weighted by a Gaussian in blend length around x (bandwidth h bars; None/inf = plain median)."""
+    v = np.asarray(v, float); L = np.asarray(L, float); ok = ~np.isnan(v); v, L = v[ok], L[ok]
+    if not v.size:
+        raise BandEqError('no pro values for a parameter')
+    w = np.ones_like(v) if h is None or not np.isfinite(h) else np.exp(-0.5 * ((L - x) / h) ** 2)
+    if w.sum() < 1e-6:
+        raise BandEqError(f'no pro blends near length {x} (h={h})')
+    o = np.argsort(v); c = np.cumsum(w[o]); return float(v[o][np.searchsorted(c, 0.5 * c[-1])])
 
 
 def template_scores(x, P=None):
@@ -613,6 +627,8 @@ def choose(sa, sb, a0, b0, X, usage=None, P=None):
     x = pair_feats(sa, sb, a0, b0, X)
     if x.shape[0] != P['n_feat']:
         raise BandEqError(f'pair feature size {x.shape[0]} != pack {P["n_feat"]}')
+    if P.get('kind') == 'length':
+        return _choose_len(x, float(X), P)
     rate = np.array(P['rates']); S = template_scores(x, P)
     adj = np.array([S[k] - usage_price(k, usage, rate) for k in range(P['K'])])
     order = [int(k) for k in np.argsort(-adj, kind='stable')]; k = order[0]
@@ -627,6 +643,17 @@ def choose(sa, sb, a0, b0, X, usage=None, P=None):
     usage[k] = usage.get(k, 0) + 1
     return dict(template=k, score=round(float(S[k]), 3), usage_price=round(float(S[k] - adj[k]), 3),
                 ranked=[dict(template=int(t), adj=round(float(adj[t]), 3)) for t in order], params=vals)
+
+
+def _choose_len(x, X, P):
+    """v4: each parameter = pro median weighted by blend length around X (CV-chosen bandwidth), or a per-pair refiner where it won."""
+    lo, hi = np.array(P['p5']), np.array(P['p95']); vals = {}
+    for j, name in enumerate(P['params']):
+        v = float(P['_ref'][j].predict(x[None, :])[0]) if P['refine'][j] else wmedian(P['_V'][:, j], P['_L'], X, P['h'][j])
+        if not np.isfinite(v):
+            raise BandEqError(f'{name} not finite for pair')
+        vals[name] = float(np.clip(v, lo[j], hi[j]))
+    return dict(template=None, score=0.0, usage_price=0.0, ranked=[], params=vals)
 
 
 def _knob_db(t, s_db, e_db, c, w):
@@ -780,7 +807,8 @@ def apply_engine(decks, trans, sections_get, pinned=(), env=None):
         ga = np.array([q[1] for q in L['out']['gain']]); gb = np.array([q[1] for q in L['inn']['gain']])
         xv = np.maximum.accumulate(np.arctan2(gb, ga) * 2 / np.pi); xv[0] = 0.0; xv[-1] = 1.0
         t['xfader_planned'] = t['xfader']; t['xfader'] = [[q[0], round(float(x), 5)] for q, x in zip(L['out']['gain'], xv)]
-        t['tech'] = t['tech'] + f" + learned channel faders and 3-band EQ (template {c['template']})"
+        t['tech'] = t['tech'] + (" + learned channel faders and 3-band EQ (length-aware pro curves)" if c['template'] is None
+                                 else f" + learned channel faders and 3-band EQ (template {c['template']})")
     for i, d in enumerate(decks):
         old = d.get('auto') or {}
         for lane in ('gain', 'low', 'mid', 'high'):
@@ -800,8 +828,10 @@ def apply_engine(decks, trans, sections_get, pinned=(), env=None):
                 d['auto'].pop(lane, None)
     if picks:  # a joint record for a blend this run does not have: wrong ids or a stale env, never ignore it
         raise BandEqError(f'BAND_EQ_PICK has records for blends not in this run: {sorted(picks)}')
-    rate = P['rates']; n = max(1, sum(usage.values()))
     sup = [f'{f}={e.get(f)}' for f in SUPERSEDES if _on(e.get(f))]
+    if P.get('kind') == 'length':
+        return dict(version=P['version'], superseded=sup, n_blends=len(trans), n_learned=len(plan))
+    rate = P['rates']; n = max(1, sum(usage.values()))
     return dict(version=P['version'], superseded=sup, usage={str(k): usage.get(k, 0) for k in range(P['K'])},
                 share_vs_pro={str(k): [round(usage.get(k, 0) / n, 3), rate[k]] for k in range(P['K'])},
                 n_blends=len(trans), n_learned=len(plan))

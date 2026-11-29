@@ -254,3 +254,33 @@ def test_fader_with_no_room_to_hold_is_one_legal_move():
         g = np.interp(bars, [q[0] for q in L[side]['gain']], [q[1] for q in L[side]['gain']])
         db = np.maximum(20 * np.log10(np.maximum(g, 1e-6)), -24.0)
         assert np.abs(db[4:] - db[:-4]).max() <= 3.0
+
+
+V4 = '/workspace/mixes/protrans/replica/band_eq/pack_v4'
+
+
+def test_wmedian_weights_by_length_and_fails_loudly():
+    v, L = [0.0, 0.0, 10.0, 10.0], [16, 16, 32, 32]
+    assert B.wmedian(v, L, 16, 2.0) == 0.0 and B.wmedian(v, L, 32, 2.0) == 10.0
+    with pytest.raises(B.BandEqError):
+        B.wmedian([np.nan, np.nan], [16, 32], 16, 2.0)
+
+
+def test_v4_length_pack_learns_different_curves_for_short_and_long_blends():
+    P = B.pack(V4); sa = dict(drop1=32, drops=[[32, 96], [128, 192]], outro_start=192, intro_end=16, music_end=224, n_bars=224)
+    c16, c32 = (B.choose(sa, sa, 192 - X, 16, X, {}, P) for X in (16.0, 32.0))
+    assert c16['template'] is None and set(c16['params']) == set(P['params'])
+    j = P['params'].index('bass.out.end_db')
+    assert c32['params']['bass.out.end_db'] == pytest.approx(np.clip(B.wmedian(P['_V'][:, j], P['_L'], 32.0, P['h'][j]), P['p5'][j], P['p95'][j]))
+    assert c32['params']['bass.out.end_db'] < c16['params']['bass.out.end_db'] - 6   # long-blend pros cut the outgoing bass; short ones barely do
+    assert c32['params']['fader.out.centre_rel'] > c16['params']['fader.out.centre_rel']   # and keep the outgoing fader up longer
+
+
+def test_v4_joint_record_renders_exactly(monkeypatch):
+    monkeypatch.setenv('BAND_EQ_PACK', V4)
+    decks, trans, sec = _two_decks(); P = B.pack()
+    ch = B.choose(sec('A'), sec('B'), 148.0, 0.0, 16.0, {}, P)
+    rec = dict(template=ch['template'], score=ch['score'], params=ch['params'], version=P['version'])
+    run = B.apply_engine(decks, trans, sec, env={'BAND_EQ_PICK': json.dumps({'A>B': rec})})
+    assert run['version'] == P['version'] and trans[0]['band_eq']['src'] == 'joint'
+    assert trans[0]['band_eq']['params'] == {k: round(v, 3) for k, v in ch['params'].items()}

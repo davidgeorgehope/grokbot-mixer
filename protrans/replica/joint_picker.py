@@ -10,7 +10,8 @@ section bass/energy levels on each side) plus the old per-part features.
 
 Labels: relevance vs the pro placement (exit rel + cue rel + length match), from dev rows only.
 Listener verdicts (listener_prefs.jsonl) enter as extra groups with weight
-PREF_W * ramp(n_verdicts), ramp 0 below 3 verdicts -> 1 at 6, so one verdict has no effect.
+PREF_W * ramp(n_usable) * strength (mild 0.5, tiny 0.25). Usable = ours-vs-pro plus engine A/B
+(joint vs default, including Mix 11 crate pairs); ramp 0 below 3 usable -> 1 at 6.
 Ensemble: K LambdaMART seeds (different bagging draws) averaged -> stable argmax.
 Abstain: keep the engine default unless the best triple beats it by tau (chosen on dev
 leave-DJ-group-out CV). Locked holdout rows are never featurized.
@@ -123,6 +124,9 @@ def triples(r, env=None):
         seen.add(key)
         out.append(dict(win=['n', e, None, ib, X], ex=e - X + 1, cue=ib + 1, X=X, default=is_def))
     add(r['dex'], r['dcue'], int(r['dX']), True)
+    for w in (r.get('pref_wins') or []):
+        if w:
+            add(int(w[1]) - int(w[4]) + 1, int(w[3]) + 1, int(w[4]), True)
     for c in r['E']:
         for d in r['C']:
             for X in XSS:
@@ -204,7 +208,11 @@ def featurize(rows):
         Xs.append(np.array([triple_feats(r, t['ex'], t['cue'], t['X']) for t in T], float))
         ys.append(np.array([rel_triple(r, t) for t in T], float) if r.get('pro_ov') is not None else np.zeros((len(T), 3)))
         grp.append(len(T))
-        meta.append(dict(id=r['id'], set=r['set'], dj=r.get('dj'), T=T, pro=[r['pro_out'], r['pro_in'], r.get('pro_ov')]))
+        md = dict(id=r['id'], set=r['set'], dj=r.get('dj'), T=T, pro=[r['pro_out'], r['pro_in'], r.get('pro_ov')])
+        if r.get('set') == 'pref':
+            md['pref_strength'] = float(r.get('pref_strength') or 1.0)
+            md['pref_kind'] = r.get('pref_kind')
+        meta.append(md)
     return Xs, ys, grp, meta
 
 
@@ -218,13 +226,67 @@ def export(dest=WORK):
     for p in pr:
         p['pro_ov'] = float(p['pro_ov'])
     Xs, ys, grp, meta = featurize(rows + pr)
-    w_pref = pref_weight(len([p for p in prefs if p.get('preferred') == 'ours']))
-    gw = np.array([w_pref if m['set'] == 'pref' else 1.0 for m in meta])
-    np.savez_compressed(os.path.join(dest, 'feats.npz'), X=np.vstack(Xs), yparts=np.vstack(ys), grp=np.array(grp),
+    _write_export(dest, Xs, ys, grp, meta, prefs)
+    w_pref = pref_weight(len(LP.usable(prefs)))
+    print('exported', len(meta), 'groups', int(np.sum(grp)), 'triples; usable verdicts', len(LP.usable(prefs)), 'pref weight', w_pref, flush=True)
+
+
+
+def _write_export(dest, Xs, ys, grp, meta, prefs):
+    import listener_prefs as LP
+    os.makedirs(dest, exist_ok=True)
+    w_pref = pref_weight(len(LP.usable(prefs)))
+    gw = np.array([(w_pref * float(m.get('pref_strength') or 1.0)) if m['set'] == 'pref' else 1.0 for m in meta])
+    X = np.vstack(Xs)
+    np.savez_compressed(os.path.join(dest, 'feats.npz'), X=X, yparts=np.vstack(ys), grp=np.array(grp),
                         gw=gw, sets=np.array([m['set'] for m in meta]), djs=np.array([str(m['dj']) for m in meta]))
-    json.dump([dict(id=m['id'], set=m['set'], dj=m['dj'], pro=m['pro'], T=[dict(win=t['win'], default=t['default']) for t in m['T']]) for m in meta],
+    xm = os.path.join(dest, 'X32.npy')
+    np.save(xm, X.astype(np.float32))
+    json.dump([dict(id=m['id'], set=m['set'], dj=m['dj'], pro=m['pro'], T=[dict(win=t['win'], default=t['default']) for t in m['T']],
+                    **({} if m['set'] != 'pref' else dict(pref_strength=m.get('pref_strength'), pref_kind=m.get('pref_kind')))) for m in meta],
               open(os.path.join(dest, 'meta.json'), 'w'))
-    print('exported', len(meta), 'groups', int(np.sum(grp)), 'triples; pref weight', w_pref, flush=True)
+    print('pref groups', sum(1 for m in meta if m['set'] == 'pref'), 'usable', len(LP.usable(prefs)), 'base weight', w_pref,
+          'gw', [round(float(g), 3) for g, m in zip(gw, meta) if m['set'] == 'pref'], flush=True)
+
+
+def export_onto(base=WORK, dest=None):
+    """Reuse featurized dev/fresh/protrans groups from base; replace pref groups from current listener_prefs.jsonl.
+
+    Reads X from X32.npy (mmap). Never slice feats.npz['X'] in a loop: NpzFile re-decompresses the whole
+    array on every access and will OOM (the same trap as _load)."""
+    sys.path.insert(0, H)
+    import ridegate_live as R, listener_prefs as LP
+    dest = dest or base
+    z0 = np.load(os.path.join(base, 'feats.npz'), allow_pickle=False)
+    meta0 = json.load(open(os.path.join(base, 'meta.json')))
+    grp0 = z0['grp']; y0 = z0['yparts']  # small / decompressed once
+    off = np.concatenate([[0], np.cumsum(grp0)])
+    keep = [i for i, m in enumerate(meta0) if m['set'] != 'pref']
+    mask = np.zeros(int(off[-1]), dtype=bool)
+    for i in keep:
+        mask[off[i]:off[i + 1]] = True
+    xm = os.path.join(base, 'X32.npy')
+    Xall = np.load(xm, mmap_mode='r') if os.path.exists(xm) else np.asarray(z0['X'])
+    X = np.array(Xall[mask], dtype=np.float32, copy=True)
+    y = y0[mask]
+    grp = grp0[keep]
+    meta = [meta0[i] for i in keep]
+    del mask, Xall
+    rows = [r for r in R.load_all_built() if r['set'] in ('dev', 'fresh', 'protrans')]
+    by = {r['id']: r for r in rows}
+    prefs = LP.load(); pr = LP.pref_rows(by, prefs)
+    for p in pr:
+        p['pro_ov'] = float(p['pro_ov'])
+    if pr:
+        Xs, ys, g2, meta2 = featurize(pr)
+        X = np.vstack([X, np.vstack(Xs).astype(np.float32)])
+        y = np.vstack([y, np.vstack(ys)])
+        grp = np.concatenate([grp, g2])
+        meta = meta + meta2
+    if dest != base:
+        os.makedirs(dest, exist_ok=True)
+    _write_export(dest, [X], [y], grp, meta, prefs)
+    print('export_onto', dest, 'groups', len(meta), 'triples', int(np.sum(grp)), flush=True)
 
 
 # ---------------- training (home Mac or box; numpy + lightgbm only) ----------------

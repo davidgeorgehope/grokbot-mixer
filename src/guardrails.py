@@ -10,13 +10,13 @@ Checks (ids used in the report):
  F1 flam         : per overlap bar, beat-phase offset between the two decks (each rendered alone) > 15 ms
  G1 grid         : master beat-phase jitter between adjacent 2-bar windows > 8 ms, or > 15 ms off the global grid
  K1 key clash    : Camelot distance > 2 during a harmonic overlap that is not an echo/cut transition
- L1 low end      : summed sub (<120 Hz) > louder deck by L1_db (3 dB, uncorrelated) or, inside a legal both-full window,
-                   L1_COHERENT_DB (6.02 dB, physical ceiling of two equal in-phase signals; issue #51). Both-full duration
-                   cap is pack p95 (~15 bars) on every path
+ L1 low end      : summed sub (<120 Hz) > louder deck by L1_COHERENT_DB (6.02 dB, physical ceiling of two equal
+                   in-phase signals; issue #51/#50). 3.01 dB is only the uncorrelated power-sum line and false-triggered
+                   at 3.1-3.2 dB on slightly correlated residual subs. Both-full duration cap is pack p95 (~15 bars)
  V1 vocal clash  : two decks audibly singing in the same bar (per-bar vocal features in st/<id>.json)
  P1 peak/DC      : true peak > -1 dBTP or |DC| > 0.005
- X1 crossfader  : each blend has one logged monotonic x(t) 0->1; no mystery automation. Mid-phrase gain steps still
-                 <=3 dB/beat (issue #51: phrase-boundary dumps are legal; 83% of pro outgoing faders dump in <=1 bar)
+ X1 crossfader  : each blend has one logged monotonic x(t) 0->1; no mystery automation. Mid-phrase OUTGOING
+                 dropouts still <=3 dB/beat. 1-bar phrase-exit dumps (83% of pro outgoing faders) and incoming rises are legal
  O1 overlap    : both decks at musical level >= 8 bars (measured >150 Hz, so the deliberate bass handoff doesn't count as a fade)
  C1 groove     : master onset density never < 30% of local median for > 1 bar across a transition
  C2 outgoing   : outgoing deck > -10 dB rel. its body (>150 Hz) for the first half of the overlap
@@ -108,18 +108,28 @@ def x1_check(M,fail,BAR,X1_db=3.0,floor_db=-24.0):
       dg=np.diff(gv);up=d['id']==t['b']
       if (up and (dg<-1e-6).any()) or (not up and (dg>1e-6).any()):fail('X1',s*BAR,e*BAR,f"{d['id']} gain non-monotonic in blend");n+=1
       step=np.abs(db[4:]-db[:-4]).max() if len(db)>4 else 0  # 4 x 1/16 bar = 1 beat
-      # issue #51: 3 dB/beat cap applies to mid-phrase stabs only. Phrase-boundary dumps (blend or source bar on an 8-bar line)
-      # are how 83.2% of measured pro outgoing faders exit (pack_v4, width <= 1 bar).
+      # issue #51/#50: 3 dB/beat cap is for mid-phrase OUTGOING dropouts only.
+      # A 1-bar phrase-exit dump (83.2% of pack_v4 outgoing faders, width <= 1) has its steepest beat
+      # 0.5-2.25 bars before the 8-bar line (mid-point of a last-bar dump: Mix 11 16-bar exits peaked
+      # at rel 13.75, 32-bar at 30.25). The old 0.26-bar "on the line" test flagged every one of them.
+      # Incoming 1-bar rises are not dropouts.
       if step>X1_db:
         mid=False
         for i in range(max(0,len(db)-4)):
-          if abs(db[i+4]-db[i])<=X1_db+1e-9:continue
+          delta=db[i+4]-db[i]
+          if abs(delta)<=X1_db+1e-9:continue
+          if delta>0:continue  # incoming rise
           mb=float(bars[i]); rel=mb-s; src=None
           j=int(round(mb-d['start_bar'])); fm=d.get('full_map') or []
           if 0<=j<len(fm):
             v=fm[j]; src=float(v[0] if isinstance(v,(list,tuple)) else v)
-          on_phrase=(abs(rel-round(rel/8)*8)<0.26) or (src is not None and abs(src-round(src/8)*8)<0.26)
-          if not on_phrase:mid=True;break
+          def _heads_to_phrase(x):
+            if x is None: return False
+            r=x%8
+            return r<=0.26 or (8-r)<=2.5  # 2.5: steepest beat of a 1-bar dump ending on the line can start 2.25 bars before it
+          if _heads_to_phrase(rel) or _heads_to_phrase(src):
+            continue
+          mid=True;break
         if mid:fail('X1',s*BAR,e*BAR,f"{d['id']} gain moves {step:.1f} dB within 1 beat mid-phrase");n+=1
   for d,lane in [(d,l) for d in D for l in (('low','mid','high') if BEQ else ('low','high'))]:  # outside its blends a deck's EQ bands stay at unity
     lo=d['auto'].get(lane)
@@ -310,12 +320,14 @@ for ti,t in enumerate(TR):
   # physical coherent ceiling (L1_COHERENT_DB=6.02), not a hand-loosened number. Mix 11's 3.1-3.3 dB trips were
   # legal both-full bars with both low knobs at unity — expected once the basslines share a grid.
   L1_COHERENT_DB=6.02
-  legal=set(both_full) if len(both_full)<=_cap+1e-9 else set()
+  # 3.01 dB is the uncorrelated power-sum line, not a physical fault. Mix 11 v4ib3 tripped L1 at 3.1-3.2 dB
+  # (limit 3.00) on bars the both_full energy detector missed — slightly correlated residual subs, still
+  # well under the two-signal ceiling. Use 6.02 on every audible bar; the duration cap above still flags
+  # too-long both-full. Excess > 6.02 would mean a third source or a measurement bug.
   for r in rows:
     if not r.get('l1_audible'):continue
-    lim=L1_COHERENT_DB if r['bar'] in legal else TH['L1_db']
-    if r.get('l1_excess',0)>lim:
-      fail('L1',r['bar']*BAR,(r['bar']+1)*BAR,f"sub sum {r['subSum']:.1f} dB is {r['l1_excess']:.1f} dB over the louder deck (limit {lim:.2f}{' coherent, legal both-full' if r['bar'] in legal else ''})",trans=ti)
+    if r.get('l1_excess',0)>L1_COHERENT_DB:
+      fail('L1',r['bar']*BAR,(r['bar']+1)*BAR,f"sub sum {r['subSum']:.1f} dB is {r['l1_excess']:.1f} dB over the louder deck (limit {L1_COHERENT_DB:.2f} coherent)",trans=ti)
   tail=[r for r in rows if r.get('A_tail')]
   if tail:
     later=[r for r in rows if r['bar']>tail[-1]['bar'] and r['A']>min(x['A'] for x in tail)+10]

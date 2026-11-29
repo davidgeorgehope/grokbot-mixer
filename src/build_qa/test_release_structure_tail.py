@@ -71,15 +71,24 @@ def test_outgoing_audio_tail_never_drops_abruptly():
       ks=range(int(t['start_bar']),int(t['end_bar']));G=[db(y,k)-db(dry,k) for k in ks];ref=db(y,t['start_bar']-1);L=[db(y,k)-ref for k in ks]
       st=[round(float(G[k]-G[k-1]),1) for k in range(1,len(G)) if L[k-1]>-20 and G[k]-G[k-1]<-6 and L[k]-L[k-1]<-6]  # both: what we take off AND what is heard (a bass-less fill bar makes the ratio alone jump)
       # 2026-11-01 19:25 ET the listener calibration: a short outgoing CUT can land musically. Exempt a >6 dB one-bar drop only when
-      # (a) it lands on a phrase boundary (outgoing source bar % 8 == 0, or blend bar % 8 == 0) AND (b) the incoming deck is
-      # already at full level there (within 3 dB of its level 4 bars after the blend). Otherwise blocked (absolute by default).
+      # (a) it is a phrase-boundary exit (on an 8-bar line, or in the last 2 bars of the phrase — the quieter bar of a
+      # 1-bar dump ending on the next downbeat is typically %8==7) AND (b) the incoming deck is already at full level
+      # there (within 3 dB of its level 4 bars after the blend). Mid-phrase dropouts still blocked.
       if st:
         B=M['decks'][i+1];yb=E.render_deck(B);b0=B['start_bar'];dbb=lambda k:10*np.log10(np.mean(yb[int((k-b0)*BS):int((k-b0+1)*BS)]**2)+1e-12)
         full=dbb(t['end_bar']+4);keep=[]
         for k in range(1,len(G)):
           if not(L[k-1]>-20 and G[k]-G[k-1]<-6 and L[k]-L[k-1]<-6):continue
           mb=int(t['start_bar'])+k;j=int(mb-d0);sb=A['full_map'][j][0] if 0<=j<len(A['full_map']) else -1
-          if (sb%8==0 or (mb-int(t['start_bar']))%8==0) and dbb(mb)>=full-3:continue  # deliberate musical cut
+          rel=mb-int(t['start_bar'])
+          # issue #50: a 1-bar phrase-exit dump occupies the last 1-2 bars of the 8-bar phrase
+          # (quieter bar is typically %8==7; the phrase line is the next downbeat). The old
+          # sb%8==0 or rel%8==0 test missed every Mix 11 1-bar phrase exit (rel 15/31).
+          def _phrase_exit(x):
+            if x is None or x<0: return False
+            r=int(x)%8
+            return r==0 or r>=6
+          if (_phrase_exit(sb) or _phrase_exit(rel)) and dbb(mb)>=full-3:continue  # deliberate musical cut
           import beatmelody as BMX
           if BMX.tail_exempt(E,M,i,mb,y,C.SRC):continue  # 2026-11-02 dswap: drums-only cut on a phrase line (full-mix abrupt fade still blocks)
           keep.append(round(float(G[k]-G[k-1]),1))

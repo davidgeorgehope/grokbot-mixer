@@ -16,8 +16,48 @@ def test_x1_fails_non_monotonic():
   xs=[[k/4,k/64] for k in range(65)];xs[30][1]=0.2
   assert run(synth(xs))
 def test_x1_fails_steep_step():
-  xs=[[0,0],[7.9,0],[8,1],[16,1]]
+  # mid-phrase (bar 4); a slam on an 8-bar line is a legal phrase-boundary exit (issue #50)
+  xs=[[0,0],[3.9,0],[4,1],[16,1]]
   assert run(synth(xs))
+
+def _lin_db(bars, db):
+  return [[b, float(10**(d/20))] for b,d in zip(bars,db)]
+
+def test_x1_passes_one_bar_phrase_exit():
+  """A 1-bar outgoing dump in the last bars of a 16-bar blend (Mix 11 shape: steepest beat at 13.75, floor by 16) is legal."""
+  xs=[[0,0],[16,1]]
+  M=synth([[k/4,k/64] for k in range(65)])
+  # outgoing: hold ~0 dB through 13.5, then 1-bar dump to the floor at 16 (phrase line); incoming already full
+  out_b=[0,13.5,13.75,14.0,14.25,14.5,15.0,15.5,16.0]
+  out_db=[0,0,-3.8,-12.4,-20.8,-24,-30,-60,-120]
+  inn_b=[0,16]; inn_db=[0,0]
+  M['decks'][0]['auto']['gain']=_lin_db(out_b,out_db)
+  M['decks'][1]['auto']['gain']=_lin_db(inn_b,inn_db)
+  M['trans'][0]['xfader']=xs
+  assert run(M)==[], run(M)
+
+def test_x1_fails_mid_phrase_outgoing_dump():
+  """The same 1-bar dump in the middle of the phrase (bars 3.75-5) is still a dropout."""
+  xs=[[0,0],[16,1]]
+  M=synth([[k/4,k/64] for k in range(65)])
+  out_b=[0,3.5,3.75,4.0,4.25,4.5,5.0,5.5,16.0]
+  out_db=[0,0,-3.8,-12.4,-20.8,-24,-30,-60,-120]
+  M['decks'][0]['auto']['gain']=_lin_db(out_b,out_db)
+  M['decks'][1]['auto']['gain']=_lin_db([0,16],[0,0])
+  M['trans'][0]['xfader']=xs
+  assert run(M)
+
+def test_x1_passes_incoming_one_bar_rise():
+  """A learned 1-bar incoming rise (even mid-window) is not a dropout."""
+  xs=[[0,0],[16,1]]
+  M=synth([[k/4,k/64] for k in range(65)])
+  M['decks'][0]['auto']['gain']=_lin_db([0,16],[0,-0.2])  # outgoing barely moves
+  # incoming: silence until 5.5, 1-bar rise to hold (Mix 11 32-bar inn shape, scaled)
+  inn_b=[0,5.5,5.75,6.0,6.25,6.5,16]
+  inn_db=[-120,-24,-20.9,-14.4,-8.2,-6.0,0]
+  M['decks'][1]['auto']['gain']=_lin_db(inn_b,inn_db)
+  M['trans'][0]['xfader']=xs
+  assert run(M)==[], run(M)
 def test_x1_fails_extra_automation():
   M=synth([[k/4,k/64] for k in range(65)]);M['decks'][0]['auto']['voc']=[[4,1],[5,0.2]]
   assert run(M)

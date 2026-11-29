@@ -1,0 +1,46 @@
+Archived 2026-11-29 (America/New_York) to free box disk.
+Finished mix renders only. Source tracks (st/, wav/, flac, m4a) and
+code were left in place.
+
+Already on Drive, verified with `rclone check --checksum` (0
+differences) or matching MD5, then deleted locally:
+
+  src2/mix10_r6i_raw.wav      -> gdrive:DJ Mixes Archive/src2/mix10_r6i_raw.wav
+  src2/mix10_r6i_master.wav   -> gdrive:DJ Mixes Archive/src2/mix10_r6i_master.wav
+  src2/mix10_r6i.mp3          -> gdrive:DJ Mixes Archive/mix10/mix10_r6i.mp3
+  src2/mix08_r11c.mp3         -> gdrive:DJ Mixes Archive/src2/mix08_r11c.mp3
+  src2/mix11_d.mp3            -> gdrive:DJ Mixes Archive/mix11/mix11_d.mp3
+                                 (deliver/11/mix11_d.mp3 also kept locally)
+  src2/mix11_ml.mp3           -> gdrive:DJ Mixes Archive/mix11/dj-mix-11-ml-master.mp3
+                                 (same MD5 b5d274a3bc230e2cbb8bf18b7a87b476;
+                                  deliver/11ml/mix11_ml.mp3 also kept locally)
+
+Uploaded, verified, then deleted (see later lines if present):
+  src2/mix11_ml_raw.wav, mix11_ml_master.wav, mix11_d_raw.wav,
+  mix11_d_master.wav          -> gdrive:DJ Mixes Archive/mix11/
+  src2/mix08_r11c_master.from_mp3.wav
+                              -> gdrive:DJ Mixes Archive/src2/
+  src2/plan_mix10_*.pool.json, plan_mix11_*.pool.json, plan_mix08_*.pool.json
+                              -> gdrive:DJ Mixes Archive/box-offload-2026-11-29/src2/
+
+Restore example:
+  ~/bin/rclone copy --checksum \
+    "gdrive:DJ Mixes Archive/mix11/mix11_ml_master.wav" \
+    /workspace/mixes/src2/
+
+Verification 2026-11-29 03:12 ET (America/New_York):
+  rclone check --checksum --one-way of mix11_{ml,d}_{raw,master}.wav
+    against gdrive:DJ Mixes Archive/mix11  -> 0 differences, 4 matching files
+  rclone check --checksum --one-way of mix08_r11c_master.from_mp3.wav
+    against gdrive:DJ Mixes Archive/src2   -> 0 differences, 1 matching file
+  Local copies then deleted.
+
+Also on 2026-11-29, 33 unused source files (regular .m4a/.flac not in the
+2026-11-28 keep set and with no current st/ or wav/ decode) were uploaded
+to gdrive:DJ Mixes Archive/box-offload-2026-11-29/src2/cold_sources
+and verified (rclone check --checksum --one-way: 0 differences, 33 matching
+files) before local delete. List: docs/offload-2026-11-29-cold-sources.txt
+
+65 active src2 sources that were symlinks into soon-to-be-archived replica
+trees or /tmp/ridegate_fresh_src were replaced with real file copies first
+(docs/offload-2026-11-29-materialized-sources.txt).

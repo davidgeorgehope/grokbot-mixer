@@ -1,0 +1,153 @@
+{
+ "dev": {
+  "n": 1001,
+  "pro_leave": 0.561,
+  "joint": {
+   "place": 70.18,
+   "leave_share": 0.725,
+   "leave_hit": 0.457,
+   "d_vs_joint": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "q_len": {
+   "place": 69.8,
+   "leave_share": 0.75,
+   "leave_hit": 0.478,
+   "d_vs_joint": [
+    -0.38,
+    -1.56,
+    0.84
+   ]
+  },
+  "q_leave": {
+   "place": 64.1,
+   "leave_share": 0.667,
+   "leave_hit": 0.564,
+   "d_vs_joint": [
+    -6.08,
+    -8.88,
+    -2.97
+   ]
+  },
+  "q_len_x_leave": {
+   "place": 65.18,
+   "leave_share": 0.681,
+   "leave_hit": 0.564,
+   "d_vs_joint": [
+    -4.99,
+    -7.74,
+    -2.05
+   ]
+  }
+ },
+ "fresh": {
+  "n": 100,
+  "pro_leave": 0.68,
+  "joint": {
+   "place": 62.31,
+   "leave_share": 0.59,
+   "leave_hit": 0.67,
+   "d_vs_joint": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "q_len": {
+   "place": 61.44,
+   "leave_share": 0.57,
+   "leave_hit": 0.65,
+   "d_vs_joint": [
+    -0.87,
+    -4.98,
+    1.76
+   ]
+  },
+  "q_leave": {
+   "place": 64.19,
+   "leave_share": 0.67,
+   "leave_hit": 0.63,
+   "d_vs_joint": [
+    1.88,
+    -1.36,
+    5.63
+   ]
+  },
+  "q_len_x_leave": {
+   "place": 65.34,
+   "leave_share": 0.68,
+   "leave_hit": 0.6,
+   "d_vs_joint": [
+    3.03,
+    -1.26,
+    6.89
+   ]
+  }
+ },
+ "protrans": {
+  "n": 33,
+  "pro_leave": 0.939,
+  "joint": {
+   "place": 71.68,
+   "leave_share": 0.606,
+   "leave_hit": 0.667,
+   "d_vs_joint": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "q_len": {
+   "place": 65.58,
+   "leave_share": 0.636,
+   "leave_hit": 0.697,
+   "d_vs_joint": [
+    -6.11,
+    -10.53,
+    -0.8
+   ]
+  },
+  "q_leave": {
+   "place": 67.97,
+   "leave_share": 0.667,
+   "leave_hit": 0.727,
+   "d_vs_joint": [
+    -3.72,
+    -7.67,
+    0.0
+   ]
+  },
+  "q_len_x_leave": {
+   "place": 66.0,
+   "leave_share": 0.667,
+   "leave_hit": 0.727,
+   "d_vs_joint": [
+    -5.68,
+    -15.23,
+    8.82
+   ]
+  }
+ },
+ "targets": {
+  "len": {
+   "16": 0.354,
+   "32": 0.272,
+   "8": 0.374
+  },
+  "leave": {
+   "1": 0.666,
+   "0": 0.334
+  },
+  "len_x_leave": {
+   "(16, 1)": 0.268,
+   "(32, 1)": 0.244,
+   "(8, 1)": 0.153,
+   "(16, 0)": 0.086,
+   "(8, 0)": 0.221,
+   "(32, 0)": 0.028
+  }
+ }
+}

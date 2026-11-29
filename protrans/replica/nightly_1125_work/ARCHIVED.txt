@@ -1,0 +1,11 @@
+Archived 2026-11-29 (America/New_York) to free box disk.
+
+Verified with `rclone check --checksum --one-way` (0 differences)
+before the local copy was deleted.
+
+  gdrive:DJ Mixes Archive/box-offload-2026-11-29/protrans/replica/nightly_1125_work
+
+Restore:
+  ~/bin/rclone copy --checksum \
+    "gdrive:DJ Mixes Archive/box-offload-2026-11-29/protrans/replica/nightly_1125_work" \
+    /workspace/mixes/protrans/replica/nightly_1125_work

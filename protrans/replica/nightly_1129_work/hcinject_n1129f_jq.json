@@ -1,0 +1,49 @@
+{
+ "variant": "n1129f_jq",
+ "summary": {
+  "clean": {
+   "n": 0,
+   "flag_clash": NaN,
+   "flag_hole": NaN,
+   "flag_pump": NaN,
+   "any_fail": NaN
+  },
+  "clash60": {
+   "n": 0,
+   "flag_clash": NaN,
+   "flag_hole": NaN,
+   "flag_pump": NaN,
+   "any_fail": NaN
+  },
+  "clash110": {
+   "n": 0,
+   "flag_clash": NaN,
+   "flag_hole": NaN,
+   "flag_pump": NaN,
+   "any_fail": NaN
+  },
+  "hole4": {
+   "n": 0,
+   "flag_clash": NaN,
+   "flag_hole": NaN,
+   "flag_pump": NaN,
+   "any_fail": NaN
+  },
+  "hole8": {
+   "n": 0,
+   "flag_clash": NaN,
+   "flag_hole": NaN,
+   "flag_pump": NaN,
+   "any_fail": NaN
+  },
+  "pump": {
+   "n": 0,
+   "flag_clash": NaN,
+   "flag_hole": NaN,
+   "flag_pump": NaN,
+   "any_fail": NaN
+  }
+ },
+ "rows": {},
+ "doc": "n1127 priority (a): detection and false-alarm rates of the OFFICIAL hard checks (hardcheck.check, pro-p95 thresholds and\nFP.LOCK_MIN_MS unchanged, 11-25 beat-clash fix included) on injected faults. Same injection protocol as calib_v2.py (11-20):\nclash60/clash110 = incoming deck delayed 60/110 ms over the whole crop; hole4/hole8 = both decks' lows < 150 Hz cut 50 dB for\n4/8 bars in the blend middle; pump = both decks -10 dB for 1 bar in the blend middle; clean = untouched. Decks are rendered once\nper meta (blend_diag.crop_decks, cached) and the injection is applied to the arrays that check() and finephase read.\nNothing is tuned here. usage: hcinject_1126.py <variant>   (reads its metas in /tmp/protrans_bench; writes nightly_1127_work/hcinject_<variant>.json)"
+}

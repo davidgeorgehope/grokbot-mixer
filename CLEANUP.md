@@ -170,3 +170,6 @@
 - 2026-11-26 03:2x ET daily cleanup: deleted 438 scratch /tmp WAVs older than 3h (~6.9G). Nothing in src2, no archives needed. Kept all guard_mix*, 202 recent /tmp WAVs. Free 31G
 - 2026-11-27 03:2x ET daily cleanup: deleted 905 scratch /tmp WAVs older than 3h (~13G). Nothing in src2, no archives needed. Kept all guard_mix*, 131 recent /tmp WAVs. Free 28G on /workspace.
 - 2026-11-28 03:2x ET daily cleanup: deleted 387 scratch /tmp WAVs older than 3h (~5.3G). Nothing in src2, no archives needed. Kept all guard_mix*, recent /tmp WAVs. Free 27G on /workspace.
+- 2026-11-29 03:2x ET daily cleanup: deleted 69 scratch /tmp WAVs older than 3h (~1G). Nothing archived; src2 has only mix08_r11c symlinks to a from_mp3 decode (kept). Kept all guard_mix*. Free 31G on /workspace.
+
+- 2026-11-29 03:2x ET disk offload: archived finished mix wavs/mp3s/visual + old replica work/stems/cold sources to gdrive:DJ Mixes Archive (all rclone check --checksum clean). Deleted /tmp/protrans_bench (27G scratch). /workspace 101G/85% -> 84G/71% (36G free). Details: docs/OFFLOAD_BOX_2026-11-29.md

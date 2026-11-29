@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -uo pipefail
+cd /workspace/mixes/protrans/replica
+export PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1
+unset PICKER_STYLE_GATED PICKER_STYLE_GATED_MAP PICKER_INJECT_CS PICKER_WIN RIDEGATE_OFF DATA_LIMITS_OFF JOINT_PICKER_OFF BAND_EQ BAND_EQ_OFF BAND_EQ_PICK JOINT_FALLBACK
+BASE_ARM=1 PFW=3 nice -n 5 python3 measure_sx_n29.py n29b0
+ARM_DELTA='{"JOINT_PICKER":1}' PFW=3 nice -n 5 python3 measure_sx_n29.py n29j0
+echo ALLDONE

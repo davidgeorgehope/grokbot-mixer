@@ -429,6 +429,10 @@ def decide_live(r, env=None, n_ranked=12):
     S = ens_scores(ms, Xg)
     S = S - np.array([prior_nats(r, t, env) for t in T])
     order = [int(i) for i in np.argsort(-S, kind='stable')]
+    _len_dump(r, T, S, order)
+    qx = len_map_x(r, env)
+    if qx is not None:   # JOINT_LEN_QUOTA: the mix planner assigned this blend a length (per-mix pro-rate quota); the model's own
+        order = [k for k in order if int(T[k]['X']) == qx] + [k for k in order if int(T[k]['X']) != qx]   # ranking inside it first
     j = order[0]
     margin = round(float(S[j] - S[0]), 3)
     if fallback_on(env):
@@ -440,10 +444,45 @@ def decide_live(r, env=None, n_ranked=12):
         return d
     ranked = []
     for rank, k in enumerate(order[:n_ranked]):
-        c = _cand(r, T, S, k, 'own_is_default' if k == 0 else 'own'); c['joint_rank'] = rank; ranked.append(c)
+        c = _cand(r, T, S, k, 'own_is_default' if k == 0 else 'own_quota' if qx is not None and int(T[k]['X']) == qx else 'own'); c['joint_rank'] = rank; ranked.append(c)
+        if qx is not None: c['joint_len_quota'] = qx
     _band_eq(r, ranked, env)
     top = dict(ranked[0]); top['ranked'] = ranked
     return top
+
+
+def len_map_x(r, env=None):
+    """JOINT_LEN_QUOTA (n1129, off by default): {"<a_yt>><b_yt>": X} written by joint_len_quota.py at mix-planning time. Returns the
+    assigned blend length for this pair, or None (flag off / pair not in the map). A pair missing from an active map raises: the
+    quota must cover every blend it is used on (no silent fall-through)."""
+    e = dict(os.environ); e.update(env or {})
+    v = e.get('JOINT_LEN_QUOTA')
+    if v is None or str(v).strip().lower() in ('', '0', 'false', 'none', 'no') or e.get('JOINT_LEN_QUOTA_OFF') == '1':
+        return None
+    src = e.get('JOINT_LEN_MAP') or ''
+    if not src:
+        raise RuntimeError('JOINT_LEN_QUOTA=1 needs JOINT_LEN_MAP (json path or string from joint_len_quota.py)')
+    key = ('lm', src)
+    if key not in _LIVE:
+        _LIVE[key] = json.load(open(src)) if os.path.exists(src) else json.loads(src)
+    k = r.get('_pair_key')
+    if k not in _LIVE[key]:
+        raise RuntimeError(f'JOINT_LEN_QUOTA: pair {k} not in JOINT_LEN_MAP')
+    return int(_LIVE[key][k])
+
+
+def _len_dump(r, T, S, order):
+    """JOINT_LEN_DUMP=<file>: append this pair's best model score per blend length (input to joint_len_quota.py)"""
+    f = os.environ.get('JOINT_LEN_DUMP')
+    if not f or not r.get('_pair_key'):
+        return
+    best = {}
+    for k in order:
+        x = int(T[k]['X'])
+        if x not in best:
+            best[x] = dict(score=round(float(S[k]), 4), win=list(T[k]['win']))
+    with open(f, 'a') as fh:
+        fh.write(json.dumps(dict(key=r['_pair_key'], top=round(float(S[order[0]]), 4), best=best)) + '\n')
 
 
 def _band_eq(r, cands, env):

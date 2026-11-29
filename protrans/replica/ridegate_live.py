@@ -756,7 +756,7 @@ def maybe_apply(pack, sa, sb, default_win, cs, a_yt=None, b_yt=None, pid='live',
     import joint_picker as JP
     joint_ranked = None
     if JP.flag_on(env):  # JOINT_PICKER: joint exit+cue+length ensemble replaces the factored pick; previews below still apply
-        jd = JP.decide_live(r, env, n_ranked=n_ranked)
+        jd = JP.decide_live(dict(r, _pair_key=f'{a_yt}>{b_yt}'), env, n_ranked=n_ranked)
         if not JP.fallback_on(env):
             dec = jd; joint_ranked = jd.get('ranked') or [jd]   # always its own pick; vetoes move to its next-best, never the default
         elif not jd.get('is_default'):

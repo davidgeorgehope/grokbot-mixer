@@ -1,0 +1,13 @@
+Archived 2026-11-29 (America/New_York) to free box disk.
+
+This finished Mix 11 visual was already on Google Drive and was
+verified with `rclone check --checksum` (0 differences, 1 matching
+file) before the local copy was deleted.
+
+  gdrive:DJ Mixes Archive/mix11/dj-mix-11-visuals-1080p30.mp4
+  2,875,787,763 bytes
+
+Restore:
+  ~/bin/rclone copy --checksum \
+    "gdrive:DJ Mixes Archive/mix11/dj-mix-11-visuals-1080p30.mp4" \
+    /workspace/mixes/visuals/

@@ -157,5 +157,30 @@
   ],
   "secondary_rule": "a secondary arm may qualify only if it meets every condition (same as n1125)",
   "promotion": "the listener 11-26: if meaningfully better (dev + fresh wins, fewer hard fails, no new audible faults), make default via flag with tests + rollback. Locked holdout only looked at when deciding a keep."
+ },
+ "frozen_arms_n1129": {
+  "written": "2026-11-29 ~1:30 AM ET (n1129)",
+  "arms": {
+   "default_ridegate": {
+    "delta": {},
+    "role": "current default (RIDEGATE+LOCK+PUMP)"
+   },
+   "joint": {
+    "delta": {
+     "JOINT_PICKER": 1
+    },
+    "role": "second engine as shipped (no fallback, render-verify chain)"
+   },
+   "joint_quota": {
+    "delta": {
+     "JOINT_PICKER": 1,
+     "JOINT_LEN_QUOTA": 1
+    },
+    "role": "PRIMARY new arm: per-mix blend-length quota at the DJ-balanced pro rate (joint_len_quota.py), model picks which blends get which length and ranks inside it"
+   }
+  },
+  "sets": "dev-27 (official v1/v2 + hard checks) + fresh alpha_rhythm_3k9pyJDKytE and dnb_portal_BU6LNTq25pQ (12 pairs with sources; scored once)",
+  "note": "joint_quota conceived from the 11-28 8-bar overuse result and checked decision-level (dev OOF / fresh-100 / official-33) BEFORE tonight's renders; the default/joint fresh renders finished before this freeze was written (n1129f_def / n1129f_joint), jq was already queued.",
+  "ship_rule": "meaningfully better on dev AND fresh, fewer hard fails, no new audible faults -> default via flag with env rollback"
  }
 }

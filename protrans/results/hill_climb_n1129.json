@@ -1,0 +1,476 @@
+{
+  "tag": "n1129",
+  "baseline": {
+    "source": "b1129_base (current ridegate+LOCK+PUMP default, 33 official pairs, repaired to include joe_syntax_hospital__00)",
+    "n": 33,
+    "n_fail": 0,
+    "train_n": 21,
+    "test_n": 12,
+    "train_mean": 34.17,
+    "test_mean": 33.91,
+    "all_mean": 34.07,
+    "scorer_version": "gain-events-v3-beatid",
+    "bass_stem_similarity": {
+      "train": 49.74,
+      "test": 46.8,
+      "all": 48.67,
+      "direction": "higher_is_better"
+    },
+    "note": "Official v1/v2 are higher-is-better. Bass figure is the official score bass-stem similarity, also higher-is-better, not an error (MAE). First base-cohort-1129 pass was n=32; lcr-cohort-1129 repaired the race-failed row and this baseline uses the n=33 eval."
+  },
+  "baseline_v2": {
+    "version": "official_v2-place8c",
+    "source": "research_1126/v2_b1129_base.jsonl",
+    "n": 33,
+    "n_fail": 0,
+    "train_n": 21,
+    "test_n": 12,
+    "train_mean": 33.93,
+    "test_mean": 30.38,
+    "all_mean": 32.63,
+    "by_dj": {
+      "Hybrid Minds": {
+        "n": 13,
+        "mean": 32.62,
+        "split": "train"
+      },
+      "Joe Syntax": {
+        "n": 8,
+        "mean": 36.05,
+        "split": "train"
+      },
+      "Maduk": {
+        "n": 3,
+        "mean": 29.77,
+        "split": "test"
+      },
+      "Netsky": {
+        "n": 5,
+        "mean": 25.56,
+        "split": "test"
+      },
+      "Pola & Bryson": {
+        "n": 3,
+        "mean": 42.73,
+        "split": "test"
+      },
+      "Wilkinson": {
+        "n": 1,
+        "mean": 19.23,
+        "split": "test"
+      }
+    },
+    "note": "Wilkinson official v2 parts are entry=0, gone=0, swap=0 (failed match). That 19.23 is not a comparable blend score."
+  },
+  "baseline_hardcheck": {
+    "n": 33,
+    "source": "replica/nightly_1129_work/hcinject_b1129_base.json clean flags (official hardcheck.check, pro p95 unchanged)",
+    "hard_fail": 3,
+    "beat_clash": 0,
+    "bass_hole": 1,
+    "pumping": 2,
+    "hc_errors": 0,
+    "fails": [
+      {
+        "id": "hybrid_minds_ukf__23",
+        "beat_clash": false,
+        "bass_hole": false,
+        "lows_dip_db": 7.3,
+        "pumping": true,
+        "pump_db": 5.1
+      },
+      {
+        "id": "hybrid_minds_ukf__40",
+        "beat_clash": false,
+        "bass_hole": false,
+        "lows_dip_db": 27.1,
+        "pumping": true,
+        "pump_db": 5.0
+      },
+      {
+        "id": "pola_bryson_puzzlewood__00",
+        "beat_clash": false,
+        "bass_hole": true,
+        "lows_dip_db": 45.4,
+        "pumping": false,
+        "pump_db": 1.7
+      }
+    ]
+  },
+  "base_rules": {
+    "note": "General engine rules only. Tuning may change these keys, never a per-track pin or timestamp. BLEND_LOCK (2026-11-17 RCA) is on by default. RIDEGATE+RIDEGATE_LOCK+RIDEGATE_PUMP (2026-11-26): on by default. LEVEL_COMP, LEVEL_COMP_RATE, JOINT_LEN_QUOTA, and BAND_EQ stay off. Rollback for ridegate: RIDEGATE_OFF=1.",
+    "FADE": "long",
+    "BASS_SWAP_BARS": 3,
+    "HIGH_OFS": 8,
+    "TAIL_EXIT": 6,
+    "RIDEGATE": 1,
+    "RIDEGATE_LOCK": 1,
+    "RIDEGATE_PUMP": 1
+  },
+  "inject_official": {
+    "note": "Official detector coverage on injected faults, same protocol as n1127. Detection = share flagged for that fault; false alarm = flagged on clean, or flagged for a different fault. Jobs finished SUMMARY at 02:08\u201302:09 ET. n1129-o33-joint was OOM-killed at 01:42 ET (10/33 scored); n1129-o33-arms resumed joint with 3 workers and then ran quota, both n=33, n_fail=0, done 01:56 ET. Quota inject is n=31 because metas for hybrid_minds_ukf__40 and maduk_liquicity_lunar2025__02 were missing at inject time; official v1 scores for those two pairs do exist in score_ckpt/n29oq_1129.jsonl. Fresh inject files (hcinject_n1129f_*) have n=0 and were not used.",
+    "b1129_base": {
+      "n": 33,
+      "clean_any_fail": 0.091,
+      "clean_flags": "3/33 (pump __23, __40; hole pola00)",
+      "pump_detect": 1.0,
+      "hole4_detect": 0.03,
+      "hole8_detect": 0.03,
+      "clash60_detect": 0.091,
+      "clash110_detect": 0.152
+    },
+    "n29oj_1129": {
+      "n": 33,
+      "clean_any_fail": 0.0,
+      "clean_flags": "0/33",
+      "pump_detect": 0.909,
+      "hole4_detect": 0.0,
+      "hole8_detect": 0.0,
+      "clash60_detect": 0.061,
+      "clash110_detect": 0.061
+    },
+    "n29oq_1129": {
+      "n": 31,
+      "clean_any_fail": 0.065,
+      "clean_flags": "2/31 (pump hybrid_minds_ukf__10 6.4 dB, pola_bryson_puzzlewood__04 7.2 dB)",
+      "pump_detect": 0.935,
+      "hole4_detect": 0.0,
+      "hole8_detect": 0.0,
+      "clash60_detect": 0.065,
+      "clash110_detect": 0.097
+    }
+  },
+  "placement": {
+    "source": "replica/nightly_1129_work/placement_n1129.md and cmp_all.json",
+    "note": "Error = bars away from the pro exit/cue (lower = better). 'leave mid-track' = blend starts more than 32 bars before the outgoing track ends. Default still always picks 16-bar blends on these sets. Fresh official v1/v2 were not scored (eval_gate only).",
+    "fresh": {
+      "n": 12,
+      "default": {
+        "place": 95.25,
+        "exit_err": 59.72,
+        "cue_err": 35.52,
+        "leave_mid_track": "0/12",
+        "exit_gt16_after_pro": "10/12",
+        "len_mix": {
+          "8": 0.0,
+          "16": 1.0,
+          "32": 0.0
+        },
+        "hard_fails": 0
+      },
+      "joint": {
+        "place": 71.25,
+        "d_place": [
+          -24.0,
+          -43.33,
+          -12.67
+        ],
+        "exit_err": 47.72,
+        "cue_err": 23.52,
+        "leave_mid_track": "2/12",
+        "exit_gt16_after_pro": "9/12",
+        "len_mix": {
+          "8": 1.0,
+          "16": 0.0,
+          "32": 0.0
+        },
+        "hard_fails": 0,
+        "changed_windows": 12
+      },
+      "joint_quota": {
+        "place": 78.58,
+        "d_place": [
+          -16.67,
+          -24.67,
+          -10.0
+        ],
+        "exit_err": 53.06,
+        "cue_err": 25.52,
+        "leave_mid_track": "3/12",
+        "exit_gt16_after_pro": "9/12",
+        "len_mix": {
+          "8": 0.42,
+          "16": 0.33,
+          "32": 0.25
+        },
+        "hard_fails": 0,
+        "changed_windows": 10
+      },
+      "pro": {
+        "leave_mid_track": "10/12",
+        "len_mix": {
+          "8": 0.08,
+          "16": 0.58,
+          "32": 0.33
+        }
+      }
+    },
+    "dev27": {
+      "n": 27,
+      "default": {
+        "place": 60.21,
+        "exit_err": 31.34,
+        "cue_err": 28.87,
+        "leave_mid_track": "15/27",
+        "exit_gt16_after_pro": "7/27",
+        "len_mix": {
+          "8": 0.0,
+          "16": 1.0,
+          "32": 0.0
+        },
+        "hard_fails": 6,
+        "hf_kinds": {
+          "clash": 1,
+          "hole": 1,
+          "pump": 4
+        },
+        "lows_hole_research_flag": 7
+      },
+      "joint": {
+        "place": 56.18,
+        "d_place": [
+          -4.03,
+          -8.55,
+          0.15
+        ],
+        "exit_err": 30.53,
+        "cue_err": 25.65,
+        "leave_mid_track": "16/27",
+        "exit_gt16_after_pro": "6/27",
+        "len_mix": {
+          "8": 0.93,
+          "16": 0.0,
+          "32": 0.07
+        },
+        "hard_fails": 0,
+        "cleared_hf": 6,
+        "lows_hole_research_flag": 2,
+        "changed_windows": 27
+      },
+      "joint_quota": {
+        "place": 58.28,
+        "d_place": [
+          -1.93,
+          -12.44,
+          13.34
+        ],
+        "exit_err": 34.0,
+        "cue_err": 24.28,
+        "d_cue_err": [
+          -4.6,
+          -6.69,
+          -1.13
+        ],
+        "leave_mid_track": "19/27",
+        "exit_gt16_after_pro": "6/27",
+        "len_mix": {
+          "8": 0.41,
+          "16": 0.33,
+          "32": 0.26
+        },
+        "hard_fails": 0,
+        "cleared_hf": 6,
+        "lows_hole_research_flag": 5,
+        "changed_windows": 26
+      },
+      "pro": {
+        "leave_mid_track": "16/27",
+        "len_mix": {
+          "8": 0.33,
+          "16": 0.56,
+          "32": 0.11
+        }
+      }
+    }
+  },
+  "tried": [
+    {
+      "name": "n1129_joint",
+      "delta": {
+        "arm": "joint",
+        "variant": "n29oj_1129",
+        "JOINT_LEN_QUOTA": 0
+      },
+      "train_mean": 28.6,
+      "test_mean": 29.09,
+      "all_mean": 28.78,
+      "bass_stem_similarity": {
+        "train": 37.56,
+        "test": 43.68,
+        "all": 39.78,
+        "direction": "higher_is_better"
+      },
+      "kept": false,
+      "promotion": false,
+      "night_win": false,
+      "floor_test": 33.91,
+      "scorer_version": "gain-events-v3-beatid",
+      "nightly": "n1129",
+      "changed_windows_official33": 32,
+      "v1_ci": {
+        "train": {
+          "n": 21,
+          "n_mix": 2,
+          "mean_delta": -5.563,
+          "ci": [
+            -6.167,
+            -5.191
+          ],
+          "includes_zero": false
+        },
+        "test": {
+          "n": 12,
+          "n_mix": 4,
+          "mean_delta": -4.82,
+          "ci": [
+            -11.873,
+            1.045
+          ],
+          "includes_zero": true
+        }
+      },
+      "official_v2_place8c": "not scored for this arm (ckpt score_v2 is the older in-score v2, not official_v2-place8c)",
+      "hardcheck": {
+        "official33_clean": {
+          "n": 33,
+          "hard_fail": 0,
+          "source": "hcinject_n29oj_1129.json"
+        },
+        "dev27": {
+          "n": 27,
+          "hard_fail": 0,
+          "default_hard_fail": 6,
+          "official_v1": 36.72,
+          "official_v2": 37.61,
+          "d_v1_vs_default": [
+            -2.39,
+            -4.62,
+            1.52
+          ],
+          "d_v2_vs_default": [
+            -2.31,
+            -3.46,
+            -0.3
+          ]
+        },
+        "fresh": {
+          "n": 12,
+          "hard_fail": 0,
+          "default_hard_fail": 0
+        }
+      },
+      "why": "Rejected. Official v1 lost clearly on the 33-pair train set (34.17 \u2192 28.60, CI entirely below 0) and is not a win on held-out (33.91 \u2192 29.09, CI includes 0). Dev27 official v1 39.11 \u2192 36.72 (CI includes 0) and official v2 39.92 \u2192 37.61 (CI entirely below 0). Fresh placement improved (\u221224.0 [\u221243.33, \u221212.67]) and official hard fails fell (dev27 6\u21920, official 33 3\u21920), but the ship rule needs a meaningful score win on dev and fresh in both engines, not placement-only or hard-fail-only. The ML picker also under-used long blends (dev27 93% 8-bar, fresh 100% 8-bar; pros on those sets are mostly 16-bar)."
+    },
+    {
+      "name": "n1129_joint_quota",
+      "delta": {
+        "arm": "joint_quota",
+        "variant": "n29oq_1129",
+        "JOINT_LEN_QUOTA": 1
+      },
+      "train_mean": 30.0,
+      "test_mean": 31.02,
+      "all_mean": 30.37,
+      "bass_stem_similarity": {
+        "train": 43.87,
+        "test": 46.28,
+        "all": 44.75,
+        "direction": "higher_is_better"
+      },
+      "kept": false,
+      "promotion": false,
+      "night_win": false,
+      "floor_test": 33.91,
+      "scorer_version": "gain-events-v3-beatid",
+      "nightly": "n1129",
+      "changed_windows_official33": 31,
+      "v1_ci": {
+        "train": {
+          "n": 21,
+          "n_mix": 2,
+          "mean_delta": -4.167,
+          "ci": [
+            -5.38,
+            -3.42
+          ],
+          "includes_zero": false
+        },
+        "test": {
+          "n": 12,
+          "n_mix": 4,
+          "mean_delta": -2.884,
+          "ci": [
+            -9.918,
+            0.633
+          ],
+          "includes_zero": true
+        }
+      },
+      "official_v2_place8c": "not scored for this arm (ckpt score_v2 is the older in-score v2, not official_v2-place8c)",
+      "hardcheck": {
+        "official33_clean": {
+          "n": 31,
+          "hard_fail": 2,
+          "pumping": 2,
+          "note": "inject coverage 31/33; new pumps hybrid_minds_ukf__10 6.4 dB and pola_bryson_puzzlewood__04 7.2 dB",
+          "source": "hcinject_n29oq_1129.json"
+        },
+        "dev27": {
+          "n": 27,
+          "hard_fail": 0,
+          "default_hard_fail": 6,
+          "official_v1": 40.89,
+          "official_v2": 41.62,
+          "d_v1_vs_default": [
+            1.78,
+            -1.08,
+            4.58
+          ],
+          "d_v2_vs_default": [
+            1.69,
+            -2.28,
+            4.04
+          ],
+          "lows_hole_research_flag": "5 vs joint 2 vs default 7"
+        },
+        "fresh": {
+          "n": 12,
+          "hard_fail": 0,
+          "default_hard_fail": 0
+        }
+      },
+      "len_quota_offline": {
+        "source": "replica/nightly_1129_work/quota_eval.json (offline picker, not a render)",
+        "note": "Quota vs plain joint on placement error, mix-grouped CI. Quota moves the length mix toward the pro rates (target ~37/35/27% for 8/16/32) but placement CIs include 0 on dev and fresh; official-33 placement is better (CI entirely below 0) and is still not a v1 win vs the default engine.",
+        "dev_n": 1001,
+        "fresh_n": 100,
+        "protrans_n": 33,
+        "joint_quota_minus_joint_place": {
+          "dev": [
+            -0.377,
+            -1.605,
+            0.794
+          ],
+          "fresh": [
+            -0.869,
+            -4.539,
+            1.775
+          ],
+          "protrans": [
+            -6.106,
+            -10.519,
+            -0.5
+          ]
+        }
+      },
+      "why": "Rejected. Quota recovered some official v1 vs plain joint (30.00 / 31.02 vs joint 28.60 / 29.09) and made the length mix much closer to the pros, and fresh placement still beat the default (\u221216.67 [\u221224.67, \u221210.00]). It still lost to the default engine on official v1 (train 34.17 \u2192 30.00, CI entirely below 0; held-out 33.91 \u2192 31.02, CI includes 0). Dev27 official v1 39.11 \u2192 40.89 and v2 39.92 \u2192 41.62, but both CIs include 0, so that is not a meaningful score win. It also added 2 new official pump flags on the 31 official-33 pairs that were injected, and the unofficial lows-hole research flag rose 2 \u2192 5 on dev27. Quota was only applied to the ML picker, not the default engine, so it cannot satisfy the both-engines ship rule."
+    }
+  ],
+  "kept": null,
+  "night_wins": [],
+  "picker_qualifying": [],
+  "promoted": false,
+  "rules_json_changed": false,
+  "ts": "2026-11-29T06:12:36-05:00",
+  "wrap_note": "Written at wrap-up from existing work files. Jobs were not rerun. /tmp/protrans_bench was cleared at 3:19 AM ET, so official_v2-place8c was not computed for the joint arms and LEVEL_COMP_RATE official pump/hole were not recomputed. The official-33 joint render was resumed successfully in n1129-o33-arms after the earlier OOM; no further render was required for this wrap-up."
+}

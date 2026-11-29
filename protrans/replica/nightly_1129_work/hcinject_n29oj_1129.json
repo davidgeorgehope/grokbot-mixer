@@ -1,0 +1,1898 @@
+{
+ "variant": "n29oj_1129",
+ "summary": {
+  "clean": {
+   "n": 33,
+   "flag_clash": 0.0,
+   "flag_hole": 0.0,
+   "flag_pump": 0.0,
+   "any_fail": 0.0
+  },
+  "clash60": {
+   "n": 33,
+   "flag_clash": 0.061,
+   "flag_hole": 0.0,
+   "flag_pump": 0.091,
+   "any_fail": 0.152
+  },
+  "clash110": {
+   "n": 33,
+   "flag_clash": 0.061,
+   "flag_hole": 0.0,
+   "flag_pump": 0.152,
+   "any_fail": 0.212
+  },
+  "hole4": {
+   "n": 33,
+   "flag_clash": 0.0,
+   "flag_hole": 0.0,
+   "flag_pump": 0.152,
+   "any_fail": 0.152
+  },
+  "hole8": {
+   "n": 33,
+   "flag_clash": 0.0,
+   "flag_hole": 0.0,
+   "flag_pump": 0.091,
+   "any_fail": 0.091
+  },
+  "pump": {
+   "n": 33,
+   "flag_clash": 0.0,
+   "flag_hole": 0.0,
+   "flag_pump": 0.909,
+   "any_fail": 0.909
+  }
+ },
+ "rows": {
+  "hybrid_minds_ukf__00": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 9.5,
+    "pump_db": 4.5
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 9.7,
+    "pump_db": 4.4
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 9.8,
+    "pump_db": 4.6
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 31.4,
+    "pump_db": 4.1
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 31.7,
+    "pump_db": 0.6
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 12.4,
+    "pump_db": 8.5
+   }
+  },
+  "hybrid_minds_ukf__08": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 13.3,
+    "pump_db": 1.4
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 13.5,
+    "pump_db": 1.7
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 13.8,
+    "pump_db": 1.9
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 30.3,
+    "pump_db": 0.8
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 31.0,
+    "pump_db": 0.7
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 13.3,
+    "pump_db": 6.9
+   }
+  },
+  "hybrid_minds_ukf__09": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 10.0,
+    "pump_db": 3.6
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 10.0,
+    "pump_db": 3.6
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 10.2,
+    "pump_db": 3.6
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 26.7,
+    "pump_db": 2.3
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 29.7,
+    "pump_db": 1.6
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 13.8,
+    "pump_db": 8.0
+   }
+  },
+  "hybrid_minds_ukf__10": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 4.2,
+    "pump_db": 0.4
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 4.5,
+    "pump_db": 0.2
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 4.8,
+    "pump_db": 0.4
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 9.7,
+    "pump_db": 0.6
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 11.5,
+    "pump_db": 0.6
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 4.2,
+    "pump_db": 10.1
+   }
+  },
+  "hybrid_minds_ukf__11": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 28.2,
+    "pump_db": 0.9
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 28.2,
+    "pump_db": 1.0
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 28.2,
+    "pump_db": 1.6
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 34.1,
+    "pump_db": 0.8
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 34.7,
+    "pump_db": 1.3
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 28.2,
+    "pump_db": 6.3
+   }
+  },
+  "hybrid_minds_ukf__12": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 9.5,
+    "pump_db": 4.5
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 9.7,
+    "pump_db": 4.4
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 9.8,
+    "pump_db": 4.6
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 31.4,
+    "pump_db": 4.1
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 31.7,
+    "pump_db": 0.6
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 12.4,
+    "pump_db": 8.5
+   }
+  },
+  "hybrid_minds_ukf__13": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 30.5,
+    "pump_db": 0.4
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 30.8,
+    "pump_db": 0.4
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 31.1,
+    "pump_db": 0.3
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 38.6,
+    "pump_db": 0.6
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 41.2,
+    "pump_db": 0.6
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 40.4,
+    "pump_db": 9.6
+   }
+  },
+  "hybrid_minds_ukf__19": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 10.0,
+    "pump_db": 3.6
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 10.0,
+    "pump_db": 3.6
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 10.2,
+    "pump_db": 3.6
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 26.7,
+    "pump_db": 2.3
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 29.7,
+    "pump_db": 1.6
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 13.8,
+    "pump_db": 8.0
+   }
+  },
+  "hybrid_minds_ukf__23": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 17.2,
+    "pump_db": 3.9
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 17.3,
+    "pump_db": 3.5
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 17.3,
+    "pump_db": 3.0
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 27.1,
+    "pump_db": 1.5
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 30.2,
+    "pump_db": 0.4
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 17.2,
+    "pump_db": 4.9
+   }
+  },
+  "hybrid_minds_ukf__25": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 4.2,
+    "pump_db": 0.4
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 4.5,
+    "pump_db": 0.2
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 4.8,
+    "pump_db": 0.4
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 9.7,
+    "pump_db": 0.6
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 11.5,
+    "pump_db": 0.6
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 4.2,
+    "pump_db": 10.1
+   }
+  },
+  "hybrid_minds_ukf__28": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 16.4,
+    "pump_db": 4.2
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 16.4,
+    "pump_db": 4.5
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 16.4,
+    "pump_db": 4.1
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 29.0,
+    "pump_db": 2.2
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 29.4,
+    "pump_db": 0.5
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 16.4,
+    "pump_db": 7.1
+   }
+  },
+  "hybrid_minds_ukf__40": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 7.8,
+    "pump_db": 2.8
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 8.1,
+    "pump_db": 2.9
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 8.3,
+    "pump_db": 2.9
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 23.1,
+    "pump_db": 3.3
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 26.1,
+    "pump_db": 0.5
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 10.4,
+    "pump_db": 7.8
+   }
+  },
+  "hybrid_minds_ukf__45": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 16.4,
+    "pump_db": 4.2
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 16.4,
+    "pump_db": 4.5
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 16.4,
+    "pump_db": 4.1
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 29.0,
+    "pump_db": 2.2
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 29.4,
+    "pump_db": 0.5
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 16.4,
+    "pump_db": 7.1
+   }
+  },
+  "joe_syntax_hospital__00": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 21.6,
+    "pump_db": 4.4
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 36.0,
+    "pump_db": 5.2
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 32.0,
+    "pump_db": 4.6
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 33.6,
+    "pump_db": 5.1
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 33.6,
+    "pump_db": 4.7
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 21.6,
+    "pump_db": 4.4
+   }
+  },
+  "joe_syntax_hospital__01": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 10.0,
+    "pump_db": 3.2
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 10.1,
+    "pump_db": 3.1
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 10.2,
+    "pump_db": 3.1
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 32.5,
+    "pump_db": 0.7
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 32.9,
+    "pump_db": 0.7
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 12.7,
+    "pump_db": 8.2
+   }
+  },
+  "joe_syntax_hospital__08": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 21.5,
+    "pump_db": 1.5
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 21.6,
+    "pump_db": 1.5
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 21.5,
+    "pump_db": 1.5
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 40.3,
+    "pump_db": 1.4
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 40.6,
+    "pump_db": 0.9
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 28.5,
+    "pump_db": 11.5
+   }
+  },
+  "joe_syntax_hospital__09": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 10.0,
+    "pump_db": 3.2
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 10.1,
+    "pump_db": 3.1
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 10.2,
+    "pump_db": 3.1
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 32.5,
+    "pump_db": 0.7
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 32.9,
+    "pump_db": 0.7
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 12.7,
+    "pump_db": 8.2
+   }
+  },
+  "joe_syntax_hospital__11": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 21.5,
+    "pump_db": 1.5
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 21.6,
+    "pump_db": 1.5
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 21.5,
+    "pump_db": 1.5
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 40.3,
+    "pump_db": 1.4
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 40.6,
+    "pump_db": 0.9
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 28.5,
+    "pump_db": 11.5
+   }
+  },
+  "joe_syntax_hospital__12": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 13.3,
+    "pump_db": 1.4
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 13.5,
+    "pump_db": 1.7
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 13.8,
+    "pump_db": 1.9
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 30.3,
+    "pump_db": 0.8
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 31.0,
+    "pump_db": 0.7
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 13.3,
+    "pump_db": 6.9
+   }
+  },
+  "joe_syntax_hospital__13": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 28.2,
+    "pump_db": 0.9
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 28.2,
+    "pump_db": 1.0
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 28.2,
+    "pump_db": 1.6
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 34.1,
+    "pump_db": 0.8
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 34.7,
+    "pump_db": 1.3
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 28.2,
+    "pump_db": 6.3
+   }
+  },
+  "joe_syntax_hospital__14": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 20.2,
+    "pump_db": 0.0
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 20.3,
+    "pump_db": 0.0
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 20.4,
+    "pump_db": 0.0
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 26.3,
+    "pump_db": 0.0
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 29.8,
+    "pump_db": 0.0
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 20.2,
+    "pump_db": 7.7
+   }
+  },
+  "maduk_liquicity_lunar2025__02": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 10.2,
+    "pump_db": 3.6
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 10.3,
+    "pump_db": 3.6
+   },
+   "clash110": {
+    "clash": true,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": -108.84353741496598,
+    "dip": 10.4,
+    "pump_db": 3.6
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 28.8,
+    "pump_db": 1.8
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 30.5,
+    "pump_db": 0.1
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 13.2,
+    "pump_db": 8.4
+   }
+  },
+  "maduk_liquicity_lunar2025__03": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 17.9,
+    "pump_db": 2.1
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 20.6,
+    "pump_db": 2.3
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 20.8,
+    "pump_db": 2.5
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 27.4,
+    "pump_db": 1.9
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 32.9,
+    "pump_db": 1.1
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 17.9,
+    "pump_db": 9.1
+   }
+  },
+  "maduk_liquicity_lunar2025__05": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 9.8,
+    "pump_db": 3.5
+   },
+   "clash60": {
+    "clash": true,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": 97.23356009070295,
+    "dip": 9.9,
+    "pump_db": 3.7
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 10.1,
+    "pump_db": 3.7
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 29.4,
+    "pump_db": 1.2
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 29.9,
+    "pump_db": 0.0
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 10.3,
+    "pump_db": 7.2
+   }
+  },
+  "netsky_hospital_classics__02": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 7.8,
+    "pump_db": 2.8
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 8.1,
+    "pump_db": 2.9
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 8.3,
+    "pump_db": 2.9
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 23.1,
+    "pump_db": 3.3
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 26.1,
+    "pump_db": 0.5
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 10.4,
+    "pump_db": 7.8
+   }
+  },
+  "netsky_hospital_classics__06": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 21.6,
+    "pump_db": 4.4
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 36.0,
+    "pump_db": 5.2
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 32.0,
+    "pump_db": 4.6
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 33.6,
+    "pump_db": 5.1
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 33.6,
+    "pump_db": 4.7
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 21.6,
+    "pump_db": 4.4
+   }
+  },
+  "netsky_hospital_classics__15": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 34.6,
+    "pump_db": 2.9
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 32.7,
+    "pump_db": 2.6
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 31.0,
+    "pump_db": 2.1
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 40.7,
+    "pump_db": 2.9
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 41.6,
+    "pump_db": 2.9
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 34.6,
+    "pump_db": 6.2
+   }
+  },
+  "netsky_hospital_classics__17": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 10.0,
+    "pump_db": 3.2
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 10.1,
+    "pump_db": 3.1
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 10.2,
+    "pump_db": 3.1
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 32.5,
+    "pump_db": 0.7
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 32.9,
+    "pump_db": 0.7
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 12.7,
+    "pump_db": 8.2
+   }
+  },
+  "netsky_hospital_classics__23": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 10.1,
+    "pump_db": 3.8
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 10.4,
+    "pump_db": 3.9
+   },
+   "clash110": {
+    "clash": true,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": 63.85487528344671,
+    "dip": 10.4,
+    "pump_db": 4.0
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 23.1,
+    "pump_db": 5.2
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 27.0,
+    "pump_db": 0.6
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 15.8,
+    "pump_db": 8.1
+   }
+  },
+  "pola_bryson_puzzlewood__00": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 26.3,
+    "pump_db": 0.0
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 26.4,
+    "pump_db": 0.0
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 26.4,
+    "pump_db": 0.0
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 30.6,
+    "pump_db": 0.0
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 36.3,
+    "pump_db": 0.0
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 26.3,
+    "pump_db": 7.0
+   }
+  },
+  "pola_bryson_puzzlewood__02": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 19.6,
+    "pump_db": 1.7
+   },
+   "clash60": {
+    "clash": true,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": -46.439909297052154,
+    "dip": 20.0,
+    "pump_db": 1.8
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 20.2,
+    "pump_db": 1.8
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 30.1,
+    "pump_db": 4.9
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 31.9,
+    "pump_db": 2.8
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 19.6,
+    "pump_db": 7.5
+   }
+  },
+  "pola_bryson_puzzlewood__04": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 23.1,
+    "pump_db": 0.2
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 23.7,
+    "pump_db": 0.1
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 24.0,
+    "pump_db": 0.1
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 31.0,
+    "pump_db": 1.0
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 31.3,
+    "pump_db": 1.0
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 23.1,
+    "pump_db": 6.7
+   }
+  },
+  "wilkinson_boomtown2026__33": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 21.6,
+    "pump_db": 4.4
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 36.0,
+    "pump_db": 5.2
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 32.0,
+    "pump_db": 4.6
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 33.6,
+    "pump_db": 5.1
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 33.6,
+    "pump_db": 4.7
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 21.6,
+    "pump_db": 4.4
+   }
+  }
+ },
+ "doc": "n1127 priority (a): detection and false-alarm rates of the OFFICIAL hard checks (hardcheck.check, pro-p95 thresholds and\nFP.LOCK_MIN_MS unchanged, 11-25 beat-clash fix included) on injected faults. Same injection protocol as calib_v2.py (11-20):\nclash60/clash110 = incoming deck delayed 60/110 ms over the whole crop; hole4/hole8 = both decks' lows < 150 Hz cut 50 dB for\n4/8 bars in the blend middle; pump = both decks -10 dB for 1 bar in the blend middle; clean = untouched. Decks are rendered once\nper meta (blend_diag.crop_decks, cached) and the injection is applied to the arrays that check() and finephase read.\nNothing is tuned here. usage: hcinject_1126.py <variant>   (reads its metas in /tmp/protrans_bench; writes nightly_1127_work/hcinject_<variant>.json)"
+}

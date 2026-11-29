@@ -33,6 +33,14 @@ def _restore():
             os.environ[k] = v
     if _RULES.read_bytes() != _RULES_BYTES:
         _RULES.write_bytes(_RULES_BYTES)
+    # ridegate_live imports picker_1126, which points picker_1119.W at
+    # nightly_1126_work (the live snapshot). test_early_exit imports
+    # picker_1125_early_exit, which rewrites W to the archived 1125 dir.
+    w = str(Path(__file__).resolve().parent / 'protrans' / 'replica' / 'nightly_1126_work')
+    for name in ('picker_1119', 'picker_1119b', 'picker_1125', 'picker_1126'):
+        m = sys.modules.get(name)
+        if m is not None and hasattr(m, 'W'):
+            m.W = w
 
 
 @pytest.fixture(autouse=True)

@@ -63,7 +63,7 @@ def validate(spec=None, tag='n1127'):
     assert 1 <= len(card) <= MAX_CANDS, f'{tag} card must have 1..{MAX_CANDS} arms, got {len(card)}'
     names = [c['name'] for c in card]
     assert len(set(names)) == len(names), f'duplicate arm names: {names}'
-    src = inspect.getsource(recreate.apply_rules)
+    src = inspect.getsource(recreate.apply_rules) + str(getattr(recreate, 'RULE_KEYS', ()))
     rules_path = None
     try:
         import paths

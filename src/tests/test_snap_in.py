@@ -100,7 +100,7 @@ def test_does_not_loosen_x1_for_a_one_bar_slam():
 def test_off_by_default():
     src = open(os.path.join(HERE, '..', '..', 'src2', 'mix_simple.py')).read()
     assert "SI=float(os.environ.get('SNAP_IN',0) or 0)" in src
-    assert 'if SI>0 and not GC:' in src
+    assert 'if SI>0:' in src
     import json
     rules = json.load(open(os.path.join(HERE, '..', '..', 'protrans', 'rules.json')))
     assert 'SNAP_IN' not in rules and 'SNAP_IN_DB' not in rules

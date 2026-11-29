@@ -1,9 +1,9 @@
 {
- "measured": 3,
- "old_ok": 1,
- "ls_ok": 1,
- "adaptive_ok": 0,
- "elapsed_s": 72.3,
+ "measured": 29,
+ "old_ok": 17,
+ "ls_ok": 16,
+ "adaptive_ok": 19,
+ "elapsed_s": 248.4,
  "rows": [
   {
    "id": "mrmommusic_nodB5gqt_mU__50",
@@ -97,6 +97,750 @@
     "residual_p50": 0.7927,
     "pre_s": 24.0,
     "flagged": true,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "sound_territory_p5JM5r2J8r0__04",
+   "old_ok": false,
+   "ls": {
+    "fader_cross": 0.6,
+    "bass_swap": 0.6,
+    "mids_swap": -2.4,
+    "highs_swap": -8.4,
+    "quality_ok": false,
+    "quality_reasons": [
+     "bass handoff contrast < 3.0 dB",
+     "outgoing back on top after the fader cross"
+    ],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": 0.6,
+    "bass_swap": 0.6,
+    "mids_swap": 0.6,
+    "highs_swap": 2.6,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "residual_p50": 0.0213,
+    "pre_s": 24.0,
+    "flagged": true,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "sound_territory_p5JM5r2J8r0__05",
+   "old_ok": true,
+   "ls": {
+    "fader_cross": 0.6,
+    "bass_swap": 0.6,
+    "mids_swap": -0.4,
+    "highs_swap": -10.4,
+    "quality_ok": false,
+    "quality_reasons": [
+     "outgoing back on top after the fader cross"
+    ],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": 0.6,
+    "bass_swap": 0.6,
+    "mids_swap": -0.4,
+    "highs_swap": -0.4,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "residual_p50": 0.0274,
+    "pre_s": 24.0,
+    "flagged": true,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "sound_territory_p5JM5r2J8r0__09",
+   "old_ok": false,
+   "ls": {
+    "fader_cross": 0.6,
+    "bass_swap": 24.6,
+    "mids_swap": 0.6,
+    "highs_swap": 23.6,
+    "quality_ok": false,
+    "quality_reasons": [
+     "outgoing back on top after the fader cross"
+    ],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": 0.6,
+    "bass_swap": 0.6,
+    "mids_swap": 0.6,
+    "highs_swap": 0.6,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "residual_p50": 0.2879,
+    "pre_s": 24.0,
+    "flagged": true,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "sound_territory_p5JM5r2J8r0__10",
+   "old_ok": true,
+   "ls": {
+    "fader_cross": -0.4,
+    "bass_swap": 0.6,
+    "mids_swap": -4.4,
+    "highs_swap": null,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": -0.4,
+    "bass_swap": -0.4,
+    "mids_swap": -2.4,
+    "highs_swap": -10.4,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "residual_p50": 0.03,
+    "pre_s": 24.0,
+    "flagged": true,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "sound_territory_p5JM5r2J8r0__11",
+   "old_ok": true,
+   "ls": {
+    "fader_cross": 23.6,
+    "bass_swap": 24.6,
+    "mids_swap": 24.6,
+    "highs_swap": 23.6,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": 0.6,
+    "bass_swap": 0.6,
+    "mids_swap": 0.6,
+    "highs_swap": 3.6,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "residual_p50": 0.2419,
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "sound_territory_p5JM5r2J8r0__12",
+   "old_ok": true,
+   "ls": {
+    "fader_cross": 0.6,
+    "bass_swap": 0.6,
+    "mids_swap": -0.4,
+    "highs_swap": -12.4,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": 0.6,
+    "bass_swap": 0.6,
+    "mids_swap": 0.6,
+    "highs_swap": 0.6,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "residual_p50": 0.3768,
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "sound_territory_p5JM5r2J8r0__13",
+   "old_ok": false,
+   "ls": {
+    "fader_cross": 1.6,
+    "bass_swap": 1.6,
+    "mids_swap": 0.6,
+    "highs_swap": 0.6,
+    "quality_ok": false,
+    "quality_reasons": [
+     "outgoing back on top after the fader cross"
+    ],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": 1.6,
+    "bass_swap": 1.6,
+    "mids_swap": 1.6,
+    "highs_swap": 0.6,
+    "quality_ok": false,
+    "quality_reasons": [
+     "incoming ghost (at full, gone, then back)",
+     "solo jitter 4.8 dB"
+    ],
+    "residual_p50": 0.3614,
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "sound_territory_p5JM5r2J8r0__27",
+   "old_ok": true,
+   "ls": {
+    "fader_cross": 0.6,
+    "bass_swap": 0.6,
+    "mids_swap": -0.4,
+    "highs_swap": 6.6,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": 0.6,
+    "bass_swap": 0.6,
+    "mids_swap": 0.6,
+    "highs_swap": 0.6,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "residual_p50": 0.4873,
+    "pre_s": 24.0,
+    "flagged": true,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "sound_territory_p5JM5r2J8r0__34",
+   "old_ok": false,
+   "ls": {
+    "fader_cross": 0.6,
+    "bass_swap": 0.6,
+    "mids_swap": -2.4,
+    "highs_swap": 24.6,
+    "quality_ok": false,
+    "quality_reasons": [
+     "outgoing back on top after the fader cross"
+    ],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": 0.6,
+    "bass_swap": 0.6,
+    "mids_swap": -0.4,
+    "highs_swap": 0.6,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "residual_p50": 0.3627,
+    "pre_s": 24.0,
+    "flagged": true,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "kushsessions_yt4VIZ4VbNE__36",
+   "old_ok": false,
+   "ls": {
+    "fader_cross": -10.4,
+    "bass_swap": null,
+    "mids_swap": -10.4,
+    "highs_swap": -15.4,
+    "quality_ok": false,
+    "quality_reasons": [
+     "bass swap not observed"
+    ],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": -7.4,
+    "bass_swap": -13.4,
+    "mids_swap": -8.4,
+    "highs_swap": -13.4,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "residual_p50": 0.2623,
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "kushsessions_yt4VIZ4VbNE__42",
+   "old_ok": true,
+   "ls": {
+    "fader_cross": 0.6,
+    "bass_swap": 0.6,
+    "mids_swap": 0.6,
+    "highs_swap": -0.4,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": 0.6,
+    "bass_swap": 0.6,
+    "mids_swap": 0.6,
+    "highs_swap": -1.4,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "residual_p50": 0.3318,
+    "pre_s": 24.0,
+    "flagged": true,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "kushsessions_yt4VIZ4VbNE__44",
+   "old_ok": false,
+   "ls": {
+    "fader_cross": 4.6,
+    "bass_swap": null,
+    "mids_swap": 6.6,
+    "highs_swap": 4.6,
+    "quality_ok": false,
+    "quality_reasons": [
+     "bass swap not observed"
+    ],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": 0.6,
+    "bass_swap": -1.4,
+    "mids_swap": 0.6,
+    "highs_swap": 0.6,
+    "quality_ok": false,
+    "quality_reasons": [
+     "solo jitter 7.3 dB"
+    ],
+    "residual_p50": 0.9015,
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "liquiddnbftw_m6m836_Ic7M__04",
+   "old_ok": true,
+   "ls": {
+    "fader_cross": -0.4,
+    "bass_swap": -0.4,
+    "mids_swap": -0.4,
+    "highs_swap": -3.4,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": -0.4,
+    "bass_swap": -2.4,
+    "mids_swap": -0.4,
+    "highs_swap": -1.4,
+    "quality_ok": false,
+    "quality_reasons": [
+     "incoming ghost (at full, gone, then back)"
+    ],
+    "residual_p50": 0.564,
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "liquiddnbftw_m6m836_Ic7M__10",
+   "old_ok": true,
+   "ls": {
+    "fader_cross": 2.6,
+    "bass_swap": 3.6,
+    "mids_swap": 2.6,
+    "highs_swap": -14.4,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": 4.6,
+    "bass_swap": 6.6,
+    "mids_swap": 4.6,
+    "highs_swap": 13.6,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "residual_p50": 0.0348,
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "liquiddnbftw_m6m836_Ic7M__14",
+   "old_ok": true,
+   "ls": {
+    "fader_cross": -3.4,
+    "bass_swap": 7.6,
+    "mids_swap": -3.4,
+    "highs_swap": -10.4,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": -8.4,
+    "bass_swap": -1.4,
+    "mids_swap": -12.4,
+    "highs_swap": -15.4,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "residual_p50": 0.0867,
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "liquiddnbftw_m6m836_Ic7M__16",
+   "old_ok": true,
+   "ls": {
+    "fader_cross": 0.6,
+    "bass_swap": 0.6,
+    "mids_swap": 18.6,
+    "highs_swap": 4.6,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": 0.6,
+    "bass_swap": 0.6,
+    "mids_swap": 1.6,
+    "highs_swap": 1.6,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "residual_p50": 0.0861,
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "liquiddnbftw_m6m836_Ic7M__23",
+   "old_ok": false,
+   "ls": {
+    "fader_cross": -3.4,
+    "bass_swap": -12.4,
+    "mids_swap": null,
+    "highs_swap": null,
+    "quality_ok": false,
+    "quality_reasons": [
+     "solo jitter 4.1 dB"
+    ],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": -5.4,
+    "bass_swap": -5.4,
+    "mids_swap": -5.4,
+    "highs_swap": -5.4,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "residual_p50": 0.0139,
+    "pre_s": 24.0,
+    "flagged": true,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "pureliquid_dnb_bS-zs-n8IDU__00",
+   "old_ok": true,
+   "ls": {
+    "fader_cross": 5.6,
+    "bass_swap": 6.6,
+    "mids_swap": 6.6,
+    "highs_swap": -11.4,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": -5.4,
+    "bass_swap": -0.4,
+    "mids_swap": -0.4,
+    "highs_swap": -5.4,
+    "quality_ok": false,
+    "quality_reasons": [
+     "outgoing back on top after the fader cross"
+    ],
+    "residual_p50": 0.7097,
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "sirenity_ofcHup56lME__05",
+   "old_ok": true,
+   "ls": {
+    "fader_cross": 6.6,
+    "bass_swap": -4.4,
+    "mids_swap": 7.6,
+    "highs_swap": -0.4,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": 3.6,
+    "bass_swap": 2.6,
+    "mids_swap": 5.6,
+    "highs_swap": 13.6,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "residual_p50": 0.0095,
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "sirenity_ofcHup56lME__12",
+   "old_ok": false,
+   "ls": {
+    "fader_cross": null,
+    "bass_swap": null,
+    "mids_swap": null,
+    "highs_swap": null,
+    "quality_ok": false,
+    "quality_reasons": [
+     "fader cross not observed",
+     "bass swap not observed"
+    ],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": null,
+    "bass_swap": -4.4,
+    "mids_swap": null,
+    "highs_swap": null,
+    "quality_ok": false,
+    "quality_reasons": [
+     "fader cross not observed",
+     "incoming ghost (at full, gone, then back)"
+    ],
+    "residual_p50": 0.3538,
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "sirenity_ofcHup56lME__14",
+   "old_ok": false,
+   "ls": {
+    "fader_cross": -1.4,
+    "bass_swap": -5.4,
+    "mids_swap": -5.4,
+    "highs_swap": null,
+    "quality_ok": false,
+    "quality_reasons": [
+     "bass handoff contrast < 3.0 dB"
+    ],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": 1.6,
+    "bass_swap": -0.4,
+    "mids_swap": 1.6,
+    "highs_swap": 1.6,
+    "quality_ok": false,
+    "quality_reasons": [
+     "incoming ghost (at full, gone, then back)"
+    ],
+    "residual_p50": 0.7617,
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "sirenity_ofcHup56lME__23",
+   "old_ok": true,
+   "ls": {
+    "fader_cross": -0.4,
+    "bass_swap": -0.4,
+    "mids_swap": -0.4,
+    "highs_swap": -0.4,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": -0.4,
+    "bass_swap": -0.4,
+    "mids_swap": -0.4,
+    "highs_swap": -1.4,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "residual_p50": 0.1026,
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "sirenity_ofcHup56lME__35",
+   "old_ok": true,
+   "ls": {
+    "fader_cross": 8.6,
+    "bass_swap": 8.6,
+    "mids_swap": 8.6,
+    "highs_swap": 11.6,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": 8.6,
+    "bass_swap": 9.6,
+    "mids_swap": 9.6,
+    "highs_swap": 8.6,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "residual_p50": 0.2577,
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "sirenity_ofcHup56lME__52",
+   "old_ok": true,
+   "ls": {
+    "fader_cross": -2.4,
+    "bass_swap": -2.4,
+    "mids_swap": -0.4,
+    "highs_swap": null,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": 0.6,
+    "bass_swap": 0.6,
+    "mids_swap": 0.6,
+    "highs_swap": 0.6,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "residual_p50": 0.5664,
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "sirenity_ofcHup56lME__56",
+   "old_ok": false,
+   "ls": {
+    "fader_cross": null,
+    "bass_swap": null,
+    "mids_swap": null,
+    "highs_swap": null,
+    "quality_ok": false,
+    "quality_reasons": [
+     "fader cross not observed",
+     "bass swap not observed"
+    ],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": null,
+    "bass_swap": null,
+    "mids_swap": null,
+    "highs_swap": null,
+    "quality_ok": false,
+    "quality_reasons": [
+     "fader cross not observed",
+     "bass swap not observed"
+    ],
+    "residual_p50": 0.0946,
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   }
+  },
+  {
+   "id": "sirenity_ofcHup56lME__57",
+   "old_ok": true,
+   "ls": {
+    "fader_cross": 1.6,
+    "bass_swap": 0.6,
+    "mids_swap": 1.6,
+    "highs_swap": 9.6,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "pre_s": 24.0,
+    "flagged": false,
+    "n_bars": 46
+   },
+   "adaptive": {
+    "fader_cross": 4.6,
+    "bass_swap": 4.6,
+    "mids_swap": 4.6,
+    "highs_swap": 4.6,
+    "quality_ok": true,
+    "quality_reasons": [],
+    "residual_p50": 0.2696,
+    "pre_s": 24.0,
+    "flagged": false,
     "n_bars": 46
    }
   }

@@ -18,6 +18,8 @@ import version_match
 SR = D.SR
 BAR_SEC = D.BAR_SEC
 HOP_S = 0.25
+LOCATE_PRE, LOCATE_POST = 24.0, 40.0
+RESIDUAL_GATE = 0.5   # bars above this residual are treated as "other" / untrusted
 STFT_NPER = 2048
 STFT_HOP = 512
 LAG_WIN_S = 1.0
@@ -400,22 +402,53 @@ def fit_gains(mix, a, b, mode_name=None, hop_s=HOP_S):
     return gains, rec, times, hop, meta
 
 
-def align_paths(pro, sa, sb):
-    """Load the mix clip, locate + place both sources, global-refine lag."""
+def infer_mixin(n_mix, mixin=None, sr=SR):
+    """Listed mix-in, in seconds from the start of this clip.
+
+    Standard corpus clips are 24 s pre + 40 s post. Wider clips (the 60 s
+    stability test) are longer only before the mix-in, so the mix-in is
+    `dur - 40`. Locating on that same 24+40 overlap is what keeps 24 s and
+    60 s alignments the same.
+    """
+    if mixin is not None:
+        return float(mixin)
+    dur = n_mix / float(sr)
+    if dur >= LOCATE_PRE + LOCATE_POST - 1.0:
+        return dur - LOCATE_POST
+    return LOCATE_PRE
+
+
+def align_paths(pro, sa, sb, mixin=None):
+    """Load the mix clip, locate + place both sources, refine lag.
+
+    Locate and lag-refine run on the two-track overlap around the mix-in,
+    not the whole clip, so a wider pre-roll (and a third track in it) cannot
+    change the alignment.
+    """
     import score
     mix = score._load(pro)
+    mixin = infer_mixin(len(mix), mixin)
+    dur = len(mix) / SR
+    w0 = max(0.0, mixin - LOCATE_PRE)
+    w1 = min(dur, mixin + LOCATE_POST)
+    i0, i1 = int(round(w0 * SR)), int(round(w1 * SR))
+    mix_w = mix[i0:i1]
     aligned = []
     locs = []
     for path in (sa, sb):
         src = score._load(path)
-        loc = version_match.locate_in(mix, src)
+        loc = version_match.locate_in(mix_w, src)
         if loc.get('track_t') is None:
             return mix, None, locs
-        y = place_array(src, loc['track_t'], loc['mix_t'], len(mix))
-        y, lag = D.refine_lag(mix, y)
-        aligned.append(y)
         loc = dict(loc)
-        loc['refine_lag'] = int(lag)
+        loc['mix_t'] = None if loc.get('mix_t') is None else float(loc['mix_t']) + w0
+        loc['locate_w0'] = w0
+        loc['mixin'] = mixin
+        y = place_array(src, loc['track_t'], loc['mix_t'], len(mix))
+        _, lag = D.refine_lag(mix_w, y[i0:i1])
+        y = apply_fixed_lag(y, lag)
+        loc['refine_lag'] = int(round(lag)) if lag is not None else 0
+        aligned.append(y)
         locs.append(loc)
         del src
     return mix, aligned, locs
@@ -436,6 +469,17 @@ def deck_levels_from_gains(gains, hop, residual=None, max_bars=400):
             e = int(round((i + 1) * frames_per_bar))
             bars.append(round(float(np.mean(res[s:e])) if e > s and s < len(res) else 0.0, 4))
         dl['residual_frac'] = bars
+        # High residual means the two references did not explain the mix
+        # (a third track, or a locate miss). Those bars are not a real fader
+        # position; treat both decks as quiet so handoffs ignore them.
+        floor = -80.0
+        for i, r in enumerate(bars):
+            if r > RESIDUAL_GATE:
+                for band in ('all', 'bass', 'mids', 'highs', 'drums'):
+                    if band in dl:
+                        dl[band]['a'][i] = floor
+                        dl[band]['b'][i] = floor
+        dl['residual_gate'] = RESIDUAL_GATE
     return dl
 
 

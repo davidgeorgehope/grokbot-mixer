@@ -19,7 +19,8 @@ after its crossfader end (engine.echo_tail): first where the outgoing track runs
 Window choice uses cached Demucs activity maps (bar.voc, bar.bass) for analysis only."""
 import numpy as np,soundfile as sf,json,sys,os
 from engine import track,render_deck,SR,BAR,BEAT,BS
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'protrans'))
+_HERE=os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else os.path.abspath('.')
+sys.path.insert(0, os.path.join(_HERE, '..', 'protrans'))
 from rules_env import apply_to_environ
 if __name__ == '__main__':
     apply_to_environ()  # rules.json defaults (issue #46); explicit env still wins. Not at import: tests/importers must not get a surprise env write.

@@ -166,7 +166,7 @@ def _dl_flags(env=None):
 
 def len_price(dest=None):
     """{8: nats, 16: nats, 32: nats} subtracted from a triple's score, fitted so the model's own-pick length shares match the pro rates"""
-    dest = dest or os.environ.get('JOINT_PACK') or PACK_DIR
+    dest = pack_dir(dest)
     if ('lp', dest) not in _LIVE:
         meta = json.load(open(os.path.join(dest, 'pack.json')))
         _LIVE[('lp', dest)] = {int(k): float(v) for k, v in (meta.get('len_price') or {}).items()}
@@ -435,7 +435,36 @@ if __name__ == '__main__':
 
 # ---------------- live use (render time, box) ----------------
 PACK_DIR = os.path.join(H, 'joint_pack')
+PACK_DIR_V24LB = os.path.join(H, 'joint_pack_v24lb')
 _LIVE = {}
+
+
+def _env_on(v):
+    return v is not None and str(v).strip().lower() not in ('', '0', 'false', 'none', 'no', 'off')
+
+
+def pack_dir(dest=None, env=None):
+    """Which joint pack to load. Default is joint_pack_v24lb (issue #24, promoted 2026-11-29).
+
+    Rollback to the previous r1 pack (`joint_pack`): JOINT_V24LB_OFF=1, or JOINT_V24LB=0,
+    or JOINT_PACK pointing at that pack. An explicit JOINT_PACK path or dest= always wins.
+    The default and rollback packs raise FileNotFoundError if missing; there is no silent
+    fallback to the other pack.
+    """
+    e = env if env is not None else os.environ
+    if dest is None:
+        dest = e.get('JOINT_PACK')
+    if dest:
+        return dest
+    v24 = e.get('JOINT_V24LB')
+    rollback = _env_on(e.get('JOINT_V24LB_OFF')) or (v24 is not None and str(v24).strip() != '' and not _env_on(v24))
+    path = PACK_DIR if rollback else PACK_DIR_V24LB
+    if not os.path.isdir(path) or not os.path.exists(os.path.join(path, 'pack.json')):
+        raise FileNotFoundError(
+            f'joint pack missing or incomplete: {path} (no silent fallback; '
+            f'set JOINT_V24LB_OFF=1 or JOINT_PACK to choose a pack explicitly)'
+        )
+    return path
 
 
 def flag_on(env=None):
@@ -460,7 +489,7 @@ def write_pack(models_dir, tau, note='', dest=PACK_DIR):
 
 
 def load_live(dest=None):
-    dest = dest or os.environ.get('JOINT_PACK') or PACK_DIR
+    dest = pack_dir(dest)
     if dest not in _LIVE:
         import lightgbm as lgb
         meta = json.load(open(os.path.join(dest, 'pack.json')))

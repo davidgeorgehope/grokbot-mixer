@@ -2,18 +2,18 @@
  {
   "a": "PVa_LRlOqBE",
   "b": "GSzweUBnRYM",
-  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "3:18",
   "grid_phase_dev_ms": 4.0,
   "drift_ms": 3,
-  "drift_windows": 13,
+  "drift_windows": 14,
   "downbeat_A": {
    "lag_ms": -4,
    "corr": 0.99
   },
   "downbeat_B": {
    "lag_ms": -3,
-   "corr": 0.98
+   "corr": 0.95
   },
   "overlap_bars": 32,
   "echo": false,
@@ -24,10 +24,10 @@
  {
   "a": "GSzweUBnRYM",
   "b": "3BOWFQBhzhU",
-  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "6:37",
   "grid_phase_dev_ms": 4.0,
-  "drift_ms": 4,
+  "drift_ms": 3,
   "drift_windows": 11,
   "downbeat_A": {
    "lag_ms": -3,
@@ -46,18 +46,18 @@
  {
   "a": "3BOWFQBhzhU",
   "b": "GgG1Cd9zITE",
-  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "9:11",
   "grid_phase_dev_ms": 2.0,
   "drift_ms": 4,
   "drift_windows": 16,
   "downbeat_A": {
    "lag_ms": -2,
-   "corr": 0.98
+   "corr": 0.97
   },
   "downbeat_B": {
-   "lag_ms": -2,
-   "corr": 0.99
+   "lag_ms": -3,
+   "corr": 0.98
   },
   "overlap_bars": 32,
   "echo": false,
@@ -68,9 +68,9 @@
  {
   "a": "GgG1Cd9zITE",
   "b": "2s3M6oX2lfo",
-  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "10:40",
-  "grid_phase_dev_ms": 6.0,
+  "grid_phase_dev_ms": 5.0,
   "drift_ms": 6,
   "drift_windows": 18,
   "downbeat_A": {
@@ -78,8 +78,8 @@
    "corr": 0.99
   },
   "downbeat_B": {
-   "lag_ms": -2,
-   "corr": 0.99
+   "lag_ms": -4,
+   "corr": 0.97
   },
   "overlap_bars": 32,
   "echo": false,
@@ -90,11 +90,11 @@
  {
   "a": "2s3M6oX2lfo",
   "b": "7Itbo72XEz4",
-  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "13:58",
-  "grid_phase_dev_ms": 3.0,
+  "grid_phase_dev_ms": 6.0,
   "drift_ms": 5,
-  "drift_windows": 12,
+  "drift_windows": 11,
   "downbeat_A": {
    "lag_ms": -3,
    "corr": 0.99
@@ -112,10 +112,10 @@
  {
   "a": "7Itbo72XEz4",
   "b": "MoYkYkoeb84",
-  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "15:48",
   "grid_phase_dev_ms": 3.0,
-  "drift_ms": 5,
+  "drift_ms": 4,
   "drift_windows": 9,
   "downbeat_A": {
    "lag_ms": -3,
@@ -134,9 +134,9 @@
  {
   "a": "MoYkYkoeb84",
   "b": "5196v8VY1LI",
-  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "17:39",
-  "grid_phase_dev_ms": 3.0,
+  "grid_phase_dev_ms": 6.0,
   "drift_ms": 5,
   "drift_windows": 8,
   "downbeat_A": {
@@ -156,7 +156,7 @@
  {
   "a": "5196v8VY1LI",
   "b": "T3deOQPJ2H8",
-  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "19:29",
   "grid_phase_dev_ms": 9.0,
   "drift_ms": 6,
@@ -167,7 +167,7 @@
   },
   "downbeat_B": {
    "lag_ms": -4,
-   "corr": 0.98
+   "corr": 0.9
   },
   "overlap_bars": 32,
   "echo": false,
@@ -178,18 +178,18 @@
  {
   "a": "T3deOQPJ2H8",
   "b": "KDRPfuZfNYw",
-  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "22:04",
   "grid_phase_dev_ms": 2.0,
   "drift_ms": 4,
   "drift_windows": 19,
   "downbeat_A": {
-   "lag_ms": -5,
+   "lag_ms": -2,
    "corr": 0.99
   },
   "downbeat_B": {
-   "lag_ms": -3,
-   "corr": 0.99
+   "lag_ms": -4,
+   "corr": 0.95
   },
   "overlap_bars": 32,
   "echo": false,
@@ -200,11 +200,11 @@
  {
   "a": "KDRPfuZfNYw",
   "b": "rpIpJQ7ujzc",
-  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "24:16",
   "grid_phase_dev_ms": 5.0,
-  "drift_ms": 3,
-  "drift_windows": 11,
+  "drift_ms": 5,
+  "drift_windows": 12,
   "downbeat_A": {
    "lag_ms": -4,
    "corr": 0.99
@@ -222,10 +222,10 @@
  {
   "a": "rpIpJQ7ujzc",
   "b": "NaY3x3GRDF4",
-  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + 1-bar delay-tail exit",
+  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + 1-bar delay-tail exit + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "26:51",
   "grid_phase_dev_ms": 5.0,
-  "drift_ms": 4,
+  "drift_ms": 5,
   "drift_windows": 9,
   "downbeat_A": {
    "lag_ms": -4,
@@ -244,18 +244,18 @@
  {
   "a": "NaY3x3GRDF4",
   "b": "9HglCFlxxuY",
-  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "29:03",
-  "grid_phase_dev_ms": 7.0,
-  "drift_ms": 6,
-  "drift_windows": 15,
+  "grid_phase_dev_ms": 10.0,
+  "drift_ms": 7,
+  "drift_windows": 16,
   "downbeat_A": {
-   "lag_ms": -2,
-   "corr": 0.99
+   "lag_ms": -3,
+   "corr": 0.98
   },
   "downbeat_B": {
-   "lag_ms": -1,
-   "corr": 0.99
+   "lag_ms": -3,
+   "corr": 0.78
   },
   "overlap_bars": 32,
   "echo": false,
@@ -266,18 +266,18 @@
  {
   "a": "9HglCFlxxuY",
   "b": "I9QGpHScGug",
-  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "31:15",
   "grid_phase_dev_ms": 6.0,
-  "drift_ms": 7,
+  "drift_ms": 5,
   "drift_windows": 17,
   "downbeat_A": {
-   "lag_ms": -2,
+   "lag_ms": -3,
    "corr": 0.99
   },
   "downbeat_B": {
    "lag_ms": -3,
-   "corr": 0.99
+   "corr": 0.97
   },
   "overlap_bars": 32,
   "echo": false,
@@ -288,9 +288,9 @@
  {
   "a": "I9QGpHScGug",
   "b": "hNV8hn33JUU",
-  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "33:06",
-  "grid_phase_dev_ms": 6.0,
+  "grid_phase_dev_ms": 3.0,
   "drift_ms": 5,
   "drift_windows": 12,
   "downbeat_A": {
@@ -310,18 +310,18 @@
  {
   "a": "hNV8hn33JUU",
   "b": "1WOi5IRuO7Y",
-  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "34:56",
   "grid_phase_dev_ms": 5.0,
-  "drift_ms": 6,
-  "drift_windows": 19,
+  "drift_ms": 5,
+  "drift_windows": 20,
   "downbeat_A": {
    "lag_ms": -2,
-   "corr": 0.99
+   "corr": 0.98
   },
   "downbeat_B": {
-   "lag_ms": -3,
-   "corr": 0.99
+   "lag_ms": 0,
+   "corr": 0.91
   },
   "overlap_bars": 32,
   "echo": false,
@@ -332,14 +332,14 @@
  {
   "a": "1WOi5IRuO7Y",
   "b": "zEvLsOVhg0I",
-  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "37:31",
-  "grid_phase_dev_ms": 4.0,
-  "drift_ms": 4,
+  "grid_phase_dev_ms": 3.0,
+  "drift_ms": 3,
   "drift_windows": 16,
   "downbeat_A": {
    "lag_ms": -2,
-   "corr": 0.97
+   "corr": 0.96
   },
   "downbeat_B": {
    "lag_ms": -4,
@@ -354,18 +354,18 @@
  {
   "a": "zEvLsOVhg0I",
   "b": "uWDLe0zNgZY",
-  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "40:27",
-  "grid_phase_dev_ms": 3.0,
-  "drift_ms": 3,
-  "drift_windows": 9,
+  "grid_phase_dev_ms": 2.0,
+  "drift_ms": 4,
+  "drift_windows": 10,
   "downbeat_A": {
-   "lag_ms": -2,
-   "corr": 0.99
+   "lag_ms": -3,
+   "corr": 0.97
   },
   "downbeat_B": {
    "lag_ms": -2,
-   "corr": 0.95
+   "corr": 0.94
   },
   "overlap_bars": 16,
   "echo": false,
@@ -376,11 +376,11 @@
  {
   "a": "uWDLe0zNgZY",
   "b": "uMDP4VTzlBI",
-  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "42:40",
   "grid_phase_dev_ms": 6.0,
   "drift_ms": 3,
-  "drift_windows": 8,
+  "drift_windows": 9,
   "downbeat_A": {
    "lag_ms": -2,
    "corr": 0.89
@@ -398,10 +398,10 @@
  {
   "a": "uMDP4VTzlBI",
   "b": "l4XZ-wqc4vQ",
-  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + 1-bar delay-tail exit",
+  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + 1-bar delay-tail exit + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "44:08",
   "grid_phase_dev_ms": 3.0,
-  "drift_ms": 4,
+  "drift_ms": 3,
   "drift_windows": 12,
   "downbeat_A": {
    "lag_ms": -1,
@@ -409,7 +409,7 @@
   },
   "downbeat_B": {
    "lag_ms": -2,
-   "corr": 0.99
+   "corr": 0.98
   },
   "overlap_bars": 16,
   "echo": false,
@@ -420,11 +420,11 @@
  {
   "a": "l4XZ-wqc4vQ",
   "b": "YFMvngI33oE",
-  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "46:42",
   "grid_phase_dev_ms": 5.0,
-  "drift_ms": 3,
-  "drift_windows": 8,
+  "drift_ms": 6,
+  "drift_windows": 10,
   "downbeat_A": {
    "lag_ms": -3,
    "corr": 0.98
@@ -442,18 +442,18 @@
  {
   "a": "YFMvngI33oE",
   "b": "SqzxwPEa-DI",
-  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "48:11",
   "grid_phase_dev_ms": 9.0,
-  "drift_ms": 4,
-  "drift_windows": 12,
+  "drift_ms": 5,
+  "drift_windows": 10,
   "downbeat_A": {
-   "lag_ms": -3,
-   "corr": 0.98
+   "lag_ms": -6,
+   "corr": 0.91
   },
   "downbeat_B": {
    "lag_ms": -4,
-   "corr": 0.94
+   "corr": 0.91
   },
   "overlap_bars": 32,
   "echo": false,
@@ -464,11 +464,11 @@
  {
   "a": "SqzxwPEa-DI",
   "b": "q_IuTV23x7Q",
-  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "52:13",
   "grid_phase_dev_ms": 3.0,
-  "drift_ms": 5,
-  "drift_windows": 10,
+  "drift_ms": 6,
+  "drift_windows": 9,
   "downbeat_A": {
    "lag_ms": -3,
    "corr": 0.93
@@ -486,18 +486,18 @@
  {
   "a": "q_IuTV23x7Q",
   "b": "5gFutO20uKA",
-  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "55:54",
-  "grid_phase_dev_ms": 5.0,
-  "drift_ms": 7,
+  "grid_phase_dev_ms": 6.0,
+  "drift_ms": 6,
   "drift_windows": 8,
   "downbeat_A": {
    "lag_ms": -2,
-   "corr": 0.99
+   "corr": 0.98
   },
   "downbeat_B": {
    "lag_ms": -2,
-   "corr": 0.99
+   "corr": 1.0
   },
   "overlap_bars": 16,
   "echo": false,
@@ -508,18 +508,18 @@
  {
   "a": "5gFutO20uKA",
   "b": "VdyXzg3nxfU",
-  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff",
+  "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
   "t": "58:28",
-  "grid_phase_dev_ms": 5.0,
+  "grid_phase_dev_ms": 4.0,
   "drift_ms": 9,
-  "drift_windows": 18,
+  "drift_windows": 17,
   "downbeat_A": {
    "lag_ms": -3,
-   "corr": 0.98
+   "corr": 0.97
   },
   "downbeat_B": {
    "lag_ms": -4,
-   "corr": 0.99
+   "corr": 0.98
   },
   "overlap_bars": 32,
   "echo": false,

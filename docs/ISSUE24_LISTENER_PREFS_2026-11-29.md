@@ -1,5 +1,16 @@
 # Issue #24: listener verdicts in the joint length picker (2026-11-29)
 
+## Promotion (2026-11-29 evening ET)
+
+the listener approved promoting `joint_pack_v24lb` as the default ML picker pack. Rollback is explicit: `JOINT_V24LB_OFF=1` or `JOINT_PACK` pointing at the previous r1 pack (`joint_pack`). Missing packs raise; there is no silent fallback.
+
+Render + hard-check eval (`eval-v24lb-1129` + fresh18 rerun after #47):
+
+- **dev27** v24lb: n=27, hard fails 0 (same as r1, default engine had 6), length mix 59 / 15 / 26 (8 / 16 / 32), two lows-hole flags. v1/v2 34.6 / 36.42 vs r1 36.93 / 37.69.
+- **fresh18** v24lb: n=18, hard fails 0 (r1 had 1 pump/hard fail), fade_err 9.82 (r1 11.31, default engine 7.9), length mix 16 / 0 / 2.
+
+The hard per-mix length quota stays off. 16-bar blends are still underused on fresh18 (0 of 18). Out-of-fold dev27 from this eval was only n=2 and is not a complete OOF number.
+
 Folded the listener's Mix 11 engine A/B verdicts into the joint picker's training. The live pack was not promoted.
 
 ## Cause of the short-blend bias

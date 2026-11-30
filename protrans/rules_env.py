@@ -20,6 +20,7 @@ DEFAULTS = {
     'LONG_SOLO_STRUCT': 1, 'linger_pen_w': 0.15,
     'RIDEGATE': 1, 'RIDEGATE_LOCK': 1, 'RIDEGATE_PUMP': 1,
     'BAND_EQ': 1,  # 2026-11-29: pack_v4 + incoming-bass-timed cut; rollback BAND_EQ_OFF=1
+    'JOINT_V24LB': 1,  # 2026-11-29: joint_pack_v24lb is the default ML pack; rollback JOINT_V24LB_OFF=1 or JOINT_PACK=.../joint_pack
 }
 
 # Keys forwarded from a rules dict into the process env. Dead flags removed 2026-11-29
@@ -46,7 +47,8 @@ RULE_KEYS = (
     'RIDEGATE_EE', 'LINGER_SHIFT',
     'LEVEL_COMP', 'LEVEL_COMP_TRIG', 'LEVEL_COMP_CAP', 'LEVEL_COMP_RATE',
     'BASS_WAIT', 'BASS_WAIT_DB',
-    'JOINT_PICKER', 'JOINT_FALLBACK', 'JOINT_LEN_QUOTA', 'JOINT_LEN_QUOTA_OFF',
+    'JOINT_PICKER', 'JOINT_FALLBACK', 'JOINT_PACK', 'JOINT_V24LB', 'JOINT_V24LB_OFF',
+    'JOINT_LEN_QUOTA', 'JOINT_LEN_QUOTA_OFF',
     'JOINT_LEN_MAP', 'JOINT_VERIFY_OFF', 'JOINT_VERIFY_N',
     'SECTION_EXIT', 'DATA_LIMITS', 'DATA_LIMITS_OFF',
     'BAND_EQ', 'BAND_EQ_OFF', 'BAND_EQ_PACK',
@@ -77,6 +79,8 @@ def _apply_off_flags(rules, environ):
         rules['BASS_WAIT'] = 0
     if _on(environ.get('BAND_EQ_OFF')):
         rules['BAND_EQ'] = 0
+    if _on(environ.get('JOINT_V24LB_OFF')):
+        rules['JOINT_V24LB'] = 0
     return rules
 
 
@@ -118,4 +122,6 @@ def apply_to_environ(rules=None, environ=None):
         environ['BASS_WAIT'] = '0'
     if _on(environ.get('BAND_EQ_OFF')):
         environ['BAND_EQ'] = '0'
+    if _on(environ.get('JOINT_V24LB_OFF')):
+        environ['JOINT_V24LB'] = '0'
     return {k: environ.get(k) for k in resolved}

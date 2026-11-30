@@ -1,0 +1,187 @@
+{
+ "baseline": {
+  "dev27_default": {
+   "name": "d16v4ib",
+   "n": 27,
+   "err": 0,
+   "sec": 683.9,
+   "v1": 38.82,
+   "v2": 39.94,
+   "bass_stem": 53.05,
+   "hf": 6,
+   "clash": 2,
+   "hole": 1,
+   "pump": 3,
+   "lows_hole_flags": 3,
+   "lows_hole_mean": 13.26,
+   "n_waited": 0,
+   "hole_ids": [
+    "liquiddnbftw_m6m836_Ic7M__10",
+    "liquiddnbftw_m6m836_Ic7M__14",
+    "alpha_rhythm_u3OiUhgnfkE__04"
+   ],
+   "hf_ids": [
+    "alpha_rhythm_TnnrrqVRZIM__14",
+    "liquiddnbftw_m6m836_Ic7M__03",
+    "liquiddnbftw_m6m836_Ic7M__10",
+    "liquiddnbftw_m6m836_Ic7M__23",
+    "alpha_rhythm_u3OiUhgnfkE__00",
+    "alpha_rhythm_u3OiUhgnfkE__04"
+   ],
+   "label": "default engine, BAND_EQ v4+in-bass",
+   "source": "/workspace/mixes/protrans/replica/joint_work/measure_dev27_d16v4ib.json"
+  },
+  "dev27_joint_r1": {
+   "name": "j16v4ib",
+   "n": 27,
+   "err": 0,
+   "sec": 547.0,
+   "v1": 36.93,
+   "v2": 37.69,
+   "bass_stem": 45.26,
+   "hf": 0,
+   "clash": 0,
+   "hole": 0,
+   "pump": 0,
+   "lows_hole_flags": 0,
+   "lows_hole_mean": 9.65,
+   "n_waited": 0,
+   "hole_ids": [],
+   "hf_ids": [],
+   "label": "joint r1 pack, BAND_EQ v4+in-bass",
+   "source": "/workspace/mixes/protrans/replica/joint_work/measure_dev27_j16v4ib.json"
+  },
+  "fresh18_default": {
+   "name": "d16v4ib",
+   "n": 18,
+   "err": 0,
+   "fade_err": 7.9,
+   "swap_err": 8.82,
+   "v2": null,
+   "hf": 0,
+   "pump": 0,
+   "hole": 0,
+   "hf_ids": [],
+   "pump_ids": [],
+   "len_mix": {
+    "8": 0.0,
+    "16": 1.0,
+    "32": 0.0
+   },
+   "len_counts": {
+    "8": 0,
+    "16": 18,
+    "32": 0
+   },
+   "label": "default engine, BAND_EQ v4+in-bass",
+   "source": "/workspace/mixes/protrans/replica/joint_work/measure_fresh18_d16v4ib.json"
+  },
+  "fresh18_joint_r1": {
+   "name": "j16v4ib",
+   "n": 18,
+   "err": 0,
+   "fade_err": 11.31,
+   "swap_err": 7.9,
+   "v2": null,
+   "hf": 1,
+   "pump": 1,
+   "hole": 0,
+   "hf_ids": [
+    "ukf_drum_bass_wVp_VlkWqxI__27"
+   ],
+   "pump_ids": [
+    "ukf_drum_bass_wVp_VlkWqxI__27"
+   ],
+   "len_mix": {
+    "8": 1.0,
+    "16": 0.0,
+    "32": 0.0
+   },
+   "len_counts": {
+    "8": 18,
+    "16": 0,
+    "32": 0
+   },
+   "label": "joint r1 pack, BAND_EQ v4+in-bass",
+   "source": "/workspace/mixes/protrans/replica/joint_work/measure_fresh18_j16v4ib.json"
+  }
+ },
+ "v24lb": {
+  "dev27_v24lb": {
+   "name": "dev27_v24lb",
+   "n": 27,
+   "err": 0,
+   "sec": 998.3,
+   "v1": 34.6,
+   "v2": 36.42,
+   "bass_stem": 38.89,
+   "fade_err": null,
+   "hf": 0,
+   "clash": 0,
+   "hole": 0,
+   "pump": 0,
+   "lows_hole_flags": 2,
+   "hf_ids": [],
+   "pump_ids": [],
+   "hole_ids": [
+    "alpha_rhythm_u3OiUhgnfkE__04",
+    "alpha_rhythm_u3OiUhgnfkE__07"
+   ],
+   "len_mix": {
+    "8": 0.593,
+    "16": 0.148,
+    "32": 0.259
+   },
+   "len_counts": {
+    "8": 16,
+    "16": 4,
+    "32": 7
+   }
+  },
+  "fresh18_v24lb": {
+   "name": "fresh18_v24lb",
+   "n": 18,
+   "err": 0,
+   "sec": 454.6,
+   "v1": null,
+   "v2": null,
+   "bass_stem": null,
+   "fade_err": 9.82,
+   "hf": 0,
+   "clash": 0,
+   "hole": 0,
+   "pump": 0,
+   "lows_hole_flags": 0,
+   "hf_ids": [],
+   "pump_ids": [],
+   "hole_ids": [],
+   "len_mix": {
+    "8": 0.889,
+    "16": 0.0,
+    "32": 0.111
+   },
+   "len_counts": {
+    "8": 16,
+    "16": 0,
+    "32": 2
+   }
+  }
+ },
+ "oof_dev27": {
+  "n": 2,
+  "place": 55.66,
+  "len_mix": {
+   "8": 1.0,
+   "16": 0.0,
+   "32": 0.0
+  },
+  "len_counts": {
+   "8": 2,
+   "16": 0,
+   "32": 0
+  },
+  "how": "dev27 out-of-fold, v24lb recipe"
+ },
+ "flag": "JOINT_V24LB=1 (off by default; live pack unchanged)",
+ "rollback": "unset JOINT_V24LB or JOINT_V24LB_OFF=1"
+}

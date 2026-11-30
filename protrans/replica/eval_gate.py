@@ -17,6 +17,44 @@ def entry_from_curves(a, b):
     b_in = next((k for k in range(len(onb)-1) if onb[k] and onb[k+1]), None)
     return b_in, da, db
 
+def source_roots():
+    """Search roots for source audio, in preference order (issue #47).
+
+    A pair is admitted if *each* side exists in *any* root (roots may be mixed).
+    Official fresh sources often live in the crate (`src2`) after feat_lib / fresh_src
+    are offloaded. EXTRA_SRC remains an extra scratch root.
+    """
+    roots = [FLIB, os.path.join(H, 'fresh_src')]
+    extra = os.environ.get('EXTRA_SRC')
+    if extra:
+        roots.append(extra)
+    crate = getattr(paths, 'SRC2', None) or os.path.join(paths.ROOT, 'src2')
+    if crate not in roots:
+        roots.append(crate)
+    st = os.path.join(crate, 'st')
+    if st not in roots:
+        roots.append(st)
+    return roots
+
+
+def source_audio(yt, roots=None):
+    """First existing audio path for a YouTube id, or None."""
+    roots = roots if roots is not None else source_roots()
+    for root in roots:
+        for ext in ('.m4a', '.wav', '.flac'):
+            p = os.path.join(root, yt + ext)
+            if os.path.exists(p):
+                return p
+    return None
+
+
+def missing_ids(want, recs=None):
+    """Ids (or mix ids) requested by ONLY= that are not in the current pairs() list."""
+    recs = recs if recs is not None else pairs()
+    have = {r['id'] for r in recs} | {r['mix'] for r in recs} | {r['src'] for r in recs}
+    return [w for w in want if w and w not in have]
+
+
 def pairs():
     import run_admitted_tune as T
     PRO = json.load(open(os.path.join(H, 'protrans_decisions.json'))); out = []
@@ -29,15 +67,13 @@ def pairs():
                         hint=r['window'].get('hint_a_played_sec'), pro_clip=r['pro_clip'],
                         pro=dict(out_bar=d['out_bar_at_entry'], in_bar=d['in_bar_at_entry'], overlap=d.get('overlap_bars'), swap_after_entry=d.get('swap_after_entry'),
                                  curve_a=c['all_a'][s:], curve_b=c['all_b'][s:])))
+    roots = source_roots()
     for p in sorted(glob.glob(os.path.join(FEAT, '*.json'))):
         f = json.load(open(p))
         if f.get('error'): continue
-        a, b = f['track_a']['yt'], f['track_b']['yt']; sa, sb = os.path.join(FLIB, a + '.m4a'), os.path.join(FLIB, b + '.m4a')
-        if not (os.path.exists(sa) and os.path.exists(sb)):  # fresh-mix sources restored from Drive (never used for fitting)
-            sa, sb = os.path.join(H, 'fresh_src', a + '.m4a'), os.path.join(H, 'fresh_src', b + '.m4a')
-        if not (os.path.exists(sa) and os.path.exists(sb)) and os.environ.get('EXTRA_SRC'):  # 2026-11-19 nightly: sources restored from Drive into a scratch dir
-            sa, sb = os.path.join(os.environ['EXTRA_SRC'], a + '.m4a'), os.path.join(os.environ['EXTRA_SRC'], b + '.m4a')
-        if not (os.path.exists(sa) and os.path.exists(sb)): continue
+        a, b = f['track_a']['yt'], f['track_b']['yt']
+        sa, sb = source_audio(a, roots), source_audio(b, roots)
+        if not (sa and sb): continue
         cue = f['cue']; pro = dict(out_bar=cue['outgoing_bar'], in_bar=cue['incoming_bar'], overlap=f.get('overlap_bars'), swap_after_entry=None, curve_a=None, curve_b=None)
         dl = f.get('deck_levels')
         if dl and dl.get('all'):
@@ -112,7 +148,12 @@ if __name__ == '__main__':
     W = int(os.environ.get('WORKERS', 3)); only = os.environ.get('ONLY')
     R = pairs(); print('pairs', len(R), {s: sum(1 for r in R if r['src'] == s) for s in ('protrans', 'corpus_v2')}, flush=True)
     FZ = os.path.join(H, 'frozen_ids.json')
-    if only: R = [r for r in R if r['src'] == only or r['id'] in only.split(',') or r['mix'] in only.split(',')]
+    if only:
+        want = [t for t in only.split(',') if t]
+        miss = missing_ids(want, R)
+        if miss:
+            raise SystemExit(f'ONLY= {len(miss)} id(s) not in pairs(): {miss[:8]}{"..." if len(miss)>8 else ""} (issue #47: source audio lookup)')
+        R = [r for r in R if r['src'] == only or r['id'] in want or r['mix'] in want]
     elif os.path.exists(FZ): fz = set(json.load(open(FZ))['ids']); R = [r for r in R if r['id'] in fz]
     jobs = []
     for arg in sys.argv[1:]:

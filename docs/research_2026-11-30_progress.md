@@ -1,3 +1,4 @@
 - 12:02 AM ET 11/30: started. Chosen: BAND_EQ_NEVER_RIDE (outgoing lows ride the fader out when incoming bass never reaches body; pro-learned +1 bar). Job eval-never-ride-1130.
 - 11:58 PM ET 11/30: started 12-01 run. Tail-shortening already done (TAIL_EXIT 11-15, #51). Chosen (a) later handoff on never-class.
 - 12:05 AM ET 12/01: BAND_EQ_LATE_HANDOFF implemented+tests; job eval-late-handoff-1201 launched.
+- 12:10 AM ET 12/01: smoke OK, full eval running; issue #52; backup c7b284f.

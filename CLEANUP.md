@@ -174,3 +174,4 @@
 
 - 2026-11-29 03:2x ET disk offload: archived finished mix wavs/mp3s/visual + old replica work/stems/cold sources to gdrive:DJ Mixes Archive (all rclone check --checksum clean). Deleted /tmp/protrans_bench (27G scratch). /workspace 101G/85% -> 84G/71% (36G free). Details: docs/OFFLOAD_BOX_2026-11-29.md
 - 2026-11-30 03:2x ET daily cleanup: deleted 156 scratch /tmp WAVs older than 3h (~1.2G). Kept src2 mix08_r11c symlinks and mix11_d raw/master (recent/in use), all guard_mix*. Free ~38G.
+- 2026-12-01 03:2x ET daily cleanup: deleted 52 scratch /tmp WAVs older than 3h. Nothing archived; kept src2 mix11_d raw/master (2 days old, in use by Mix 11 work), mix08_r11c symlinks, all guard_mix*, 4 recent /tmp WAVs. Free ~36G.

@@ -25,7 +25,7 @@ bass is already present at the window start, or never reaches body in/just after
 the window, the cut stays on the fader-cross + swap_vs_fader anchor (logged).
 """
 from __future__ import annotations
-import json, os, math
+import json, os, math, sys
 import numpy as np
 
 BANDS = ('bass', 'mids', 'highs')
@@ -740,6 +740,52 @@ def late_handoff_on(env=None):
     return _on(e.get('BAND_EQ_LATE_HANDOFF'))
 
 
+def late_handoff_summary(plan, flag_on=False):
+    """How many never-class blends the flag actually moved vs no-oped.
+
+    `plan` is apply_engine's per-blend lane map (or a list of the same lane dicts).
+    A silent 0-move run is how the 2026-12-01 eval looked like a real A/B: the flag
+    reached both engines and classed never windows, but pack_v4's outgoing fader
+    was already gone at or after LATE_HANDOFF_FRAC of the window on every pair.
+    """
+    never = moved = noop = 0
+    rows = plan.values() if isinstance(plan, dict) else plan
+    for L in rows:
+        if not L:
+            continue
+        if (L.get('in_bass') or {}).get('kind') == 'never':
+            never += 1
+        a = L.get('cut_anchor')
+        if a == 'late_handoff':
+            moved += 1
+        elif a == 'late_handoff_noop':
+            noop += 1
+    return dict(flag_on=bool(flag_on), never=never, moved=moved, noop=noop)
+
+
+def warn_late_handoff(stats, file=None):
+    """Always log counts when the flag is on; WARNING if it moved nothing.
+
+    With BAND_EQ_LATE_HANDOFF_STRICT=1, a never>0 and moved==0 run is an error
+    so an eval cannot quietly report identical scores as a measured A/B.
+    """
+    if not stats or not stats.get('flag_on'):
+        return None
+    file = sys.stderr if file is None else file
+    never, moved, noop = stats.get('never', 0), stats.get('moved', 0), stats.get('noop', 0)
+    if never and moved == 0:
+        msg = (f'BAND_EQ_LATE_HANDOFF WARNING: flag is on but moved 0 blends '
+               f'(never={never} noop={noop}). The {LATE_HANDOFF_FRAC} floor did not '
+               'slide any outgoing exit — this run cannot measure the idea. '
+               'Do not treat identical scores as a real A/B.')
+    else:
+        msg = f'BAND_EQ_LATE_HANDOFF: never={never} moved={moved} noop={noop}'
+    print(msg, file=file)
+    if never and moved == 0 and _on(os.environ.get('BAND_EQ_LATE_HANDOFF_STRICT')):
+        raise BandEqError(msg)
+    return msg
+
+
 def source_bass_entry(lo, start, end, hold=IN_BASS_HOLD, past=IN_BASS_PAST, body_pct=IN_BASS_BODY_PCT):
     """First source bar in [start, end+past] where `hold` consecutive bars sit at the
     track's own loud lows. Returns (bar, kind) with kind 'already' | 'first' | 'never'
@@ -1016,7 +1062,8 @@ def apply_engine(decks, trans, sections_get, pinned=(), env=None, lows_of=None):
                             params={k: round(v, 3) for k, v in c['params'].items()},
                             in_bass=dict(kind=ib['kind'], at=None if ib['at'] is None else round(float(ib['at']), 3),
                                          src_bar=None if ib['src_bar'] is None else round(float(ib['src_bar']), 3),
-                                         cut_anchor=L['cut_anchor']))
+                                         cut_anchor=L['cut_anchor'],
+                                         late_handoff_delta=(L.get('fader') or {}).get('out', {}).get('late_handoff_delta')))
         t['bass_swap'] = L.get('bass_cut') or _swap_span(L['out']['low'], L['inn']['low']); t['high_bar'] = None; t['swap_phrase'] = False
         t['band_eq']['fader'] = L['fader']
         # the rendered faders ARE the crossfade now: log the virtual crossfader x = atan2(gB, gA) so every check that reads
@@ -1046,12 +1093,14 @@ def apply_engine(decks, trans, sections_get, pinned=(), env=None, lows_of=None):
     if picks:  # a joint record for a blend this run does not have: wrong ids or a stale env, never ignore it
         raise BandEqError(f'BAND_EQ_PICK has records for blends not in this run: {sorted(picks)}')
     sup = [f'{f}={e.get(f)}' for f in SUPERSEDES if _on(e.get(f))]
+    lh = late_handoff_summary(plan, late_handoff_on(e))
+    warn_late_handoff(lh)
     if P.get('kind') == 'length':
-        return dict(version=P['version'], superseded=sup, n_blends=len(trans), n_learned=len(plan))
+        return dict(version=P['version'], superseded=sup, n_blends=len(trans), n_learned=len(plan), late_handoff=lh)
     rate = P['rates']; n = max(1, sum(usage.values()))
     return dict(version=P['version'], superseded=sup, usage={str(k): usage.get(k, 0) for k in range(P['K'])},
                 share_vs_pro={str(k): [round(usage.get(k, 0) / n, 3), rate[k]] for k in range(P['K'])},
-                n_blends=len(trans), n_learned=len(plan))
+                n_blends=len(trans), n_learned=len(plan), late_handoff=lh)
 
 
 # ======================= v3: window-stable handoff timing (2026-11-28 chunk 4) =======================

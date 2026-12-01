@@ -1,0 +1,234 @@
+{
+ "note": "BAND_EQ_LATE_HANDOFF=1 vs live default (pack_v4+in-bass). Same windows per engine; defaults unchanged.",
+ "flag": "BAND_EQ_LATE_HANDOFF=1 (off by default)",
+ "rollback": "unset BAND_EQ_LATE_HANDOFF",
+ "pairs": {
+  "dev27_d_base__dev27_d_lhand": {
+   "n": 27,
+   "v1": {
+    "n": 27,
+    "a": 37.81,
+    "b": 37.81,
+    "better": 0,
+    "worse": 0
+   },
+   "v2": {
+    "n": 27,
+    "a": 39.11,
+    "b": 39.11,
+    "better": 0,
+    "worse": 0
+   },
+   "bass_stem": {
+    "n": 27,
+    "a": 52.4,
+    "b": 52.4,
+    "better": 0,
+    "worse": 0
+   },
+   "fade_err": {},
+   "hard": {
+    "a": 3,
+    "b": 3,
+    "fixed": [],
+    "new": []
+   },
+   "pump": {
+    "a": 2,
+    "b": 2,
+    "fixed": [],
+    "new": []
+   },
+   "hole": {
+    "a": 5,
+    "b": 5,
+    "fixed": [],
+    "new": []
+   },
+   "clash": {
+    "a": 1,
+    "b": 1,
+    "fixed": [],
+    "new": []
+   },
+   "late_handoff": {
+    "base": {
+     "never": 10,
+     "moved": 0,
+     "noop": 0
+    },
+    "cand": {
+     "never": 10,
+     "moved": 0,
+     "noop": 10
+    }
+   }
+  },
+  "dev27_j_base__dev27_j_lhand": {
+   "n": 27,
+   "v1": {
+    "n": 27,
+    "a": 34.84,
+    "b": 34.84,
+    "better": 0,
+    "worse": 0
+   },
+   "v2": {
+    "n": 27,
+    "a": 36.72,
+    "b": 36.72,
+    "better": 0,
+    "worse": 0
+   },
+   "bass_stem": {
+    "n": 27,
+    "a": 39.18,
+    "b": 39.18,
+    "better": 0,
+    "worse": 0
+   },
+   "fade_err": {},
+   "hard": {
+    "a": 0,
+    "b": 0,
+    "fixed": [],
+    "new": []
+   },
+   "pump": {
+    "a": 0,
+    "b": 0,
+    "fixed": [],
+    "new": []
+   },
+   "hole": {
+    "a": 2,
+    "b": 2,
+    "fixed": [],
+    "new": []
+   },
+   "clash": {
+    "a": 0,
+    "b": 0,
+    "fixed": [],
+    "new": []
+   },
+   "late_handoff": {
+    "base": {
+     "never": 10,
+     "moved": 0,
+     "noop": 0
+    },
+    "cand": {
+     "never": 10,
+     "moved": 0,
+     "noop": 10
+    }
+   }
+  },
+  "fresh18_d_base__fresh18_d_lhand": {
+   "n": 18,
+   "v1": {},
+   "v2": {},
+   "bass_stem": {},
+   "fade_err": {
+    "n": 18,
+    "a": 7.57,
+    "b": 7.57,
+    "better": 0,
+    "worse": 0
+   },
+   "hard": {
+    "a": 0,
+    "b": 0,
+    "fixed": [],
+    "new": []
+   },
+   "pump": {
+    "a": 0,
+    "b": 0,
+    "fixed": [],
+    "new": []
+   },
+   "hole": {
+    "a": 0,
+    "b": 0,
+    "fixed": [],
+    "new": []
+   },
+   "clash": {
+    "a": 0,
+    "b": 0,
+    "fixed": [],
+    "new": []
+   },
+   "late_handoff": {
+    "base": {
+     "never": 9,
+     "moved": 0,
+     "noop": 0
+    },
+    "cand": {
+     "never": 9,
+     "moved": 0,
+     "noop": 9
+    }
+   }
+  },
+  "fresh18_j_base__fresh18_j_lhand": {
+   "n": 18,
+   "v1": {},
+   "v2": {},
+   "bass_stem": {},
+   "fade_err": {
+    "n": 18,
+    "a": 9.82,
+    "b": 9.82,
+    "better": 0,
+    "worse": 0
+   },
+   "hard": {
+    "a": 0,
+    "b": 0,
+    "fixed": [],
+    "new": []
+   },
+   "pump": {
+    "a": 0,
+    "b": 0,
+    "fixed": [],
+    "new": []
+   },
+   "hole": {
+    "a": 0,
+    "b": 0,
+    "fixed": [],
+    "new": []
+   },
+   "clash": {
+    "a": 0,
+    "b": 0,
+    "fixed": [],
+    "new": []
+   },
+   "late_handoff": {
+    "base": {
+     "never": 14,
+     "moved": 0,
+     "noop": 0
+    },
+    "cand": {
+     "never": 14,
+     "moved": 0,
+     "noop": 14
+    }
+   }
+  }
+ },
+ "late_handoff_totals": {
+  "never": 43,
+  "moved": 0,
+  "noop": 43
+ },
+ "noop_eval": true,
+ "verdict": "NO-OP EVAL: BAND_EQ_LATE_HANDOFF reached the render path and classed 43 never-windows (all late_handoff_noop), but moved 0 blends. Identical scores are not a measured A/B. Do not promote."
+}

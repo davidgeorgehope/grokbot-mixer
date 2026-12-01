@@ -286,12 +286,26 @@ def _pair(a_name, b_name):
     def hc(r):
         return r.get('hc') or r.get('hard') or {}
 
+    def late_counts(rows):
+        never = moved = noop = 0
+        for r in rows.values():
+            ib = r.get('in_bass') or {}
+            if ib.get('kind') == 'never':
+                never += 1
+            a = ib.get('cut_anchor')
+            if a == 'late_handoff':
+                moved += 1
+            elif a == 'late_handoff_noop':
+                noop += 1
+        return dict(never=never, moved=moved, noop=noop)
+
     out = dict(n=len(ids), v1=metric('v1'), v2=metric('v2'), bass_stem=metric('bass_stem'),
                fade_err=metric('fade_err'),
                hard=flag(lambda r: hc(r).get('hard_fail')),
                pump=flag(lambda r: hc(r).get('pumping')),
                hole=flag(lambda r: hc(r).get('bass_hole') or r.get('lows_hole_flag')),
-               clash=flag(lambda r: hc(r).get('beat_clash')))
+               clash=flag(lambda r: hc(r).get('beat_clash')),
+               late_handoff=dict(base=late_counts(ra), cand=late_counts(rb)))
     path = os.path.join(OUT, f'paired_{a_name}_{b_name}.json')
     json.dump(out, open(path, 'w'), indent=1)
     print('PAIR', a_name, b_name, json.dumps(out), flush=True)
@@ -310,6 +324,18 @@ def compare():
         pa, pb = (os.path.join(OUT, f'measure_{n}.json') for n in (a, b))
         if os.path.exists(pa) and os.path.exists(pb):
             res['pairs'][f'{a}__{b}'] = _pair(a, b)
+    moved = sum((p.get('late_handoff') or {}).get('cand', {}).get('moved', 0) for p in res['pairs'].values())
+    never = sum((p.get('late_handoff') or {}).get('cand', {}).get('never', 0) for p in res['pairs'].values())
+    noop = sum((p.get('late_handoff') or {}).get('cand', {}).get('noop', 0) for p in res['pairs'].values())
+    res['late_handoff_totals'] = dict(never=never, moved=moved, noop=noop)
+    if never and moved == 0:
+        res['noop_eval'] = True
+        res['verdict'] = ('NO-OP EVAL: BAND_EQ_LATE_HANDOFF reached the render path and classed '
+                          f'{never} never-windows (all late_handoff_noop), but moved 0 blends. '
+                          'Identical scores are not a measured A/B. Do not promote.')
+        print('BAND_EQ_LATE_HANDOFF WARNING:', res['verdict'], flush=True)
+    else:
+        res['noop_eval'] = False
     path = os.path.join(OUT, 'compare_late_handoff_1201.json')
     json.dump(res, open(path, 'w'), indent=1)
     print('COMPARE', json.dumps(res, indent=1), flush=True)
@@ -356,5 +382,7 @@ if __name__ == '__main__':
         smoke()
     elif cmd == 'all':
         main()
+    elif cmd == 'compare':
+        compare()
     else:
         raise SystemExit(f'unknown cmd {cmd}')

@@ -1,0 +1,101 @@
+{
+ "picks": {
+  "alpha_rhythm_TnnrrqVRZIM__13": {
+   "fam": "ridegate_live",
+   "win": [
+    "n",
+    200,
+    null,
+    48,
+    16
+   ],
+   "rg": {
+    "enabled": true,
+    "path": "live",
+    "want": [
+     "n",
+     200,
+     null,
+     48,
+     16
+    ],
+    "applied": true,
+    "injected_cs": true,
+    "abstain": false,
+    "p_leave": 0.313,
+    "joint": null,
+    "joint_src": null,
+    "joint_vetoes": null,
+    "joint_alts": null,
+    "band_eq_by_win": null
+   }
+  }
+ },
+ "summary": {
+  "name": "dev27_d_base_smoke",
+  "n": 1,
+  "err": 0,
+  "sec": 31.4,
+  "v1": 20.85,
+  "v2": 27.11,
+  "bass_stem": 39.47,
+  "fade_err": null,
+  "hf": 0,
+  "clash": 0,
+  "hole": 0,
+  "pump": 0,
+  "lows_hole_flags": 0,
+  "hf_ids": [],
+  "pump_ids": [],
+  "hole_ids": [],
+  "len_mix": {
+   "8": 0.0,
+   "16": 1.0,
+   "32": 0.0
+  },
+  "len_counts": {
+   "8": 0,
+   "16": 1,
+   "32": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "alpha_rhythm_TnnrrqVRZIM__13",
+   "v1": 20.85,
+   "v2": 27.11,
+   "bass_stem": 39.47,
+   "hc": {
+    "hard_fail": false,
+    "beat_clash": false,
+    "bass_hole": false,
+    "pumping": false,
+    "pump_db": 1.4,
+    "lows_dip_db": 2.6
+   },
+   "lows_hole": 1.62,
+   "lows_hole_flag": false,
+   "se": [
+    184.0,
+    200.0
+   ],
+   "fam": "ridegate_live",
+   "win": [
+    "n",
+    200,
+    null,
+    48,
+    16
+   ],
+   "X": 16,
+   "in_bass": {
+    "kind": "first",
+    "at": 1.0,
+    "src_bar": 49.0,
+    "cut_anchor": "in_bass"
+   },
+   "pack": "/workspace/mixes/protrans/replica/band_eq/pack_v4",
+   "len_bucket": 16
+  }
+ ]
+}

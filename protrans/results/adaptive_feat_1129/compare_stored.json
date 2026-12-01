@@ -1,0 +1,52 @@
+{
+ "n_compared": 824,
+ "n_compared_kept": 824,
+ "stored_ok": 489,
+ "adaptive_ok": 553,
+ "both_ok": 404,
+ "only_stored": 85,
+ "only_adaptive": 149,
+ "neither": 186,
+ "handoff_abs_diff": {
+  "fader_cross": {
+   "n": 673,
+   "mean": 2.53,
+   "p50": 1.0,
+   "p90": 7.0,
+   "max": 37.0,
+   "within_2": 493
+  },
+  "bass_swap": {
+   "n": 631,
+   "mean": 3.707,
+   "p50": 1.0,
+   "p90": 11.0,
+   "max": 29.0,
+   "within_2": 390
+  },
+  "mids_swap": {
+   "n": 645,
+   "mean": 3.54,
+   "p50": 2.0,
+   "p90": 10.0,
+   "max": 34.0,
+   "within_2": 390
+  },
+  "highs_swap": {
+   "n": 456,
+   "mean": 7.956,
+   "p50": 5.0,
+   "p90": 20.0,
+   "max": 40.0,
+   "within_2": 141
+  }
+ },
+ "kept": {
+  "n": 824,
+  "stored_ok": 489,
+  "adaptive_ok": 553,
+  "both_ok": 404,
+  "only_stored": 85,
+  "only_adaptive": 149
+ }
+}

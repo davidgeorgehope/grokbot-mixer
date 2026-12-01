@@ -11,6 +11,11 @@ Promoted 2026-11-29 after dev27 + fresh18 (default + joint, 16- and 32-bar) on r
 pack stays at pack/ (BAND_EQ_PACK) because 16-bar v3 still beats v4+in-bass on hard fails and v2.
 Pro tables: protrans/replica/band_eq/band_eq_pro.json (written by measure_corpus).
 
+A candidate length-aware pack fitted on the 553 quality-ok adaptive deck-sep
+curves (issue #27) lives at pack_v5_adaptive/. It is off by default. Opt in with
+BAND_EQ_ADAPTIVE=1 or BAND_EQ_PACK=.../pack_v5_adaptive. The live pack stays
+pack_v4; BAND_EQ_PACK always wins when set.
+
 2026-11-29: when the incoming track's own low band enters mid-blend (first bars
 that sit at the track's loud lows — 80th percentile, same body idea as sections.py),
 the outgoing bass cut is anchored on that entry, then delayed by the already-learned
@@ -593,11 +598,28 @@ class BandEqError(RuntimeError):
 _PACK_ROOT = os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', 'protrans', 'replica', 'band_eq')  # realpath: the st_pin shadow src2 symlinks this file
 PACK_V3_DIR = os.path.join(_PACK_ROOT, 'pack')  # 8-template pack; kept — 16-bar v3 still beats v4+in-bass on hf / v2
 PACK_DIR = os.path.join(_PACK_ROOT, 'pack_v4')  # default after 2026-11-29 promotion
+PACK_V5_ADAPTIVE_DIR = os.path.join(_PACK_ROOT, 'pack_v5_adaptive')  # issue #27 candidate; off by default
 _PK = {}
 
 
+def pack_dir(dest=None, env=None):
+    """Resolve the BAND_EQ pack path. Live default is pack_v4.
+
+    BAND_EQ_PACK always wins. BAND_EQ_ADAPTIVE=1 selects pack_v5_adaptive.
+    Otherwise pack_v4. Missing dest is the caller's problem at pack() load time.
+    """
+    e = env if env is not None else os.environ
+    if dest:
+        return dest
+    if e.get('BAND_EQ_PACK'):
+        return e.get('BAND_EQ_PACK')
+    if _on(e.get('BAND_EQ_ADAPTIVE')):
+        return PACK_V5_ADAPTIVE_DIR
+    return PACK_DIR
+
+
 def pack(dest=None):
-    dest = dest or os.environ.get('BAND_EQ_PACK') or PACK_DIR
+    dest = pack_dir(dest)
     if dest not in _PK:
         pj = os.path.join(dest, 'pack.json')
         if not os.path.exists(pj):
@@ -694,6 +716,28 @@ IN_BASS_HOLD = 2
 IN_BASS_PAST = 8          # bars after the window still count (drop just past the end)
 IN_BASS_BODY_PCT = 80
 IN_BASS_DELAY = 0.0       # learned: median extra delay after entry, floored at 0
+# BAND_EQ_NEVER_RIDE (2026-11-30 midnight research, OFF by default): when the incoming source bass never reaches body in
+# the window (+IN_BASS_PAST), pros keep the outgoing lows up and let them leave with the outgoing channel fader.
+# Learned on 50 st-backed corpus_v2 pro blends classed 'never' by this same detector (protrans/research_1130/measure_never_pro.py):
+# median (outgoing bass gone bar - outgoing fader gone bar) = +1.0 bar (IQR -0.75..+1.75); 'first' blends: -1.0 (IQR -5..0).
+NEVER_RIDE_DELTA = 1.0
+# BAND_EQ_LATE_HANDOFF (2026-12-01 midnight research, OFF by default): when the incoming source bass never reaches body in
+# the window, pros hand the low end over LATE: the whole outgoing exit (channel fader + its lows) slides later in the window.
+# Learned on the same 185 st-backed corpus_v2 pro blends (protrans/research_1201/measure_late_handoff.py):
+# outgoing fader gone, as a fraction of the blend: 'never' median 0.674 (n=50, IQR 0.41..0.92, boot CI [0.50, 0.89])
+# vs 'first' 0.486 (n=111); Mann-Whitney p=0.053. Practitioner rule (SetFlow, "How to Do a Bass Swap", 2026-10-25): "If the
+# new track has no bass until its drop, keep the old bass on and swap on the drop." Never moves anything earlier.
+LATE_HANDOFF_FRAC = 0.674
+
+
+def never_ride_on(env=None):
+    e = env if env is not None else os.environ
+    return _on(e.get('BAND_EQ_NEVER_RIDE'))
+
+
+def late_handoff_on(env=None):
+    e = env if env is not None else os.environ
+    return _on(e.get('BAND_EQ_LATE_HANDOFF'))
 
 
 def source_bass_entry(lo, start, end, hold=IN_BASS_HOLD, past=IN_BASS_PAST, body_pct=IN_BASS_BODY_PCT):
@@ -772,7 +816,7 @@ def incoming_bass_in_blend(deck, lo, s, X, hold=IN_BASS_HOLD, past=IN_BASS_PAST)
     return dict(kind='never', at=None, src_bar=None)
 
 
-def build_lanes(params, s, X, xc, in_bass=None):
+def build_lanes(params, s, X, xc, in_bass=None, never_ride=False, late_handoff=False):
     """{'out': {lane: pts}, 'in': {lane: pts}} for one blend starting at mix bar s, X bars long.
     Knobs are gains relative to the deck's fader (the crossfader stays separate), -40 dB (kill) .. +BOOST_DB. Lanes start (outgoing) and end (incoming)
     at unity so the deck is untouched outside its blends; the bass keeps an overlap around the learned swap (no bass hole).
@@ -781,6 +825,8 @@ def build_lanes(params, s, X, xc, in_bass=None):
     keep the fader-cross anchor and are logged; in_bass is required by apply_engine (no silent skip)."""
     if X < 4:
         raise BandEqError(f'blend of {X} bars is too short for knob curves')
+    if never_ride and late_handoff:
+        raise BandEqError('BAND_EQ_NEVER_RIDE and BAND_EQ_LATE_HANDOFF both move the outgoing lows on never blends: pick one')
     p = params; t = np.arange(0, X + 1e-9, STEP)
     if not 0 <= xc <= X:
         raise BandEqError(f'crossfader cross {xc} outside the {X}-bar blend')
@@ -809,6 +855,45 @@ def build_lanes(params, s, X, xc, in_bass=None):
         out[LANE[b]] = [[round(float(s + a), 4), round(float(v), 5)] for a, v in zip(t, lin(o))]
         inn[LANE[b]] = [[round(float(s + a), 4), round(float(v), 5)] for a, v in zip(t, lin(i))]
     out['gain'], inn['gain'], fx = fader_lanes(p, s, X, xc, t)
+    if late_handoff and in_bass is not None and in_bass.get('kind') == 'never':
+        # later handoff: the outgoing fader is gone no earlier than LATE_HANDOFF_FRAC of the window (pro 'never' median);
+        # the outgoing lows cut slides by the same delta so the learned bass-vs-fader relation is kept. Never earlier.
+        og, _ig, fx2 = fader_lanes(p, s, X, xc, t, out_gone_min=LATE_HANDOFF_FRAC * X)
+        delta = float(fx2['out']['centre'] - fx['out']['centre'])
+        if delta < -1e-6:
+            raise BandEqError(f'BAND_EQ_LATE_HANDOFF moved the outgoing fader earlier ({delta:.3f} bars)')
+        g = lambda f: p[f'bass.{f}']
+        ow = min(X / 2, max(MIN_W, g('out.width_bars')))
+        oc_old = min(max(at(g('out.centre_rel'), ow), sw + p['bass.pair.both_full_bars'] + ow / 2), X - ow / 2)
+        oc = float(np.clip(oc_old + delta, oc_old, X - ow / 2))
+        if delta > 1e-6:
+            out['gain'], fx = og, fx2
+            o = _knob_db(t, 0.0, g('out.start_db'), MIN_W / 2, MIN_W) + _knob_db(t, 0.0, g('out.end_db') - g('out.start_db'), oc, ow)
+            o = np.fmin(o, BOOST_DB)
+            lin = lambda d: np.where(d <= KNOB_FLOOR + 0.1, 0.0, 10 ** (d / 20))
+            out[LANE['bass']] = [[round(float(s + a), 4), round(float(v), 5)] for a, v in zip(t, lin(o))]
+            bass_cut = [round(float(s + oc - ow / 2), 3), round(float(s + oc + ow / 2), 3)]
+        fx['out']['late_handoff_delta'] = round(max(delta, 0.0), 3)
+        cut_anchor = 'late_handoff' if delta > 1e-6 else 'late_handoff_noop'
+    if never_ride and in_bass is not None and in_bass.get('kind') == 'never':
+        # outgoing lows ride the outgoing fader out: the knob finishes its cut NEVER_RIDE_DELTA bars after the fader is gone
+        # (REL_OFF, the pro 'gone' line). Never moved earlier than the learned cut. No fallback: a fader that never
+        # reaches REL_OFF inside the window is an error.
+        ga = np.array([q[1] for q in out['gain']]); gdb = 20 * np.log10(np.maximum(ga, 1e-9))
+        k = np.nonzero((t >= xc) & (gdb <= REL_OFF))[0]
+        if not k.size:
+            raise BandEqError('BAND_EQ_NEVER_RIDE: outgoing fader never reaches the gone line inside the blend')
+        f_gone = float(t[k[0]])
+        g = lambda f: p[f'bass.{f}']
+        ow = min(X / 2, max(MIN_W, g('out.width_bars')))
+        oc_old = min(max(at(g('out.centre_rel'), ow), sw + p['bass.pair.both_full_bars'] + ow / 2), X - ow / 2)
+        oc = float(np.clip(f_gone + NEVER_RIDE_DELTA - ow / 2, oc_old, X - ow / 2))
+        o = _knob_db(t, 0.0, g('out.start_db'), MIN_W / 2, MIN_W) + _knob_db(t, 0.0, g('out.end_db') - g('out.start_db'), oc, ow)
+        o = np.fmin(o, BOOST_DB)
+        lin = lambda d: np.where(d <= KNOB_FLOOR + 0.1, 0.0, 10 ** (d / 20))
+        out[LANE['bass']] = [[round(float(s + a), 4), round(float(v), 5)] for a, v in zip(t, lin(o))]
+        bass_cut = [round(float(s + oc - ow / 2), 3), round(float(s + oc + ow / 2), 3)]
+        cut_anchor = 'never_ride' if oc > oc_old + 1e-6 else 'never_ride_noop'
     for side in (out, inn):
         for k, pts in side.items():
             if not all(np.isfinite(v) for _, v in pts):
@@ -820,7 +905,7 @@ def build_lanes(params, s, X, xc, in_bass=None):
 # 83.2% of measured pro outgoing faders in pack_v4 (268/322) dump in <= 1 bar (~4.5 dB/beat on the -3..-21 dB span).
 
 
-def fader_lanes(p, s, X, xc, t):
+def fader_lanes(p, s, X, xc, t, out_gone_min=None):
     """learned channel faders: outgoing 0 dB -> -24 dB -> off, incoming off -> -24 dB -> 0 dB, raised cosine in dB centred
     at xc + centre_rel. Learned width is honoured (clipped only so the move fits in the window)."""
     rec = {}
@@ -839,6 +924,8 @@ def fader_lanes(p, s, X, xc, t):
             hold = 0.0; merged = True
             lo, hi = (w / 2, X - w / 2 - 1.0) if side == 'out' else (w / 2 + 1.0, X - w / 2)
         c = float(np.clip(xc + p[f'fader.{side}.centre_rel'], lo, hi))
+        if side == 'out' and out_gone_min is not None:  # BAND_EQ_LATE_HANDOFF: final move ends no earlier than out_gone_min
+            c = max(c, min(float(out_gone_min) - w / 2, hi))
         rec[side] = dict(hold_db=round(hold, 2), centre=round(c, 3), width=round(w, 3), stretched=bool(w > w0 + 1e-9),
                          learned_width=round(w0, 3), merged=merged)
         k = FADER_SPAN + hold   # remaining dB from hold down to the -24 dB floor
@@ -924,7 +1011,7 @@ def apply_engine(decks, trans, sections_get, pinned=(), env=None, lows_of=None):
         except Exception as ex:
             raise BandEqError(f"{t['b']}: lows_of failed: {ex}") from ex
         ib = incoming_bass_in_blend(Bd, lo, s, X)
-        L = build_lanes(c['params'], s, X, xcross(t), in_bass=ib); plan[i] = L
+        L = build_lanes(c['params'], s, X, xcross(t), in_bass=ib, never_ride=never_ride_on(e), late_handoff=late_handoff_on(e)); plan[i] = L
         t['band_eq'] = dict(src=c['src'], template=c['template'], score=c['score'], usage_price=c['usage_price'], ranked=c['ranked'][:3],
                             params={k: round(v, 3) for k, v in c['params'].items()},
                             in_bass=dict(kind=ib['kind'], at=None if ib['at'] is None else round(float(ib['at']), 3),

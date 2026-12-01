@@ -84,7 +84,13 @@ if __name__ == '__main__':
     # 34.17->36.09, held-out 33.91->32.76 (overfit, reverted). LINGER_GUARD 28.87 (nat_short), PRO_FADE 25.45, BAND_EQ 25.13;
     # RIDEGATE_EE / SLOWPAIR_EXIT / BASS_SWAP_BARS 1 / SWAP_POS 0.05 / LEVEL_COMP+RATE left it at 21.88.
     # r3: give the runner-up (LINGER_GUARD) its own full-cohort held-out check.
+    # 2026-11-30: pick hybrid_minds_ukf__23 (only unused admitted TRAIN left). base b1130_base = current rules.json (BAND_EQ=1).
     CANDS = [
         ('linger_guard', {'LINGER_GUARD': 1}),
+        ('linger_shift', {'LINGER_SHIFT': 1}),
+        ('section_exit', {'SECTION_EXIT': 1}),
+        ('drop_swap', {'DROP_SWAP': 1}),
+        ('pro_fade', {'PRO_FADE': 1}),
+        ('hint_005', {'hint_weight': 0.05}),
     ]
     main(sys.argv[1], sys.argv[2], CANDS)

@@ -17,7 +17,7 @@ def main(pick_id, base_variant, cands):
     recs = T.load_recs(); by = {r['id']: r for r in recs}
     pick = by[pick_id]
     rules = json.load(open(paths.RULES))
-    base_rows = T.run_set_checkpointed(recs, rules, base_variant, 'bx')
+    base_rows = T.run_set_checkpointed(recs, rules, base_variant, 'bx', workers=int(os.environ.get('DAILY_WORKERS', '4')))
     base = T.summarize(base_rows)
     bpick = next(r for r in base_rows if r['id'] == pick_id)['score']['score']
     print(f'BASE pick={bpick} train={base["train_mean"]} test={base["test_mean"]}', flush=True)
@@ -37,7 +37,7 @@ def main(pick_id, base_variant, cands):
             t['why'] = 'pick score did not improve (no full-cohort run)' if (t['pick_score'] or 0) <= bpick else 'not the best pick improver (no full-cohort run)'
     if best:
         trial = copy.deepcopy(rules); trial.update(best['delta'])
-        rows = T.run_set_checkpointed(recs, trial, f'{tag}_{best["name"]}', f'{tag}f{best["name"][:5]}')
+        rows = T.run_set_checkpointed(recs, trial, f'{tag}_{best["name"]}', f'{tag}f{best["name"][:5]}', workers=int(os.environ.get('DAILY_WORKERS', '4')))
         sm = T.summarize(rows)
         ok = (sm['test_mean'] is not None and sm['test_mean'] + 1e-9 >= base['test_mean']
               and sm['n_fail'] <= base['n_fail'])
@@ -85,12 +85,18 @@ if __name__ == '__main__':
     # RIDEGATE_EE / SLOWPAIR_EXIT / BASS_SWAP_BARS 1 / SWAP_POS 0.05 / LEVEL_COMP+RATE left it at 21.88.
     # r3: give the runner-up (LINGER_GUARD) its own full-cohort held-out check.
     # 2026-11-30: pick hybrid_minds_ukf__23 (only unused admitted TRAIN left). base b1130_base = current rules.json (BAND_EQ=1).
+    # 2026-12-01: every admitted TRAIN pick has had a daily round except hybrid_minds_ukf__00 (heard only in the 11-19
+    # default-vs-epg_drop engine A/B, never in a pro daily round), so it is today's pick. base b1201_base = current rules.json
+    # + rules_env DEFAULTS (rules_env changed 11-30 23:53, so b1130_base is not reused). DROP_SWAP / PRO_FADE dropped from
+    # the list: DROP_SWAP is no longer a forwarded rules key (11-29 flag audit) and PRO_FADE cannot run with BAND_EQ.
     CANDS = [
+        ('data_limits', {'DATA_LIMITS': 1}),
+        ('section_exit', {'SECTION_EXIT': 1}),
         ('linger_guard', {'LINGER_GUARD': 1}),
         ('linger_shift', {'LINGER_SHIFT': 1}),
-        ('section_exit', {'SECTION_EXIT': 1}),
-        ('drop_swap', {'DROP_SWAP': 1}),
-        ('pro_fade', {'PRO_FADE': 1}),
+        ('exitpos', {'EXITPOS': 1}),
+        ('bass_wait', {'BASS_WAIT': 1}),
+        ('band_eq_adaptive', {'BAND_EQ_ADAPTIVE': 1}),
         ('hint_005', {'hint_weight': 0.05}),
     ]
     main(sys.argv[1], sys.argv[2], CANDS)

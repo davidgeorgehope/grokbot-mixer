@@ -234,3 +234,7 @@ Held-out now meets ≥10. Details: `results/growth_resume_report.md` and `jobs/g
 - `eval_cohort.py <variant> [rules.json]` runs the full admitted cohort and prints v3 and v2 train/test.
 - Families: `phrase_cut` (incoming early at -4 dB with lows at -12 dB, outgoing and its bass out within one bar on the incoming's 16/8/4-bar phrase, never on a quiet low-end bar) is offered on nat_long windows >= 32 bars. Its 1-bar exit trips the full-mix abrupt-fade guard (left unchanged), so it is a protrans/bench family only. Families now have distinct small costs (`recreate.FAMILY_COST`, override with rules `family_cost`) and a family's own env wins over rules.json.
 - `daily_round.py` ends by writing `deliver/protrans/diagnostics/daily_<date>.png/.json` (`daily_diag.py`, generate-only).
+
+2026-12-01: the admitted TRAIN pool is exhausted. Every admitted TRAIN pair has now had a daily round
+(`hybrid_minds_ukf__00`, heard only in the 11-19 engine-vs-engine A/B, was the last). Further daily
+rounds need new TRAIN admissions through `admit.process_mix` (version + talkover + real-blend gates).

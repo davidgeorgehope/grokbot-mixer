@@ -7,6 +7,23 @@ def test_detector_regression():
   assert S.blend(m6,8)['fails'], 'Remedy>Ignite (rated 2) must be flagged'
   gold=[r for r in S.check(json.load(open('/workspace/mixes/src2/mix05v2i10_meta.json'))) if r['a'].startswith('j9Au')][0]
   assert not gold['fails'], 'gold Lilies>Just Hold On must pass'
+
+def test_one_bar_accent_is_not_a_lead_trade():
+  """Solitude>Strings Of Life (Mix 12 dry/audio): faders monotonic; one 1-bar intro accent then the handoff is not TRADE.
+  Raw crossings at rel 12,13,14 (harness 3.2 dB poke, audio RMS 2.9 dB / under TRADE_DB). Thresholds unchanged.
+  Remedy-style sustained trades (crossings 12,16,21) still count as 3."""
+  # outgoing / incoming dB over the 16-bar blend, from seesaw.deck_bars on the rendered meta
+  out=[-19.8,-21.3,-18.3,-18.7,-18.1,-18.3,-18.5,-18.7,-18.8,-19.5,-18.5,-19.0,-20.2,-21.2,-40.8,-62.3]
+  inn=[-52.5,-38.4,-27.1,-26.9,-17.6,-26.6,-26.6,-23.9,-19.8,-26.2,-25.9,-25.9,-17.0,-26.0,-25.7,-27.6]
+  assert S.flips(out,inn,S.TRADE_DB)==1
+  # Remedy>Ignite-like pattern: IN holds 12-15, OUT returns 16, IN again 21
+  # (synthetic levels that cross by >3 dB at those bars only)
+  import numpy as np
+  a=np.full(32,-16.); b=np.full(32,-26.)
+  a[12:16]=-26.; b[12:16]=-20.          # IN holds 4
+  a[16:21]=-20.; b[16:21]=-24.          # OUT returns 5
+  a[21:]=-30.; b[21:]=-20.              # IN to end
+  assert S.flips(a,b,S.TRADE_DB)==3
 def _scorer(plan):
   import os;cw=os.getcwd();os.chdir('/workspace/mixes/src2')
   try:

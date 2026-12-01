@@ -56,13 +56,22 @@ def blend(M,i):
   warns=[k for k,v in dict(OUT_RISE=rise>OUT_RISE_DB,WOBBLE=wob>=WOB_N).items() if v]
   return dict(i=i,a=t['a'],b=t['b'],t=t['start_bar']*M['bar_sec'],out_rise=round(rise,1),wobble=wob,anti_r=round(r,2),lead_flips=fl,fails=fails,warns=warns)
 def flips(a,b,h):
-  """times the louder deck changes (by >= h dB, hysteresis) while either is audible; a clean blend flips once (out -> in)"""
-  st=n=0
-  for x,y in zip(a,b):
+  """times the louder deck changes (by >= h dB, hysteresis) while either is audible; a clean blend flips once (out -> in).
+  A 1-bar lead that reverts on the next bar is an arrangement accent, not a lead trade (Mix 12 Solitude>Strings Of Life:
+  intro hits at rel 12/13 then the real handoff at 14 were counted as 3 flips). TRADE_N and TRADE_DB are unchanged.
+  Sustained trades (Remedy>Ignite holds of 4+ bars) still count."""
+  st=0;ev=[]
+  for i,(x,y) in enumerate(zip(a,b)):
     if x<-50 and y<-50:continue
     d=x-y;s=1 if d>=h else -1 if d<=-h else 0
-    if s and st and s!=st:n+=1
+    if s and st and s!=st:ev.append(i)
     if s:st=s
+  n=i=0
+  while i<len(ev):
+    if i+1<len(ev) and ev[i+1]==ev[i]+1:
+      i+=2  # poke + immediate revert
+    else:
+      n+=1;i+=1
   return n
 def check(M):return [blend(M,i) for i in range(len(M['trans']))]
 if __name__=='__main__':

@@ -135,3 +135,18 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+def veto_plan(plan):
+    """Every blend of a plan through classify(). Returns [(i, a, b, out_win, reasons, info)] for blends
+    with any veto reason (late_in_bass or open_lows_hole). Mix 12 r1c lesson: the #1 repair accepted
+    lb,112,None,32,16 (late_in_bass first@22/16) because only #16 was re-vetted."""
+    bad = []
+    for i in range(len(plan) - 1):
+        a, b, w = plan[i]['id'], plan[i + 1]['id'], plan[i].get('out_win')
+        if not w:
+            continue
+        r, info = classify(a, b, tuple(w))
+        if r:
+            bad.append((i, a, b, list(w), r, info))
+    return bad

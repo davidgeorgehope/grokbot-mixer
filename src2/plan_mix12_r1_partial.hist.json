@@ -1,0 +1,79 @@
+{
+ "hist": [
+  {
+   "pair": "kKu3fIOTiHk>EpHrodtTiK0",
+   "codes": [
+    "tail",
+    "tail"
+   ],
+   "action": "rewindow",
+   "tries": 1,
+   "candidates": 34,
+   "track": "EpHrodtTiK0",
+   "order": [
+    "j9AuFRpLk7U",
+    "xENmcMSvZFI",
+    "HpfQ0bus688",
+    "3f-XOhfDhxk",
+    "NJ74qcCzTWw",
+    "n1dOiesZS1g",
+    "AC3eEHeLd8A",
+    "F1NCnCxyhqc",
+    "OYzCe1T_Gpg",
+    "kKu3fIOTiHk",
+    "EpHrodtTiK0",
+    "04459SswOpM",
+    "sObzaBqaBRQ",
+    "zGBn-IJ1isg",
+    "OPuVVhbkicU",
+    "-Lfw-kqBdwM",
+    "6JmrdpH1B5M",
+    "J3oTRY7AdE4",
+    "YFMvngI33oE",
+    "SqzxwPEa-DI",
+    "zEvLsOVhg0I"
+   ],
+   "len_min": 60.11
+  },
+  {
+   "pair": "6JmrdpH1B5M>J3oTRY7AdE4",
+   "codes": [
+    "tail",
+    "tail"
+   ],
+   "action": "budget",
+   "tries": 22,
+   "candidates": 28,
+   "closest": {
+    "move": "rewindow",
+    "track": "J3oTRY7AdE4",
+    "all_ok": true,
+    "len_min": 59.38,
+    "fails": []
+   }
+  }
+ ],
+ "all_ok": true,
+ "len_min": 60.11,
+ "tests": {
+  "beatless": true,
+  "coverage": true,
+  "drums_only": true,
+  "anchors": true,
+  "vocal": true,
+  "keys": true,
+  "E4": true,
+  "entry_cliff": true,
+  "structure": true,
+  "fader_tail": true,
+  "lengths_vary": true,
+  "seesaw": true,
+  "variety": true,
+  "audio": true
+ },
+ "warn": {
+  "bob16": false,
+  "x32": true
+ },
+ "resolved": false
+}

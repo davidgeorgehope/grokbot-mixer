@@ -1,0 +1,6 @@
+{
+ "source": "src2/_bg_m12r1b15a_dry_meta.json (repair-r1b try ~11:31 ET)",
+ "why": "#16 Blur>Listen rewindow n,96,None,32,32. Clip gate ok=True, blend_fails=[], mix_level=[] (tail and planned-bar pass). Veto late_in_bass: first@16.0/32 (orig was first@32/32). Len 60.11, 21 tracks, Listen/Lilies/Together kept, pack_v4.",
+ "side_effect": "#17 Listen>Sinking Sand out_win re-picked n,160,32,16 -> n,208,32,16 because ia changed. Clip guard=3 lag=-8 corr=0.8 bar 22, mix-level only P1/true-peak. Official GATE_ALIGN_GUARD_MS=0 / TOL_DRIFT_MS=10 passes lag=-8. Repair-r1b rejected every >=60 #16 window solely for this.",
+ "not_used": "r1b14 n,144,0,32 still mix-level planned_bar lag_ms=358 corr=0.17. Several later la/n windows failed N1/bassgap/tail."
+}

@@ -1,0 +1,159 @@
+{
+ "hist": [
+  {
+   "move": "rewindow",
+   "track": "HpfQ0bus688",
+   "cost": 113.51731054050995,
+   "all_ok": true,
+   "len_min": 58.64,
+   "fails": [],
+   "error": null,
+   "w1": [
+    "n",
+    80,
+    null,
+    48,
+    32
+   ],
+   "n": 21,
+   "why": "rewindow"
+  },
+  {
+   "move": "rewindow+pad",
+   "track": "HpfQ0bus688+3f-XOhfDhxk",
+   "cost": 32.658395730272204,
+   "all_ok": false,
+   "len_min": 59.01,
+   "fails": [
+    "drums_only"
+   ],
+   "error": null,
+   "w1": [
+    "n",
+    80,
+    null,
+    48,
+    32
+   ],
+   "n": 21,
+   "why": "pad of rewindow 58.64"
+  },
+  {
+   "move": "rewindow+pad",
+   "track": "HpfQ0bus688+AC3eEHeLd8A",
+   "cost": 38.88837676036114,
+   "all_ok": true,
+   "len_min": 59.01,
+   "fails": [],
+   "error": null,
+   "w1": [
+    "n",
+    80,
+    null,
+    48,
+    32
+   ],
+   "n": 21,
+   "why": "pad of rewindow 58.64"
+  },
+  {
+   "move": "rewindow+pad",
+   "track": "HpfQ0bus688+3f-XOhfDhxk",
+   "cost": 32.658395730272204,
+   "all_ok": false,
+   "len_min": 59.38,
+   "fails": [
+    "drums_only"
+   ],
+   "error": null,
+   "w1": [
+    "n",
+    80,
+    null,
+    48,
+    32
+   ],
+   "n": 21,
+   "why": "pad of pad of rewindow 58.64 59.01"
+  },
+  {
+   "move": "rewindow+pad",
+   "track": "HpfQ0bus688+kKu3fIOTiHk",
+   "cost": 48.00906122784146,
+   "all_ok": true,
+   "len_min": 59.75,
+   "fails": [],
+   "error": null,
+   "w1": [
+    "n",
+    80,
+    null,
+    48,
+    32
+   ],
+   "n": 21,
+   "why": "pad of pad of rewindow 58.64 59.01"
+  },
+  {
+   "move": "rewindow+pad",
+   "track": "HpfQ0bus688+3f-XOhfDhxk",
+   "cost": 32.658395730272204,
+   "all_ok": false,
+   "len_min": 60.11,
+   "fails": [
+    "drums_only"
+   ],
+   "error": null,
+   "w1": [
+    "n",
+    80,
+    null,
+    48,
+    32
+   ],
+   "n": 21,
+   "why": "pad of pad of pad of rewindow 58.64 59.01 59.75"
+  },
+  {
+   "move": "rewindow+pad",
+   "track": "HpfQ0bus688+YFMvngI33oE",
+   "cost": 48.84992291674949,
+   "all_ok": true,
+   "len_min": 60.11,
+   "fails": [],
+   "error": null,
+   "w1": [
+    "n",
+    80,
+    null,
+    48,
+    32
+   ],
+   "n": 21,
+   "why": "pad of pad of pad of rewindow 58.64 59.01 59.75"
+  }
+ ],
+ "all_ok": true,
+ "len_min": 60.11,
+ "tests": {
+  "beatless": true,
+  "coverage": true,
+  "drums_only": true,
+  "anchors": true,
+  "vocal": true,
+  "keys": true,
+  "E4": true,
+  "entry_cliff": true,
+  "structure": true,
+  "fader_tail": true,
+  "lengths_vary": true,
+  "seesaw": true,
+  "variety": true,
+  "audio": true
+ },
+ "warn": {
+  "bob16": true,
+  "x32": true
+ },
+ "resolved": true
+}

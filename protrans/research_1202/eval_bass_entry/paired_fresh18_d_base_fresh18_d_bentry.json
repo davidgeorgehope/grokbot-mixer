@@ -1,0 +1,435 @@
+{
+ "n": 18,
+ "n_moved": 7,
+ "moved": {
+  "v1": {},
+  "v2": {},
+  "bass_stem": {},
+  "fade_err": {
+   "n": 7,
+   "a": 7.33,
+   "b": 7.33,
+   "better": 0,
+   "worse": 0,
+   "per_pair": {
+    "ukf_drum_bass_wVp_VlkWqxI__00": [
+     8.2,
+     8.2
+    ],
+    "ukf_drum_bass_wVp_VlkWqxI__11": [
+     8.05,
+     8.05
+    ],
+    "ukf_drum_bass_wVp_VlkWqxI__14": [
+     7.24,
+     7.24
+    ],
+    "ukf_drum_bass_wVp_VlkWqxI__15": [
+     3.8,
+     3.8
+    ],
+    "ukf_drum_bass_wVp_VlkWqxI__23": [
+     9.92,
+     9.92
+    ],
+    "ukf_drum_bass_wVp_VlkWqxI__26": [
+     5.86,
+     5.86
+    ],
+    "ukf_drum_bass_wVp_VlkWqxI__30": [
+     8.24,
+     8.24
+    ]
+   }
+  },
+  "scol": {
+   "n": 7,
+   "a": 0.756,
+   "b": 0.756,
+   "better": 0,
+   "worse": 0,
+   "per_pair": {
+    "ukf_drum_bass_wVp_VlkWqxI__00": [
+     0.557,
+     0.557
+    ],
+    "ukf_drum_bass_wVp_VlkWqxI__11": [
+     0.923,
+     0.923
+    ],
+    "ukf_drum_bass_wVp_VlkWqxI__14": [
+     0.683,
+     0.683
+    ],
+    "ukf_drum_bass_wVp_VlkWqxI__15": [
+     0.775,
+     0.775
+    ],
+    "ukf_drum_bass_wVp_VlkWqxI__23": [
+     0.863,
+     0.863
+    ],
+    "ukf_drum_bass_wVp_VlkWqxI__26": [
+     0.767,
+     0.767
+    ],
+    "ukf_drum_bass_wVp_VlkWqxI__30": [
+     0.725,
+     0.725
+    ]
+   }
+  },
+  "scty": {
+   "n": 7,
+   "a": 0.768,
+   "b": 0.768,
+   "better": 0,
+   "worse": 0,
+   "per_pair": {
+    "ukf_drum_bass_wVp_VlkWqxI__00": [
+     0.808,
+     0.808
+    ],
+    "ukf_drum_bass_wVp_VlkWqxI__11": [
+     0.706,
+     0.706
+    ],
+    "ukf_drum_bass_wVp_VlkWqxI__14": [
+     0.776,
+     0.776
+    ],
+    "ukf_drum_bass_wVp_VlkWqxI__15": [
+     0.81,
+     0.81
+    ],
+    "ukf_drum_bass_wVp_VlkWqxI__23": [
+     0.792,
+     0.792
+    ],
+    "ukf_drum_bass_wVp_VlkWqxI__26": [
+     0.75,
+     0.75
+    ],
+    "ukf_drum_bass_wVp_VlkWqxI__30": [
+     0.734,
+     0.734
+    ]
+   }
+  },
+  "hard": {
+   "a": 0,
+   "b": 0,
+   "fixed": [],
+   "new": []
+  },
+  "pump": {
+   "a": 0,
+   "b": 0,
+   "fixed": [],
+   "new": []
+  },
+  "hole": {
+   "a": 0,
+   "b": 0,
+   "fixed": [],
+   "new": []
+  },
+  "clash": {
+   "a": 0,
+   "b": 0,
+   "fixed": [],
+   "new": []
+  },
+  "late": {
+   "a": 7,
+   "b": 7,
+   "fixed": [],
+   "new": []
+  }
+ },
+ "all": {
+  "v1": {},
+  "v2": {},
+  "bass_stem": {},
+  "fade_err": {
+   "n": 18,
+   "a": 7.566,
+   "b": 7.566,
+   "better": 0,
+   "worse": 0,
+   "per_pair": null
+  },
+  "scol": {
+   "n": 18,
+   "a": 0.753,
+   "b": 0.753,
+   "better": 0,
+   "worse": 0,
+   "per_pair": null
+  },
+  "scty": {
+   "n": 18,
+   "a": 0.76,
+   "b": 0.76,
+   "better": 0,
+   "worse": 0,
+   "per_pair": null
+  },
+  "hard": {
+   "a": 0,
+   "b": 0,
+   "fixed": [],
+   "new": []
+  },
+  "pump": {
+   "a": 0,
+   "b": 0,
+   "fixed": [],
+   "new": []
+  },
+  "hole": {
+   "a": 0,
+   "b": 0,
+   "fixed": [],
+   "new": []
+  },
+  "clash": {
+   "a": 0,
+   "b": 0,
+   "fixed": [],
+   "new": []
+  },
+  "late": {
+   "a": 7,
+   "b": 7,
+   "fixed": [],
+   "new": []
+  }
+ },
+ "moved_detail": {
+  "ukf_drum_bass_wVp_VlkWqxI__00": {
+   "base_win": [
+    "n",
+    176,
+    null,
+    32,
+    16
+   ],
+   "cand_win": [
+    "n",
+    176,
+    null,
+    32,
+    16
+   ],
+   "base_in_bass": {
+    "kind": "first",
+    "at": 16.0,
+    "src_bar": 48.0,
+    "cut_anchor": "in_bass",
+    "late_handoff_delta": null
+   },
+   "cand_in_bass": {
+    "kind": "first",
+    "at": 16.0,
+    "src_bar": 48.0,
+    "cut_anchor": "in_bass",
+    "late_handoff_delta": null
+   },
+   "base_lows_hole": null,
+   "cand_lows_hole": null
+  },
+  "ukf_drum_bass_wVp_VlkWqxI__11": {
+   "base_win": [
+    "n",
+    192,
+    null,
+    32,
+    16
+   ],
+   "cand_win": [
+    "n",
+    192,
+    null,
+    32,
+    16
+   ],
+   "base_in_bass": {
+    "kind": "first",
+    "at": 20.0,
+    "src_bar": 52.0,
+    "cut_anchor": "in_bass",
+    "late_handoff_delta": null
+   },
+   "cand_in_bass": {
+    "kind": "first",
+    "at": 20.0,
+    "src_bar": 52.0,
+    "cut_anchor": "in_bass",
+    "late_handoff_delta": null
+   },
+   "base_lows_hole": null,
+   "cand_lows_hole": null
+  },
+  "ukf_drum_bass_wVp_VlkWqxI__14": {
+   "base_win": [
+    "n",
+    112,
+    null,
+    48,
+    16
+   ],
+   "cand_win": [
+    "n",
+    112,
+    null,
+    48,
+    16
+   ],
+   "base_in_bass": {
+    "kind": "first",
+    "at": 16.0,
+    "src_bar": 64.0,
+    "cut_anchor": "in_bass",
+    "late_handoff_delta": null
+   },
+   "cand_in_bass": {
+    "kind": "first",
+    "at": 16.0,
+    "src_bar": 64.0,
+    "cut_anchor": "in_bass",
+    "late_handoff_delta": null
+   },
+   "base_lows_hole": null,
+   "cand_lows_hole": null
+  },
+  "ukf_drum_bass_wVp_VlkWqxI__15": {
+   "base_win": [
+    "n",
+    192,
+    null,
+    16,
+    16
+   ],
+   "cand_win": [
+    "n",
+    192,
+    null,
+    16,
+    16
+   ],
+   "base_in_bass": {
+    "kind": "first",
+    "at": 19.0,
+    "src_bar": 35.0,
+    "cut_anchor": "in_bass",
+    "late_handoff_delta": null
+   },
+   "cand_in_bass": {
+    "kind": "first",
+    "at": 19.0,
+    "src_bar": 35.0,
+    "cut_anchor": "in_bass",
+    "late_handoff_delta": null
+   },
+   "base_lows_hole": null,
+   "cand_lows_hole": null
+  },
+  "ukf_drum_bass_wVp_VlkWqxI__23": {
+   "base_win": [
+    "n",
+    208,
+    null,
+    24,
+    16
+   ],
+   "cand_win": [
+    "n",
+    208,
+    null,
+    24,
+    16
+   ],
+   "base_in_bass": {
+    "kind": "first",
+    "at": 18.0,
+    "src_bar": 42.0,
+    "cut_anchor": "in_bass",
+    "late_handoff_delta": null
+   },
+   "cand_in_bass": {
+    "kind": "first",
+    "at": 18.0,
+    "src_bar": 42.0,
+    "cut_anchor": "in_bass",
+    "late_handoff_delta": null
+   },
+   "base_lows_hole": null,
+   "cand_lows_hole": null
+  },
+  "ukf_drum_bass_wVp_VlkWqxI__26": {
+   "base_win": [
+    "n",
+    152,
+    null,
+    32,
+    16
+   ],
+   "cand_win": [
+    "n",
+    152,
+    null,
+    32,
+    16
+   ],
+   "base_in_bass": {
+    "kind": "first",
+    "at": 18.0,
+    "src_bar": 50.0,
+    "cut_anchor": "in_bass",
+    "late_handoff_delta": null
+   },
+   "cand_in_bass": {
+    "kind": "first",
+    "at": 18.0,
+    "src_bar": 50.0,
+    "cut_anchor": "in_bass",
+    "late_handoff_delta": null
+   },
+   "base_lows_hole": null,
+   "cand_lows_hole": null
+  },
+  "ukf_drum_bass_wVp_VlkWqxI__30": {
+   "base_win": [
+    "n",
+    128,
+    null,
+    32,
+    16
+   ],
+   "cand_win": [
+    "n",
+    128,
+    null,
+    32,
+    16
+   ],
+   "base_in_bass": {
+    "kind": "first",
+    "at": 20.0,
+    "src_bar": 52.0,
+    "cut_anchor": "in_bass",
+    "late_handoff_delta": null
+   },
+   "cand_in_bass": {
+    "kind": "first",
+    "at": 20.0,
+    "src_bar": 52.0,
+    "cut_anchor": "in_bass",
+    "late_handoff_delta": null
+   },
+   "base_lows_hole": null,
+   "cand_lows_hole": null
+  }
+ }
+}

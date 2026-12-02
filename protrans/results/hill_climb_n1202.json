@@ -1,0 +1,1134 @@
+{
+  "tag": "n1202",
+  "jobs": [
+    {
+      "name": "jhist-cv-n1202",
+      "status": "done rc=0 2026-12-02T01:35:04-05:00",
+      "log": "jobs/jhist-cv-n1202.log",
+      "duration_s": 592,
+      "note": "hist arms without hist_pop; scores for shared arms match the b run"
+    },
+    {
+      "name": "jhist-cv-n1202b",
+      "status": "done rc=0 2026-12-02T01:45:06-05:00",
+      "log": "jobs/jhist-cv-n1202b.log",
+      "duration_s": 563,
+      "note": "adds hist_pop; canonical joint_hist_cv.json"
+    },
+    {
+      "name": "render-n1202",
+      "status": "done rc=0 2026-12-02T01:56:27-05:00",
+      "log": "jobs/render-n1202.log",
+      "started": "2026-12-02T01:22:28-05:00",
+      "note": "new fresh both engines + dlsx, then fresh18 joint base + joint_dlsx (n1201 crash completion). audio cleaned; ALLDONE"
+    },
+    {
+      "name": "jsoft-cv-n1202",
+      "status": "done rc=0 2026-12-02T02:05:03-05:00",
+      "log": "jobs/jsoft-cv-n1202.log",
+      "duration_s": 403
+    }
+  ],
+  "baseline": {
+    "source": "Live default is ridegate+LOCK+PUMP (unchanged). Official-33 official v1/v2 were not re-rendered tonight, so this file does not restate a 33-pair official-score baseline as if it were measured on 2026-12-02. Decision-level placement on official33 (hist/soft CVs) and rendered official v1/v2 on the 27-pair dev27 cohort (n1201 measure files, compared tonight in cmp_dev27.json) are recorded under hist_cv / compare.",
+    "live_default": "ridegate+RIDEGATE_LOCK+RIDEGATE_PUMP",
+    "dev27_official": {
+      "source": "research_1201/eval_dlsx/measure_dev27_d_base.json via cmp_dev27.json",
+      "n": 27,
+      "v1": 37.81,
+      "v2": 39.11,
+      "bass_stem": 52.4,
+      "hard_fails": 3,
+      "direction": "official v1/v2 and bass_stem are higher-is-better"
+    }
+  },
+  "base_rules": {
+    "note": "General engine rules only. Tuning may change these keys, never a per-track pin or timestamp. BLEND_LOCK (2026-11-17 RCA) is on by default: incoming-only lock when loud overlap has a confident 15-150 ms lag. RIDEGATE+RIDEGATE_LOCK+RIDEGATE_PUMP (2026-11-26): on by default — live ridegate with lock and both-thin pump previews. RIDEGATE_EE and LINGER_GUARD stay off. BAND_EQ is on (live pack_v4 + incoming bass). DATA_LIMITS, SECTION_EXIT, JOINT_PICKER, BAND_EQ_LEN_PACK, BAND_EQ_NEVER_RIDE, and BAND_EQ_LATE_HANDOFF stay off. Rollback for ridegate: RIDEGATE_OFF=1 (or git revert of that promotion; see docs/PROMOTION_RIDEGATE_2026-11-26.md).",
+    "FADE": "long",
+    "BASS_SWAP_BARS": 3,
+    "HIGH_OFS": 8,
+    "TAIL_EXIT": 6,
+    "BLEND_LOCK": 1,
+    "RIDEGATE": 1,
+    "RIDEGATE_LOCK": 1,
+    "RIDEGATE_PUMP": 1,
+    "BAND_EQ": 1,
+    "STRUCT": 1
+  },
+  "fresh_mixes": {
+    "registered": "Ledger records both mixes registered 2026-12-02 1:40 AM ET by n1202, BEFORE any evaluation: ALL eligible mixes (no selection) among corpus_v2 accepted mixes first accepted after row 1306, not in the ledger, not Liquicity / Hospital Records / Liquicity Events, >= 6 transitions. Not in the built n1126 snapshot. Fetch and render logs start earlier (fetch 01:20 ET, render 01:22:28 ET).",
+    "mixes": [
+      {
+        "mix_id": "rev_drum_bass_moT1HOPQ_1A",
+        "dj": "REV Drum & Bass",
+        "n_admit": 6,
+        "for_night": "2026-12-02",
+        "spent": true
+      },
+      {
+        "mix_id": "dnb_portal_lm0RaiR-1kw",
+        "dj": "DnB Portal",
+        "n_admit": 9,
+        "for_night": "2026-12-02",
+        "spent": true
+      }
+    ],
+    "spent_on": "2026-12-02 ~1:22-1:50 AM ET (n1202: default vs joint + DATA_LIMITS/SECTION_EXIT arms, eval_gate n1202f_*, scored once; nightly_1202_work/cmp_fresh_new.json). 12 of 15 transitions scored: 3 had soundcloud-only tracks the fetch could not get (rev..__06, dnb_portal_lm0..__09, __12).",
+    "also_rendered": {
+      "mix_id": "ukf_drum_bass_wVp_VlkWqxI",
+      "n": 18,
+      "for_night_original": "2026-11-26",
+      "reason": "finish n1201 crashed fresh18 joint + joint_dlsx with eval_gate scorer"
+    }
+  },
+  "hist_cv": {
+    "source": "replica/nightly_1202_work/jhist/joint_hist_cv.json (jhist-cv-n1202b, includes hist_pop; same scores as joint_hist_cv_run1 for the shared arms)",
+    "doc": "n1202 priority (c): DJ-style history input for the joint (exit, cue, length) picker. v24lb recipe, K=8. place = exit_err + cue_err vs pro with boundary tolerance (picker_1119.acc_err). Lower is better. CI is paired bootstrap over whole mixes, 4000 draws, seed 20261202, reported as [mean, 2.5%, 97.5%]. hist_tf uses the pro's earlier decisions in the test mix (diagnostic; cannot count as a deployable win). hist_self feeds the model's own earlier picks sequentially (deployable). hist_pop is a constant DJ-balanced training-mean history (neutral style dial, no feedback). engine_default is the ungated rule window (dex/dcue/dX). ridegate is the live picker (falls back to that window when it abstains). ridegate's dev_oof number is in-sample (optimistic); fresh100 and official33 are out-of-sample for every arm. No locked-holdout row was read.",
+    "env": {
+      "JOINT_LEN_BAL": "1",
+      "JOINT_DJ_BAL": "1",
+      "JOINT_LEAVES": "7",
+      "JOINT_NEST": "150",
+      "JOINT_LEN_W": "4"
+    },
+    "K": 8,
+    "sets": {
+      "dev_oof": {
+        "n": 1001,
+        "n_mixes": 124,
+        "place": {
+          "base": 70.36,
+          "hist_tf": 66.85,
+          "hist_self": 73.71,
+          "hist_pop": 70.26,
+          "engine_default": 71.53,
+          "ridegate": 37.76
+        },
+        "exit_err": {
+          "base": 48.57,
+          "hist_tf": 46.45,
+          "hist_self": 52.17,
+          "hist_pop": 48.73,
+          "engine_default": 44.06,
+          "ridegate": 20.9
+        },
+        "cue_err": {
+          "base": 21.79,
+          "hist_tf": 20.4,
+          "hist_self": 21.54,
+          "hist_pop": 21.53,
+          "engine_default": 27.47,
+          "ridegate": 16.86
+        },
+        "len_hit": {
+          "base": 0.455,
+          "hist_tf": 0.501,
+          "hist_self": 0.47,
+          "hist_pop": 0.422,
+          "engine_default": 0.324,
+          "ridegate": 0.324
+        },
+        "len_mix": {
+          "base": {
+            "8": 0.738,
+            "16": 0.19,
+            "32": 0.072
+          },
+          "hist_tf": {
+            "8": 0.68,
+            "16": 0.211,
+            "32": 0.109
+          },
+          "hist_self": {
+            "8": 0.836,
+            "16": 0.112,
+            "32": 0.052
+          },
+          "hist_pop": {
+            "8": 0.665,
+            "16": 0.198,
+            "32": 0.137
+          },
+          "engine_default": {
+            "8": 0.0,
+            "16": 1.0,
+            "32": 0.0
+          },
+          "ridegate": {
+            "8": 0.0,
+            "16": 1.0,
+            "32": 0.0
+          },
+          "pro": {
+            "8": 0.5,
+            "16": 0.324,
+            "32": 0.177
+          }
+        },
+        "ci": {
+          "hist_self-base": [
+            3.35,
+            0.93,
+            5.88
+          ],
+          "hist_tf-base": [
+            -3.51,
+            -6.33,
+            -1.23
+          ],
+          "hist_pop-base": [
+            -0.1,
+            -1.38,
+            1.18
+          ],
+          "base-engine_default": [
+            -1.17,
+            -6.98,
+            5.0
+          ],
+          "base-ridegate": [
+            32.6,
+            28.33,
+            36.94
+          ],
+          "hist_self-ridegate": [
+            35.95,
+            31.87,
+            39.92
+          ],
+          "hist_tf-ridegate": [
+            29.09,
+            24.21,
+            33.83
+          ],
+          "hist_pop-ridegate": [
+            32.5,
+            28.19,
+            36.9
+          ],
+          "ridegate-engine_default": [
+            -33.78,
+            -37.2,
+            -30.29
+          ]
+        },
+        "ci_len_hit": {
+          "hist_self-base": [
+            0.01,
+            -0.02,
+            0.04
+          ],
+          "hist_tf-base": [
+            0.05,
+            0.01,
+            0.08
+          ],
+          "hist_pop-base": [
+            -0.03,
+            -0.06,
+            -0.01
+          ],
+          "base-ridegate": [
+            0.13,
+            0.06,
+            0.21
+          ]
+        }
+      },
+      "fresh100": {
+        "n": 100,
+        "n_mixes": 10,
+        "place": {
+          "base": 64.15,
+          "hist_tf": 58.05,
+          "hist_self": 67.07,
+          "hist_pop": 62.46,
+          "engine_default": 86.56,
+          "ridegate": 64.23
+        },
+        "ci": {
+          "hist_self-base": [
+            2.92,
+            -15.52,
+            14.83
+          ],
+          "hist_tf-base": [
+            -6.11,
+            -14.58,
+            0.92
+          ],
+          "hist_pop-base": [
+            -1.69,
+            -3.98,
+            0.11
+          ],
+          "base-engine_default": [
+            -22.4,
+            -38.43,
+            3.63
+          ],
+          "base-ridegate": [
+            -0.08,
+            -10.56,
+            17.29
+          ],
+          "hist_self-ridegate": [
+            2.84,
+            -3.7,
+            10.42
+          ],
+          "hist_tf-ridegate": [
+            -6.19,
+            -14.15,
+            5.92
+          ],
+          "hist_pop-ridegate": [
+            -1.77,
+            -11.49,
+            14.39
+          ],
+          "ridegate-engine_default": [
+            -22.33,
+            -28.59,
+            -11.69
+          ]
+        },
+        "len_hit": {
+          "base": 0.43,
+          "hist_tf": 0.52,
+          "hist_self": 0.4,
+          "hist_pop": 0.37,
+          "engine_default": 0.4,
+          "ridegate": 0.4
+        },
+        "len_mix": {
+          "base": {
+            "8": 0.69,
+            "16": 0.07,
+            "32": 0.24
+          },
+          "hist_self": {
+            "8": 1.0,
+            "16": 0.0,
+            "32": 0.0
+          },
+          "hist_tf": {
+            "8": 0.49,
+            "16": 0.29,
+            "32": 0.22
+          },
+          "pro": {
+            "8": 0.4,
+            "16": 0.4,
+            "32": 0.2
+          }
+        }
+      },
+      "official33": {
+        "n": 33,
+        "n_mixes": 6,
+        "note": "Decision-level placement only. Official v1/v2 were not re-rendered for official-33 tonight.",
+        "place": {
+          "base": 57.29,
+          "hist_tf": 63.41,
+          "hist_self": 84.22,
+          "hist_pop": 59.29,
+          "engine_default": 99.15,
+          "ridegate": 78.51
+        },
+        "ci": {
+          "hist_self-base": [
+            26.92,
+            -5.99,
+            49.28
+          ],
+          "hist_tf-base": [
+            6.12,
+            -1.34,
+            11.88
+          ],
+          "hist_pop-base": [
+            2.0,
+            -4.17,
+            7.11
+          ],
+          "base-engine_default": [
+            -41.85,
+            -57.63,
+            -16.53
+          ],
+          "base-ridegate": [
+            -21.21,
+            -43.27,
+            6.0
+          ],
+          "hist_self-ridegate": [
+            5.71,
+            -24.3,
+            19.56
+          ],
+          "hist_tf-ridegate": [
+            -15.09,
+            -41.15,
+            8.44
+          ],
+          "hist_pop-ridegate": [
+            -19.21,
+            -37.55,
+            1.65
+          ],
+          "ridegate-engine_default": [
+            -20.64,
+            -27.57,
+            -4.69
+          ]
+        },
+        "len_hit": {
+          "base": 0.364,
+          "hist_tf": 0.545,
+          "hist_self": 0.121,
+          "hist_pop": 0.485,
+          "engine_default": 0.273,
+          "ridegate": 0.273
+        },
+        "len_mix": {
+          "base": {
+            "8": 0.576,
+            "16": 0.0,
+            "32": 0.424
+          },
+          "hist_self": {
+            "8": 1.0,
+            "16": 0.0,
+            "32": 0.0
+          },
+          "hist_tf": {
+            "8": 0.333,
+            "16": 0.061,
+            "32": 0.606
+          },
+          "pro": {
+            "8": 0.121,
+            "16": 0.242,
+            "32": 0.636
+          }
+        }
+      }
+    },
+    "takeaway": "place is lower-is-better. Deployable hist_self is worse than joint base on dev_oof (73.71 vs 70.36, CI entirely above 0) and is not a win on fresh100 or official33. Diagnostic hist_tf is better than base on dev_oof (CI entirely below 0) but cannot count; it is not a CI win on fresh100 or official33. hist_pop is a wash. The live default to beat is ridegate, not the ungated engine_default window. Joint base does not beat ridegate with a CI entirely below 0 on fresh100 or official33. Do not promote any history arm."
+  },
+  "softlen_cv": {
+    "source": "replica/nightly_1202_work/jsoft/joint_softlen_cv.json (jsoft-cv-n1202)",
+    "doc": "n1202 iteration 2: graded blend-length relevance for the joint picker (soft length credit = max(0, 1 - |log2(X / pro_overlap)|), then the same LEN_BAL class scaling and integer rounding as v24lb). Same folds / OOS / CI protocol as joint_hist_cv. Lower place and lower len_err_bars are better; higher len_hit is better.",
+    "K": 8,
+    "sets": {
+      "dev_oof": {
+        "n": 1001,
+        "base": {
+          "place": 70.36,
+          "exit_err": 48.57,
+          "cue_err": 21.79,
+          "len_err_bars": 8.1,
+          "len_hit": 0.455,
+          "len_mix": {
+            "8": 0.738,
+            "16": 0.19,
+            "32": 0.072
+          }
+        },
+        "soft": {
+          "place": 68.74,
+          "exit_err": 47.14,
+          "cue_err": 21.6,
+          "len_err_bars": 8.98,
+          "len_hit": 0.386,
+          "len_mix": {
+            "8": 0.293,
+            "16": 0.572,
+            "32": 0.135
+          }
+        },
+        "ridegate": {
+          "place": 37.76,
+          "exit_err": 20.9,
+          "cue_err": 16.86,
+          "len_err_bars": 8.12,
+          "len_hit": 0.324,
+          "len_mix": {
+            "8": 0.0,
+            "16": 1.0,
+            "32": 0.0
+          }
+        },
+        "ci": {
+          "soft-base": [
+            -1.62,
+            -3.11,
+            -0.14
+          ],
+          "soft-ridegate": [
+            30.98,
+            27.12,
+            34.8
+          ],
+          "soft-base_len_err": [
+            0.88,
+            0.23,
+            1.56
+          ],
+          "soft-base_len_hit": [
+            -0.07,
+            -0.12,
+            -0.02
+          ]
+        }
+      },
+      "fresh100": {
+        "n": 100,
+        "base": {
+          "place": 64.15,
+          "exit_err": 38.38,
+          "cue_err": 25.77,
+          "len_err_bars": 10.24,
+          "len_hit": 0.43,
+          "len_mix": {
+            "8": 0.69,
+            "16": 0.07,
+            "32": 0.24
+          }
+        },
+        "soft": {
+          "place": 62.5,
+          "exit_err": 37.52,
+          "cue_err": 24.97,
+          "len_err_bars": 9.8,
+          "len_hit": 0.39,
+          "len_mix": {
+            "8": 0.14,
+            "16": 0.67,
+            "32": 0.19
+          }
+        },
+        "ridegate": {
+          "place": 64.23,
+          "exit_err": 39.2,
+          "cue_err": 25.04,
+          "len_err_bars": 8.44,
+          "len_hit": 0.4,
+          "len_mix": {
+            "8": 0.0,
+            "16": 1.0,
+            "32": 0.0
+          }
+        },
+        "ci": {
+          "soft-base": [
+            -1.65,
+            -12.22,
+            4.95
+          ],
+          "soft-ridegate": [
+            -1.73,
+            -7.25,
+            7.81
+          ],
+          "soft-base_len_err": [
+            -0.45,
+            -2.29,
+            1.54
+          ],
+          "soft-base_len_hit": [
+            -0.04,
+            -0.33,
+            0.18
+          ]
+        }
+      },
+      "official33": {
+        "n": 33,
+        "base": {
+          "place": 57.29,
+          "exit_err": 27.76,
+          "cue_err": 29.53,
+          "len_err_bars": 17.24,
+          "len_hit": 0.364,
+          "len_mix": {
+            "8": 0.576,
+            "16": 0.0,
+            "32": 0.424
+          }
+        },
+        "soft": {
+          "place": 68.03,
+          "exit_err": 38.63,
+          "cue_err": 29.4,
+          "len_err_bars": 14.58,
+          "len_hit": 0.394,
+          "len_mix": {
+            "8": 0.212,
+            "16": 0.485,
+            "32": 0.303
+          }
+        },
+        "ridegate": {
+          "place": 78.51,
+          "exit_err": 48.73,
+          "cue_err": 29.77,
+          "len_err_bars": 16.03,
+          "len_hit": 0.273,
+          "len_mix": {
+            "8": 0.0,
+            "16": 0.97,
+            "32": 0.03
+          }
+        },
+        "ci": {
+          "soft-base": [
+            10.74,
+            -1.77,
+            18.86
+          ],
+          "soft-ridegate": [
+            -10.47,
+            -32.46,
+            5.9
+          ],
+          "soft-base_len_err": [
+            -2.67,
+            -6.8,
+            -1.22
+          ],
+          "soft-base_len_hit": [
+            0.03,
+            -0.08,
+            0.19
+          ]
+        }
+      }
+    },
+    "takeaway": "On dev_oof, soft slightly beats joint base on placement (−1.62 [−3.11, −0.14]) but makes length error worse (+0.88 [0.23, 1.56]) and length hit worse (−0.07 [−0.12, −0.02]). fresh100 is inconclusive. official33 placement point estimate is worse (68.03 vs 57.29, CI includes 0); length error there does improve (−2.67 [−6.80, −1.22]). Do not promote."
+  },
+  "compare": {
+    "note": "Side-by-side from compare_n1202.py. Official v1/v2 are higher-is-better. place / exit_err / cue_err / ov_err / fade_err are lower-is-better. CIs are [mean, 2.5%, 97.5%], arm minus the first label in that file (the live default). Official-33 official v1/v2 were not re-rendered tonight (o33 empty in all three compare files).",
+    "dev27": {
+      "source": "replica/nightly_1202_work/cmp_dev27.json, built 01:26 ET from n1201 measure files (protrans/research_1201/eval_dlsx/measure_dev27_{d,j}_{base,dlsx}.json). Not a new official-33 render.",
+      "n": 27,
+      "default": {
+        "v1": 37.81,
+        "v2": 39.11,
+        "place": 60.81,
+        "exit_err": 30.75,
+        "cue_err": 30.06,
+        "hard_fails": 3,
+        "hf_ids": [
+          "alpha_rhythm_TnnrrqVRZIM__14",
+          "alpha_rhythm_u3OiUhgnfkE__00",
+          "alpha_rhythm_u3OiUhgnfkE__04"
+        ],
+        "hf_kinds": {
+          "clash": 1,
+          "hole": 0,
+          "pump": 2
+        },
+        "lows_hole_flags": 5,
+        "len_hit": 0.56,
+        "len_mix": {
+          "8": 0.0,
+          "16": 1.0,
+          "32": 0.0
+        }
+      },
+      "joint": {
+        "v1": 34.84,
+        "v2": 36.72,
+        "place": 70.44,
+        "exit_err": 42.63,
+        "cue_err": 27.81,
+        "hard_fails": 0,
+        "lows_hole_flags": 2,
+        "len_hit": 0.3,
+        "len_mix": {
+          "8": 0.59,
+          "16": 0.15,
+          "32": 0.26
+        },
+        "d_v1": [
+          -2.97,
+          -5.23,
+          -0.26
+        ],
+        "d_v2": [
+          -2.38,
+          -7.92,
+          1.05
+        ],
+        "d_place": [
+          9.64,
+          -4.74,
+          29.39
+        ],
+        "new_hf": [],
+        "cleared_hf": [
+          "alpha_rhythm_TnnrrqVRZIM__14",
+          "alpha_rhythm_u3OiUhgnfkE__00",
+          "alpha_rhythm_u3OiUhgnfkE__04"
+        ],
+        "changed_windows": 27
+      },
+      "default_dlsx": {
+        "v1": 37.78,
+        "v2": 39.41,
+        "place": 58.92,
+        "exit_err": 28.97,
+        "cue_err": 29.95,
+        "hard_fails": 3,
+        "hf_ids": [
+          "alpha_rhythm_TnnrrqVRZIM__14",
+          "alpha_rhythm_u3OiUhgnfkE__00",
+          "alpha_rhythm_u3OiUhgnfkE__04"
+        ],
+        "hf_kinds": {
+          "clash": 1,
+          "hole": 0,
+          "pump": 2
+        },
+        "lows_hole_flags": 5,
+        "len_hit": 0.56,
+        "len_mix": {
+          "8": 0.0,
+          "16": 1.0,
+          "32": 0.0
+        },
+        "d_v1": [
+          -0.03,
+          -0.07,
+          0.0
+        ],
+        "d_v2": [
+          0.3,
+          0.0,
+          0.68
+        ],
+        "d_place": [
+          -1.89,
+          -4.25,
+          0.0
+        ],
+        "new_hf": [],
+        "cleared_hf": [],
+        "changed_windows": 1
+      },
+      "joint_dlsx": {
+        "v1": 36.29,
+        "v2": 40.31,
+        "place": 62.5,
+        "exit_err": 34.58,
+        "cue_err": 27.92,
+        "hard_fails": 1,
+        "hf_ids": [
+          "sirenity_ofcHup56lME__57"
+        ],
+        "hf_kinds": {
+          "clash": 0,
+          "hole": 0,
+          "pump": 1
+        },
+        "lows_hole_flags": 1,
+        "len_hit": 0.15,
+        "len_mix": {
+          "8": 0.15,
+          "16": 0.15,
+          "32": 0.7
+        },
+        "d_v1": [
+          -1.52,
+          -5.12,
+          1.86
+        ],
+        "d_v2": [
+          1.2,
+          -3.98,
+          5.43
+        ],
+        "d_place": [
+          1.7,
+          -6.38,
+          14.24
+        ],
+        "new_hf": [
+          "sirenity_ofcHup56lME__57"
+        ],
+        "cleared_hf": [
+          "alpha_rhythm_TnnrrqVRZIM__14",
+          "alpha_rhythm_u3OiUhgnfkE__00",
+          "alpha_rhythm_u3OiUhgnfkE__04"
+        ],
+        "changed_windows": 26
+      },
+      "n1201_measure_bass_stem": {
+        "note": "Higher-is-better. From the same n1201 measure files cmp_dev27 was built from; not in cmp_dev27.summary itself.",
+        "default": 52.4,
+        "default_dlsx": 53.22,
+        "joint": 39.18,
+        "joint_dlsx": 40.86
+      }
+    },
+    "fresh_new": {
+      "source": "replica/nightly_1202_work/cmp_fresh_new.json (01:45 ET) from gate_ckpt n1202f_{def,joint,ddlsx,jdlsx}.jsonl",
+      "mixes": [
+        "rev_drum_bass_moT1HOPQ_1A",
+        "dnb_portal_lm0RaiR-1kw"
+      ],
+      "n_scored": 12,
+      "n_admitted": 15,
+      "unscored": [
+        "rev_drum_bass_moT1HOPQ_1A__06",
+        "dnb_portal_lm0RaiR-1kw__09",
+        "dnb_portal_lm0RaiR-1kw__12"
+      ],
+      "unscored_reason": "soundcloud-only tracks; fetch.log records three soundcloud_* downloads failed",
+      "default": {
+        "place": 97.37,
+        "exit_err": 59.62,
+        "cue_err": 37.75,
+        "ov_err": 8.76,
+        "swap_err": 10.19,
+        "fade_err": 7.11,
+        "hard_fails": 0,
+        "len_hit": 0.25,
+        "len_mix": {
+          "8": 0.0,
+          "16": 1.0,
+          "32": 0.0
+        }
+      },
+      "joint": {
+        "place": 94.54,
+        "exit_err": 60.96,
+        "cue_err": 33.58,
+        "ov_err": 12.13,
+        "swap_err": 8.36,
+        "fade_err": 9.32,
+        "hard_fails": 0,
+        "len_hit": 0.33,
+        "len_mix": {
+          "8": 0.75,
+          "16": 0.25,
+          "32": 0.0
+        },
+        "d_place": [
+          -2.83,
+          -12.46,
+          6.26
+        ],
+        "d_ov_err": [
+          3.37,
+          0.87,
+          5.73
+        ],
+        "new_hf": [],
+        "changed_windows": 11
+      },
+      "default_dlsx": {
+        "place": 97.37,
+        "exit_err": 59.62,
+        "cue_err": 37.75,
+        "ov_err": 8.76,
+        "fade_err": 7.11,
+        "hard_fails": 0,
+        "d_place": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_windows": 0,
+        "note": "bit-identical to default on these 12 pairs"
+      },
+      "joint_dlsx": {
+        "place": 91.87,
+        "exit_err": 56.96,
+        "cue_err": 34.92,
+        "ov_err": 10.11,
+        "swap_err": 9.69,
+        "fade_err": 7.96,
+        "hard_fails": 0,
+        "len_hit": 0.5,
+        "len_mix": {
+          "8": 0.42,
+          "16": 0.25,
+          "32": 0.33
+        },
+        "d_place": [
+          -5.5,
+          -15.74,
+          3.79
+        ],
+        "d_ov_err": [
+          1.35,
+          -2.58,
+          5.21
+        ],
+        "new_hf": [],
+        "changed_windows": 11
+      }
+    },
+    "fresh18": {
+      "source": "replica/nightly_1202_work/cmp_fresh18.json (01:57 ET) from gate_ckpt n1202u_{def,joint,jdlsx}.jsonl. Finishes the n1201 fresh18 joint crash. default_dlsx was not re-rendered tonight; n1201 had already measured fresh18 default dlsx fade_err 7.57, identical to default.",
+      "mix": "ukf_drum_bass_wVp_VlkWqxI",
+      "n": 18,
+      "default": {
+        "place": 72.63,
+        "exit_err": 44.2,
+        "cue_err": 28.43,
+        "ov_err": 10.03,
+        "swap_err": 9.32,
+        "fade_err": 7.57,
+        "hard_fails": 0,
+        "len_hit": 0.33,
+        "len_mix": {
+          "8": 0.0,
+          "16": 1.0,
+          "32": 0.0
+        }
+      },
+      "joint": {
+        "place": 51.19,
+        "exit_err": 27.43,
+        "cue_err": 23.76,
+        "ov_err": 14.77,
+        "swap_err": 8.64,
+        "fade_err": 9.82,
+        "hard_fails": 0,
+        "len_hit": 0.28,
+        "len_mix": {
+          "8": 0.89,
+          "16": 0.0,
+          "32": 0.11
+        },
+        "d_place": [
+          -21.44,
+          -43.11,
+          0.2
+        ],
+        "d_cue_err": [
+          -4.67,
+          -9.03,
+          -0.59
+        ],
+        "d_ov_err": [
+          4.74,
+          1.59,
+          7.54
+        ],
+        "new_hf": [],
+        "changed_windows": 18
+      },
+      "joint_dlsx": {
+        "place": 82.29,
+        "exit_err": 58.02,
+        "cue_err": 24.27,
+        "ov_err": 12.15,
+        "swap_err": 8.23,
+        "fade_err": 7.61,
+        "hard_fails": 2,
+        "hf_ids": [
+          "ukf_drum_bass_wVp_VlkWqxI__22",
+          "ukf_drum_bass_wVp_VlkWqxI__26"
+        ],
+        "hf_kinds": {
+          "clash": 0,
+          "hole": 0,
+          "pump": 2
+        },
+        "len_hit": 0.33,
+        "len_mix": {
+          "8": 0.33,
+          "16": 0.11,
+          "32": 0.56
+        },
+        "d_place": [
+          9.66,
+          -11.5,
+          32.84
+        ],
+        "d_ov_err": [
+          2.12,
+          -2.2,
+          6.26
+        ],
+        "new_hf": [
+          "ukf_drum_bass_wVp_VlkWqxI__22",
+          "ukf_drum_bass_wVp_VlkWqxI__26"
+        ],
+        "changed_windows": 17
+      }
+    }
+  },
+  "inject_official": {
+    "source": "replica/nightly_1202_work/hcinject_n1202f_def.json (01:35 ET) and hcinject_n1202f_joint.json (01:38 ET)",
+    "note": "Official hard checks (hardcheck.check, pro-p95 unchanged) plus the 90 Hz lows_hole sensor (pro p95 25.21 dB) on injected faults, on tonight's new-fresh eval_gate renders only (n=12). clash60/clash110 = incoming delayed 60/110 ms; hole4/hole8 = both decks' lows < 150 Hz cut 50 dB for 4/8 bars mid-blend; pump = both decks −10 dB for 1 bar mid-blend; clean = untouched. Nothing was tuned. dlsx arms and fresh18 were not injected.",
+    "n1202f_def": {
+      "n": 12,
+      "clean": {
+        "flag_clash": 0.0,
+        "flag_hole": 0.0,
+        "flag_pump": 0.0,
+        "flag_lhole": 0.0,
+        "any_official": 0.0
+      },
+      "clash60": {
+        "flag_clash": 0.333,
+        "flag_hole": 0.0,
+        "flag_pump": 0.0,
+        "flag_lhole": 0.0,
+        "any_official": 0.333
+      },
+      "clash110": {
+        "flag_clash": 0.25,
+        "flag_hole": 0.0,
+        "flag_pump": 0.0,
+        "flag_lhole": 0.0,
+        "any_official": 0.25
+      },
+      "hole4": {
+        "flag_clash": 0.0,
+        "flag_hole": 0.0,
+        "flag_pump": 0.167,
+        "flag_lhole": 1.0,
+        "any_official": 0.167
+      },
+      "hole8": {
+        "flag_clash": 0.083,
+        "flag_hole": 0.0,
+        "flag_pump": 0.0,
+        "flag_lhole": 1.0,
+        "any_official": 0.083
+      },
+      "pump": {
+        "flag_clash": 0.0,
+        "flag_hole": 0.0,
+        "flag_pump": 1.0,
+        "flag_lhole": 0.0,
+        "any_official": 1.0
+      }
+    },
+    "n1202f_joint": {
+      "n": 12,
+      "clean": {
+        "flag_clash": 0.0,
+        "flag_hole": 0.0,
+        "flag_pump": 0.0,
+        "flag_lhole": 0.0,
+        "any_official": 0.0
+      },
+      "clash60": {
+        "flag_clash": 0.333,
+        "flag_hole": 0.0,
+        "flag_pump": 0.0,
+        "flag_lhole": 0.0,
+        "any_official": 0.333
+      },
+      "clash110": {
+        "flag_clash": 0.333,
+        "flag_hole": 0.0,
+        "flag_pump": 0.0,
+        "flag_lhole": 0.0,
+        "any_official": 0.333
+      },
+      "hole4": {
+        "flag_clash": 0.0,
+        "flag_hole": 0.0,
+        "flag_pump": 0.25,
+        "flag_lhole": 0.917,
+        "any_official": 0.25
+      },
+      "hole8": {
+        "flag_clash": 0.0,
+        "flag_hole": 0.0,
+        "flag_pump": 0.0,
+        "flag_lhole": 0.833,
+        "any_official": 0.0
+      },
+      "pump": {
+        "flag_clash": 0.0,
+        "flag_hole": 0.0,
+        "flag_pump": 1.0,
+        "flag_lhole": 0.0,
+        "any_official": 1.0
+      }
+    }
+  },
+  "incomplete": [
+    "Official-33 official v1/v2 were not re-rendered tonight (compare o33 is empty; hist/soft official33 figures are decision-level placement only).",
+    "Injected-fault rates were measured only on n1202f_def and n1202f_joint (12 new-fresh pairs), not on dlsx arms or fresh18.",
+    "3 of 15 new-fresh transitions were unscored because SoundCloud-only sources failed to fetch.",
+    "default_dlsx was not re-rendered on fresh18 tonight; n1201 already had identical fade_err 7.57 vs default on that arm."
+  ],
+  "tried": [
+    {
+      "name": "n1202_hist_self",
+      "arm": "hist_self",
+      "deployable": true,
+      "kept": false,
+      "promotion": false,
+      "night_win": false,
+      "why": "Rejected. place is lower-is-better. On the 1,001-dev grouped-by-DJ CV, self-history is worse than joint base (73.71 vs 70.36, Δ +3.35 [0.93, 5.88], CI entirely worse). fresh100 67.07 vs 64.15 is inconclusive (Δ +2.92 [−15.52, 14.83]). official33 84.22 vs 57.29 is also inconclusive (Δ +26.92 [−5.99, 49.28]) and the point estimate is much worse; hist_self picked 100% 8-bar blends on both fresh100 and official33 (pros are mixed). It does not beat the live ridegate default on any out-of-sample set with a CI entirely below 0."
+    },
+    {
+      "name": "n1202_hist_tf",
+      "arm": "hist_tf",
+      "deployable": false,
+      "kept": false,
+      "promotion": false,
+      "night_win": false,
+      "why": "Diagnostic only (uses the pro's earlier decisions in the test mix; cannot count as a deployable win). On dev_oof it beats joint base (66.85 vs 70.36, Δ −3.51 [−6.33, −1.23]). fresh100 58.05 vs 64.15 is not a CI win (Δ −6.11 [−14.58, 0.92]). official33 is a point-estimate loss (63.41 vs 57.29, Δ +6.12 [−1.34, 11.88]). Not promoted, and not a qualifying arm."
+    },
+    {
+      "name": "n1202_hist_pop",
+      "arm": "hist_pop",
+      "deployable": true,
+      "kept": false,
+      "promotion": false,
+      "night_win": false,
+      "why": "Rejected. Neutral style dial is a wash vs joint base on every set (dev_oof Δ −0.10 [−1.38, 1.18]; fresh100 Δ −1.69 [−3.98, 0.11]; official33 Δ +2.00 [−4.17, 7.11]). Length hit on dev is slightly worse (Δ −0.03 [−0.06, −0.01])."
+    },
+    {
+      "name": "n1202_joint_softlen",
+      "arm": "soft",
+      "deployable": true,
+      "kept": false,
+      "promotion": false,
+      "night_win": false,
+      "why": "Rejected. Modest placement win vs joint base on dev_oof (68.74 vs 70.36, Δ −1.62 [−3.11, −0.14]) is paid for with worse length error (Δ +0.88 [0.23, 1.56]) and worse length hit (Δ −0.07 [−0.12, −0.02]) — the thing the arm was meant to fix. fresh100 inconclusive. official33 placement point estimate is worse (68.03 vs 57.29, CI includes 0), though length error there does improve (Δ −2.67 [−6.80, −1.22]). Does not beat ridegate on placement with a CI win on any set (dev ridegate figure is in-sample)."
+    },
+    {
+      "name": "n1202_dlsx",
+      "arm": "DATA_LIMITS=1 + SECTION_EXIT=1",
+      "flag": "DATA_LIMITS=1 SECTION_EXIT=1",
+      "rollback": "unset DATA_LIMITS and SECTION_EXIT",
+      "deployable": true,
+      "kept": false,
+      "promotion": false,
+      "night_win": false,
+      "why": "Rejected. On the default engine, dev27 official v1 is unchanged (37.81 → 37.78, 1 window changed, same 3 hard fails) and the 12 new-fresh pairs are bit-identical to default. On the joint picker, dev27 official v1 36.29 vs default 37.81 is not a CI win (Δ −1.52 [−5.12, 1.86]) and adds a new pump hard-fail (sirenity_ofcHup56lME__57). New-fresh joint_dlsx placement vs default is inconclusive (91.87 vs 97.37, Δ −5.50 [−15.74, 3.79]). On fresh18, joint_dlsx is worse on placement at the point estimate (82.29 vs default 72.63) and adds 2 new pump hard-fails (ukf_drum_bass_wVp_VlkWqxI__22 and __26). Official-33 official v1/v2 were not scored tonight."
+    },
+    {
+      "name": "n1202_joint",
+      "arm": "JOINT_PICKER=1 (v24lb base, no history / softlen / dlsx)",
+      "flag": "JOINT_PICKER=1",
+      "rollback": "unset JOINT_PICKER or JOINT_PICKER_OFF=1",
+      "deployable": true,
+      "kept": false,
+      "promotion": false,
+      "night_win": false,
+      "why": "Rejected as the default over ridegate. Dev27 official v1 loses clearly (37.81 → 34.84, Δ −2.97 [−5.23, −0.26], CI entirely below 0) even though official hard fails fall 3 → 0. New-fresh placement is a tie (94.54 vs 97.37, Δ −2.83 [−12.46, 6.26]) and overlap error is worse (12.13 vs 8.76, Δ +3.37 [0.87, 5.73]). Fresh18 placement looks better at the point estimate (51.19 vs 72.63, Δ −21.44 [−43.11, 0.20]) but the CI includes 0, and overlap error is clearly worse (14.77 vs 10.03, Δ +4.74 [1.59, 7.54]). Decision-level official33 placement vs ridegate is inconclusive (57.29 vs 78.51, Δ −21.21 [−43.27, 6.00]). Ship rule needs a meaningful official-score win on both engines, not placement-only or hard-fail-only."
+    }
+  ],
+  "kept": null,
+  "night_wins": [],
+  "picker_qualifying": [],
+  "promoted": false,
+  "rules_json_changed": false,
+  "ts": "2026-12-02T04:06:29-05:00",
+  "wrap_note": "Written at wrap-up from existing work files after the routine was interrupted before this writeup (jobs had all finished rc=0). Jobs were not rerun. place / exit / cue / overlap errors are lower-is-better; official v1/v2 and bass-stem are higher-is-better. An earlier in-run takeaway that hist_self 'helped' and that engine_default 'beat' every ML variant on fresh/official had the place-error direction flipped; the numbers in the files were already 73.71 / 70.36 / 67.07 / 64.15 / 84.22 / 57.29 / 86.56 / 99.15 and are used here with the correct direction."
+}

@@ -76,7 +76,12 @@ def selective_audio_dry(plan, tag):
         return dict(all_ok=False, error='veto', len_min=0, tests={'veto': False},
                     audio_culprits=[(a, b, 'bassgap') for i, a, b, w, r, _ in vb])
     res = PS.dry(plan, tag)
-    if not res or res.get('error') or not res.get('all_ok') or res.get('len_min', 0) < R.MIN_LEN:
+    if not res or res.get('error') or not res.get('all_ok'):
+        return res
+    # Default: skip audio when short of MIN_LEN (repair will not accept it anyway).
+    # FORCE_AUDIO_IF_SHORT=1 still runs the blend audio gate so a short rewindow
+    # cannot be recorded as all_ok without lag/N1 actually being checked.
+    if (res.get('len_min') or 0) < R.MIN_LEN and os.environ.get('FORCE_AUDIO_IF_SHORT') != '1':
         return res
     jobs = int(os.environ.get('PFW') or os.environ.get('NPAR') or 1)
     ok, RR = BG.gate_dry_plan(plan, 9.0, jobs=jobs, tag=tag + 'a')

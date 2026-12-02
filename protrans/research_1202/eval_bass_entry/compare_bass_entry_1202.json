@@ -1,0 +1,1484 @@
+{
+ "note": "BASS_ENTRY_SHIFT=1 vs live default. Each arm picks its own window; unmoved pairs reuse the base row.",
+ "flag": "BASS_ENTRY_SHIFT=1 (off by default; protrans/replica/bass_entry_shift.install())",
+ "rollback": "unset BASS_ENTRY_SHIFT",
+ "pairs": {
+  "dev27_d_base__dev27_d_bentry": {
+   "n": 27,
+   "n_moved": 6,
+   "moved": {
+    "v1": {
+     "n": 6,
+     "a": 35.642,
+     "b": 32.863,
+     "better": 3,
+     "worse": 3,
+     "per_pair": {
+      "alpha_rhythm_u3OiUhgnfkE__01": [
+       30.26,
+       26.57
+      ],
+      "alpha_rhythm_u3OiUhgnfkE__04": [
+       21.44,
+       28.27
+      ],
+      "liquiddnbftw_m6m836_Ic7M__03": [
+       54.13,
+       25.24
+      ],
+      "liquiddnbftw_m6m836_Ic7M__23": [
+       54.62,
+       40.53
+      ],
+      "sirenity_ofcHup56lME__14": [
+       27.86,
+       42.12
+      ],
+      "sirenity_ofcHup56lME__57": [
+       25.54,
+       34.45
+      ]
+     }
+    },
+    "v2": {
+     "n": 6,
+     "a": 35.25,
+     "b": 31.592,
+     "better": 3,
+     "worse": 3,
+     "per_pair": {
+      "alpha_rhythm_u3OiUhgnfkE__01": [
+       34.34,
+       24.4
+      ],
+      "alpha_rhythm_u3OiUhgnfkE__04": [
+       22.83,
+       24.08
+      ],
+      "liquiddnbftw_m6m836_Ic7M__03": [
+       54.27,
+       36.09
+      ],
+      "liquiddnbftw_m6m836_Ic7M__23": [
+       53.64,
+       44.88
+      ],
+      "sirenity_ofcHup56lME__14": [
+       27.0,
+       38.23
+      ],
+      "sirenity_ofcHup56lME__57": [
+       19.42,
+       21.87
+      ]
+     }
+    },
+    "bass_stem": {
+     "n": 6,
+     "a": 47.013,
+     "b": 41.787,
+     "better": 3,
+     "worse": 3,
+     "per_pair": {
+      "alpha_rhythm_u3OiUhgnfkE__01": [
+       65.29,
+       35.8
+      ],
+      "alpha_rhythm_u3OiUhgnfkE__04": [
+       38.21,
+       38.69
+      ],
+      "liquiddnbftw_m6m836_Ic7M__03": [
+       88.07,
+       53.94
+      ],
+      "liquiddnbftw_m6m836_Ic7M__23": [
+       62.33,
+       35.54
+      ],
+      "sirenity_ofcHup56lME__14": [
+       9.01,
+       49.58
+      ],
+      "sirenity_ofcHup56lME__57": [
+       19.17,
+       37.17
+      ]
+     }
+    },
+    "fade_err": {},
+    "scol": {
+     "n": 6,
+     "a": 0.732,
+     "b": 0.761,
+     "better": 4,
+     "worse": 0,
+     "per_pair": {
+      "alpha_rhythm_u3OiUhgnfkE__01": [
+       0.666,
+       0.731
+      ],
+      "alpha_rhythm_u3OiUhgnfkE__04": [
+       0.702,
+       0.702
+      ],
+      "liquiddnbftw_m6m836_Ic7M__03": [
+       0.692,
+       0.726
+      ],
+      "liquiddnbftw_m6m836_Ic7M__23": [
+       0.831,
+       0.865
+      ],
+      "sirenity_ofcHup56lME__14": [
+       0.938,
+       0.943
+      ],
+      "sirenity_ofcHup56lME__57": [
+       0.564,
+       0.6
+      ]
+     }
+    },
+    "scty": {
+     "n": 6,
+     "a": 0.647,
+     "b": 0.7,
+     "better": 3,
+     "worse": 2,
+     "per_pair": {
+      "alpha_rhythm_u3OiUhgnfkE__01": [
+       0.649,
+       0.805
+      ],
+      "alpha_rhythm_u3OiUhgnfkE__04": [
+       0.588,
+       0.705
+      ],
+      "liquiddnbftw_m6m836_Ic7M__03": [
+       0.499,
+       0.664
+      ],
+      "liquiddnbftw_m6m836_Ic7M__23": [
+       0.751,
+       0.699
+      ],
+      "sirenity_ofcHup56lME__14": [
+       0.586,
+       0.528
+      ],
+      "sirenity_ofcHup56lME__57": [
+       0.81,
+       0.802
+      ]
+     }
+    },
+    "hard": {
+     "a": 1,
+     "b": 0,
+     "fixed": [
+      "alpha_rhythm_u3OiUhgnfkE__04"
+     ],
+     "new": []
+    },
+    "pump": {
+     "a": 1,
+     "b": 0,
+     "fixed": [
+      "alpha_rhythm_u3OiUhgnfkE__04"
+     ],
+     "new": []
+    },
+    "hole": {
+     "a": 2,
+     "b": 0,
+     "fixed": [
+      "alpha_rhythm_u3OiUhgnfkE__04",
+      "sirenity_ofcHup56lME__14"
+     ],
+     "new": []
+    },
+    "clash": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "late": {
+     "a": 6,
+     "b": 0,
+     "fixed": [
+      "alpha_rhythm_u3OiUhgnfkE__01",
+      "alpha_rhythm_u3OiUhgnfkE__04",
+      "liquiddnbftw_m6m836_Ic7M__03",
+      "liquiddnbftw_m6m836_Ic7M__23",
+      "sirenity_ofcHup56lME__14",
+      "sirenity_ofcHup56lME__57"
+     ],
+     "new": []
+    }
+   },
+   "all": {
+    "v1": {
+     "n": 27,
+     "a": 37.808,
+     "b": 37.19,
+     "better": 3,
+     "worse": 3,
+     "per_pair": null
+    },
+    "v2": {
+     "n": 27,
+     "a": 39.105,
+     "b": 38.292,
+     "better": 3,
+     "worse": 3,
+     "per_pair": null
+    },
+    "bass_stem": {
+     "n": 27,
+     "a": 52.397,
+     "b": 51.236,
+     "better": 3,
+     "worse": 3,
+     "per_pair": null
+    },
+    "fade_err": {},
+    "scol": {
+     "n": 27,
+     "a": 0.756,
+     "b": 0.763,
+     "better": 4,
+     "worse": 0,
+     "per_pair": null
+    },
+    "scty": {
+     "n": 27,
+     "a": 0.71,
+     "b": 0.722,
+     "better": 3,
+     "worse": 2,
+     "per_pair": null
+    },
+    "hard": {
+     "a": 3,
+     "b": 2,
+     "fixed": [
+      "alpha_rhythm_u3OiUhgnfkE__04"
+     ],
+     "new": []
+    },
+    "pump": {
+     "a": 2,
+     "b": 1,
+     "fixed": [
+      "alpha_rhythm_u3OiUhgnfkE__04"
+     ],
+     "new": []
+    },
+    "hole": {
+     "a": 5,
+     "b": 3,
+     "fixed": [
+      "alpha_rhythm_u3OiUhgnfkE__04",
+      "sirenity_ofcHup56lME__14"
+     ],
+     "new": []
+    },
+    "clash": {
+     "a": 1,
+     "b": 1,
+     "fixed": [],
+     "new": []
+    },
+    "late": {
+     "a": 7,
+     "b": 1,
+     "fixed": [
+      "alpha_rhythm_u3OiUhgnfkE__01",
+      "alpha_rhythm_u3OiUhgnfkE__04",
+      "liquiddnbftw_m6m836_Ic7M__03",
+      "liquiddnbftw_m6m836_Ic7M__23",
+      "sirenity_ofcHup56lME__14",
+      "sirenity_ofcHup56lME__57"
+     ],
+     "new": []
+    }
+   },
+   "moved_detail": {
+    "alpha_rhythm_u3OiUhgnfkE__01": {
+     "base_win": [
+      "n",
+      128,
+      null,
+      32,
+      16
+     ],
+     "cand_win": [
+      "n",
+      128,
+      null,
+      48,
+      16
+     ],
+     "base_in_bass": {
+      "kind": "first",
+      "at": 21.0,
+      "src_bar": 53.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "cand_in_bass": {
+      "kind": "first",
+      "at": 5.0,
+      "src_bar": 53.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "base_lows_hole": 18.6,
+     "cand_lows_hole": 5.35
+    },
+    "alpha_rhythm_u3OiUhgnfkE__04": {
+     "base_win": [
+      "n",
+      152,
+      null,
+      32,
+      16
+     ],
+     "cand_win": [
+      "n",
+      152,
+      null,
+      24,
+      16
+     ],
+     "base_in_bass": {
+      "kind": "first",
+      "at": 18.0,
+      "src_bar": 50.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "cand_in_bass": {
+      "kind": "never",
+      "at": null,
+      "src_bar": null,
+      "cut_anchor": "fader_cross",
+      "late_handoff_delta": null
+     },
+     "base_lows_hole": 26.25,
+     "cand_lows_hole": 11.59
+    },
+    "liquiddnbftw_m6m836_Ic7M__03": {
+     "base_win": [
+      "n",
+      224,
+      null,
+      32,
+      16
+     ],
+     "cand_win": [
+      "n",
+      224,
+      null,
+      24,
+      16
+     ],
+     "base_in_bass": {
+      "kind": "first",
+      "at": 16.0,
+      "src_bar": 48.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "cand_in_bass": {
+      "kind": "never",
+      "at": null,
+      "src_bar": null,
+      "cut_anchor": "fader_cross",
+      "late_handoff_delta": null
+     },
+     "base_lows_hole": 11.88,
+     "cand_lows_hole": 9.9
+    },
+    "liquiddnbftw_m6m836_Ic7M__23": {
+     "base_win": [
+      "n",
+      192,
+      null,
+      32,
+      16
+     ],
+     "cand_win": [
+      "n",
+      192,
+      null,
+      24,
+      16
+     ],
+     "base_in_bass": {
+      "kind": "first",
+      "at": 16.0,
+      "src_bar": 48.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "cand_in_bass": {
+      "kind": "never",
+      "at": null,
+      "src_bar": null,
+      "cut_anchor": "fader_cross",
+      "late_handoff_delta": null
+     },
+     "base_lows_hole": 24.6,
+     "cand_lows_hole": 2.55
+    },
+    "sirenity_ofcHup56lME__14": {
+     "base_win": [
+      "n",
+      64,
+      null,
+      48,
+      16
+     ],
+     "cand_win": [
+      "n",
+      64,
+      null,
+      40,
+      16
+     ],
+     "base_in_bass": {
+      "kind": "first",
+      "at": 18.0,
+      "src_bar": 66.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "cand_in_bass": {
+      "kind": "never",
+      "at": null,
+      "src_bar": null,
+      "cut_anchor": "fader_cross",
+      "late_handoff_delta": null
+     },
+     "base_lows_hole": 34.43,
+     "cand_lows_hole": 3.47
+    },
+    "sirenity_ofcHup56lME__57": {
+     "base_win": [
+      "n",
+      240,
+      null,
+      64,
+      16
+     ],
+     "cand_win": [
+      "n",
+      240,
+      null,
+      48,
+      16
+     ],
+     "base_in_bass": {
+      "kind": "first",
+      "at": 16.0,
+      "src_bar": 80.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "cand_in_bass": {
+      "kind": "first",
+      "at": 3.0,
+      "src_bar": 51.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "base_lows_hole": 7.83,
+     "cand_lows_hole": 6.19
+    }
+   }
+  },
+  "dev27_j_base__dev27_j_bentry": {
+   "n": 27,
+   "n_moved": 4,
+   "moved": {
+    "v1": {
+     "n": 4,
+     "a": 36.715,
+     "b": 45.258,
+     "better": 3,
+     "worse": 1,
+     "per_pair": {
+      "alpha_rhythm_u3OiUhgnfkE__05": [
+       44.51,
+       46.23
+      ],
+      "alpha_rhythm_u3OiUhgnfkE__11": [
+       13.44,
+       23.53
+      ],
+      "liquiddnbftw_m6m836_Ic7M__24": [
+       48.11,
+       43.72
+      ],
+      "sirenity_ofcHup56lME__57": [
+       40.8,
+       67.55
+      ]
+     }
+    },
+    "v2": {
+     "n": 4,
+     "a": 41.587,
+     "b": 47.925,
+     "better": 4,
+     "worse": 0,
+     "per_pair": {
+      "alpha_rhythm_u3OiUhgnfkE__05": [
+       52.87,
+       53.79
+      ],
+      "alpha_rhythm_u3OiUhgnfkE__11": [
+       8.21,
+       12.7
+      ],
+      "liquiddnbftw_m6m836_Ic7M__24": [
+       48.11,
+       48.89
+      ],
+      "sirenity_ofcHup56lME__57": [
+       57.16,
+       76.32
+      ]
+     }
+    },
+    "bass_stem": {
+     "n": 4,
+     "a": 41.443,
+     "b": 57.005,
+     "better": 4,
+     "worse": 0,
+     "per_pair": {
+      "alpha_rhythm_u3OiUhgnfkE__05": [
+       50.27,
+       68.46
+      ],
+      "alpha_rhythm_u3OiUhgnfkE__11": [
+       9.55,
+       9.99
+      ],
+      "liquiddnbftw_m6m836_Ic7M__24": [
+       59.12,
+       59.46
+      ],
+      "sirenity_ofcHup56lME__57": [
+       46.83,
+       90.11
+      ]
+     }
+    },
+    "fade_err": {},
+    "scol": {
+     "n": 4,
+     "a": 0.871,
+     "b": 0.794,
+     "better": 1,
+     "worse": 3,
+     "per_pair": {
+      "alpha_rhythm_u3OiUhgnfkE__05": [
+       0.878,
+       0.83
+      ],
+      "alpha_rhythm_u3OiUhgnfkE__11": [
+       0.87,
+       0.723
+      ],
+      "liquiddnbftw_m6m836_Ic7M__24": [
+       0.911,
+       0.738
+      ],
+      "sirenity_ofcHup56lME__57": [
+       0.827,
+       0.884
+      ]
+     }
+    },
+    "scty": {
+     "n": 4,
+     "a": 0.782,
+     "b": 0.687,
+     "better": 0,
+     "worse": 3,
+     "per_pair": {
+      "alpha_rhythm_u3OiUhgnfkE__05": [
+       0.78,
+       0.713
+      ],
+      "alpha_rhythm_u3OiUhgnfkE__11": [
+       0.78,
+       0.606
+      ],
+      "liquiddnbftw_m6m836_Ic7M__24": [
+       0.795,
+       0.647
+      ],
+      "sirenity_ofcHup56lME__57": [
+       0.773,
+       0.781
+      ]
+     }
+    },
+    "hard": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "pump": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "hole": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "clash": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "late": {
+     "a": 4,
+     "b": 1,
+     "fixed": [
+      "alpha_rhythm_u3OiUhgnfkE__11",
+      "liquiddnbftw_m6m836_Ic7M__24",
+      "sirenity_ofcHup56lME__57"
+     ],
+     "new": []
+    }
+   },
+   "all": {
+    "v1": {
+     "n": 27,
+     "a": 34.84,
+     "b": 36.106,
+     "better": 3,
+     "worse": 1,
+     "per_pair": null
+    },
+    "v2": {
+     "n": 27,
+     "a": 36.724,
+     "b": 37.663,
+     "better": 4,
+     "worse": 0,
+     "per_pair": null
+    },
+    "bass_stem": {
+     "n": 27,
+     "a": 39.175,
+     "b": 41.481,
+     "better": 4,
+     "worse": 0,
+     "per_pair": null
+    },
+    "fade_err": {},
+    "scol": {
+     "n": 27,
+     "a": 0.802,
+     "b": 0.79,
+     "better": 1,
+     "worse": 3,
+     "per_pair": null
+    },
+    "scty": {
+     "n": 27,
+     "a": 0.733,
+     "b": 0.719,
+     "better": 0,
+     "worse": 3,
+     "per_pair": null
+    },
+    "hard": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "pump": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "hole": {
+     "a": 2,
+     "b": 2,
+     "fixed": [],
+     "new": []
+    },
+    "clash": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "late": {
+     "a": 7,
+     "b": 4,
+     "fixed": [
+      "alpha_rhythm_u3OiUhgnfkE__11",
+      "liquiddnbftw_m6m836_Ic7M__24",
+      "sirenity_ofcHup56lME__57"
+     ],
+     "new": []
+    }
+   },
+   "moved_detail": {
+    "alpha_rhythm_u3OiUhgnfkE__05": {
+     "base_win": [
+      "n",
+      192,
+      null,
+      48,
+      32
+     ],
+     "cand_win": [
+      "n",
+      192,
+      null,
+      40,
+      32
+     ],
+     "base_in_bass": {
+      "kind": "first",
+      "at": 31.0,
+      "src_bar": 79.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "cand_in_bass": {
+      "kind": "first",
+      "at": 39.0,
+      "src_bar": 79.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "base_lows_hole": 17.56,
+     "cand_lows_hole": 8.17
+    },
+    "alpha_rhythm_u3OiUhgnfkE__11": {
+     "base_win": [
+      "n",
+      112,
+      null,
+      48,
+      8
+     ],
+     "cand_win": [
+      "n",
+      112,
+      null,
+      40,
+      8
+     ],
+     "base_in_bass": {
+      "kind": "first",
+      "at": 9.0,
+      "src_bar": 57.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "cand_in_bass": {
+      "kind": "never",
+      "at": null,
+      "src_bar": null,
+      "cut_anchor": "fader_cross",
+      "late_handoff_delta": null
+     },
+     "base_lows_hole": 16.63,
+     "cand_lows_hole": 17.74
+    },
+    "liquiddnbftw_m6m836_Ic7M__24": {
+     "base_win": [
+      "n",
+      120,
+      null,
+      32,
+      8
+     ],
+     "cand_win": [
+      "n",
+      120,
+      null,
+      24,
+      8
+     ],
+     "base_in_bass": {
+      "kind": "first",
+      "at": 8.0,
+      "src_bar": 40.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "cand_in_bass": {
+      "kind": "never",
+      "at": null,
+      "src_bar": null,
+      "cut_anchor": "fader_cross",
+      "late_handoff_delta": null
+     },
+     "base_lows_hole": 19.14,
+     "cand_lows_hole": 14.01
+    },
+    "sirenity_ofcHup56lME__57": {
+     "base_win": [
+      "n",
+      168,
+      null,
+      32,
+      16
+     ],
+     "cand_win": [
+      "n",
+      168,
+      null,
+      24,
+      16
+     ],
+     "base_in_bass": {
+      "kind": "first",
+      "at": 19.0,
+      "src_bar": 51.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "cand_in_bass": {
+      "kind": "never",
+      "at": null,
+      "src_bar": null,
+      "cut_anchor": "fader_cross",
+      "late_handoff_delta": null
+     },
+     "base_lows_hole": 11.48,
+     "cand_lows_hole": 12.01
+    }
+   }
+  },
+  "fresh18_d_base__fresh18_d_bentry": {
+   "n": 18,
+   "n_moved": 7,
+   "moved": {
+    "v1": {},
+    "v2": {},
+    "bass_stem": {},
+    "fade_err": {
+     "n": 7,
+     "a": 7.33,
+     "b": 7.33,
+     "better": 0,
+     "worse": 0,
+     "per_pair": {
+      "ukf_drum_bass_wVp_VlkWqxI__00": [
+       8.2,
+       8.2
+      ],
+      "ukf_drum_bass_wVp_VlkWqxI__11": [
+       8.05,
+       8.05
+      ],
+      "ukf_drum_bass_wVp_VlkWqxI__14": [
+       7.24,
+       7.24
+      ],
+      "ukf_drum_bass_wVp_VlkWqxI__15": [
+       3.8,
+       3.8
+      ],
+      "ukf_drum_bass_wVp_VlkWqxI__23": [
+       9.92,
+       9.92
+      ],
+      "ukf_drum_bass_wVp_VlkWqxI__26": [
+       5.86,
+       5.86
+      ],
+      "ukf_drum_bass_wVp_VlkWqxI__30": [
+       8.24,
+       8.24
+      ]
+     }
+    },
+    "scol": {
+     "n": 7,
+     "a": 0.756,
+     "b": 0.756,
+     "better": 0,
+     "worse": 0,
+     "per_pair": {
+      "ukf_drum_bass_wVp_VlkWqxI__00": [
+       0.557,
+       0.557
+      ],
+      "ukf_drum_bass_wVp_VlkWqxI__11": [
+       0.923,
+       0.923
+      ],
+      "ukf_drum_bass_wVp_VlkWqxI__14": [
+       0.683,
+       0.683
+      ],
+      "ukf_drum_bass_wVp_VlkWqxI__15": [
+       0.775,
+       0.775
+      ],
+      "ukf_drum_bass_wVp_VlkWqxI__23": [
+       0.863,
+       0.863
+      ],
+      "ukf_drum_bass_wVp_VlkWqxI__26": [
+       0.767,
+       0.767
+      ],
+      "ukf_drum_bass_wVp_VlkWqxI__30": [
+       0.725,
+       0.725
+      ]
+     }
+    },
+    "scty": {
+     "n": 7,
+     "a": 0.768,
+     "b": 0.768,
+     "better": 0,
+     "worse": 0,
+     "per_pair": {
+      "ukf_drum_bass_wVp_VlkWqxI__00": [
+       0.808,
+       0.808
+      ],
+      "ukf_drum_bass_wVp_VlkWqxI__11": [
+       0.706,
+       0.706
+      ],
+      "ukf_drum_bass_wVp_VlkWqxI__14": [
+       0.776,
+       0.776
+      ],
+      "ukf_drum_bass_wVp_VlkWqxI__15": [
+       0.81,
+       0.81
+      ],
+      "ukf_drum_bass_wVp_VlkWqxI__23": [
+       0.792,
+       0.792
+      ],
+      "ukf_drum_bass_wVp_VlkWqxI__26": [
+       0.75,
+       0.75
+      ],
+      "ukf_drum_bass_wVp_VlkWqxI__30": [
+       0.734,
+       0.734
+      ]
+     }
+    },
+    "hard": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "pump": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "hole": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "clash": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "late": {
+     "a": 7,
+     "b": 7,
+     "fixed": [],
+     "new": []
+    }
+   },
+   "all": {
+    "v1": {},
+    "v2": {},
+    "bass_stem": {},
+    "fade_err": {
+     "n": 18,
+     "a": 7.566,
+     "b": 7.566,
+     "better": 0,
+     "worse": 0,
+     "per_pair": null
+    },
+    "scol": {
+     "n": 18,
+     "a": 0.753,
+     "b": 0.753,
+     "better": 0,
+     "worse": 0,
+     "per_pair": null
+    },
+    "scty": {
+     "n": 18,
+     "a": 0.76,
+     "b": 0.76,
+     "better": 0,
+     "worse": 0,
+     "per_pair": null
+    },
+    "hard": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "pump": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "hole": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "clash": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "late": {
+     "a": 7,
+     "b": 7,
+     "fixed": [],
+     "new": []
+    }
+   },
+   "moved_detail": {
+    "ukf_drum_bass_wVp_VlkWqxI__00": {
+     "base_win": [
+      "n",
+      176,
+      null,
+      32,
+      16
+     ],
+     "cand_win": [
+      "n",
+      176,
+      null,
+      32,
+      16
+     ],
+     "base_in_bass": {
+      "kind": "first",
+      "at": 16.0,
+      "src_bar": 48.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "cand_in_bass": {
+      "kind": "first",
+      "at": 16.0,
+      "src_bar": 48.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "base_lows_hole": null,
+     "cand_lows_hole": null
+    },
+    "ukf_drum_bass_wVp_VlkWqxI__11": {
+     "base_win": [
+      "n",
+      192,
+      null,
+      32,
+      16
+     ],
+     "cand_win": [
+      "n",
+      192,
+      null,
+      32,
+      16
+     ],
+     "base_in_bass": {
+      "kind": "first",
+      "at": 20.0,
+      "src_bar": 52.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "cand_in_bass": {
+      "kind": "first",
+      "at": 20.0,
+      "src_bar": 52.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "base_lows_hole": null,
+     "cand_lows_hole": null
+    },
+    "ukf_drum_bass_wVp_VlkWqxI__14": {
+     "base_win": [
+      "n",
+      112,
+      null,
+      48,
+      16
+     ],
+     "cand_win": [
+      "n",
+      112,
+      null,
+      48,
+      16
+     ],
+     "base_in_bass": {
+      "kind": "first",
+      "at": 16.0,
+      "src_bar": 64.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "cand_in_bass": {
+      "kind": "first",
+      "at": 16.0,
+      "src_bar": 64.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "base_lows_hole": null,
+     "cand_lows_hole": null
+    },
+    "ukf_drum_bass_wVp_VlkWqxI__15": {
+     "base_win": [
+      "n",
+      192,
+      null,
+      16,
+      16
+     ],
+     "cand_win": [
+      "n",
+      192,
+      null,
+      16,
+      16
+     ],
+     "base_in_bass": {
+      "kind": "first",
+      "at": 19.0,
+      "src_bar": 35.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "cand_in_bass": {
+      "kind": "first",
+      "at": 19.0,
+      "src_bar": 35.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "base_lows_hole": null,
+     "cand_lows_hole": null
+    },
+    "ukf_drum_bass_wVp_VlkWqxI__23": {
+     "base_win": [
+      "n",
+      208,
+      null,
+      24,
+      16
+     ],
+     "cand_win": [
+      "n",
+      208,
+      null,
+      24,
+      16
+     ],
+     "base_in_bass": {
+      "kind": "first",
+      "at": 18.0,
+      "src_bar": 42.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "cand_in_bass": {
+      "kind": "first",
+      "at": 18.0,
+      "src_bar": 42.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "base_lows_hole": null,
+     "cand_lows_hole": null
+    },
+    "ukf_drum_bass_wVp_VlkWqxI__26": {
+     "base_win": [
+      "n",
+      152,
+      null,
+      32,
+      16
+     ],
+     "cand_win": [
+      "n",
+      152,
+      null,
+      32,
+      16
+     ],
+     "base_in_bass": {
+      "kind": "first",
+      "at": 18.0,
+      "src_bar": 50.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "cand_in_bass": {
+      "kind": "first",
+      "at": 18.0,
+      "src_bar": 50.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "base_lows_hole": null,
+     "cand_lows_hole": null
+    },
+    "ukf_drum_bass_wVp_VlkWqxI__30": {
+     "base_win": [
+      "n",
+      128,
+      null,
+      32,
+      16
+     ],
+     "cand_win": [
+      "n",
+      128,
+      null,
+      32,
+      16
+     ],
+     "base_in_bass": {
+      "kind": "first",
+      "at": 20.0,
+      "src_bar": 52.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "cand_in_bass": {
+      "kind": "first",
+      "at": 20.0,
+      "src_bar": 52.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "base_lows_hole": null,
+     "cand_lows_hole": null
+    }
+   }
+  },
+  "fresh18_j_base__fresh18_j_bentry": {
+   "n": 18,
+   "n_moved": 1,
+   "moved": {
+    "v1": {},
+    "v2": {},
+    "bass_stem": {},
+    "fade_err": {
+     "n": 1,
+     "a": 6.13,
+     "b": 6.13,
+     "better": 0,
+     "worse": 0,
+     "per_pair": {
+      "ukf_drum_bass_wVp_VlkWqxI__03": [
+       6.13,
+       6.13
+      ]
+     }
+    },
+    "scol": {
+     "n": 1,
+     "a": 0.739,
+     "b": 0.739,
+     "better": 0,
+     "worse": 0,
+     "per_pair": {
+      "ukf_drum_bass_wVp_VlkWqxI__03": [
+       0.739,
+       0.739
+      ]
+     }
+    },
+    "scty": {
+     "n": 1,
+     "a": 0.737,
+     "b": 0.737,
+     "better": 0,
+     "worse": 0,
+     "per_pair": {
+      "ukf_drum_bass_wVp_VlkWqxI__03": [
+       0.737,
+       0.737
+      ]
+     }
+    },
+    "hard": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "pump": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "hole": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "clash": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "late": {
+     "a": 1,
+     "b": 1,
+     "fixed": [],
+     "new": []
+    }
+   },
+   "all": {
+    "v1": {},
+    "v2": {},
+    "bass_stem": {},
+    "fade_err": {
+     "n": 18,
+     "a": 9.823,
+     "b": 9.823,
+     "better": 0,
+     "worse": 0,
+     "per_pair": null
+    },
+    "scol": {
+     "n": 18,
+     "a": 0.795,
+     "b": 0.795,
+     "better": 0,
+     "worse": 0,
+     "per_pair": null
+    },
+    "scty": {
+     "n": 18,
+     "a": 0.748,
+     "b": 0.748,
+     "better": 0,
+     "worse": 0,
+     "per_pair": null
+    },
+    "hard": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "pump": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "hole": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "clash": {
+     "a": 0,
+     "b": 0,
+     "fixed": [],
+     "new": []
+    },
+    "late": {
+     "a": 1,
+     "b": 1,
+     "fixed": [],
+     "new": []
+    }
+   },
+   "moved_detail": {
+    "ukf_drum_bass_wVp_VlkWqxI__03": {
+     "base_win": [
+      "n",
+      104,
+      null,
+      40,
+      8
+     ],
+     "cand_win": [
+      "n",
+      104,
+      null,
+      40,
+      8
+     ],
+     "base_in_bass": {
+      "kind": "first",
+      "at": 8.0,
+      "src_bar": 48.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "cand_in_bass": {
+      "kind": "first",
+      "at": 8.0,
+      "src_bar": 48.0,
+      "cut_anchor": "in_bass",
+      "late_handoff_delta": null
+     },
+     "base_lows_hole": null,
+     "cand_lows_hole": null
+    }
+   }
+  }
+ },
+ "moved_total": 18
+}

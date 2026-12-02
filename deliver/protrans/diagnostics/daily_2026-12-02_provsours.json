@@ -1,0 +1,38 @@
+{
+ "pick": "technimatic_liquicity2025__04",
+ "pair": "Technimatic - Once It Was -> Myriad - Modern Times",
+ "rows": [
+  {
+   "who": "pro",
+   "out_start": 103.5,
+   "out_end": 140.5,
+   "in_start": 7.8,
+   "in_end": 44.8,
+   "out_swap": 105.5,
+   "out_start_section": "drop 1",
+   "in_start_section": "intro + slowdown/half-time",
+   "touches_out_slowdown": true,
+   "in_next_drop_vs_blend_end": -12.8,
+   "out_last_drop_played": "cut 72 bars early",
+   "out_time": "2:22",
+   "mix_time": "6:30",
+   "why": "what the DJ did"
+  },
+  {
+   "who": "ours",
+   "out_start": 168,
+   "out_end": 184,
+   "in_start": 48,
+   "in_end": 64,
+   "out_swap": null,
+   "out_start_section": "drop 1",
+   "in_start_section": "drop 1",
+   "touches_out_slowdown": false,
+   "in_next_drop_vs_blend_end": 48,
+   "out_last_drop_played": "blend starts 8 bars before its end",
+   "out_time": "3:51",
+   "mix_time": null,
+   "why": "lowest engine cost"
+  }
+ ]
+}

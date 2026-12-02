@@ -1,0 +1,2120 @@
+[
+ {
+  "i": 0,
+  "a": "PVa_LRlOqBE",
+  "b": "GSzweUBnRYM",
+  "L": 32,
+  "end_db": [
+   0.56,
+   0.0
+  ],
+  "off": {
+   "ok": false,
+   "blend_fails": [
+    "test_outgoing_audio_tail_never_drops_abruptly"
+   ],
+   "mix_level": [],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": 6.26,
+    "highs_bf": 4,
+    "fader_bf": 17,
+    "hats_rise": 11.89,
+    "highs_rise": 6.77,
+    "n_ovl": 12
+   },
+   "spec": {
+    "Scol": 0.7747,
+    "Scty": 0.7463
+   }
+  },
+  "on": {
+   "ok": false,
+   "blend_fails": [
+    "test_outgoing_audio_tail_never_drops_abruptly"
+   ],
+   "mix_level": [],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": 5.72,
+    "highs_bf": 4,
+    "fader_bf": 17,
+    "hats_rise": 11.33,
+    "highs_rise": 6.29,
+    "n_ovl": 12
+   },
+   "spec": {
+    "Scol": 0.7699,
+    "Scty": 0.7474
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.04,
+    "min": -0.0,
+    "max": 0.13
+   },
+   "snare_body": {
+    "mean_abs": 0.06,
+    "min": -0.0,
+    "max": 0.14
+   },
+   "mids": {
+    "mean_abs": 0.05,
+    "min": -0.0,
+    "max": 0.12
+   },
+   "crack": {
+    "mean_abs": 0.09,
+    "min": -0.27,
+    "max": 0.0
+   },
+   "highs": {
+    "mean_abs": 0.16,
+    "min": -0.37,
+    "max": 0.0
+   },
+   "hats": {
+    "mean_abs": 0.18,
+    "min": -0.39,
+    "max": 0.01
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 0.23,
+   "max_abs": 0.49
+  },
+  "lufs": [
+   -9.2,
+   -9.2
+  ]
+ },
+ {
+  "i": 1,
+  "a": "GSzweUBnRYM",
+  "b": "3BOWFQBhzhU",
+  "L": 16,
+  "end_db": [
+   6.0,
+   0.0
+  ],
+  "off": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": 6.32,
+    "highs_bf": 7,
+    "fader_bf": 7,
+    "hats_rise": 6.67,
+    "highs_rise": 7.01,
+    "n_ovl": 6
+   },
+   "spec": {
+    "Scol": 0.6065,
+    "Scty": 0.7585
+   }
+  },
+  "on": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": 0.42,
+    "highs_bf": 7,
+    "fader_bf": 7,
+    "hats_rise": 2.34,
+    "highs_rise": 2.69,
+    "n_ovl": 6
+   },
+   "spec": {
+    "Scol": 0.5859,
+    "Scty": 0.7729
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.45,
+    "min": 0.1,
+    "max": 1.01
+   },
+   "snare_body": {
+    "mean_abs": 0.49,
+    "min": 0.1,
+    "max": 1.25
+   },
+   "mids": {
+    "mean_abs": 0.48,
+    "min": 0.1,
+    "max": 1.17
+   },
+   "crack": {
+    "mean_abs": 0.95,
+    "min": -2.49,
+    "max": 0.1
+   },
+   "highs": {
+    "mean_abs": 1.31,
+    "min": -3.25,
+    "max": 0.1
+   },
+   "hats": {
+    "mean_abs": 1.25,
+    "min": -3.02,
+    "max": 0.1
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 1.62,
+   "max_abs": 3.86
+  },
+  "lufs": [
+   -9.4,
+   -9.5
+  ]
+ },
+ {
+  "i": 2,
+  "a": "3BOWFQBhzhU",
+  "b": "GgG1Cd9zITE",
+  "L": 32,
+  "end_db": [
+   0.56,
+   0.0
+  ],
+  "off": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": -0.04,
+    "highs_bf": 15,
+    "fader_bf": 16,
+    "hats_rise": 2.34,
+    "highs_rise": 2.65,
+    "n_ovl": 14
+   },
+   "spec": {
+    "Scol": 0.6668,
+    "Scty": 0.7396
+   }
+  },
+  "on": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": -0.5,
+    "highs_bf": 15,
+    "fader_bf": 16,
+    "hats_rise": 2.01,
+    "highs_rise": 2.38,
+    "n_ovl": 14
+   },
+   "spec": {
+    "Scol": 0.6659,
+    "Scty": 0.7402
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.13,
+    "min": 0.1,
+    "max": 0.18
+   },
+   "snare_body": {
+    "mean_abs": 0.14,
+    "min": 0.1,
+    "max": 0.21
+   },
+   "mids": {
+    "mean_abs": 0.14,
+    "min": 0.1,
+    "max": 0.21
+   },
+   "crack": {
+    "mean_abs": 0.08,
+    "min": -0.04,
+    "max": 0.15
+   },
+   "highs": {
+    "mean_abs": 0.08,
+    "min": -0.22,
+    "max": 0.1
+   },
+   "hats": {
+    "mean_abs": 0.1,
+    "min": -0.22,
+    "max": 0.1
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 0.15,
+   "max_abs": 0.41
+  },
+  "lufs": [
+   -9.6,
+   -9.7
+  ]
+ },
+ {
+  "i": 3,
+  "a": "GgG1Cd9zITE",
+  "b": "2s3M6oX2lfo",
+  "L": 32,
+  "end_db": [
+   0.56,
+   0.0
+  ],
+  "off": {
+   "ok": false,
+   "blend_fails": [
+    "test_outgoing_audio_tail_never_drops_abruptly"
+   ],
+   "mix_level": [],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": 0.0,
+    "highs_bf": 15,
+    "fader_bf": 24,
+    "hats_rise": 2.03,
+    "highs_rise": 1.24,
+    "n_ovl": 15
+   },
+   "spec": {
+    "Scol": 0.7056,
+    "Scty": 0.767
+   }
+  },
+  "on": {
+   "ok": false,
+   "blend_fails": [
+    "test_outgoing_audio_tail_never_drops_abruptly"
+   ],
+   "mix_level": [],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": 0.0,
+    "highs_bf": 15,
+    "fader_bf": 24,
+    "hats_rise": 1.68,
+    "highs_rise": 0.89,
+    "n_ovl": 15
+   },
+   "spec": {
+    "Scol": 0.7035,
+    "Scty": 0.7672
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.02,
+    "min": -0.08,
+    "max": 0.06
+   },
+   "snare_body": {
+    "mean_abs": 0.03,
+    "min": 0.0,
+    "max": 0.11
+   },
+   "mids": {
+    "mean_abs": 0.03,
+    "min": 0.0,
+    "max": 0.09
+   },
+   "crack": {
+    "mean_abs": 0.03,
+    "min": -0.18,
+    "max": 0.03
+   },
+   "highs": {
+    "mean_abs": 0.11,
+    "min": -0.36,
+    "max": 0.0
+   },
+   "hats": {
+    "mean_abs": 0.13,
+    "min": -0.39,
+    "max": 0.0
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 0.16,
+   "max_abs": 0.42
+  },
+  "lufs": [
+   -9.8,
+   -9.8
+  ]
+ },
+ {
+  "i": 4,
+  "a": "2s3M6oX2lfo",
+  "b": "7Itbo72XEz4",
+  "L": 16,
+  "end_db": [
+   6.0,
+   0.0
+  ],
+  "off": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": 5.81,
+    "highs_bf": 9,
+    "fader_bf": 12,
+    "hats_rise": 8.18,
+    "highs_rise": 7.92,
+    "n_ovl": 7
+   },
+   "spec": {
+    "Scol": 0.4776,
+    "Scty": 0.7827
+   }
+  },
+  "on": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": -0.1,
+    "highs_bf": 9,
+    "fader_bf": 12,
+    "hats_rise": 5.62,
+    "highs_rise": 5.32,
+    "n_ovl": 7
+   },
+   "spec": {
+    "Scol": 0.4834,
+    "Scty": 0.7893
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.21,
+    "min": -0.0,
+    "max": 0.63
+   },
+   "snare_body": {
+    "mean_abs": 0.27,
+    "min": -0.0,
+    "max": 0.77
+   },
+   "mids": {
+    "mean_abs": 0.28,
+    "min": -0.0,
+    "max": 0.74
+   },
+   "crack": {
+    "mean_abs": 0.64,
+    "min": -2.11,
+    "max": 0.0
+   },
+   "highs": {
+    "mean_abs": 0.72,
+    "min": -1.98,
+    "max": 0.01
+   },
+   "hats": {
+    "mean_abs": 0.62,
+    "min": -1.65,
+    "max": 0.02
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 0.91,
+   "max_abs": 2.24
+  },
+  "lufs": [
+   -9.3,
+   -9.3
+  ]
+ },
+ {
+  "i": 5,
+  "a": "7Itbo72XEz4",
+  "b": "MoYkYkoeb84",
+  "L": 16,
+  "end_db": [
+   6.0,
+   0.0
+  ],
+  "off": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": 5.81,
+    "highs_bf": 12,
+    "fader_bf": 12,
+    "hats_rise": 7.0,
+    "highs_rise": 7.09,
+    "n_ovl": 7
+   },
+   "spec": {
+    "Scol": 0.4754,
+    "Scty": 0.7688
+   }
+  },
+  "on": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": -0.07,
+    "highs_bf": 12,
+    "fader_bf": 12,
+    "hats_rise": 3.01,
+    "highs_rise": 3.72,
+    "n_ovl": 7
+   },
+   "spec": {
+    "Scol": 0.4639,
+    "Scty": 0.775
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.33,
+    "min": 0.0,
+    "max": 0.89
+   },
+   "snare_body": {
+    "mean_abs": 0.58,
+    "min": 0.0,
+    "max": 1.6
+   },
+   "mids": {
+    "mean_abs": 0.55,
+    "min": 0.0,
+    "max": 1.43
+   },
+   "crack": {
+    "mean_abs": 0.12,
+    "min": -0.04,
+    "max": 0.47
+   },
+   "highs": {
+    "mean_abs": 0.64,
+    "min": -1.78,
+    "max": 0.0
+   },
+   "hats": {
+    "mean_abs": 0.88,
+    "min": -2.16,
+    "max": 0.0
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 1.43,
+   "max_abs": 3.39
+  },
+  "lufs": [
+   -9.0,
+   -9.0
+  ]
+ },
+ {
+  "i": 6,
+  "a": "MoYkYkoeb84",
+  "b": "5196v8VY1LI",
+  "L": 16,
+  "end_db": [
+   6.0,
+   0.0
+  ],
+  "off": {
+   "ok": false,
+   "blend_fails": [
+    "test_mixdown_beats_aligned_every_overlap_bar"
+   ],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": 5.25,
+    "highs_bf": 9,
+    "fader_bf": 9,
+    "hats_rise": 7.2,
+    "highs_rise": 6.4,
+    "n_ovl": 6
+   },
+   "spec": {
+    "Scol": 0.4921,
+    "Scty": 0.8218
+   }
+  },
+  "on": {
+   "ok": false,
+   "blend_fails": [
+    "test_mixdown_beats_aligned_every_overlap_bar"
+   ],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": -0.6,
+    "highs_bf": 9,
+    "fader_bf": 9,
+    "hats_rise": 3.53,
+    "highs_rise": 2.9,
+    "n_ovl": 6
+   },
+   "spec": {
+    "Scol": 0.4621,
+    "Scty": 0.8319
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.57,
+    "min": 0.1,
+    "max": 1.3
+   },
+   "snare_body": {
+    "mean_abs": 0.69,
+    "min": 0.1,
+    "max": 1.74
+   },
+   "mids": {
+    "mean_abs": 0.63,
+    "min": 0.1,
+    "max": 1.62
+   },
+   "crack": {
+    "mean_abs": 0.46,
+    "min": -1.39,
+    "max": 0.12
+   },
+   "highs": {
+    "mean_abs": 0.86,
+    "min": -2.16,
+    "max": 0.11
+   },
+   "hats": {
+    "mean_abs": 0.83,
+    "min": -2.16,
+    "max": 0.1
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 1.36,
+   "max_abs": 3.36
+  },
+  "lufs": [
+   -8.3,
+   -8.4
+  ]
+ },
+ {
+  "i": 7,
+  "a": "5196v8VY1LI",
+  "b": "T3deOQPJ2H8",
+  "L": 32,
+  "end_db": [
+   0.56,
+   0.0
+  ],
+  "off": {
+   "ok": false,
+   "blend_fails": [
+    "test_outgoing_audio_tail_never_drops_abruptly"
+   ],
+   "mix_level": [
+    "test_global_grid_no_drift"
+   ],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": 12.0,
+    "highs_bf": 7,
+    "fader_bf": 18,
+    "hats_rise": 17.75,
+    "highs_rise": 13.65,
+    "n_ovl": 16
+   },
+   "spec": {
+    "Scol": 0.8598,
+    "Scty": 0.6889
+   }
+  },
+  "on": {
+   "ok": false,
+   "blend_fails": [
+    "test_outgoing_audio_tail_never_drops_abruptly"
+   ],
+   "mix_level": [
+    "test_global_grid_no_drift"
+   ],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": 12.0,
+    "highs_bf": 7,
+    "fader_bf": 18,
+    "hats_rise": 17.21,
+    "highs_rise": 13.17,
+    "n_ovl": 16
+   },
+   "spec": {
+    "Scol": 0.8595,
+    "Scty": 0.6899
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.04,
+    "min": 0.0,
+    "max": 0.11
+   },
+   "snare_body": {
+    "mean_abs": 0.05,
+    "min": 0.0,
+    "max": 0.12
+   },
+   "mids": {
+    "mean_abs": 0.04,
+    "min": -0.0,
+    "max": 0.12
+   },
+   "crack": {
+    "mean_abs": 0.04,
+    "min": -0.18,
+    "max": 0.0
+   },
+   "highs": {
+    "mean_abs": 0.15,
+    "min": -0.36,
+    "max": 0.0
+   },
+   "hats": {
+    "mean_abs": 0.18,
+    "min": -0.42,
+    "max": 0.0
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 0.22,
+   "max_abs": 0.5
+  },
+  "lufs": [
+   -9.8,
+   -9.8
+  ]
+ },
+ {
+  "i": 8,
+  "a": "T3deOQPJ2H8",
+  "b": "KDRPfuZfNYw",
+  "L": 32,
+  "end_db": [
+   0.56,
+   0.0
+  ],
+  "off": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": 6.23,
+    "highs_bf": 24,
+    "fader_bf": 25,
+    "hats_rise": 14.83,
+    "highs_rise": 8.51,
+    "n_ovl": 24
+   },
+   "spec": {
+    "Scol": 0.717,
+    "Scty": 0.6444
+   }
+  },
+  "on": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": 5.77,
+    "highs_bf": 24,
+    "fader_bf": 25,
+    "hats_rise": 14.5,
+    "highs_rise": 8.22,
+    "n_ovl": 24
+   },
+   "spec": {
+    "Scol": 0.7159,
+    "Scty": 0.6455
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.05,
+    "min": -0.0,
+    "max": 0.12
+   },
+   "snare_body": {
+    "mean_abs": 0.05,
+    "min": 0.0,
+    "max": 0.12
+   },
+   "mids": {
+    "mean_abs": 0.05,
+    "min": -0.0,
+    "max": 0.12
+   },
+   "crack": {
+    "mean_abs": 0.03,
+    "min": -0.12,
+    "max": 0.0
+   },
+   "highs": {
+    "mean_abs": 0.09,
+    "min": -0.37,
+    "max": 0.0
+   },
+   "hats": {
+    "mean_abs": 0.1,
+    "min": -0.4,
+    "max": 0.01
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 0.15,
+   "max_abs": 0.5
+  },
+  "lufs": [
+   -9.7,
+   -9.7
+  ]
+ },
+ {
+  "i": 9,
+  "a": "KDRPfuZfNYw",
+  "b": "rpIpJQ7ujzc",
+  "L": 16,
+  "end_db": [
+   6.0,
+   0.0
+  ],
+  "off": {
+   "ok": false,
+   "blend_fails": [
+    "test_no_bass_gap_in_overlaps",
+    "test_outgoing_audio_tail_never_drops_abruptly"
+   ],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": 5.94,
+    "highs_bf": 8,
+    "fader_bf": 9,
+    "hats_rise": 6.37,
+    "highs_rise": 6.66,
+    "n_ovl": 7
+   },
+   "spec": {
+    "Scol": 0.876,
+    "Scty": 0.7802
+   }
+  },
+  "on": {
+   "ok": false,
+   "blend_fails": [
+    "test_no_bass_gap_in_overlaps",
+    "test_outgoing_audio_tail_never_drops_abruptly"
+   ],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": 0.05,
+    "highs_bf": 8,
+    "fader_bf": 9,
+    "hats_rise": 1.27,
+    "highs_rise": 2.52,
+    "n_ovl": 7
+   },
+   "spec": {
+    "Scol": 0.8745,
+    "Scty": 0.7904
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.4,
+    "min": 0.09,
+    "max": 0.83
+   },
+   "snare_body": {
+    "mean_abs": 0.48,
+    "min": 0.1,
+    "max": 1.12
+   },
+   "mids": {
+    "mean_abs": 0.49,
+    "min": 0.1,
+    "max": 1.02
+   },
+   "crack": {
+    "mean_abs": 0.22,
+    "min": -0.58,
+    "max": 0.1
+   },
+   "highs": {
+    "mean_abs": 0.96,
+    "min": -2.38,
+    "max": 0.1
+   },
+   "hats": {
+    "mean_abs": 1.41,
+    "min": -3.25,
+    "max": 0.1
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 1.81,
+   "max_abs": 4.24
+  },
+  "lufs": [
+   -8.8,
+   -8.9
+  ]
+ },
+ {
+  "i": 10,
+  "a": "rpIpJQ7ujzc",
+  "b": "NaY3x3GRDF4",
+  "L": 16,
+  "end_db": [
+   6.0,
+   0.0
+  ],
+  "off": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": 5.89,
+    "highs_bf": 7,
+    "fader_bf": 7,
+    "hats_rise": 6.11,
+    "highs_rise": 6.61,
+    "n_ovl": 7
+   },
+   "spec": {
+    "Scol": 0.7294,
+    "Scty": 0.7605
+   }
+  },
+  "on": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": 0.09,
+    "highs_bf": 7,
+    "fader_bf": 7,
+    "hats_rise": 1.78,
+    "highs_rise": 2.39,
+    "n_ovl": 7
+   },
+   "spec": {
+    "Scol": 0.7166,
+    "Scty": 0.769
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.52,
+    "min": 0.09,
+    "max": 1.71
+   },
+   "snare_body": {
+    "mean_abs": 0.64,
+    "min": 0.1,
+    "max": 1.55
+   },
+   "mids": {
+    "mean_abs": 0.62,
+    "min": 0.1,
+    "max": 1.52
+   },
+   "crack": {
+    "mean_abs": 0.41,
+    "min": -1.96,
+    "max": 0.1
+   },
+   "highs": {
+    "mean_abs": 0.99,
+    "min": -2.93,
+    "max": 0.1
+   },
+   "hats": {
+    "mean_abs": 1.11,
+    "min": -2.9,
+    "max": 0.11
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 1.64,
+   "max_abs": 4.27
+  },
+  "lufs": [
+   -8.2,
+   -8.3
+  ]
+ },
+ {
+  "i": 11,
+  "a": "NaY3x3GRDF4",
+  "b": "9HglCFlxxuY",
+  "L": 32,
+  "end_db": [
+   0.56,
+   0.0
+  ],
+  "off": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": 1.67,
+    "highs_bf": 23,
+    "fader_bf": 24,
+    "hats_rise": 6.23,
+    "highs_rise": 2.76,
+    "n_ovl": 23
+   },
+   "spec": {
+    "Scol": 0.7586,
+    "Scty": 0.5371
+   }
+  },
+  "on": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": 1.35,
+    "highs_bf": 23,
+    "fader_bf": 24,
+    "hats_rise": 5.91,
+    "highs_rise": 2.47,
+    "n_ovl": 23
+   },
+   "spec": {
+    "Scol": 0.7564,
+    "Scty": 0.5383
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.13,
+    "min": 0.1,
+    "max": 0.28
+   },
+   "snare_body": {
+    "mean_abs": 0.15,
+    "min": 0.1,
+    "max": 0.29
+   },
+   "mids": {
+    "mean_abs": 0.15,
+    "min": 0.1,
+    "max": 0.25
+   },
+   "crack": {
+    "mean_abs": 0.07,
+    "min": -0.12,
+    "max": 0.1
+   },
+   "highs": {
+    "mean_abs": 0.12,
+    "min": -0.3,
+    "max": 0.1
+   },
+   "hats": {
+    "mean_abs": 0.11,
+    "min": -0.4,
+    "max": 0.1
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 0.18,
+   "max_abs": 0.52
+  },
+  "lufs": [
+   -9.5,
+   -9.6
+  ]
+ },
+ {
+  "i": 12,
+  "a": "9HglCFlxxuY",
+  "b": "I9QGpHScGug",
+  "L": 32,
+  "end_db": [
+   0.56,
+   0.0
+  ],
+  "off": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": 0.17,
+    "highs_bf": 16,
+    "fader_bf": 17,
+    "hats_rise": 2.75,
+    "highs_rise": 3.38,
+    "n_ovl": 16
+   },
+   "spec": {
+    "Scol": 0.7698,
+    "Scty": 0.7954
+   }
+  },
+  "on": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": 0.0,
+    "highs_bf": 16,
+    "fader_bf": 17,
+    "hats_rise": 2.45,
+    "highs_rise": 3.13,
+    "n_ovl": 16
+   },
+   "spec": {
+    "Scol": 0.7701,
+    "Scty": 0.7959
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.03,
+    "min": -0.0,
+    "max": 0.07
+   },
+   "snare_body": {
+    "mean_abs": 0.04,
+    "min": 0.0,
+    "max": 0.11
+   },
+   "mids": {
+    "mean_abs": 0.03,
+    "min": 0.0,
+    "max": 0.08
+   },
+   "crack": {
+    "mean_abs": 0.01,
+    "min": -0.05,
+    "max": 0.04
+   },
+   "highs": {
+    "mean_abs": 0.04,
+    "min": -0.17,
+    "max": 0.0
+   },
+   "hats": {
+    "mean_abs": 0.06,
+    "min": -0.2,
+    "max": 0.0
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 0.09,
+   "max_abs": 0.27
+  },
+  "lufs": [
+   -9.4,
+   -9.4
+  ]
+ },
+ {
+  "i": 13,
+  "a": "I9QGpHScGug",
+  "b": "hNV8hn33JUU",
+  "L": 16,
+  "end_db": [
+   6.0,
+   0.0
+  ],
+  "off": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": 4.38,
+    "highs_bf": 13,
+    "fader_bf": 13,
+    "hats_rise": 5.71,
+    "highs_rise": 6.01,
+    "n_ovl": 12
+   },
+   "spec": {
+    "Scol": 0.5852,
+    "Scty": 0.7137
+   }
+  },
+  "on": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": -0.59,
+    "highs_bf": 13,
+    "fader_bf": 13,
+    "hats_rise": 2.09,
+    "highs_rise": 2.79,
+    "n_ovl": 12
+   },
+   "spec": {
+    "Scol": 0.5844,
+    "Scty": 0.7231
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.42,
+    "min": 0.1,
+    "max": 1.07
+   },
+   "snare_body": {
+    "mean_abs": 0.78,
+    "min": 0.09,
+    "max": 2.01
+   },
+   "mids": {
+    "mean_abs": 0.59,
+    "min": 0.1,
+    "max": 1.47
+   },
+   "crack": {
+    "mean_abs": 0.16,
+    "min": -0.39,
+    "max": 0.23
+   },
+   "highs": {
+    "mean_abs": 0.68,
+    "min": -1.74,
+    "max": 0.1
+   },
+   "hats": {
+    "mean_abs": 0.84,
+    "min": -2.08,
+    "max": 0.1
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 1.33,
+   "max_abs": 3.27
+  },
+  "lufs": [
+   -9.0,
+   -9.1
+  ]
+ },
+ {
+  "i": 14,
+  "a": "hNV8hn33JUU",
+  "b": "1WOi5IRuO7Y",
+  "L": 32,
+  "end_db": [
+   0.56,
+   0.0
+  ],
+  "off": {
+   "ok": false,
+   "blend_fails": [
+    "N1"
+   ],
+   "mix_level": [],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": 0.0,
+    "highs_bf": 24,
+    "fader_bf": 24,
+    "hats_rise": 0.62,
+    "highs_rise": 0.17,
+    "n_ovl": 22
+   },
+   "spec": {
+    "Scol": 0.7801,
+    "Scty": 0.7642
+   }
+  },
+  "on": {
+   "ok": false,
+   "blend_fails": [
+    "N1"
+   ],
+   "mix_level": [],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": 0.0,
+    "highs_bf": 24,
+    "fader_bf": 24,
+    "hats_rise": 0.19,
+    "highs_rise": -0.2,
+    "n_ovl": 22
+   },
+   "spec": {
+    "Scol": 0.7757,
+    "Scty": 0.7657
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.05,
+    "min": 0.0,
+    "max": 0.15
+   },
+   "snare_body": {
+    "mean_abs": 0.04,
+    "min": -0.01,
+    "max": 0.12
+   },
+   "mids": {
+    "mean_abs": 0.04,
+    "min": -0.0,
+    "max": 0.12
+   },
+   "crack": {
+    "mean_abs": 0.1,
+    "min": -0.26,
+    "max": 0.0
+   },
+   "highs": {
+    "mean_abs": 0.17,
+    "min": -0.43,
+    "max": 0.0
+   },
+   "hats": {
+    "mean_abs": 0.18,
+    "min": -0.45,
+    "max": 0.0
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 0.22,
+   "max_abs": 0.49
+  },
+  "lufs": [
+   -9.0,
+   -9.0
+  ]
+ },
+ {
+  "i": 15,
+  "a": "1WOi5IRuO7Y",
+  "b": "zEvLsOVhg0I",
+  "L": 32,
+  "end_db": [
+   0.56,
+   0.0
+  ],
+  "off": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": -0.21,
+    "highs_bf": 2,
+    "fader_bf": 2,
+    "hats_rise": 1.8,
+    "highs_rise": 1.78,
+    "n_ovl": 2
+   },
+   "spec": {
+    "Scol": 0.7711,
+    "Scty": 0.816
+   }
+  },
+  "on": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": -0.73,
+    "highs_bf": 2,
+    "fader_bf": 2,
+    "hats_rise": 1.49,
+    "highs_rise": 1.46,
+    "n_ovl": 2
+   },
+   "spec": {
+    "Scol": 0.7707,
+    "Scty": 0.816
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.01,
+    "min": -0.0,
+    "max": 0.07
+   },
+   "snare_body": {
+    "mean_abs": 0.01,
+    "min": -0.0,
+    "max": 0.08
+   },
+   "mids": {
+    "mean_abs": 0.01,
+    "min": -0.0,
+    "max": 0.07
+   },
+   "crack": {
+    "mean_abs": 0.01,
+    "min": -0.14,
+    "max": 0.0
+   },
+   "highs": {
+    "mean_abs": 0.02,
+    "min": -0.24,
+    "max": 0.0
+   },
+   "hats": {
+    "mean_abs": 0.02,
+    "min": -0.26,
+    "max": 0.02
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 0.02,
+   "max_abs": 0.32
+  },
+  "lufs": [
+   -8.4,
+   -8.4
+  ]
+ },
+ {
+  "i": 16,
+  "a": "zEvLsOVhg0I",
+  "b": "uWDLe0zNgZY",
+  "L": 16,
+  "end_db": [
+   6.0,
+   0.0
+  ],
+  "off": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": 5.94,
+    "highs_bf": 7,
+    "fader_bf": 7,
+    "hats_rise": 6.81,
+    "highs_rise": 6.61,
+    "n_ovl": 4
+   },
+   "spec": {
+    "Scol": 0.7704,
+    "Scty": 0.776
+   }
+  },
+  "on": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": 0.06,
+    "highs_bf": 7,
+    "fader_bf": 7,
+    "hats_rise": 2.2,
+    "highs_rise": 2.12,
+    "n_ovl": 4
+   },
+   "spec": {
+    "Scol": 0.7636,
+    "Scty": 0.785
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.19,
+    "min": -0.0,
+    "max": 0.53
+   },
+   "snare_body": {
+    "mean_abs": 0.31,
+    "min": -0.0,
+    "max": 0.92
+   },
+   "mids": {
+    "mean_abs": 0.27,
+    "min": -0.0,
+    "max": 0.77
+   },
+   "crack": {
+    "mean_abs": 0.34,
+    "min": -0.86,
+    "max": 0.0
+   },
+   "highs": {
+    "mean_abs": 1.24,
+    "min": -3.28,
+    "max": 0.0
+   },
+   "hats": {
+    "mean_abs": 1.34,
+    "min": -3.57,
+    "max": 0.0
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 1.61,
+   "max_abs": 4.26
+  },
+  "lufs": [
+   -9.1,
+   -9.1
+  ]
+ },
+ {
+  "i": 17,
+  "a": "uWDLe0zNgZY",
+  "b": "uMDP4VTzlBI",
+  "L": 16,
+  "end_db": [
+   6.0,
+   0.0
+  ],
+  "off": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": 4.8,
+    "highs_bf": 7,
+    "fader_bf": 12,
+    "hats_rise": 6.14,
+    "highs_rise": 5.97,
+    "n_ovl": 7
+   },
+   "spec": {
+    "Scol": 0.4421,
+    "Scty": 0.8229
+   }
+  },
+  "on": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": -0.95,
+    "highs_bf": 7,
+    "fader_bf": 12,
+    "hats_rise": 2.41,
+    "highs_rise": 2.39,
+    "n_ovl": 7
+   },
+   "spec": {
+    "Scol": 0.3929,
+    "Scty": 0.8327
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.9,
+    "min": 0.1,
+    "max": 2.16
+   },
+   "snare_body": {
+    "mean_abs": 1.02,
+    "min": 0.1,
+    "max": 2.25
+   },
+   "mids": {
+    "mean_abs": 0.95,
+    "min": 0.1,
+    "max": 2.16
+   },
+   "crack": {
+    "mean_abs": 0.16,
+    "min": -0.55,
+    "max": 0.13
+   },
+   "highs": {
+    "mean_abs": 0.55,
+    "min": -1.42,
+    "max": 0.1
+   },
+   "hats": {
+    "mean_abs": 0.52,
+    "min": -1.4,
+    "max": 0.1
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 1.37,
+   "max_abs": 3.52
+  },
+  "lufs": [
+   -8.4,
+   -8.5
+  ]
+ },
+ {
+  "i": 18,
+  "a": "uMDP4VTzlBI",
+  "b": "l4XZ-wqc4vQ",
+  "L": 16,
+  "end_db": [
+   6.0,
+   0.0
+  ],
+  "off": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": 8.99,
+    "highs_bf": 7,
+    "fader_bf": 7,
+    "hats_rise": 13.59,
+    "highs_rise": 9.48,
+    "n_ovl": 6
+   },
+   "spec": {
+    "Scol": 0.5987,
+    "Scty": 0.785
+   }
+  },
+  "on": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": 3.11,
+    "highs_bf": 7,
+    "fader_bf": 7,
+    "hats_rise": 8.72,
+    "highs_rise": 4.77,
+    "n_ovl": 6
+   },
+   "spec": {
+    "Scol": 0.5574,
+    "Scty": 0.8
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.84,
+    "min": 0.2,
+    "max": 1.91
+   },
+   "snare_body": {
+    "mean_abs": 0.98,
+    "min": 0.2,
+    "max": 2.24
+   },
+   "mids": {
+    "mean_abs": 0.9,
+    "min": 0.2,
+    "max": 1.9
+   },
+   "crack": {
+    "mean_abs": 0.46,
+    "min": -1.26,
+    "max": 0.21
+   },
+   "highs": {
+    "mean_abs": 1.2,
+    "min": -2.66,
+    "max": 0.2
+   },
+   "hats": {
+    "mean_abs": 1.29,
+    "min": -2.98,
+    "max": 0.21
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 2.0,
+   "max_abs": 4.7
+  },
+  "lufs": [
+   -8.7,
+   -8.9
+  ]
+ },
+ {
+  "i": 19,
+  "a": "l4XZ-wqc4vQ",
+  "b": "YFMvngI33oE",
+  "L": 16,
+  "end_db": [
+   6.0,
+   0.0
+  ],
+  "off": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [
+    "P1",
+    "test_true_peak"
+   ],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": 5.76,
+    "highs_bf": 7,
+    "fader_bf": 8,
+    "hats_rise": 6.93,
+    "highs_rise": 6.99,
+    "n_ovl": 7
+   },
+   "spec": {
+    "Scol": 0.5215,
+    "Scty": 0.798
+   }
+  },
+  "on": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [
+    "P1",
+    "test_true_peak"
+   ],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": -0.13,
+    "highs_bf": 7,
+    "fader_bf": 8,
+    "hats_rise": 2.91,
+    "highs_rise": 3.35,
+    "n_ovl": 7
+   },
+   "spec": {
+    "Scol": 0.5147,
+    "Scty": 0.807
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.31,
+    "min": -0.0,
+    "max": 1.18
+   },
+   "snare_body": {
+    "mean_abs": 0.36,
+    "min": -0.0,
+    "max": 1.27
+   },
+   "mids": {
+    "mean_abs": 0.34,
+    "min": -0.0,
+    "max": 1.1
+   },
+   "crack": {
+    "mean_abs": 0.41,
+    "min": -1.66,
+    "max": 0.0
+   },
+   "highs": {
+    "mean_abs": 1.01,
+    "min": -2.83,
+    "max": 0.0
+   },
+   "hats": {
+    "mean_abs": 1.16,
+    "min": -2.8,
+    "max": 0.01
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 1.49,
+   "max_abs": 3.87
+  },
+  "lufs": [
+   -8.7,
+   -8.7
+  ]
+ },
+ {
+  "i": 20,
+  "a": "YFMvngI33oE",
+  "b": "SqzxwPEa-DI",
+  "L": 32,
+  "end_db": [
+   0.56,
+   0.0
+  ],
+  "off": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [
+    "P1",
+    "test_true_peak"
+   ],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": 12.0,
+    "highs_bf": 21,
+    "fader_bf": 23,
+    "hats_rise": 37.15,
+    "highs_rise": 22.11,
+    "n_ovl": 17
+   },
+   "spec": {
+    "Scol": 0.7559,
+    "Scty": 0.7445
+   }
+  },
+  "on": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [
+    "P1",
+    "test_true_peak"
+   ],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": 12.0,
+    "highs_bf": 21,
+    "fader_bf": 23,
+    "hats_rise": 36.8,
+    "highs_rise": 21.74,
+    "n_ovl": 17
+   },
+   "spec": {
+    "Scol": 0.7551,
+    "Scty": 0.7453
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.04,
+    "min": -0.0,
+    "max": 0.13
+   },
+   "snare_body": {
+    "mean_abs": 0.04,
+    "min": 0.0,
+    "max": 0.12
+   },
+   "mids": {
+    "mean_abs": 0.04,
+    "min": 0.0,
+    "max": 0.11
+   },
+   "crack": {
+    "mean_abs": 0.03,
+    "min": -0.15,
+    "max": 0.01
+   },
+   "highs": {
+    "mean_abs": 0.1,
+    "min": -0.3,
+    "max": 0.0
+   },
+   "hats": {
+    "mean_abs": 0.12,
+    "min": -0.31,
+    "max": 0.01
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 0.16,
+   "max_abs": 0.39
+  },
+  "lufs": [
+   -9.9,
+   -9.9
+  ]
+ },
+ {
+  "i": 21,
+  "a": "SqzxwPEa-DI",
+  "b": "q_IuTV23x7Q",
+  "L": 16,
+  "end_db": [
+   6.0,
+   0.0
+  ],
+  "off": {
+   "ok": false,
+   "blend_fails": [
+    "test_outgoing_audio_tail_never_drops_abruptly"
+   ],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": 3.97,
+    "highs_bf": 12,
+    "fader_bf": 12,
+    "hats_rise": 5.29,
+    "highs_rise": 5.52,
+    "n_ovl": 6
+   },
+   "spec": {
+    "Scol": 0.619,
+    "Scty": 0.759
+   }
+  },
+  "on": {
+   "ok": false,
+   "blend_fails": [
+    "test_outgoing_audio_tail_never_drops_abruptly"
+   ],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": -1.9,
+    "highs_bf": 12,
+    "fader_bf": 12,
+    "hats_rise": 1.7,
+    "highs_rise": 2.4,
+    "n_ovl": 6
+   },
+   "spec": {
+    "Scol": 0.6202,
+    "Scty": 0.768
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.49,
+    "min": 0.1,
+    "max": 1.3
+   },
+   "snare_body": {
+    "mean_abs": 0.61,
+    "min": 0.1,
+    "max": 1.79
+   },
+   "mids": {
+    "mean_abs": 0.58,
+    "min": 0.1,
+    "max": 1.6
+   },
+   "crack": {
+    "mean_abs": 0.27,
+    "min": -0.74,
+    "max": 0.1
+   },
+   "highs": {
+    "mean_abs": 0.86,
+    "min": -2.35,
+    "max": 0.1
+   },
+   "hats": {
+    "mean_abs": 1.27,
+    "min": -5.25,
+    "max": 0.1
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 1.76,
+   "max_abs": 5.36
+  },
+  "lufs": [
+   -9.4,
+   -9.5
+  ]
+ },
+ {
+  "i": 22,
+  "a": "q_IuTV23x7Q",
+  "b": "5gFutO20uKA",
+  "L": 16,
+  "end_db": [
+   6.0,
+   0.0
+  ],
+  "off": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": 4.83,
+    "highs_bf": 4,
+    "fader_bf": 4,
+    "hats_rise": 5.7,
+    "highs_rise": 4.85,
+    "n_ovl": 5
+   },
+   "spec": {
+    "Scol": 0.936,
+    "Scty": 0.6626
+   }
+  },
+  "on": {
+   "ok": true,
+   "blend_fails": [],
+   "mix_level": [],
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": -1.07,
+    "highs_bf": 4,
+    "fader_bf": 4,
+    "hats_rise": -0.29,
+    "highs_rise": -1.04,
+    "n_ovl": 5
+   },
+   "spec": {
+    "Scol": 0.9261,
+    "Scty": 0.679
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.54,
+    "min": 0.1,
+    "max": 1.19
+   },
+   "snare_body": {
+    "mean_abs": 0.61,
+    "min": 0.1,
+    "max": 1.53
+   },
+   "mids": {
+    "mean_abs": 0.66,
+    "min": 0.1,
+    "max": 1.5
+   },
+   "crack": {
+    "mean_abs": 0.68,
+    "min": -2.15,
+    "max": 0.1
+   },
+   "highs": {
+    "mean_abs": 1.43,
+    "min": -3.37,
+    "max": 0.1
+   },
+   "hats": {
+    "mean_abs": 1.72,
+    "min": -3.81,
+    "max": 0.11
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 2.29,
+   "max_abs": 5.26
+  },
+  "lufs": [
+   -10.2,
+   -10.3
+  ]
+ },
+ {
+  "i": 23,
+  "a": "5gFutO20uKA",
+  "b": "VdyXzg3nxfU",
+  "L": 32,
+  "end_db": [
+   0.56,
+   0.0
+  ],
+  "off": {
+   "ok": false,
+   "blend_fails": [
+    "test_outgoing_audio_tail_never_drops_abruptly"
+   ],
+   "mix_level": [
+    "test_global_grid_no_drift"
+   ],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": null,
+    "highs_bf": 5,
+    "fader_bf": 20,
+    "hats_rise": null,
+    "highs_rise": null,
+    "n_ovl": 0
+   },
+   "spec": {
+    "Scol": 0.8553,
+    "Scty": 0.7984
+   }
+  },
+  "on": {
+   "ok": false,
+   "blend_fails": [
+    "test_outgoing_audio_tail_never_drops_abruptly"
+   ],
+   "mix_level": [
+    "test_global_grid_no_drift"
+   ],
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": null,
+    "highs_bf": 5,
+    "fader_bf": 20,
+    "hats_rise": null,
+    "highs_rise": null,
+    "n_ovl": 0
+   },
+   "spec": {
+    "Scol": 0.8552,
+    "Scty": 0.7985
+   }
+  },
+  "diff": {
+   "bass": {
+    "mean_abs": 0.01,
+    "min": -0.01,
+    "max": 0.05
+   },
+   "snare_body": {
+    "mean_abs": 0.02,
+    "min": -0.0,
+    "max": 0.09
+   },
+   "mids": {
+    "mean_abs": 0.02,
+    "min": -0.0,
+    "max": 0.09
+   },
+   "crack": {
+    "mean_abs": 0.02,
+    "min": -0.08,
+    "max": 0.01
+   },
+   "highs": {
+    "mean_abs": 0.07,
+    "min": -0.24,
+    "max": 0.0
+   },
+   "hats": {
+    "mean_abs": 0.07,
+    "min": -0.27,
+    "max": 0.0
+   }
+  },
+  "tilt_hats_minus_mids": {
+   "mean_abs": 0.09,
+   "max_abs": 0.36
+  },
+  "lufs": [
+   -9.2,
+   -9.2
+  ]
+ }
+]

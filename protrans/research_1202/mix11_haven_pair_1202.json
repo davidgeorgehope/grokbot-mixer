@@ -1,0 +1,203 @@
+{
+ "shift": {
+  "applied": true,
+  "from_win": [
+   "n",
+   128,
+   null,
+   32,
+   16
+  ],
+  "kind": "first",
+  "at": 14.0,
+  "bin": "late",
+  "n_cands": 1,
+  "reason": "shifted",
+  "win": [
+   "n",
+   128,
+   null,
+   16,
+   16
+  ],
+  "shift_bars": -16,
+  "new_kind": "never",
+  "new_at": null,
+  "new_bin": "never",
+  "blocked": []
+ },
+ "arms": {
+  "live": {
+   "win": [
+    "n",
+    128,
+    null,
+    32,
+    16
+   ],
+   "in_bass": {
+    "kind": "first",
+    "at": 14.0,
+    "src_bar": 46.0,
+    "cut_anchor": "in_bass",
+    "late_handoff_delta": null
+   },
+   "hc": {
+    "hard_fail": false,
+    "beat_clash": false,
+    "bass_hole": false,
+    "pumping": false,
+    "pump_db": 0.8,
+    "lows_dip_db": 7.0
+   },
+   "lows_hole": 6.35,
+   "lows_hole_flag": false,
+   "Scol": 0.521,
+   "Scty": 0.8196,
+   "banger_clash_rate": 0.2894,
+   "drum_lag_ms_per_bar": [
+    132.1,
+    -166.9,
+    68.2,
+    0.0,
+    2.9,
+    7.3,
+    7.3,
+    7.3,
+    7.3,
+    2.9,
+    2.9,
+    23.2,
+    2.9,
+    2.9,
+    1.5,
+    -171.2
+   ],
+   "deckA_db": [
+    -19.0,
+    -19.2,
+    -20.0,
+    -19.6,
+    -17.9,
+    -18.0,
+    -17.0,
+    -17.1,
+    -17.0,
+    -17.0,
+    -17.0,
+    -17.1,
+    -18.3,
+    -37.0,
+    -54.3,
+    -120.0
+   ],
+   "deckB_db": [
+    -52.8,
+    -41.0,
+    -35.8,
+    -33.0,
+    -22.9,
+    -22.6,
+    -17.0,
+    -15.8,
+    -16.5,
+    -16.4,
+    -16.2,
+    -16.8,
+    -16.0,
+    -16.5,
+    -16.1,
+    -16.3
+   ],
+   "blend_start_in_snippet_s": 11.03,
+   "blend_end_in_snippet_s": 33.1,
+   "snippet": "/tmp/research_1202/h6_live.mp3"
+  },
+  "shift": {
+   "win": [
+    "n",
+    128,
+    null,
+    16,
+    16
+   ],
+   "in_bass": {
+    "kind": "never",
+    "at": null,
+    "src_bar": null,
+    "cut_anchor": "fader_cross",
+    "late_handoff_delta": null
+   },
+   "hc": {
+    "hard_fail": false,
+    "beat_clash": false,
+    "bass_hole": false,
+    "pumping": false,
+    "pump_db": 1.1,
+    "lows_dip_db": 7.2
+   },
+   "lows_hole": 6.35,
+   "lows_hole_flag": false,
+   "Scol": 0.7427,
+   "Scty": 0.6811,
+   "banger_clash_rate": 0.2077,
+   "drum_lag_ms_per_bar": [
+    31.9,
+    -1.5,
+    -18.9,
+    -111.7,
+    5.8,
+    -2.9,
+    -155.3,
+    31.9,
+    62.4,
+    -59.5,
+    46.4,
+    -68.2,
+    30.5,
+    0.0,
+    -1.5,
+    -171.2
+   ],
+   "deckA_db": [
+    -19.0,
+    -19.2,
+    -20.0,
+    -19.6,
+    -17.9,
+    -17.8,
+    -16.6,
+    -16.5,
+    -16.4,
+    -16.4,
+    -15.6,
+    -15.0,
+    -16.2,
+    -34.7,
+    -52.1,
+    -120.0
+   ],
+   "deckB_db": [
+    -64.6,
+    -49.0,
+    -38.0,
+    -42.1,
+    -31.1,
+    -28.3,
+    -22.4,
+    -22.9,
+    -22.1,
+    -23.3,
+    -23.4,
+    -24.1,
+    -22.2,
+    -23.5,
+    -22.0,
+    -22.3
+   ],
+   "blend_start_in_snippet_s": 11.03,
+   "blend_end_in_snippet_s": 33.1,
+   "snippet": "/tmp/research_1202/h6_shift.mp3"
+  }
+ }
+}

@@ -592,4 +592,4 @@ def _band_eq(r, cands, env):
     for c in cands:
         w = c['win']; X = float(w[4]); cue = w[3][1] if isinstance(w[3], (list, tuple)) else w[3]
         ch = band_eq.choose(r['sa'], r['sb'], float(w[1]) - X, float(cue), X, {}, P)
-        c['band_eq'] = dict(template=ch['template'], score=ch['score'], params=ch['params'], version=P['version'])
+        c['band_eq'] = dict(template=ch['template'], score=ch['score'], params=ch['params'], version=band_eq.pack_version(P))  # + active overrides (BAND_EQ_HIGHS_OVL)

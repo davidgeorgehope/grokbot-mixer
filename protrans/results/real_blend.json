@@ -598,5 +598,85 @@
     "dj": "Pola & Bryson",
     "split": "test",
     "fingerprint": "f4df1eddd98d8129b558405ea17bab49d2b23296b66987c31a241b8519db7509"
+  },
+  "technimatic_liquicity2025__04": {
+    "version": "real-blend-v3",
+    "level_db": -12.0,
+    "min_bars": 2.5,
+    "overlap_bars": 4.168,
+    "longest_overlap_bars": 2.356,
+    "references": [
+      0.7227494239894735,
+      0.5396964615903987
+    ],
+    "flagged": false,
+    "reason": null,
+    "dj": "Technimatic",
+    "split": "train",
+    "fingerprint": "457094a2b2e228c60dfeded4f9179c6d6ce5d79a5b9213e3d298990da7ea4167"
+  },
+  "technimatic_liquicity2025__16": {
+    "version": "real-blend-v3",
+    "level_db": -12.0,
+    "min_bars": 2.5,
+    "overlap_bars": 1.45,
+    "longest_overlap_bars": 1.45,
+    "references": [
+      0.1060970107634302,
+      0.4009873976956718
+    ],
+    "flagged": true,
+    "reason": "insufficient_overlap",
+    "dj": "Technimatic",
+    "split": "train",
+    "fingerprint": "f97df87528a16b878f96fb3f5d8f7e97640ab4f9ac82addb066fdc3de3358ffa"
+  },
+  "technimatic_liquicity2025__24": {
+    "version": "real-blend-v3",
+    "level_db": -12.0,
+    "min_bars": 2.5,
+    "overlap_bars": 0.906,
+    "longest_overlap_bars": 0.906,
+    "references": [
+      0.4939073677387433,
+      0.3133683802376517
+    ],
+    "flagged": true,
+    "reason": "insufficient_overlap",
+    "dj": "Technimatic",
+    "split": "train",
+    "fingerprint": "015df268b7a4bec13a85a4ee866bc0793465357d45dd196f253a18c64163ee36"
+  },
+  "technimatic_liquicity2025__31": {
+    "version": "real-blend-v3",
+    "level_db": -12.0,
+    "min_bars": 2.5,
+    "overlap_bars": 21.386,
+    "longest_overlap_bars": 7.974,
+    "references": [
+      0.482040502367616,
+      0.226247697935409
+    ],
+    "flagged": false,
+    "reason": null,
+    "dj": "Technimatic",
+    "split": "train",
+    "fingerprint": "708db7411d4d019b343bfd0830ba613d2978a7858382ed206abcd3e2a200e19b"
+  },
+  "technimatic_liquicity2025__37": {
+    "version": "real-blend-v3",
+    "level_db": -12.0,
+    "min_bars": 2.5,
+    "overlap_bars": 0.0,
+    "longest_overlap_bars": 0.0,
+    "references": [
+      0.482521773929296,
+      0.210449247166534
+    ],
+    "flagged": true,
+    "reason": "insufficient_overlap",
+    "dj": "Technimatic",
+    "split": "train",
+    "fingerprint": "31ecb4b39ce4bb60ffd7e38f95802a7c7ed2561ac9ddc40cb80e7afd98ece6ce"
   }
 }

@@ -1,0 +1,422 @@
+{
+ "note": "BAND_EQ_HIGHS_OVL=1 vs live default (pack_v4). Same windows (12-02 base picks), render-only.",
+ "flag": "BAND_EQ_HIGHS_OVL=1",
+ "rollback": "BAND_EQ_HIGHS_OVL_OFF=1",
+ "pairs": {
+  "dev27_d_base__dev27_d_hovl": {
+   "n": 27,
+   "v1": {
+    "n": 27,
+    "a": 37.808,
+    "b": 38.587,
+    "d_median": 0.0,
+    "better": 5,
+    "worse": 3
+   },
+   "v2": {
+    "n": 27,
+    "a": 39.105,
+    "b": 39.456,
+    "d_median": 0.0,
+    "better": 4,
+    "worse": 4
+   },
+   "bass_stem": {
+    "n": 27,
+    "a": 52.397,
+    "b": 52.785,
+    "d_median": 0.0,
+    "better": 6,
+    "worse": 4
+   },
+   "fade_err": {},
+   "scol": {
+    "n": 27,
+    "a": 0.756,
+    "b": 0.752,
+    "d_median": -0.001,
+    "better": 0,
+    "worse": 4
+   },
+   "scty": {
+    "n": 27,
+    "a": 0.71,
+    "b": 0.712,
+    "d_median": 0.0,
+    "better": 2,
+    "worse": 1
+   },
+   "out_hi_ovl": {
+    "n": 17,
+    "a": 1.12,
+    "b": -2.341,
+    "d_median": -4.77,
+    "better": null,
+    "worse": null
+   },
+   "highs_rise": {
+    "n": 17,
+    "a": 3.281,
+    "b": 0.439,
+    "d_median": -3.71,
+    "better": null,
+    "worse": null
+   },
+   "hats_rise": {
+    "n": 17,
+    "a": 3.926,
+    "b": 1.177,
+    "d_median": -3.42,
+    "better": null,
+    "worse": null
+   },
+   "highs_bf": {
+    "n": 27,
+    "a": 3.259,
+    "b": 3.037,
+    "d_median": 0.0,
+    "better": null,
+    "worse": null
+   },
+   "fader_bf": {
+    "n": 27,
+    "a": 6.333,
+    "b": 5.963,
+    "d_median": 0.0,
+    "better": null,
+    "worse": null
+   },
+   "hard": {
+    "a": 3,
+    "b": 3,
+    "fixed": [],
+    "new": []
+   },
+   "pump": {
+    "a": 2,
+    "b": 2,
+    "fixed": [],
+    "new": []
+   },
+   "hole": {
+    "a": 5,
+    "b": 5,
+    "fixed": [],
+    "new": []
+   },
+   "clash": {
+    "a": 1,
+    "b": 1,
+    "fixed": [],
+    "new": []
+   },
+   "changed_param": 27
+  },
+  "dev27_j_base__dev27_j_hovl": {
+   "n": 27,
+   "v1": {
+    "n": 27,
+    "a": 34.84,
+    "b": 34.983,
+    "d_median": 0.0,
+    "better": 2,
+    "worse": 3
+   },
+   "v2": {
+    "n": 27,
+    "a": 36.724,
+    "b": 36.74,
+    "d_median": 0.0,
+    "better": 2,
+    "worse": 2
+   },
+   "bass_stem": {
+    "n": 27,
+    "a": 39.175,
+    "b": 39.141,
+    "d_median": 0.0,
+    "better": 0,
+    "worse": 2
+   },
+   "fade_err": {},
+   "scol": {
+    "n": 27,
+    "a": 0.802,
+    "b": 0.8,
+    "d_median": 0.0,
+    "better": 0,
+    "worse": 3
+   },
+   "scty": {
+    "n": 27,
+    "a": 0.733,
+    "b": 0.735,
+    "d_median": 0.0,
+    "better": 1,
+    "worse": 0
+   },
+   "out_hi_ovl": {
+    "n": 15,
+    "a": -2.887,
+    "b": -4.996,
+    "d_median": -0.49,
+    "better": null,
+    "worse": null
+   },
+   "highs_rise": {
+    "n": 15,
+    "a": -0.024,
+    "b": -0.985,
+    "d_median": -0.2,
+    "better": null,
+    "worse": null
+   },
+   "hats_rise": {
+    "n": 15,
+    "a": -0.735,
+    "b": -1.604,
+    "d_median": -0.18,
+    "better": null,
+    "worse": null
+   },
+   "highs_bf": {
+    "n": 27,
+    "a": 3.63,
+    "b": 3.037,
+    "d_median": 0.0,
+    "better": null,
+    "worse": null
+   },
+   "fader_bf": {
+    "n": 27,
+    "a": 5.259,
+    "b": 4.963,
+    "d_median": 0.0,
+    "better": null,
+    "worse": null
+   },
+   "hard": {
+    "a": 0,
+    "b": 0,
+    "fixed": [],
+    "new": []
+   },
+   "pump": {
+    "a": 0,
+    "b": 0,
+    "fixed": [],
+    "new": []
+   },
+   "hole": {
+    "a": 2,
+    "b": 2,
+    "fixed": [],
+    "new": []
+   },
+   "clash": {
+    "a": 0,
+    "b": 0,
+    "fixed": [],
+    "new": []
+   },
+   "changed_param": 27
+  },
+  "fresh18_d_base__fresh18_d_hovl": {
+   "n": 18,
+   "v1": {},
+   "v2": {},
+   "bass_stem": {},
+   "fade_err": {
+    "n": 18,
+    "a": 7.566,
+    "b": 7.566,
+    "d_median": 0.0,
+    "better": 0,
+    "worse": 0
+   },
+   "scol": {
+    "n": 18,
+    "a": 0.753,
+    "b": 0.748,
+    "d_median": 0.001,
+    "better": 2,
+    "worse": 5
+   },
+   "scty": {
+    "n": 18,
+    "a": 0.76,
+    "b": 0.766,
+    "d_median": 0.005,
+    "better": 5,
+    "worse": 0
+   },
+   "out_hi_ovl": {
+    "n": 14,
+    "a": 2.195,
+    "b": -1.784,
+    "d_median": -5.26,
+    "better": null,
+    "worse": null
+   },
+   "highs_rise": {
+    "n": 14,
+    "a": 3.659,
+    "b": 1.101,
+    "d_median": -1.98,
+    "better": null,
+    "worse": null
+   },
+   "hats_rise": {
+    "n": 14,
+    "a": 3.562,
+    "b": 0.811,
+    "d_median": -2.73,
+    "better": null,
+    "worse": null
+   },
+   "highs_bf": {
+    "n": 18,
+    "a": 5.278,
+    "b": 4.111,
+    "d_median": 0.0,
+    "better": null,
+    "worse": null
+   },
+   "fader_bf": {
+    "n": 18,
+    "a": 7.611,
+    "b": 6.889,
+    "d_median": 0.0,
+    "better": null,
+    "worse": null
+   },
+   "hard": {
+    "a": 0,
+    "b": 0,
+    "fixed": [],
+    "new": []
+   },
+   "pump": {
+    "a": 0,
+    "b": 0,
+    "fixed": [],
+    "new": []
+   },
+   "hole": {
+    "a": 0,
+    "b": 0,
+    "fixed": [],
+    "new": []
+   },
+   "clash": {
+    "a": 0,
+    "b": 0,
+    "fixed": [],
+    "new": []
+   },
+   "changed_param": 18
+  },
+  "fresh18_j_base__fresh18_j_hovl": {
+   "n": 18,
+   "v1": {},
+   "v2": {},
+   "bass_stem": {},
+   "fade_err": {
+    "n": 18,
+    "a": 9.823,
+    "b": 9.155,
+    "d_median": 0.0,
+    "better": 1,
+    "worse": 0
+   },
+   "scol": {
+    "n": 18,
+    "a": 0.795,
+    "b": 0.79,
+    "d_median": 0.0,
+    "better": 1,
+    "worse": 2
+   },
+   "scty": {
+    "n": 18,
+    "a": 0.748,
+    "b": 0.744,
+    "d_median": 0.0,
+    "better": 1,
+    "worse": 1
+   },
+   "out_hi_ovl": {
+    "n": 7,
+    "a": -3.871,
+    "b": -5.404,
+    "d_median": 0.0,
+    "better": null,
+    "worse": null
+   },
+   "highs_rise": {
+    "n": 7,
+    "a": -2.391,
+    "b": -2.969,
+    "d_median": 0.0,
+    "better": null,
+    "worse": null
+   },
+   "hats_rise": {
+    "n": 7,
+    "a": -5.956,
+    "b": -6.589,
+    "d_median": 0.0,
+    "better": null,
+    "worse": null
+   },
+   "highs_bf": {
+    "n": 18,
+    "a": 1.611,
+    "b": 1.667,
+    "d_median": 0.0,
+    "better": null,
+    "worse": null
+   },
+   "fader_bf": {
+    "n": 18,
+    "a": 3.0,
+    "b": 3.056,
+    "d_median": 0.0,
+    "better": null,
+    "worse": null
+   },
+   "hard": {
+    "a": 0,
+    "b": 1,
+    "fixed": [],
+    "new": [
+     "ukf_drum_bass_wVp_VlkWqxI__09"
+    ]
+   },
+   "pump": {
+    "a": 0,
+    "b": 1,
+    "fixed": [],
+    "new": [
+     "ukf_drum_bass_wVp_VlkWqxI__09"
+    ]
+   },
+   "hole": {
+    "a": 0,
+    "b": 1,
+    "fixed": [],
+    "new": [
+     "ukf_drum_bass_wVp_VlkWqxI__09"
+    ]
+   },
+   "clash": {
+    "a": 0,
+    "b": 0,
+    "fixed": [],
+    "new": []
+   },
+   "changed_param": 18
+  }
+ },
+ "changed_total": 90
+}

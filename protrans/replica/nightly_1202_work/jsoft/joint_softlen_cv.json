@@ -1,0 +1,189 @@
+{
+ "doc": "n1202 iteration 2 (after joint_hist_cv): graded blend-length relevance for the joint picker.\nDiagnosis: joint's worst pairs are 8-bar mid-track exits; overlap error is worse than the default on every rendered cohort; 16 bars is\nalmost never chosen (pro ~32-40%). The label gives length credit only when X falls in the pro's hard bucket (<=11 -> 8, <=23 -> 16, else 32),\nso a 12-bar pro overlap teaches '8 right, 16 wrong'. Arm 'soft': length credit = max(0, 1 - |log2(X / pro_overlap)|) (continuous, no\nhand style), then the same LEN_BAL class scaling and integer rounding as v24lb. Everything else identical to arm 'base' (v24lb recipe).\nSame folds / OOS / CI protocol as joint_hist_cv.py.",
+ "K": 8,
+ "sets": {
+  "dev_oof": {
+   "n": 1001,
+   "base": {
+    "place": 70.36,
+    "exit_err": 48.57,
+    "cue_err": 21.79,
+    "len_err_bars": 8.1,
+    "len_hit": 0.455,
+    "len_mix": {
+     "8": 0.738,
+     "16": 0.19,
+     "32": 0.072
+    }
+   },
+   "soft": {
+    "place": 68.74,
+    "exit_err": 47.14,
+    "cue_err": 21.6,
+    "len_err_bars": 8.98,
+    "len_hit": 0.386,
+    "len_mix": {
+     "8": 0.293,
+     "16": 0.572,
+     "32": 0.135
+    }
+   },
+   "ridegate": {
+    "place": 37.76,
+    "exit_err": 20.9,
+    "cue_err": 16.86,
+    "len_err_bars": 8.12,
+    "len_hit": 0.324,
+    "len_mix": {
+     "8": 0.0,
+     "16": 1.0,
+     "32": 0.0
+    }
+   },
+   "ci": {
+    "soft-base": [
+     -1.62,
+     -3.11,
+     -0.14
+    ],
+    "soft-ridegate": [
+     30.98,
+     27.12,
+     34.8
+    ],
+    "soft-base_len_err": [
+     0.88,
+     0.23,
+     1.56
+    ],
+    "soft-base_len_hit": [
+     -0.07,
+     -0.12,
+     -0.02
+    ]
+   }
+  },
+  "fresh100": {
+   "n": 100,
+   "base": {
+    "place": 64.15,
+    "exit_err": 38.38,
+    "cue_err": 25.77,
+    "len_err_bars": 10.24,
+    "len_hit": 0.43,
+    "len_mix": {
+     "8": 0.69,
+     "16": 0.07,
+     "32": 0.24
+    }
+   },
+   "soft": {
+    "place": 62.5,
+    "exit_err": 37.52,
+    "cue_err": 24.97,
+    "len_err_bars": 9.8,
+    "len_hit": 0.39,
+    "len_mix": {
+     "8": 0.14,
+     "16": 0.67,
+     "32": 0.19
+    }
+   },
+   "ridegate": {
+    "place": 64.23,
+    "exit_err": 39.2,
+    "cue_err": 25.04,
+    "len_err_bars": 8.44,
+    "len_hit": 0.4,
+    "len_mix": {
+     "8": 0.0,
+     "16": 1.0,
+     "32": 0.0
+    }
+   },
+   "ci": {
+    "soft-base": [
+     -1.65,
+     -12.22,
+     4.95
+    ],
+    "soft-ridegate": [
+     -1.73,
+     -7.25,
+     7.81
+    ],
+    "soft-base_len_err": [
+     -0.45,
+     -2.29,
+     1.54
+    ],
+    "soft-base_len_hit": [
+     -0.04,
+     -0.33,
+     0.18
+    ]
+   }
+  },
+  "official33": {
+   "n": 33,
+   "base": {
+    "place": 57.29,
+    "exit_err": 27.76,
+    "cue_err": 29.53,
+    "len_err_bars": 17.24,
+    "len_hit": 0.364,
+    "len_mix": {
+     "8": 0.576,
+     "16": 0.0,
+     "32": 0.424
+    }
+   },
+   "soft": {
+    "place": 68.03,
+    "exit_err": 38.63,
+    "cue_err": 29.4,
+    "len_err_bars": 14.58,
+    "len_hit": 0.394,
+    "len_mix": {
+     "8": 0.212,
+     "16": 0.485,
+     "32": 0.303
+    }
+   },
+   "ridegate": {
+    "place": 78.51,
+    "exit_err": 48.73,
+    "cue_err": 29.77,
+    "len_err_bars": 16.03,
+    "len_hit": 0.273,
+    "len_mix": {
+     "8": 0.0,
+     "16": 0.97,
+     "32": 0.03
+    }
+   },
+   "ci": {
+    "soft-base": [
+     10.74,
+     -1.77,
+     18.86
+    ],
+    "soft-ridegate": [
+     -10.47,
+     -32.46,
+     5.9
+    ],
+    "soft-base_len_err": [
+     -2.67,
+     -6.8,
+     -1.22
+    ],
+    "soft-base_len_hit": [
+     0.03,
+     -0.08,
+     0.19
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "n": 18,
+ "n_moved": 1,
+ "moved": {
+  "v1": {},
+  "v2": {},
+  "bass_stem": {},
+  "fade_err": {
+   "n": 1,
+   "a": 6.13,
+   "b": 6.13,
+   "better": 0,
+   "worse": 0,
+   "per_pair": {
+    "ukf_drum_bass_wVp_VlkWqxI__03": [
+     6.13,
+     6.13
+    ]
+   }
+  },
+  "scol": {
+   "n": 1,
+   "a": 0.739,
+   "b": 0.739,
+   "better": 0,
+   "worse": 0,
+   "per_pair": {
+    "ukf_drum_bass_wVp_VlkWqxI__03": [
+     0.739,
+     0.739
+    ]
+   }
+  },
+  "scty": {
+   "n": 1,
+   "a": 0.737,
+   "b": 0.737,
+   "better": 0,
+   "worse": 0,
+   "per_pair": {
+    "ukf_drum_bass_wVp_VlkWqxI__03": [
+     0.737,
+     0.737
+    ]
+   }
+  },
+  "hard": {
+   "a": 0,
+   "b": 0,
+   "fixed": [],
+   "new": []
+  },
+  "pump": {
+   "a": 0,
+   "b": 0,
+   "fixed": [],
+   "new": []
+  },
+  "hole": {
+   "a": 0,
+   "b": 0,
+   "fixed": [],
+   "new": []
+  },
+  "clash": {
+   "a": 0,
+   "b": 0,
+   "fixed": [],
+   "new": []
+  },
+  "late": {
+   "a": 1,
+   "b": 1,
+   "fixed": [],
+   "new": []
+  }
+ },
+ "all": {
+  "v1": {},
+  "v2": {},
+  "bass_stem": {},
+  "fade_err": {
+   "n": 18,
+   "a": 9.823,
+   "b": 9.823,
+   "better": 0,
+   "worse": 0,
+   "per_pair": null
+  },
+  "scol": {
+   "n": 18,
+   "a": 0.795,
+   "b": 0.795,
+   "better": 0,
+   "worse": 0,
+   "per_pair": null
+  },
+  "scty": {
+   "n": 18,
+   "a": 0.748,
+   "b": 0.748,
+   "better": 0,
+   "worse": 0,
+   "per_pair": null
+  },
+  "hard": {
+   "a": 0,
+   "b": 0,
+   "fixed": [],
+   "new": []
+  },
+  "pump": {
+   "a": 0,
+   "b": 0,
+   "fixed": [],
+   "new": []
+  },
+  "hole": {
+   "a": 0,
+   "b": 0,
+   "fixed": [],
+   "new": []
+  },
+  "clash": {
+   "a": 0,
+   "b": 0,
+   "fixed": [],
+   "new": []
+  },
+  "late": {
+   "a": 1,
+   "b": 1,
+   "fixed": [],
+   "new": []
+  }
+ },
+ "moved_detail": {
+  "ukf_drum_bass_wVp_VlkWqxI__03": {
+   "base_win": [
+    "n",
+    104,
+    null,
+    40,
+    8
+   ],
+   "cand_win": [
+    "n",
+    104,
+    null,
+    40,
+    8
+   ],
+   "base_in_bass": {
+    "kind": "first",
+    "at": 8.0,
+    "src_bar": 48.0,
+    "cut_anchor": "in_bass",
+    "late_handoff_delta": null
+   },
+   "cand_in_bass": {
+    "kind": "first",
+    "at": 8.0,
+    "src_bar": 48.0,
+    "cut_anchor": "in_bass",
+    "late_handoff_delta": null
+   },
+   "base_lows_hole": null,
+   "cand_lows_hole": null
+  }
+ }
+}

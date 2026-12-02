@@ -1,0 +1,193 @@
+{
+ "hist": [
+  {
+   "move": "rewindow",
+   "track": "base_r1h_best",
+   "cost": 0.0,
+   "all_ok": true,
+   "len_min": 58.64,
+   "fails": [],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 21,
+   "why": "rewindow",
+   "culprits": []
+  },
+  {
+   "move": "rewindow+pad_insert",
+   "track": "yogt46dJJ4g",
+   "cost": 104.04387666301345,
+   "all_ok": false,
+   "len_min": 62.32,
+   "fails": [
+    "seesaw"
+   ],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 22,
+   "why": "pad of rewindow 58.64",
+   "culprits": null
+  },
+  {
+   "move": "rewindow+pad_insert",
+   "track": "6oanFFXvyF8",
+   "cost": 105.88081642832817,
+   "all_ok": false,
+   "len_min": 60.48,
+   "fails": [
+    "coverage"
+   ],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 22,
+   "why": "pad of rewindow 58.64",
+   "culprits": null
+  },
+  {
+   "move": "rewindow+pad_insert",
+   "track": "JUnsLBoOp_Q",
+   "cost": 120.8654631376422,
+   "all_ok": false,
+   "len_min": 61.22,
+   "fails": [
+    "E4"
+   ],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 22,
+   "why": "pad of rewindow 58.64",
+   "culprits": null
+  },
+  {
+   "move": "rewindow+pad",
+   "track": "3f-XOhfDhxk",
+   "cost": 32.658395730272204,
+   "all_ok": false,
+   "len_min": 59.01,
+   "fails": [
+    "drums_only"
+   ],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 21,
+   "why": "pad of rewindow 58.64",
+   "culprits": null
+  },
+  {
+   "move": "rewindow+pad_insert",
+   "track": "QEg05k1BNaw",
+   "cost": 121.0129144916826,
+   "all_ok": false,
+   "len_min": 64.53,
+   "fails": [
+    "E4",
+    "drums_only"
+   ],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 22,
+   "why": "pad of rewindow 58.64",
+   "culprits": null
+  },
+  {
+   "move": "rewindow+pad_insert",
+   "track": "9oBXWTlTPMw",
+   "cost": 122.00387363647428,
+   "all_ok": false,
+   "len_min": 61.59,
+   "fails": [
+    "drums_only",
+    "vocal"
+   ],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 22,
+   "why": "pad of rewindow 58.64",
+   "culprits": null
+  },
+  {
+   "move": "rewindow+pad_insert",
+   "track": "q_cZZY0BehE",
+   "cost": 123.9787888838077,
+   "all_ok": true,
+   "len_min": 61.95,
+   "fails": [],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 22,
+   "why": "pad of rewindow 58.64",
+   "culprits": []
+  }
+ ],
+ "all_ok": true,
+ "len_min": 61.95,
+ "tests": {
+  "beatless": true,
+  "coverage": true,
+  "drums_only": true,
+  "anchors": true,
+  "vocal": true,
+  "keys": true,
+  "E4": true,
+  "entry_cliff": true,
+  "structure": true,
+  "fader_tail": true,
+  "lengths_vary": true,
+  "seesaw": true,
+  "variety": true,
+  "audio": true
+ },
+ "warn": {
+  "bob16": true,
+  "x32": true
+ },
+ "resolved": true
+}

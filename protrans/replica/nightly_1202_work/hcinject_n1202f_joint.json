@@ -1,0 +1,872 @@
+{
+ "variant": "n1202f_joint",
+ "summary": {
+  "clean": {
+   "n": 12,
+   "flag_clash": 0.0,
+   "flag_hole": 0.0,
+   "flag_pump": 0.0,
+   "flag_lhole": 0.0,
+   "any_official": 0.0
+  },
+  "clash60": {
+   "n": 12,
+   "flag_clash": 0.333,
+   "flag_hole": 0.0,
+   "flag_pump": 0.0,
+   "flag_lhole": 0.0,
+   "any_official": 0.333
+  },
+  "clash110": {
+   "n": 12,
+   "flag_clash": 0.333,
+   "flag_hole": 0.0,
+   "flag_pump": 0.0,
+   "flag_lhole": 0.0,
+   "any_official": 0.333
+  },
+  "hole4": {
+   "n": 12,
+   "flag_clash": 0.0,
+   "flag_hole": 0.0,
+   "flag_pump": 0.25,
+   "flag_lhole": 0.917,
+   "any_official": 0.25
+  },
+  "hole8": {
+   "n": 12,
+   "flag_clash": 0.0,
+   "flag_hole": 0.0,
+   "flag_pump": 0.0,
+   "flag_lhole": 0.833,
+   "any_official": 0.0
+  },
+  "pump": {
+   "n": 12,
+   "flag_clash": 0.0,
+   "flag_hole": 0.0,
+   "flag_pump": 1.0,
+   "flag_lhole": 0.0,
+   "any_official": 1.0
+  }
+ },
+ "rows": {
+  "dnb_portal_lm0RaiR-1kw__05": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 3.2,
+    "pump_db": 0.0,
+    "lhole": false,
+    "lhole_db": 3.95
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 3.3,
+    "pump_db": 0.0,
+    "lhole": false,
+    "lhole_db": 3.95
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 3.3,
+    "pump_db": 0.0,
+    "lhole": false,
+    "lhole_db": 3.95
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 7.2,
+    "pump_db": 0.0,
+    "lhole": false,
+    "lhole_db": 19.14
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 13.2,
+    "pump_db": 0.0,
+    "lhole": false,
+    "lhole_db": 14.0
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 7.8,
+    "pump_db": 8.7,
+    "lhole": false,
+    "lhole_db": 4.98
+   }
+  },
+  "dnb_portal_lm0RaiR-1kw__06": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 1.5,
+    "pump_db": 0.4,
+    "lhole": false,
+    "lhole_db": 7.74
+   },
+   "clash60": {
+    "clash": true,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": -44.98866213151928,
+    "dip": 3.2,
+    "pump_db": 0.4,
+    "lhole": false,
+    "lhole_db": 8.5
+   },
+   "clash110": {
+    "clash": true,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": -94.33106575963718,
+    "dip": 3.4,
+    "pump_db": 0.3,
+    "lhole": false,
+    "lhole_db": 8.72
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 16.3,
+    "pump_db": 2.7,
+    "lhole": true,
+    "lhole_db": 43.52
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 17.0,
+    "pump_db": 0.4,
+    "lhole": true,
+    "lhole_db": 43.6
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 3.9,
+    "pump_db": 6.5,
+    "lhole": false,
+    "lhole_db": 8.69
+   }
+  },
+  "dnb_portal_lm0RaiR-1kw__08": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 9.7,
+    "pump_db": 3.5,
+    "lhole": false,
+    "lhole_db": 4.31
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 9.7,
+    "pump_db": 3.6,
+    "lhole": false,
+    "lhole_db": 4.32
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 9.7,
+    "pump_db": 3.6,
+    "lhole": false,
+    "lhole_db": 4.32
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 27.6,
+    "pump_db": 3.7,
+    "lhole": true,
+    "lhole_db": 35.18
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 29.4,
+    "pump_db": 3.0,
+    "lhole": true,
+    "lhole_db": 34.28
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 12.3,
+    "pump_db": 6.7,
+    "lhole": false,
+    "lhole_db": 5.89
+   }
+  },
+  "dnb_portal_lm0RaiR-1kw__11": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 34.6,
+    "pump_db": 0.7,
+    "lhole": false,
+    "lhole_db": 1.79
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 34.6,
+    "pump_db": 0.7,
+    "lhole": false,
+    "lhole_db": 1.79
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 34.6,
+    "pump_db": 0.7,
+    "lhole": false,
+    "lhole_db": 1.79
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 34.6,
+    "pump_db": 6.8,
+    "lhole": true,
+    "lhole_db": 41.95
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 42.2,
+    "pump_db": 0.7,
+    "lhole": false,
+    "lhole_db": 7.84
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 34.6,
+    "pump_db": 9.7,
+    "lhole": false,
+    "lhole_db": 8.63
+   }
+  },
+  "dnb_portal_lm0RaiR-1kw__57": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 2.6,
+    "pump_db": 0.2,
+    "lhole": false,
+    "lhole_db": 0.0
+   },
+   "clash60": {
+    "clash": true,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": -55.147392290249435,
+    "dip": 2.6,
+    "pump_db": 0.1,
+    "lhole": false,
+    "lhole_db": 0.0
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 2.6,
+    "pump_db": 0.1,
+    "lhole": false,
+    "lhole_db": 0.0
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 20.1,
+    "pump_db": 2.7,
+    "lhole": true,
+    "lhole_db": 44.61
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 22.2,
+    "pump_db": 0.0,
+    "lhole": true,
+    "lhole_db": 42.96
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 8.1,
+    "pump_db": 9.3,
+    "lhole": false,
+    "lhole_db": 9.71
+   }
+  },
+  "dnb_portal_lm0RaiR-1kw__80": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 7.2,
+    "pump_db": 0.0,
+    "lhole": false,
+    "lhole_db": 1.78
+   },
+   "clash60": {
+    "clash": true,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": -69.65986394557824,
+    "dip": 7.2,
+    "pump_db": 0.0,
+    "lhole": false,
+    "lhole_db": 1.78
+   },
+   "clash110": {
+    "clash": true,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": -114.6485260770975,
+    "dip": 7.2,
+    "pump_db": 0.0,
+    "lhole": false,
+    "lhole_db": 1.78
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 22.6,
+    "pump_db": 2.9,
+    "lhole": true,
+    "lhole_db": 39.38
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 24.6,
+    "pump_db": 0.0,
+    "lhole": true,
+    "lhole_db": 35.94
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 10.2,
+    "pump_db": 9.8,
+    "lhole": false,
+    "lhole_db": 9.29
+   }
+  },
+  "dnb_portal_lm0RaiR-1kw__97": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 19.3,
+    "pump_db": 2.7,
+    "lhole": false,
+    "lhole_db": 15.63
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 28.9,
+    "pump_db": 2.7,
+    "lhole": false,
+    "lhole_db": 19.14
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 28.9,
+    "pump_db": 2.7,
+    "lhole": false,
+    "lhole_db": 19.09
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 31.7,
+    "pump_db": 3.7,
+    "lhole": true,
+    "lhole_db": 40.6
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 34.0,
+    "pump_db": 0.9,
+    "lhole": true,
+    "lhole_db": 53.62
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 22.0,
+    "pump_db": 11.3,
+    "lhole": false,
+    "lhole_db": 15.6
+   }
+  },
+  "rev_drum_bass_moT1HOPQ_1A__02": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 3.3,
+    "pump_db": 0.3,
+    "lhole": false,
+    "lhole_db": 2.93
+   },
+   "clash60": {
+    "clash": true,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": 79.81859410430839,
+    "dip": 3.6,
+    "pump_db": 0.4,
+    "lhole": false,
+    "lhole_db": 2.95
+   },
+   "clash110": {
+    "clash": true,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": 26.122448979591837,
+    "dip": 3.8,
+    "pump_db": 0.5,
+    "lhole": false,
+    "lhole_db": 2.96
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 25.6,
+    "pump_db": 0.6,
+    "lhole": true,
+    "lhole_db": 46.88
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 26.7,
+    "pump_db": 1.5,
+    "lhole": true,
+    "lhole_db": 39.33
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 12.9,
+    "pump_db": 10.1,
+    "lhole": false,
+    "lhole_db": 9.55
+   }
+  },
+  "rev_drum_bass_moT1HOPQ_1A__07": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": -0.3,
+    "pump_db": 0.1,
+    "lhole": false,
+    "lhole_db": 1.51
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": -0.4,
+    "pump_db": 0.0,
+    "lhole": false,
+    "lhole_db": 1.17
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": -0.5,
+    "pump_db": 0.0,
+    "lhole": false,
+    "lhole_db": 0.81
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 20.3,
+    "pump_db": 4.6,
+    "lhole": true,
+    "lhole_db": 46.27
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 23.2,
+    "pump_db": 0.0,
+    "lhole": true,
+    "lhole_db": 43.55
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 5.5,
+    "pump_db": 8.6,
+    "lhole": false,
+    "lhole_db": 8.61
+   }
+  },
+  "rev_drum_bass_moT1HOPQ_1A__09": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 15.6,
+    "pump_db": 0.0,
+    "lhole": false,
+    "lhole_db": 17.99
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 18.1,
+    "pump_db": 0.0,
+    "lhole": false,
+    "lhole_db": 18.39
+   },
+   "clash110": {
+    "clash": true,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": 33.378684807256235,
+    "dip": 18.1,
+    "pump_db": 0.0,
+    "lhole": false,
+    "lhole_db": 18.15
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 23.6,
+    "pump_db": 4.8,
+    "lhole": true,
+    "lhole_db": 44.71
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 30.9,
+    "pump_db": 0.0,
+    "lhole": true,
+    "lhole_db": 43.1
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 15.6,
+    "pump_db": 9.9,
+    "lhole": false,
+    "lhole_db": 17.99
+   }
+  },
+  "rev_drum_bass_moT1HOPQ_1A__11": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 4.9,
+    "pump_db": 0.0,
+    "lhole": false,
+    "lhole_db": 0.11
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 4.6,
+    "pump_db": 0.0,
+    "lhole": false,
+    "lhole_db": 0.12
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 4.5,
+    "pump_db": 0.0,
+    "lhole": false,
+    "lhole_db": 0.13
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 15.5,
+    "pump_db": 4.1,
+    "lhole": true,
+    "lhole_db": 42.59
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 28.6,
+    "pump_db": 0.0,
+    "lhole": true,
+    "lhole_db": 34.78
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 5.0,
+    "pump_db": 9.4,
+    "lhole": false,
+    "lhole_db": 9.55
+   }
+  },
+  "rev_drum_bass_moT1HOPQ_1A__24": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 3.4,
+    "pump_db": 0.0,
+    "lhole": false,
+    "lhole_db": 1.56
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 3.5,
+    "pump_db": 0.0,
+    "lhole": false,
+    "lhole_db": 1.56
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 3.5,
+    "pump_db": 0.2,
+    "lhole": false,
+    "lhole_db": 1.56
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 24.1,
+    "pump_db": 2.5,
+    "lhole": true,
+    "lhole_db": 45.04
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 26.6,
+    "pump_db": 0.3,
+    "lhole": true,
+    "lhole_db": 44.31
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 8.4,
+    "pump_db": 9.8,
+    "lhole": false,
+    "lhole_db": 9.25
+   }
+  }
+ },
+ "doc": "n1202 priority (a): detection / false-alarm of the OFFICIAL hard checks (hardcheck.check, pro-p95 thresholds unchanged) and the\n90 Hz lows_hole sensor (lows_hole.py, pro p95 25.21 dB) on injected faults, on tonight's eval_gate renders (gate_ckpt/<variant>.jsonl\n'meta'). Injection protocol identical to hcinject_n29.py / calib_v2.py: clash60/clash110 = incoming deck delayed 60/110 ms; hole4/hole8 =\nboth decks' lows < 150 Hz cut 50 dB for 4/8 bars mid-blend; pump = both decks -10 dB for 1 bar mid-blend; clean = untouched.\nNothing is tuned. usage: hcinject_gate.py <variant> [...]  -> nightly_1202_work/hcinject_<variant>.json"
+}

@@ -1,0 +1,450 @@
+{
+ "hist": [
+  {
+   "move": "rewindow",
+   "track": [
+    "la",
+    144,
+    128,
+    80,
+    16
+   ],
+   "cost": 118.87464374483599,
+   "all_ok": false,
+   "len_min": 58.64,
+   "fails": [
+    "coverage"
+   ],
+   "error": null,
+   "w": [
+    "la",
+    144,
+    128,
+    80,
+    16
+   ],
+   "n": 21,
+   "why": "rewindow",
+   "culprits": null
+  },
+  {
+   "move": "rewindow",
+   "track": [
+    "la",
+    128,
+    112,
+    80,
+    16
+   ],
+   "cost": 132.95858934909623,
+   "all_ok": false,
+   "len_min": 58.28,
+   "fails": [
+    "coverage"
+   ],
+   "error": null,
+   "w": [
+    "la",
+    128,
+    112,
+    80,
+    16
+   ],
+   "n": 21,
+   "why": "rewindow",
+   "culprits": null
+  },
+  {
+   "move": "rewindow",
+   "track": [
+    "la",
+    112,
+    96,
+    80,
+    16
+   ],
+   "cost": 135.3630219341623,
+   "all_ok": false,
+   "len_min": 57.91,
+   "fails": [
+    "coverage"
+   ],
+   "error": null,
+   "w": [
+    "la",
+    112,
+    96,
+    80,
+    16
+   ],
+   "n": 21,
+   "why": "rewindow",
+   "culprits": null
+  },
+  {
+   "move": "rewindow",
+   "track": [
+    "n",
+    112,
+    null,
+    64,
+    32
+   ],
+   "cost": 170.8814876806918,
+   "all_ok": false,
+   "len_min": 57.54,
+   "fails": [
+    "seesaw"
+   ],
+   "error": null,
+   "w": [
+    "n",
+    112,
+    null,
+    64,
+    32
+   ],
+   "n": 21,
+   "why": "rewindow",
+   "culprits": null
+  },
+  {
+   "move": "rewindow",
+   "track": [
+    "la",
+    96,
+    80,
+    80,
+    16
+   ],
+   "cost": 179.19364374483598,
+   "all_ok": false,
+   "len_min": 57.54,
+   "fails": [
+    "coverage"
+   ],
+   "error": null,
+   "w": [
+    "la",
+    96,
+    80,
+    80,
+    16
+   ],
+   "n": 21,
+   "why": "rewindow",
+   "culprits": null
+  },
+  {
+   "move": "rewindow",
+   "track": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "cost": 190.468643744836,
+   "all_ok": true,
+   "len_min": 57.54,
+   "fails": [],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 21,
+   "why": "rewindow",
+   "culprits": []
+  },
+  {
+   "move": "rewindow+pad_insert",
+   "track": "luB7w7JBT14",
+   "cost": 85.69510786076677,
+   "all_ok": false,
+   "len_min": 60.85,
+   "fails": [
+    "E4"
+   ],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 22,
+   "why": "pad of rewindow 57.54",
+   "culprits": null
+  },
+  {
+   "move": "rewindow+pad",
+   "track": "3f-XOhfDhxk",
+   "cost": 32.658395730272204,
+   "all_ok": false,
+   "len_min": 57.91,
+   "fails": [
+    "drums_only"
+   ],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 21,
+   "why": "pad of rewindow 57.54",
+   "culprits": null
+  },
+  {
+   "move": "rewindow+pad_insert",
+   "track": "FYpf8-UvCUk",
+   "cost": 103.79072025525073,
+   "all_ok": false,
+   "len_min": 59.75,
+   "fails": [
+    "audio"
+   ],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 22,
+   "why": "pad of rewindow 57.54",
+   "culprits": [
+    [
+     "kKu3fIOTiHk",
+     "FYpf8-UvCUk",
+     "N1"
+    ],
+    [
+     "FYpf8-UvCUk",
+     "EpHrodtTiK0",
+     "N1"
+    ]
+   ]
+  },
+  {
+   "move": "rewindow+pad",
+   "track": "J3oTRY7AdE4",
+   "cost": 72.50554122199273,
+   "all_ok": true,
+   "len_min": 57.91,
+   "fails": [],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 21,
+   "why": "pad of rewindow 57.54",
+   "culprits": []
+  },
+  {
+   "move": "rewindow+pad_insert",
+   "track": "luB7w7JBT14",
+   "cost": 85.69510786076677,
+   "all_ok": false,
+   "len_min": 61.22,
+   "fails": [
+    "E4"
+   ],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 22,
+   "why": "pad of pad of rewindow 57.54 57.91",
+   "culprits": null
+  },
+  {
+   "move": "rewindow+pad",
+   "track": "3f-XOhfDhxk",
+   "cost": 32.658395730272204,
+   "all_ok": false,
+   "len_min": 58.28,
+   "fails": [
+    "drums_only"
+   ],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 21,
+   "why": "pad of pad of rewindow 57.54 57.91",
+   "culprits": null
+  },
+  {
+   "move": "rewindow+pad_insert",
+   "track": "FYpf8-UvCUk",
+   "cost": 103.79072025525073,
+   "all_ok": false,
+   "len_min": 60.11,
+   "fails": [
+    "audio"
+   ],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 22,
+   "why": "pad of pad of rewindow 57.54 57.91",
+   "culprits": [
+    [
+     "kKu3fIOTiHk",
+     "FYpf8-UvCUk",
+     "N1"
+    ],
+    [
+     "FYpf8-UvCUk",
+     "EpHrodtTiK0",
+     "N1"
+    ]
+   ]
+  },
+  {
+   "move": "rewindow+pad",
+   "track": "OPuVVhbkicU",
+   "cost": 72.85312497889812,
+   "all_ok": true,
+   "len_min": 58.28,
+   "fails": [],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 21,
+   "why": "pad of pad of rewindow 57.54 57.91",
+   "culprits": []
+  },
+  {
+   "move": "rewindow+pad_insert",
+   "track": "luB7w7JBT14",
+   "cost": 85.69510786076677,
+   "all_ok": false,
+   "len_min": 61.59,
+   "fails": [
+    "E4"
+   ],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 22,
+   "why": "pad of pad of pad of rewindow 57.54 57.91 58.28",
+   "culprits": null
+  },
+  {
+   "move": "rewindow+pad",
+   "track": "3f-XOhfDhxk",
+   "cost": 32.658395730272204,
+   "all_ok": false,
+   "len_min": 58.64,
+   "fails": [
+    "drums_only"
+   ],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 21,
+   "why": "pad of pad of pad of rewindow 57.54 57.91 58.28",
+   "culprits": null
+  },
+  {
+   "move": "rewindow+pad_insert",
+   "track": "FYpf8-UvCUk",
+   "cost": 103.79072025525073,
+   "all_ok": false,
+   "len_min": 60.48,
+   "fails": [
+    "audio"
+   ],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 22,
+   "why": "pad of pad of pad of rewindow 57.54 57.91 58.28",
+   "culprits": [
+    [
+     "kKu3fIOTiHk",
+     "FYpf8-UvCUk",
+     "N1"
+    ],
+    [
+     "FYpf8-UvCUk",
+     "EpHrodtTiK0",
+     "N1"
+    ]
+   ]
+  },
+  {
+   "move": "rewindow+pad",
+   "track": "04459SswOpM",
+   "cost": 76.29474885307236,
+   "all_ok": true,
+   "len_min": 58.64,
+   "fails": [],
+   "error": null,
+   "w": [
+    "lb",
+    96,
+    null,
+    80,
+    16
+   ],
+   "n": 21,
+   "why": "pad of pad of pad of rewindow 57.54 57.91 58.28",
+   "culprits": []
+  }
+ ],
+ "all_ok": false,
+ "len_min": 0,
+ "tests": {
+  "audio": false
+ },
+ "warn": null,
+ "resolved": false
+}

@@ -1,0 +1,268 @@
+{
+  "tag": "d1202",
+  "pick_id": "technimatic_liquicity2025__04",
+  "base_variant": "b1202_base",
+  "base": {
+    "n": 35,
+    "n_fail": 0,
+    "train_n": 23,
+    "test_n": 12,
+    "train_mean": 31.96,
+    "test_mean": 30.08,
+    "by_dj": {
+      "Hybrid Minds": {
+        "n": 13,
+        "mean": 30.15,
+        "split": "train"
+      },
+      "Joe Syntax": {
+        "n": 8,
+        "mean": 37.19,
+        "split": "train"
+      },
+      "Maduk": {
+        "n": 3,
+        "mean": 22.44,
+        "split": "test"
+      },
+      "Netsky": {
+        "n": 5,
+        "mean": 27.43,
+        "split": "test"
+      },
+      "Pola & Bryson": {
+        "n": 3,
+        "mean": 44.83,
+        "split": "test"
+      },
+      "Technimatic": {
+        "n": 2,
+        "mean": 22.87,
+        "split": "train"
+      },
+      "Wilkinson": {
+        "n": 1,
+        "mean": 21.96,
+        "split": "test"
+      }
+    },
+    "stem_kind": "bands"
+  },
+  "pick_before": 20.42,
+  "base_pick_row": {
+    "id": "technimatic_liquicity2025__04",
+    "split": "train",
+    "dj": "Technimatic",
+    "pair": "Technimatic - Once It Was -> Myriad - Modern Times",
+    "pick": {
+      "fam": "ridegate_live",
+      "win": [
+        "n",
+        184,
+        null,
+        48,
+        16
+      ],
+      "env": {
+        "FADE": "long",
+        "BASS_SWAP_BARS": "3",
+        "SWAP_POS": "0.21",
+        "HIGH_SWAP": "1",
+        "HIGH_OFS": "8",
+        "STRUCT": "1",
+        "LOOP32": "0",
+        "LONG_XP": "0.45",
+        "LONG_SOLO": "16",
+        "LONG_SWAP": "exit",
+        "LONG_SOLO_STRUCT": "1",
+        "TAIL_EXIT": "6",
+        "BLEND_LOCK": "1",
+        "RIDEGATE": "1",
+        "RIDEGATE_LOCK": "1",
+        "RIDEGATE_PUMP": "1",
+        "JOINT_V24LB": "1",
+        "BAND_EQ": "1"
+      }
+    },
+    "score": {
+      "score": 20.42,
+      "score_v2": 20.52,
+      "scorer_version": "gain-events-v3-beatid",
+      "breakdown": {
+        "stem_curves": 17.43,
+        "deck_curves": 25.22,
+        "beat_align": 29.81,
+        "bass_swap": 17.04,
+        "outgoing_cut": 9.27,
+        "blend_length": 21.88,
+        "stems": {
+          "drums": 15.94,
+          "bass": 18.77,
+          "vocals": 20.88,
+          "melody": 14.14
+        },
+        "beat_off_ms": 5.8,
+        "beat_align_v2": 30.48,
+        "beat_identity": 29.14,
+        "beat_lock": {
+          "pro": {
+            "phase_beats": -0.0099,
+            "rate": 1.0102,
+            "r_a": 0.695,
+            "r_b": 0.727
+          },
+          "ours": {
+            "phase_beats": 0.0795,
+            "rate": 1.0,
+            "r_a": 0.762,
+            "r_b": 0.584
+          },
+          "diff_beats": 0.0894,
+          "diff_ms": 30.8
+        },
+        "events_pro": {
+          "bass_swap": 11,
+          "outgoing_cut": null,
+          "blend_length": 10
+        },
+        "events_ours": {
+          "bass_swap": 7,
+          "outgoing_cut": 20,
+          "blend_length": 4
+        },
+        "stem_kind": [
+          "bands",
+          "bands"
+        ],
+        "deck": {
+          "per_stem_deck": 25.22
+        },
+        "align": {
+          "lag_samples": -165632,
+          "lag_ms": -7511.66,
+          "peak": 0.0813,
+          "win_sec": 36.626
+        }
+      },
+      "weights": {
+        "stem_curves": 0.28,
+        "deck_curves": 0.22,
+        "beat_align": 0.15,
+        "bass_swap": 0.13,
+        "outgoing_cut": 0.12,
+        "blend_length": 0.1
+      },
+      "pro": "/workspace/mixes/protrans/clips/train/technimatic_liquicity2025__04/pro.wav",
+      "ours": "/tmp/protrans_bench/bx33.mp3"
+    },
+    "ours": "/tmp/protrans_bench/bx33.mp3",
+    "pro": "/workspace/mixes/protrans/clips/train/technimatic_liquicity2025__04/pro.wav",
+    "created": [
+      "/workspace/mixes/src2/78v8sVYXO3o.m4a",
+      "/workspace/mixes/src2/st/78v8sVYXO3o.wav",
+      "/workspace/mixes/src2/st/78v8sVYXO3o.json"
+    ],
+    "ts": "2026-12-02 09:47:23 EST"
+  },
+  "tried": [
+    {
+      "name": "ridegate_ee",
+      "delta": {
+        "RIDEGATE_EE": 1
+      },
+      "pick_score": 20.42,
+      "pick_fam": "ridegate_live",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "bass_swap_1",
+      "delta": {
+        "BASS_SWAP_BARS": 1
+      },
+      "pick_score": 20.42,
+      "pick_fam": "ridegate_live",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "bass_swap_2",
+      "delta": {
+        "BASS_SWAP_BARS": 2
+      },
+      "pick_score": 20.42,
+      "pick_fam": "ridegate_live",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "swap_pos_005",
+      "delta": {
+        "SWAP_POS": 0.05
+      },
+      "pick_score": 20.42,
+      "pick_fam": "ridegate_live",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "lcr",
+      "delta": {
+        "LEVEL_COMP": 1,
+        "LEVEL_COMP_RATE": 2.5
+      },
+      "pick_score": null,
+      "pick_fam": null,
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "early_exit",
+      "delta": {
+        "EARLY_EXIT": 1
+      },
+      "pick_score": null,
+      "pick_fam": null,
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "high_ofs_4",
+      "delta": {
+        "HIGH_OFS": 4
+      },
+      "pick_score": 20.42,
+      "pick_fam": "ridegate_live",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    }
+  ],
+  "kept": null,
+  "rules_after": {
+    "note": "General engine rules only. Tuning may change these keys, never a per-track pin or timestamp. BLEND_LOCK (2026-11-17 RCA) is on by default: incoming-only lock when loud overlap has a confident 15-150 ms lag. RIDEGATE+RIDEGATE_LOCK+RIDEGATE_PUMP (2026-11-26): on by default \u2014 live ridegate with lock and both-thin pump previews. RIDEGATE_EE and LINGER_GUARD stay off. Rollback: RIDEGATE_OFF=1 (or git revert of this promotion; see docs/PROMOTION_RIDEGATE_2026-11-26.md).",
+    "FADE": "long",
+    "BASS_SWAP_BARS": 3,
+    "SWAP_POS": 0.21,
+    "HIGH_SWAP": 1,
+    "HIGH_OFS": 8,
+    "STRUCT": 1,
+    "LOOP32": 0,
+    "hint_weight": 0.15,
+    "near_hint_bars": 32,
+    "length_pref": 16,
+    "family_prior_w": 0.3,
+    "prefer_family": null,
+    "loop_fam_pen": 1.0,
+    "LONG_SOLO": 16,
+    "LONG_SWAP": "exit",
+    "LONG_SOLO_STRUCT": 1,
+    "linger_pen_w": 0.15,
+    "LONG_XP": 0.45,
+    "TAIL_EXIT": 6,
+    "BLEND_LOCK": 1,
+    "RIDEGATE": 1,
+    "RIDEGATE_LOCK": 1,
+    "RIDEGATE_PUMP": 1,
+    "BAND_EQ": 1
+  }
+}

@@ -167,17 +167,37 @@
    "mix_id": "alpha_rhythm_3k9pyJDKytE",
    "dj": "Alpha Rhythm",
    "n": 7,
-   "spent": false,
+   "spent": true,
    "registered": "2026-11-27 1:18 AM ET by n1127, BEFORE any evaluation: random.Random(20261127).choice over the 10 mixes accepted by corpus_v2 after the 11-26 1:25 AM snapshot (rows 1168-1306), not in the ledger, not Liquicity / Hospital Records / Liquicity Events, >= 6 transitions",
-   "for_night": "2026-11-29 (registered 11-27, unscored until n1129)"
+   "for_night": "2026-11-29 (registered 11-27, unscored until n1129)",
+   "spent_on": "2026-11-29 ~1:35 AM ET (n1129 default vs joint vs joint_quota, eval_gate n1129f_*, nightly_1129_work/cmp_fresh.json); ledger flag set by n1202"
   },
   {
    "mix_id": "dnb_portal_BU6LNTq25pQ",
    "dj": "DnB Portal",
    "n": 7,
-   "spent": false,
+   "spent": true,
    "registered": "2026-11-29 1:30 AM ET by n1129, BEFORE any evaluation: random.Random(20261129).choice over the 3 mixes first accepted by corpus_v2 after row 1306 (11-27 snapshot), >= 6 transitions, not in the ledger, not Liquicity / Hospital Records / Liquicity Events; candidates dnb_portal_BU6LNTq25pQ, dnb_portal_lm0RaiR-1kw, rev_drum_bass_moT1HOPQ_1A",
-   "for_night": "2026-11-29"
+   "for_night": "2026-11-29",
+   "spent_on": "2026-11-29 ~1:35 AM ET (n1129 default vs joint vs joint_quota, eval_gate n1129f_*, nightly_1129_work/cmp_fresh.json); ledger flag set by n1202"
+  },
+  {
+   "mix_id": "rev_drum_bass_moT1HOPQ_1A",
+   "dj": "REV Drum & Bass",
+   "n": 6,
+   "spent": true,
+   "for_night": "2026-12-02",
+   "registered": "2026-12-02 1:40 AM ET by n1202, BEFORE any evaluation: ALL eligible mixes (no selection) among corpus_v2 accepted mixes first accepted after row 1306, not in the ledger, not Liquicity / Hospital Records / Liquicity Events, >= 6 transitions: rev_drum_bass_moT1HOPQ_1A (6), dnb_portal_lm0RaiR-1kw (9). Not in the built n1126 snapshot (not in any training set).",
+   "spent_on": "2026-12-02 ~1:22-1:50 AM ET (n1202: default vs joint + DATA_LIMITS/SECTION_EXIT arms, eval_gate n1202f_*, scored once; nightly_1202_work/cmp_fresh_new.json). 12 of 15 transitions scored: 3 had soundcloud-only tracks the fetch could not get (rev..__06, dnb_portal_lm0..__09, __12)."
+  },
+  {
+   "mix_id": "dnb_portal_lm0RaiR-1kw",
+   "dj": "DnB Portal",
+   "n": 9,
+   "spent": true,
+   "for_night": "2026-12-02",
+   "registered": "2026-12-02 1:40 AM ET by n1202, BEFORE any evaluation: ALL eligible mixes (no selection) among corpus_v2 accepted mixes first accepted after row 1306, not in the ledger, not Liquicity / Hospital Records / Liquicity Events, >= 6 transitions: rev_drum_bass_moT1HOPQ_1A (6), dnb_portal_lm0RaiR-1kw (9). Not in the built n1126 snapshot (not in any training set).",
+   "spent_on": "2026-12-02 ~1:22-1:50 AM ET (n1202: default vs joint + DATA_LIMITS/SECTION_EXIT arms, eval_gate n1202f_*, scored once; nightly_1202_work/cmp_fresh_new.json). 12 of 15 transitions scored: 3 had soundcloud-only tracks the fetch could not get (rev..__06, dnb_portal_lm0..__09, __12)."
   }
  ],
  "tried": [
@@ -193,6 +213,10 @@
   "kushsessions_z8SnJBUd-0U",
   "zaklynskyi_SKL2rC3tcug",
   "eidan_J5bKdjl2xKo",
-  "ukf_drum_bass_wVp_VlkWqxI"
+  "ukf_drum_bass_wVp_VlkWqxI",
+  "alpha_rhythm_3k9pyJDKytE",
+  "dnb_portal_BU6LNTq25pQ",
+  "rev_drum_bass_moT1HOPQ_1A",
+  "dnb_portal_lm0RaiR-1kw"
  ]
 }

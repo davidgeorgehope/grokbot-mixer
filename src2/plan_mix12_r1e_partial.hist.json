@@ -1,0 +1,44 @@
+{
+ "hist": [
+  {
+   "pair": "xENmcMSvZFI>HpfQ0bus688",
+   "codes": [
+    "beat_aligned",
+    "beat_aligned"
+   ],
+   "action": "budget",
+   "tries": 5,
+   "candidates": 88,
+   "closest": {
+    "move": "rewindow",
+    "track": "HpfQ0bus688",
+    "all_ok": true,
+    "len_min": 59.75,
+    "fails": []
+   }
+  }
+ ],
+ "all_ok": false,
+ "len_min": 60.11,
+ "tests": {
+  "beatless": true,
+  "coverage": true,
+  "drums_only": true,
+  "anchors": true,
+  "vocal": true,
+  "keys": true,
+  "E4": true,
+  "entry_cliff": true,
+  "structure": true,
+  "fader_tail": true,
+  "lengths_vary": true,
+  "seesaw": true,
+  "variety": true,
+  "audio": false
+ },
+ "warn": {
+  "bob16": true,
+  "x32": true
+ },
+ "resolved": false
+}

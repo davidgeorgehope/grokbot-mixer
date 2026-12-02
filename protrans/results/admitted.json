@@ -2561,5 +2561,169 @@
       },
       "reasons": []
     }
+  },
+  {
+    "id": "technimatic_liquicity2025__04",
+    "dj": "Technimatic",
+    "split": "train",
+    "mix_id": "technimatic_liquicity2025",
+    "mix_url": "https://www.youtube.com/watch?v=sLYQdlUB3Lc",
+    "pair": "Technimatic - Once It Was -> Myriad - Modern Times",
+    "t_a": 292,
+    "t_b": 402,
+    "a": {
+      "title": "Technimatic - Once It Was",
+      "yt": "xWjAuzOs5gg"
+    },
+    "b": {
+      "title": "Myriad - Modern Times",
+      "yt": "78v8sVYXO3o"
+    },
+    "pro_clip": "/workspace/mixes/protrans/clips/train/technimatic_liquicity2025__04/pro.wav",
+    "verdict": "admit",
+    "reason": null,
+    "talkover": {
+      "talk_s": 2.0,
+      "talk_frac": 0.031,
+      "flagged": false
+    },
+    "real_blend": {
+      "version": "real-blend-v3",
+      "level_db": -12.0,
+      "min_bars": 2.5,
+      "overlap_bars": 4.168,
+      "longest_overlap_bars": 2.356,
+      "references": [
+        0.7227494239894735,
+        0.5396964615903987
+      ],
+      "flagged": false,
+      "reason": null,
+      "dj": "Technimatic",
+      "split": "train",
+      "fingerprint": "457094a2b2e228c60dfeded4f9179c6d6ce5d79a5b9213e3d298990da7ea4167"
+    },
+    "gate": {
+      "a": {
+        "locate": {
+          "z": 7.164,
+          "cc": 0.7834,
+          "mix_t": 1.44,
+          "track_t": 131.796,
+          "n": 84
+        },
+        "bpm": {
+          "bpm": 173.984,
+          "ok": true,
+          "reason": "dnb"
+        }
+      },
+      "b": {
+        "locate": {
+          "z": 6.683,
+          "cc": 0.6788,
+          "mix_t": 43.537,
+          "track_t": 41.935,
+          "n": 91
+        },
+        "bpm": {
+          "bpm": 173.984,
+          "ok": true,
+          "reason": "dnb"
+        }
+      },
+      "passed": true,
+      "thresh": {
+        "z": 6.0,
+        "cc": 0.28,
+        "bpm": [
+          169.0,
+          179.0
+        ]
+      },
+      "reasons": []
+    }
+  },
+  {
+    "id": "technimatic_liquicity2025__31",
+    "dj": "Technimatic",
+    "split": "train",
+    "mix_id": "technimatic_liquicity2025",
+    "mix_url": "https://www.youtube.com/watch?v=sLYQdlUB3Lc",
+    "pair": "Technimatic - Shifting Sands -> Technimatic - Secret Smile (ft. Lucy Kitchen)",
+    "t_a": 3150,
+    "t_b": 3260,
+    "a": {
+      "title": "Technimatic - Shifting Sands",
+      "yt": "2psLTf0VqTY"
+    },
+    "b": {
+      "title": "Technimatic - Secret Smile (ft. Lucy Kitchen)",
+      "yt": "gOt4iFvQNN0"
+    },
+    "pro_clip": "/workspace/mixes/protrans/clips/train/technimatic_liquicity2025__31/pro.wav",
+    "verdict": "admit",
+    "reason": null,
+    "talkover": {
+      "talk_s": 1.06,
+      "talk_frac": 0.017,
+      "flagged": false
+    },
+    "real_blend": {
+      "version": "real-blend-v3",
+      "level_db": -12.0,
+      "min_bars": 2.5,
+      "overlap_bars": 21.386,
+      "longest_overlap_bars": 7.974,
+      "references": [
+        0.482040502367616,
+        0.226247697935409
+      ],
+      "flagged": false,
+      "reason": null,
+      "dj": "Technimatic",
+      "split": "train",
+      "fingerprint": "708db7411d4d019b343bfd0830ba613d2978a7858382ed206abcd3e2a200e19b"
+    },
+    "gate": {
+      "a": {
+        "locate": {
+          "z": 7.442,
+          "cc": 0.5138,
+          "mix_t": 6.478,
+          "track_t": 158.755,
+          "n": 97
+        },
+        "bpm": {
+          "bpm": 173.971,
+          "ok": true,
+          "reason": "dnb"
+        }
+      },
+      "b": {
+        "locate": {
+          "z": 6.968,
+          "cc": 0.3985,
+          "mix_t": 36.711,
+          "track_t": 56.912,
+          "n": 110
+        },
+        "bpm": {
+          "bpm": 173.983,
+          "ok": true,
+          "reason": "dnb"
+        }
+      },
+      "passed": true,
+      "thresh": {
+        "z": 6.0,
+        "cc": 0.28,
+        "bpm": [
+          169.0,
+          179.0
+        ]
+      },
+      "reasons": []
+    }
   }
 ]

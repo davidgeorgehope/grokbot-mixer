@@ -89,14 +89,20 @@ if __name__ == '__main__':
     # default-vs-epg_drop engine A/B, never in a pro daily round), so it is today's pick. base b1201_base = current rules.json
     # + rules_env DEFAULTS (rules_env changed 11-30 23:53, so b1130_base is not reused). DROP_SWAP / PRO_FADE dropped from
     # the list: DROP_SWAP is no longer a forwarded rules key (11-29 flag audit) and PRO_FADE cannot run with BAND_EQ.
+    # 2026-12-02: admitted TRAIN pool was exhausted, so new TRAIN pairs were admitted through admit.process_mix
+    # (Technimatic @ Liquicity Festival 2025, official chapters; research_1202/daily/ingest_technimatic.py). Pick is the
+    # first admitted new pair. base b1202_base = current rules.json on the grown cohort. BASS_WAIT dropped (cannot run
+    # with BAND_EQ by design) and BAND_EQ_ADAPTIVE dropped (known pack_v5_adaptive hard fails, reverted 12-01).
+    # Added BAND_EQ_LATE_HANDOFF (12-01 research flag) and two general length/hint knobs.
     CANDS = [
         ('data_limits', {'DATA_LIMITS': 1}),
         ('section_exit', {'SECTION_EXIT': 1}),
         ('linger_guard', {'LINGER_GUARD': 1}),
         ('linger_shift', {'LINGER_SHIFT': 1}),
         ('exitpos', {'EXITPOS': 1}),
-        ('bass_wait', {'BASS_WAIT': 1}),
-        ('band_eq_adaptive', {'BAND_EQ_ADAPTIVE': 1}),
+        ('band_eq_late_handoff', {'BAND_EQ_LATE_HANDOFF': 1}),
         ('hint_005', {'hint_weight': 0.05}),
+        ('length_pref_8', {'length_pref': 8}),
+        ('near_hint_48', {'near_hint_bars': 48}),
     ]
     main(sys.argv[1], sys.argv[2], CANDS)

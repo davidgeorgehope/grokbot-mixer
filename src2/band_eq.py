@@ -667,7 +667,12 @@ def choose(sa, sb, a0, b0, X, usage=None, P=None):
     if x.shape[0] != P['n_feat']:
         raise BandEqError(f'pair feature size {x.shape[0]} != pack {P["n_feat"]}')
     if P.get('kind') == 'length':
-        return _choose_len(x, float(X), P)
+        c = _choose_len(x, float(X), P)
+        if highs_ovl_on():
+            c['params'][HIGHS_OVL_PARAM] = highs_ovl_value(x, X); c['highs_ovl'] = True
+        return c
+    if highs_ovl_on():
+        raise BandEqError('BAND_EQ_HIGHS_OVL is fitted for the length pack (pack_v4); this pack is template-based')
     rate = np.array(P['rates']); S = template_scores(x, P)
     adj = np.array([S[k] - usage_price(k, usage, rate) for k in range(P['K'])])
     order = [int(k) for k in np.argsort(-adj, kind='stable')]; k = order[0]
@@ -682,6 +687,49 @@ def choose(sa, sb, a0, b0, X, usage=None, P=None):
     usage[k] = usage.get(k, 0) + 1
     return dict(template=k, score=round(float(S[k]), 3), usage_price=round(float(S[k] - adj[k]), 3),
                 ranked=[dict(template=int(t), adj=round(float(adj[t]), 3)) for t in order], params=vals)
+
+
+def pair_class(x):
+    """'dd' when both decks sit in a drop at the window middle (pair_feats section codes), else 'other'. Live == corpus."""
+    return 'dd' if (SECN[int(x[3])] == 'drop' and SECN[int(x[19])] == 'drop') else 'other'
+
+
+# BAND_EQ_HIGHS_OVL (2026-12-02, issue #61; rollback BAND_EQ_HIGHS_OVL_OFF=1). highs.out.end_db comes from the pro outgoing
+# highs knob measured WHILE BOTH DECKS PLAY (protrans/replica/band_eq/fit_highs_ovl.py -> pack_v4/highs_ovl.json), not
+# pack_v4's end-of-blend value (a deck-separation leak once the pro fader is down: +5.3 dB median at 12-20 bars vs ~0 dB).
+# Length kernel (+ pair class when CV picks it), learned. Only this one parameter changes; bass/mids/fader curves are pack_v4.
+HIGHS_OVL_PATH = os.path.join(PACK_DIR, 'highs_ovl.json')
+HIGHS_OVL_PARAM = 'highs.out.end_db'
+_HOVL = {}
+
+
+def highs_ovl_on(env=None):
+    e = env if env is not None else os.environ
+    return _on(e.get('BAND_EQ_HIGHS_OVL')) and not _on(e.get('BAND_EQ_HIGHS_OVL_OFF'))
+
+
+def highs_ovl_table(path=None):
+    path = path or HIGHS_OVL_PATH
+    if path not in _HOVL:
+        if not os.path.exists(path):
+            raise BandEqError(f'BAND_EQ_HIGHS_OVL on but no table at {path} (run protrans/replica/band_eq/fit_highs_ovl.py)')
+        T = json.load(open(path))
+        T['_L'] = np.array([r['L'] for r in T['rows']], float); T['_V'] = np.array([r['v'] for r in T['rows']], float)
+        T['_C'] = np.array([r['cls'] for r in T['rows']])
+        _HOVL[path] = T
+    return _HOVL[path]
+
+
+def highs_ovl_value(x, X, T=None):
+    T = T or highs_ovl_table(); h = T['h'] if T['h'] is not None else float('inf')
+    m = (T['_C'] == pair_class(x)) if T['by_class'] else np.ones(len(T['_V']), bool)
+    return float(np.clip(wmedian(T['_V'][m], T['_L'][m], float(X), h), T['p5'], T['p95']))
+
+
+def pack_version(P=None, env=None):
+    """Pack version + active parameter overrides: a joint BAND_EQ_PICK record must come from the same override set."""
+    P = P or pack()
+    return P['version'] + ('+highs_ovl' if highs_ovl_on(env) else '')
 
 
 def _choose_len(x, X, P):
@@ -1044,8 +1092,8 @@ def apply_engine(decks, trans, sections_get, pinned=(), env=None, lows_of=None):
         key = f"{t['a']}>{t['b']}"
         if key in picks:  # joint picker's own choice for this window (parity: the ML path picks, this renders it)
             jp = picks.pop(key)
-            if jp.get('version') != P['version'] or set(jp['params']) != set(P['params']):
-                raise BandEqError(f'{key}: joint BAND_EQ record from pack {jp.get("version")} != {P["version"]}')
+            if jp.get('version') != pack_version(P, e) or set(jp['params']) != set(P['params']):
+                raise BandEqError(f'{key}: joint BAND_EQ record from pack {jp.get("version")} != {pack_version(P, e)}')
             usage[jp['template']] = usage.get(jp['template'], 0) + 1
             c = dict(template=jp['template'], score=jp['score'], usage_price=0.0, ranked=[], params=jp['params'], src='joint')
         else:
@@ -1096,7 +1144,7 @@ def apply_engine(decks, trans, sections_get, pinned=(), env=None, lows_of=None):
     lh = late_handoff_summary(plan, late_handoff_on(e))
     warn_late_handoff(lh)
     if P.get('kind') == 'length':
-        return dict(version=P['version'], superseded=sup, n_blends=len(trans), n_learned=len(plan), late_handoff=lh)
+        return dict(version=pack_version(P, e), superseded=sup, highs_ovl=highs_ovl_on(e), n_blends=len(trans), n_learned=len(plan), late_handoff=lh)
     rate = P['rates']; n = max(1, sum(usage.values()))
     return dict(version=P['version'], superseded=sup, usage={str(k): usage.get(k, 0) for k in range(P['K'])},
                 share_vs_pro={str(k): [round(usage.get(k, 0) / n, 3), rate[k]] for k in range(P['K'])},

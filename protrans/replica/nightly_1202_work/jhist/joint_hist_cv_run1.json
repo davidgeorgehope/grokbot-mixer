@@ -1,0 +1,674 @@
+{
+ "doc": "n1202 priority (c): does a DJ-style history input help the joint (exit, cue, length) picker?\nArms (same 11-28 joint export, v24lb training recipe: JOINT_LEN_BAL=1 JOINT_DJ_BAL=1, leaves 7, 150 trees, LEN_W 4; K seeds):\n  base   : the joint features only.\n  hist   : + 8 per-group 'history' columns computed ONLY from EARLIER transitions of the same mix (strict idx order):\n           n_prev (cap 12), share of 8/16/32-bar blends, share of mid-track leaves (>16 bars left after the blend), share drop>drop,\n           mean cue position (cue / n_bars_b), previous blend length. Training uses the pro's earlier decisions.\n  Test modes for hist: TF  = the pro's earlier decisions in the test mix (diagnostic: a style input taken from the real DJ; cannot count\n                             as a deployable win), SELF = the model's OWN earlier picks in the test mix, fed sequentially (deployable).\nDev: 5-fold grouped-by-DJ CV (folds as joint_picker.cv). fresh100 / official-33: models trained on all dev. Errors vs pro with boundary\ntolerance (picker_1119.acc_err). CI: paired bootstrap over whole mixes (4000, seed 20261202). No locked-holdout row is ever read.",
+ "K": 8,
+ "env": {
+  "JOINT_LEN_BAL": "1",
+  "JOINT_DJ_BAL": "1",
+  "JOINT_LEAVES": "7",
+  "JOINT_NEST": "150",
+  "JOINT_LEN_W": "4"
+ },
+ "sets": {
+  "dev_oof": {
+   "n": 1001,
+   "n_mixes": 124,
+   "base": {
+    "place": 70.36,
+    "exit_err": 48.57,
+    "cue_err": 21.79,
+    "exit_hit4": 0.15,
+    "exit_hit8": 0.198,
+    "exit_hit16": 0.277,
+    "cue_hit4": 0.212,
+    "cue_hit8": 0.27,
+    "cue_hit16": 0.529,
+    "len_hit": 0.455,
+    "len_mix": {
+     "8": 0.738,
+     "16": 0.19,
+     "32": 0.072
+    },
+    "style_mix": {
+     "drop>drop": 0.039,
+     "drop>in": 0.037,
+     "out>drop": 0.42,
+     "out>in": 0.504
+    }
+   },
+   "hist_tf": {
+    "place": 66.85,
+    "exit_err": 46.45,
+    "cue_err": 20.4,
+    "exit_hit4": 0.153,
+    "exit_hit8": 0.205,
+    "exit_hit16": 0.293,
+    "cue_hit4": 0.198,
+    "cue_hit8": 0.261,
+    "cue_hit16": 0.579,
+    "len_hit": 0.501,
+    "len_mix": {
+     "8": 0.68,
+     "16": 0.211,
+     "32": 0.109
+    },
+    "style_mix": {
+     "drop>drop": 0.061,
+     "drop>in": 0.037,
+     "out>drop": 0.495,
+     "out>in": 0.408
+    }
+   },
+   "hist_self": {
+    "place": 73.71,
+    "exit_err": 52.17,
+    "cue_err": 21.54,
+    "exit_hit4": 0.102,
+    "exit_hit8": 0.144,
+    "exit_hit16": 0.231,
+    "cue_hit4": 0.21,
+    "cue_hit8": 0.267,
+    "cue_hit16": 0.552,
+    "len_hit": 0.47,
+    "len_mix": {
+     "8": 0.836,
+     "16": 0.112,
+     "32": 0.052
+    },
+    "style_mix": {
+     "drop>drop": 0.097,
+     "drop>in": 0.07,
+     "out>drop": 0.45,
+     "out>in": 0.384
+    }
+   },
+   "engine_default": {
+    "place": 71.53,
+    "exit_err": 44.06,
+    "cue_err": 27.47,
+    "exit_hit4": 0.121,
+    "exit_hit8": 0.214,
+    "exit_hit16": 0.416,
+    "cue_hit4": 0.133,
+    "cue_hit8": 0.182,
+    "cue_hit16": 0.425,
+    "len_hit": 0.324,
+    "len_mix": {
+     "8": 0.0,
+     "16": 1.0,
+     "32": 0.0
+    },
+    "style_mix": {
+     "drop>drop": 0.019,
+     "drop>in": 0.338,
+     "out>drop": 0.042,
+     "out>in": 0.601
+    }
+   },
+   "ridegate": {
+    "place": 37.76,
+    "exit_err": 20.9,
+    "cue_err": 16.86,
+    "exit_hit4": 0.387,
+    "exit_hit8": 0.491,
+    "exit_hit16": 0.688,
+    "cue_hit4": 0.421,
+    "cue_hit8": 0.498,
+    "cue_hit16": 0.657,
+    "len_hit": 0.324,
+    "len_mix": {
+     "8": 0.0,
+     "16": 1.0,
+     "32": 0.0
+    },
+    "style_mix": {
+     "drop>drop": 0.171,
+     "drop>in": 0.168,
+     "out>drop": 0.28,
+     "out>in": 0.382
+    }
+   },
+   "pro": {
+    "len_mix": {
+     "8": 0.5,
+     "16": 0.324,
+     "32": 0.177
+    },
+    "style_mix": {
+     "drop>drop": 0.223,
+     "drop>in": 0.088,
+     "out>drop": 0.334,
+     "out>in": 0.356
+    }
+   },
+   "ci": {
+    "base-ridegate": [
+     32.6,
+     28.33,
+     36.94
+    ],
+    "hist_self-ridegate": [
+     35.95,
+     31.87,
+     39.92
+    ],
+    "hist_tf-ridegate": [
+     29.09,
+     24.21,
+     33.83
+    ],
+    "hist_self-base": [
+     3.35,
+     0.93,
+     5.88
+    ],
+    "hist_tf-base": [
+     -3.51,
+     -6.33,
+     -1.23
+    ],
+    "ridegate-engine_default": [
+     -33.78,
+     -37.2,
+     -30.29
+    ],
+    "base-engine_default": [
+     -1.17,
+     -6.98,
+     5.0
+    ]
+   },
+   "ci_len_hit": {
+    "hist_self-base": [
+     0.01,
+     -0.02,
+     0.04
+    ],
+    "hist_tf-base": [
+     0.05,
+     0.01,
+     0.08
+    ],
+    "base-ridegate": [
+     0.13,
+     0.06,
+     0.21
+    ]
+   },
+   "coverage": {
+    "base@25": {
+     "coverage": 0.251,
+     "place": 45.38
+    },
+    "base@50": {
+     "coverage": 0.5,
+     "place": 53.52
+    },
+    "base@75": {
+     "coverage": 0.751,
+     "place": 63.31
+    },
+    "base@100": {
+     "coverage": 1.0,
+     "place": 70.36
+    },
+    "hist_self@25": {
+     "coverage": 0.251,
+     "place": 45.44
+    },
+    "hist_self@50": {
+     "coverage": 0.5,
+     "place": 54.28
+    },
+    "hist_self@75": {
+     "coverage": 0.75,
+     "place": 64.64
+    },
+    "hist_self@100": {
+     "coverage": 1.0,
+     "place": 73.71
+    }
+   }
+  },
+  "fresh100": {
+   "n": 100,
+   "n_mixes": 10,
+   "base": {
+    "place": 64.15,
+    "exit_err": 38.38,
+    "cue_err": 25.77,
+    "exit_hit4": 0.23,
+    "exit_hit8": 0.3,
+    "exit_hit16": 0.37,
+    "cue_hit4": 0.23,
+    "cue_hit8": 0.27,
+    "cue_hit16": 0.54,
+    "len_hit": 0.43,
+    "len_mix": {
+     "8": 0.69,
+     "16": 0.07,
+     "32": 0.24
+    },
+    "style_mix": {
+     "drop>drop": 0.05,
+     "drop>in": 0.02,
+     "out>drop": 0.38,
+     "out>in": 0.55
+    }
+   },
+   "hist_tf": {
+    "place": 58.05,
+    "exit_err": 33.4,
+    "cue_err": 24.65,
+    "exit_hit4": 0.27,
+    "exit_hit8": 0.32,
+    "exit_hit16": 0.46,
+    "cue_hit4": 0.28,
+    "cue_hit8": 0.33,
+    "cue_hit16": 0.61,
+    "len_hit": 0.52,
+    "len_mix": {
+     "8": 0.49,
+     "16": 0.29,
+     "32": 0.22
+    },
+    "style_mix": {
+     "drop>drop": 0.11,
+     "drop>in": 0.03,
+     "out>drop": 0.34,
+     "out>in": 0.52
+    }
+   },
+   "hist_self": {
+    "place": 67.07,
+    "exit_err": 41.65,
+    "cue_err": 25.42,
+    "exit_hit4": 0.21,
+    "exit_hit8": 0.25,
+    "exit_hit16": 0.4,
+    "cue_hit4": 0.27,
+    "cue_hit8": 0.32,
+    "cue_hit16": 0.54,
+    "len_hit": 0.4,
+    "len_mix": {
+     "8": 1.0,
+     "16": 0.0,
+     "32": 0.0
+    },
+    "style_mix": {
+     "drop>drop": 0.19,
+     "drop>in": 0.17,
+     "out>drop": 0.34,
+     "out>in": 0.3
+    }
+   },
+   "engine_default": {
+    "place": 86.56,
+    "exit_err": 56.92,
+    "cue_err": 29.64,
+    "exit_hit4": 0.06,
+    "exit_hit8": 0.13,
+    "exit_hit16": 0.26,
+    "cue_hit4": 0.15,
+    "cue_hit8": 0.19,
+    "cue_hit16": 0.53,
+    "len_hit": 0.4,
+    "len_mix": {
+     "8": 0.0,
+     "16": 1.0,
+     "32": 0.0
+    },
+    "style_mix": {
+     "drop>drop": 0.01,
+     "drop>in": 0.45,
+     "out>drop": 0.01,
+     "out>in": 0.53
+    }
+   },
+   "ridegate": {
+    "place": 64.23,
+    "exit_err": 39.2,
+    "cue_err": 25.04,
+    "exit_hit4": 0.22,
+    "exit_hit8": 0.26,
+    "exit_hit16": 0.44,
+    "cue_hit4": 0.21,
+    "cue_hit8": 0.24,
+    "cue_hit16": 0.53,
+    "len_hit": 0.4,
+    "len_mix": {
+     "8": 0.0,
+     "16": 1.0,
+     "32": 0.0
+    },
+    "style_mix": {
+     "drop>drop": 0.12,
+     "drop>in": 0.2,
+     "out>drop": 0.26,
+     "out>in": 0.42
+    }
+   },
+   "pro": {
+    "len_mix": {
+     "8": 0.4,
+     "16": 0.4,
+     "32": 0.2
+    },
+    "style_mix": {
+     "drop>drop": 0.25,
+     "drop>in": 0.05,
+     "out>drop": 0.27,
+     "out>in": 0.43
+    }
+   },
+   "ci": {
+    "base-ridegate": [
+     -0.08,
+     -10.56,
+     17.29
+    ],
+    "hist_self-ridegate": [
+     2.84,
+     -3.7,
+     10.42
+    ],
+    "hist_tf-ridegate": [
+     -6.19,
+     -14.15,
+     5.92
+    ],
+    "hist_self-base": [
+     2.92,
+     -15.52,
+     14.83
+    ],
+    "hist_tf-base": [
+     -6.11,
+     -14.58,
+     0.92
+    ],
+    "ridegate-engine_default": [
+     -22.33,
+     -28.59,
+     -11.69
+    ],
+    "base-engine_default": [
+     -22.4,
+     -38.43,
+     3.63
+    ]
+   },
+   "ci_len_hit": {
+    "hist_self-base": [
+     -0.03,
+     -0.17,
+     0.06
+    ],
+    "hist_tf-base": [
+     0.09,
+     -0.03,
+     0.22
+    ],
+    "base-ridegate": [
+     0.03,
+     -0.21,
+     0.35
+    ]
+   },
+   "coverage": {
+    "base@25": {
+     "coverage": 0.25,
+     "place": 62.03
+    },
+    "base@50": {
+     "coverage": 0.5,
+     "place": 59.53
+    },
+    "base@75": {
+     "coverage": 0.75,
+     "place": 63.92
+    },
+    "base@100": {
+     "coverage": 1.0,
+     "place": 64.15
+    },
+    "hist_self@25": {
+     "coverage": 0.25,
+     "place": 64.11
+    },
+    "hist_self@50": {
+     "coverage": 0.5,
+     "place": 65.01
+    },
+    "hist_self@75": {
+     "coverage": 0.75,
+     "place": 67.14
+    },
+    "hist_self@100": {
+     "coverage": 1.0,
+     "place": 67.07
+    }
+   }
+  },
+  "official33": {
+   "n": 33,
+   "n_mixes": 6,
+   "base": {
+    "place": 57.29,
+    "exit_err": 27.76,
+    "cue_err": 29.53,
+    "exit_hit4": 0.121,
+    "exit_hit8": 0.182,
+    "exit_hit16": 0.394,
+    "cue_hit4": 0.152,
+    "cue_hit8": 0.152,
+    "cue_hit16": 0.303,
+    "len_hit": 0.364,
+    "len_mix": {
+     "8": 0.576,
+     "16": 0.0,
+     "32": 0.424
+    },
+    "style_mix": {
+     "drop>drop": 0.03,
+     "drop>in": 0.03,
+     "out>drop": 0.242,
+     "out>in": 0.697
+    }
+   },
+   "hist_tf": {
+    "place": 63.41,
+    "exit_err": 34.06,
+    "cue_err": 29.35,
+    "exit_hit4": 0.091,
+    "exit_hit8": 0.091,
+    "exit_hit16": 0.364,
+    "cue_hit4": 0.212,
+    "cue_hit8": 0.212,
+    "cue_hit16": 0.364,
+    "len_hit": 0.545,
+    "len_mix": {
+     "8": 0.333,
+     "16": 0.061,
+     "32": 0.606
+    },
+    "style_mix": {
+     "drop>drop": 0.03,
+     "drop>in": 0.03,
+     "out>drop": 0.242,
+     "out>in": 0.697
+    }
+   },
+   "hist_self": {
+    "place": 84.22,
+    "exit_err": 53.17,
+    "cue_err": 31.05,
+    "exit_hit4": 0.03,
+    "exit_hit8": 0.03,
+    "exit_hit16": 0.182,
+    "cue_hit4": 0.121,
+    "cue_hit8": 0.121,
+    "cue_hit16": 0.242,
+    "len_hit": 0.121,
+    "len_mix": {
+     "8": 1.0,
+     "16": 0.0,
+     "32": 0.0
+    },
+    "style_mix": {
+     "drop>drop": 0.152,
+     "drop>in": 0.091,
+     "out>drop": 0.242,
+     "out>in": 0.515
+    }
+   },
+   "engine_default": {
+    "place": 99.15,
+    "exit_err": 68.32,
+    "cue_err": 30.82,
+    "exit_hit4": 0.0,
+    "exit_hit8": 0.0,
+    "exit_hit16": 0.03,
+    "cue_hit4": 0.152,
+    "cue_hit8": 0.212,
+    "cue_hit16": 0.485,
+    "len_hit": 0.273,
+    "len_mix": {
+     "8": 0.0,
+     "16": 0.97,
+     "32": 0.03
+    },
+    "style_mix": {
+     "drop>drop": 0.03,
+     "drop>in": 0.545,
+     "out>drop": 0.0,
+     "out>in": 0.424
+    }
+   },
+   "ridegate": {
+    "place": 78.51,
+    "exit_err": 48.73,
+    "cue_err": 29.77,
+    "exit_hit4": 0.121,
+    "exit_hit8": 0.121,
+    "exit_hit16": 0.242,
+    "cue_hit4": 0.091,
+    "cue_hit8": 0.091,
+    "cue_hit16": 0.424,
+    "len_hit": 0.273,
+    "len_mix": {
+     "8": 0.0,
+     "16": 0.97,
+     "32": 0.03
+    },
+    "style_mix": {
+     "drop>drop": 0.091,
+     "drop>in": 0.152,
+     "out>drop": 0.242,
+     "out>in": 0.515
+    }
+   },
+   "pro": {
+    "len_mix": {
+     "8": 0.121,
+     "16": 0.242,
+     "32": 0.636
+    },
+    "style_mix": {
+     "drop>drop": 0.152,
+     "drop>in": 0.242,
+     "out>drop": 0.03,
+     "out>in": 0.576
+    }
+   },
+   "ci": {
+    "base-ridegate": [
+     -21.21,
+     -43.27,
+     6.0
+    ],
+    "hist_self-ridegate": [
+     5.71,
+     -24.3,
+     19.56
+    ],
+    "hist_tf-ridegate": [
+     -15.09,
+     -41.15,
+     8.44
+    ],
+    "hist_self-base": [
+     26.92,
+     -5.99,
+     49.28
+    ],
+    "hist_tf-base": [
+     6.12,
+     -1.34,
+     11.88
+    ],
+    "ridegate-engine_default": [
+     -20.64,
+     -27.57,
+     -4.69
+    ],
+    "base-engine_default": [
+     -41.85,
+     -57.63,
+     -16.53
+    ]
+   },
+   "ci_len_hit": {
+    "hist_self-base": [
+     -0.24,
+     -0.32,
+     -0.1
+    ],
+    "hist_tf-base": [
+     0.18,
+     -0.04,
+     0.38
+    ],
+    "base-ridegate": [
+     0.09,
+     -0.12,
+     0.33
+    ]
+   },
+   "coverage": {
+    "base@25": {
+     "coverage": 0.273,
+     "place": 74.72
+    },
+    "base@50": {
+     "coverage": 0.515,
+     "place": 69.14
+    },
+    "base@75": {
+     "coverage": 0.758,
+     "place": 62.66
+    },
+    "base@100": {
+     "coverage": 1.0,
+     "place": 57.29
+    },
+    "hist_self@25": {
+     "coverage": 0.273,
+     "place": 83.68
+    },
+    "hist_self@50": {
+     "coverage": 0.515,
+     "place": 73.76
+    },
+    "hist_self@75": {
+     "coverage": 0.758,
+     "place": 79.06
+    },
+    "hist_self@100": {
+     "coverage": 1.0,
+     "place": 84.22
+    }
+   }
+  }
+ },
+ "note_ridegate_dev": "ridegate pack was fitted on these dev rows: its dev number is IN-SAMPLE (optimistic). fresh100 / official33 are out-of-sample for every arm."
+}

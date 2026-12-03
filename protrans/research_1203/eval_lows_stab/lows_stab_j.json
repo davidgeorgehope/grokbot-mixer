@@ -1,0 +1,917 @@
+{
+ "eng": "j",
+ "triggered": [
+  "alpha_rhythm_u3OiUhgnfkE__04",
+  "alpha_rhythm_u3OiUhgnfkE__07"
+ ],
+ "log": {
+  "alpha_rhythm_u3OiUhgnfkE__04": {
+   "decision": "moved",
+   "from_win": [
+    "n",
+    168,
+    null,
+    40,
+    32
+   ],
+   "to_win": [
+    "n",
+    144,
+    null,
+    32,
+    8
+   ],
+   "base_hole": 28.68,
+   "new_hole": 15.45,
+   "move_bars": 32,
+   "n_cands": 5
+  },
+  "alpha_rhythm_u3OiUhgnfkE__07": {
+   "decision": "moved",
+   "from_win": [
+    "n",
+    128,
+    null,
+    24,
+    16
+   ],
+   "to_win": [
+    "n",
+    136,
+    null,
+    32,
+    32
+   ],
+   "base_hole": 25.76,
+   "new_hole": 2.62,
+   "move_bars": 16,
+   "n_cands": 6
+  }
+ },
+ "base": {
+  "alpha_rhythm_u3OiUhgnfkE__04": {
+   "id": "alpha_rhythm_u3OiUhgnfkE__04",
+   "v1": 28.46,
+   "v2": 28.69,
+   "bass_stem": 35.66,
+   "hc": {
+    "hard_fail": false,
+    "beat_clash": false,
+    "bass_hole": false,
+    "pumping": false,
+    "pump_db": 2.8,
+    "lows_dip_db": 38.1
+   },
+   "lows_hole": 28.68,
+   "lows_hole_flag": true,
+   "se": [
+    136.0,
+    168.0
+   ],
+   "fam": "ridegate_live",
+   "win": [
+    "n",
+    168,
+    null,
+    40,
+    32
+   ],
+   "X": 32,
+   "in_bass": {
+    "kind": "first",
+    "at": 10.0,
+    "src_bar": 50.0,
+    "cut_anchor": "in_bass",
+    "late_handoff_delta": null
+   },
+   "spec": {
+    "Scol": 0.832,
+    "Scty": 0.7057,
+    "pcol": 0.0281,
+    "pcty": 2.6822,
+    "banger_clash_rate": 0.0517
+   },
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": -12.54,
+    "highs_bf": 0,
+    "fader_bf": 2,
+    "hats_rise": -8.43,
+    "highs_rise": -7.11,
+    "n_ovl": 2
+   },
+   "eq": {
+    "highs_out_end_db": 0.56,
+    "version": "band_eq_v4_len_2026-11-29"
+   },
+   "_move": -1
+  },
+  "alpha_rhythm_u3OiUhgnfkE__07": {
+   "id": "alpha_rhythm_u3OiUhgnfkE__07",
+   "v1": 37.38,
+   "v2": 36.64,
+   "bass_stem": 69.97,
+   "hc": {
+    "hard_fail": false,
+    "beat_clash": false,
+    "bass_hole": false,
+    "pumping": false,
+    "pump_db": 1.8,
+    "lows_dip_db": 32.4
+   },
+   "lows_hole": 25.76,
+   "lows_hole_flag": true,
+   "se": [
+    112.0,
+    128.0
+   ],
+   "fam": "ridegate_live",
+   "win": [
+    "n",
+    128,
+    null,
+    24,
+    16
+   ],
+   "X": 16,
+   "in_bass": {
+    "kind": "first",
+    "at": 11.0,
+    "src_bar": 35.0,
+    "cut_anchor": "in_bass",
+    "late_handoff_delta": null
+   },
+   "spec": {
+    "Scol": 0.8776,
+    "Scty": 0.7381,
+    "pcol": 0.02,
+    "pcty": 2.3369,
+    "banger_clash_rate": 0.1663
+   },
+   "dd": {
+    "L": 16,
+    "out_hi_ovl": 0.0,
+    "highs_bf": 8,
+    "fader_bf": 10,
+    "hats_rise": -3.46,
+    "highs_rise": -1.47,
+    "n_ovl": 5
+   },
+   "eq": {
+    "highs_out_end_db": 6.0,
+    "version": "band_eq_v4_len_2026-11-29"
+   },
+   "_move": -1
+  }
+ },
+ "final": {
+  "alpha_rhythm_u3OiUhgnfkE__04": {
+   "id": "alpha_rhythm_u3OiUhgnfkE__04",
+   "v1": 24.17,
+   "v2": 23.33,
+   "bass_stem": 31.02,
+   "hc": {
+    "hard_fail": false,
+    "beat_clash": false,
+    "bass_hole": false,
+    "pumping": false,
+    "pump_db": 0.0,
+    "lows_dip_db": 27.5
+   },
+   "lows_hole": 15.45,
+   "lows_hole_flag": false,
+   "se": [
+    136.0,
+    144.0
+   ],
+   "fam": "ridegate_live",
+   "win": [
+    "n",
+    144,
+    null,
+    32,
+    8
+   ],
+   "X": 8,
+   "in_bass": {
+    "kind": "never",
+    "at": null,
+    "src_bar": null,
+    "cut_anchor": "fader_cross",
+    "late_handoff_delta": null
+   },
+   "spec": {
+    "Scol": 0.7713,
+    "Scty": 0.7045,
+    "pcol": 0.0397,
+    "pcty": 2.6955,
+    "banger_clash_rate": 0.0395
+   },
+   "dd": {
+    "L": 8,
+    "out_hi_ovl": null,
+    "highs_bf": 0,
+    "fader_bf": 1,
+    "hats_rise": null,
+    "highs_rise": null,
+    "n_ovl": 1
+   },
+   "eq": {
+    "highs_out_end_db": 5.41,
+    "version": "band_eq_v4_len_2026-11-29"
+   },
+   "_move": 32
+  },
+  "alpha_rhythm_u3OiUhgnfkE__07": {
+   "id": "alpha_rhythm_u3OiUhgnfkE__07",
+   "v1": 22.5,
+   "v2": 22.89,
+   "bass_stem": 18.59,
+   "hc": {
+    "hard_fail": false,
+    "beat_clash": false,
+    "bass_hole": false,
+    "pumping": false,
+    "pump_db": 0.9,
+    "lows_dip_db": 3.4
+   },
+   "lows_hole": 2.62,
+   "lows_hole_flag": false,
+   "se": [
+    104.0,
+    136.0
+   ],
+   "fam": "ridegate_live",
+   "win": [
+    "n",
+    136,
+    null,
+    32,
+    32
+   ],
+   "X": 32,
+   "in_bass": {
+    "kind": "first",
+    "at": 3.0,
+    "src_bar": 35.0,
+    "cut_anchor": "in_bass",
+    "late_handoff_delta": null
+   },
+   "spec": {
+    "Scol": 0.8108,
+    "Scty": 0.8058,
+    "pcol": 0.0321,
+    "pcty": 1.6615,
+    "banger_clash_rate": 0.2493
+   },
+   "dd": {
+    "L": 32,
+    "out_hi_ovl": 0.0,
+    "highs_bf": 6,
+    "fader_bf": 11,
+    "hats_rise": 0.69,
+    "highs_rise": 0.69,
+    "n_ovl": 7
+   },
+   "eq": {
+    "highs_out_end_db": 0.56,
+    "version": "band_eq_v4_len_2026-11-29"
+   },
+   "_move": 16
+  }
+ },
+ "all_cands": {
+  "alpha_rhythm_u3OiUhgnfkE__04": [
+   {
+    "id": "alpha_rhythm_u3OiUhgnfkE__04",
+    "v1": 22.69,
+    "v2": 22.78,
+    "bass_stem": 30.22,
+    "hc": {
+     "hard_fail": false,
+     "beat_clash": false,
+     "bass_hole": false,
+     "pumping": false,
+     "pump_db": 3.5,
+     "lows_dip_db": 38.1
+    },
+    "lows_hole": 26.17,
+    "lows_hole_flag": true,
+    "se": [
+     136.0,
+     168.0
+    ],
+    "fam": "ridegate_live",
+    "win": [
+     "n",
+     168,
+     null,
+     48,
+     32
+    ],
+    "X": 32,
+    "in_bass": {
+     "kind": "first",
+     "at": 2.0,
+     "src_bar": 50.0,
+     "cut_anchor": "in_bass",
+     "late_handoff_delta": null
+    },
+    "spec": {
+     "Scol": 0.9019,
+     "Scty": 0.675,
+     "pcol": 0.0158,
+     "pcty": 3.0251,
+     "banger_clash_rate": 0.0615
+    },
+    "dd": {
+     "L": 32,
+     "out_hi_ovl": null,
+     "highs_bf": 0,
+     "fader_bf": 1,
+     "hats_rise": null,
+     "highs_rise": null,
+     "n_ovl": 1
+    },
+    "eq": {
+     "highs_out_end_db": 0.56,
+     "version": "band_eq_v4_len_2026-11-29"
+    },
+    "_move": 8
+   },
+   {
+    "id": "alpha_rhythm_u3OiUhgnfkE__04",
+    "v1": 25.87,
+    "v2": 24.64,
+    "bass_stem": 61.33,
+    "hc": {
+     "hard_fail": false,
+     "beat_clash": false,
+     "bass_hole": false,
+     "pumping": false,
+     "pump_db": 1.5,
+     "lows_dip_db": 26.7
+    },
+    "lows_hole": 22.94,
+    "lows_hole_flag": false,
+    "se": [
+     136.0,
+     144.0
+    ],
+    "fam": "ridegate_live",
+    "win": [
+     "n",
+     144,
+     null,
+     48,
+     8
+    ],
+    "X": 8,
+    "in_bass": {
+     "kind": "first",
+     "at": 2.0,
+     "src_bar": 50.0,
+     "cut_anchor": "in_bass",
+     "late_handoff_delta": null
+    },
+    "spec": {
+     "Scol": 0.9193,
+     "Scty": 0.7694,
+     "pcol": 0.0129,
+     "pcty": 2.0177,
+     "banger_clash_rate": 0.0329
+    },
+    "dd": {
+     "L": 8,
+     "out_hi_ovl": null,
+     "highs_bf": 0,
+     "fader_bf": 0,
+     "hats_rise": null,
+     "highs_rise": null,
+     "n_ovl": 0
+    },
+    "eq": {
+     "highs_out_end_db": 5.41,
+     "version": "band_eq_v4_len_2026-11-29"
+    },
+    "_move": 32
+   },
+   {
+    "id": "alpha_rhythm_u3OiUhgnfkE__04",
+    "v1": 24.17,
+    "v2": 23.33,
+    "bass_stem": 31.02,
+    "hc": {
+     "hard_fail": false,
+     "beat_clash": false,
+     "bass_hole": false,
+     "pumping": false,
+     "pump_db": 0.0,
+     "lows_dip_db": 27.5
+    },
+    "lows_hole": 15.45,
+    "lows_hole_flag": false,
+    "se": [
+     136.0,
+     144.0
+    ],
+    "fam": "ridegate_live",
+    "win": [
+     "n",
+     144,
+     null,
+     32,
+     8
+    ],
+    "X": 8,
+    "in_bass": {
+     "kind": "never",
+     "at": null,
+     "src_bar": null,
+     "cut_anchor": "fader_cross",
+     "late_handoff_delta": null
+    },
+    "spec": {
+     "Scol": 0.7713,
+     "Scty": 0.7045,
+     "pcol": 0.0397,
+     "pcty": 2.6955,
+     "banger_clash_rate": 0.0395
+    },
+    "dd": {
+     "L": 8,
+     "out_hi_ovl": null,
+     "highs_bf": 0,
+     "fader_bf": 1,
+     "hats_rise": null,
+     "highs_rise": null,
+     "n_ovl": 1
+    },
+    "eq": {
+     "highs_out_end_db": 5.41,
+     "version": "band_eq_v4_len_2026-11-29"
+    },
+    "_move": 32
+   },
+   {
+    "id": "alpha_rhythm_u3OiUhgnfkE__04",
+    "v1": 27.41,
+    "v2": 21.36,
+    "bass_stem": 62.96,
+    "hc": {
+     "hard_fail": false,
+     "beat_clash": false,
+     "bass_hole": false,
+     "pumping": false,
+     "pump_db": 2.2,
+     "lows_dip_db": 35.7
+    },
+    "lows_hole": 30.53,
+    "lows_hole_flag": true,
+    "se": [
+     136.0,
+     152.0
+    ],
+    "fam": "ridegate_live",
+    "win": [
+     "n",
+     152,
+     null,
+     48,
+     16
+    ],
+    "X": 16,
+    "in_bass": {
+     "kind": "first",
+     "at": 2.0,
+     "src_bar": 50.0,
+     "cut_anchor": "in_bass",
+     "late_handoff_delta": null
+    },
+    "spec": {
+     "Scol": 0.8581,
+     "Scty": 0.7303,
+     "pcol": 0.0234,
+     "pcty": 2.4184,
+     "banger_clash_rate": 0.0925
+    },
+    "dd": {
+     "L": 16,
+     "out_hi_ovl": -13.09,
+     "highs_bf": 0,
+     "fader_bf": 0,
+     "hats_rise": -3.06,
+     "highs_rise": -3.72,
+     "n_ovl": 2
+    },
+    "eq": {
+     "highs_out_end_db": 6.0,
+     "version": "band_eq_v4_len_2026-11-29"
+    },
+    "_move": 24
+   },
+   {
+    "id": "alpha_rhythm_u3OiUhgnfkE__04",
+    "v1": 31.19,
+    "v2": 31.7,
+    "bass_stem": 41.94,
+    "hc": {
+     "hard_fail": false,
+     "beat_clash": false,
+     "bass_hole": false,
+     "pumping": false,
+     "pump_db": 2.5,
+     "lows_dip_db": 37.6
+    },
+    "lows_hole": 26.69,
+    "lows_hole_flag": true,
+    "se": [
+     136.0,
+     144.0
+    ],
+    "fam": "ridegate_live",
+    "win": [
+     "n",
+     144,
+     null,
+     40,
+     8
+    ],
+    "X": 8,
+    "in_bass": {
+     "kind": "first",
+     "at": 10.0,
+     "src_bar": 50.0,
+     "cut_anchor": "in_bass",
+     "late_handoff_delta": null
+    },
+    "spec": {
+     "Scol": 0.7144,
+     "Scty": 0.5072,
+     "pcol": 0.0514,
+     "pcty": 5.224,
+     "banger_clash_rate": 0.0329
+    },
+    "dd": {
+     "L": 8,
+     "out_hi_ovl": null,
+     "highs_bf": 0,
+     "fader_bf": 0,
+     "hats_rise": null,
+     "highs_rise": null,
+     "n_ovl": 0
+    },
+    "eq": {
+     "highs_out_end_db": 5.41,
+     "version": "band_eq_v4_len_2026-11-29"
+    },
+    "_move": 24
+   }
+  ],
+  "alpha_rhythm_u3OiUhgnfkE__07": [
+   {
+    "id": "alpha_rhythm_u3OiUhgnfkE__07",
+    "v1": 35.24,
+    "v2": 33.09,
+    "bass_stem": 57.21,
+    "hc": {
+     "hard_fail": false,
+     "beat_clash": false,
+     "bass_hole": false,
+     "pumping": false,
+     "pump_db": 0.7,
+     "lows_dip_db": -2.6
+    },
+    "lows_hole": 3.33,
+    "lows_hole_flag": false,
+    "se": [
+     120.0,
+     128.0
+    ],
+    "fam": "ridegate_live",
+    "win": [
+     "n",
+     128,
+     null,
+     32,
+     8
+    ],
+    "X": 8,
+    "in_bass": {
+     "kind": "first",
+     "at": 3.0,
+     "src_bar": 35.0,
+     "cut_anchor": "in_bass",
+     "late_handoff_delta": null
+    },
+    "spec": {
+     "Scol": 0.9176,
+     "Scty": 0.7445,
+     "pcol": 0.0131,
+     "pcty": 2.2703,
+     "banger_clash_rate": 0.0882
+    },
+    "dd": {
+     "L": 8,
+     "out_hi_ovl": -0.76,
+     "highs_bf": 2,
+     "fader_bf": 3,
+     "hats_rise": 0.22,
+     "highs_rise": -1.77,
+     "n_ovl": 3
+    },
+    "eq": {
+     "highs_out_end_db": 5.41,
+     "version": "band_eq_v4_len_2026-11-29"
+    },
+    "_move": 8
+   },
+   {
+    "id": "alpha_rhythm_u3OiUhgnfkE__07",
+    "v1": 24.69,
+    "v2": 25.8,
+    "bass_stem": 44.22,
+    "hc": {
+     "hard_fail": false,
+     "beat_clash": false,
+     "bass_hole": false,
+     "pumping": false,
+     "pump_db": 0.5,
+     "lows_dip_db": 8.3
+    },
+    "lows_hole": 6.29,
+    "lows_hole_flag": false,
+    "se": [
+     112.0,
+     128.0
+    ],
+    "fam": "ridegate_live",
+    "win": [
+     "n",
+     128,
+     null,
+     32,
+     16
+    ],
+    "X": 16,
+    "in_bass": {
+     "kind": "first",
+     "at": 3.0,
+     "src_bar": 35.0,
+     "cut_anchor": "in_bass",
+     "late_handoff_delta": null
+    },
+    "spec": {
+     "Scol": 0.8844,
+     "Scty": 0.7885,
+     "pcol": 0.0188,
+     "pcty": 1.829,
+     "banger_clash_rate": 0.1919
+    },
+    "dd": {
+     "L": 16,
+     "out_hi_ovl": 0.0,
+     "highs_bf": 5,
+     "fader_bf": 6,
+     "hats_rise": -3.53,
+     "highs_rise": -1.34,
+     "n_ovl": 5
+    },
+    "eq": {
+     "highs_out_end_db": 6.0,
+     "version": "band_eq_v4_len_2026-11-29"
+    },
+    "_move": 8
+   },
+   {
+    "id": "alpha_rhythm_u3OiUhgnfkE__07",
+    "v1": 26.89,
+    "v2": 27.14,
+    "bass_stem": 14.7,
+    "hc": {
+     "hard_fail": false,
+     "beat_clash": false,
+     "bass_hole": false,
+     "pumping": false,
+     "pump_db": 1.3,
+     "lows_dip_db": 2.6
+    },
+    "lows_hole": 3.33,
+    "lows_hole_flag": false,
+    "se": [
+     104.0,
+     136.0
+    ],
+    "fam": "ridegate_live",
+    "win": [
+     "n",
+     136,
+     null,
+     24,
+     32
+    ],
+    "X": 32,
+    "in_bass": {
+     "kind": "first",
+     "at": 11.0,
+     "src_bar": 35.0,
+     "cut_anchor": "in_bass",
+     "late_handoff_delta": null
+    },
+    "spec": {
+     "Scol": 0.9024,
+     "Scty": 0.8158,
+     "pcol": 0.0157,
+     "pcty": 1.5667,
+     "banger_clash_rate": 0.2251
+    },
+    "dd": {
+     "L": 32,
+     "out_hi_ovl": 0.0,
+     "highs_bf": 7,
+     "fader_bf": 7,
+     "hats_rise": 0.67,
+     "highs_rise": 0.67,
+     "n_ovl": 7
+    },
+    "eq": {
+     "highs_out_end_db": 0.56,
+     "version": "band_eq_v4_len_2026-11-29"
+    },
+    "_move": 8
+   },
+   {
+    "id": "alpha_rhythm_u3OiUhgnfkE__07",
+    "v1": 28.18,
+    "v2": 23.94,
+    "bass_stem": 20.99,
+    "hc": {
+     "hard_fail": false,
+     "beat_clash": false,
+     "bass_hole": false,
+     "pumping": false,
+     "pump_db": 0.8,
+     "lows_dip_db": 2.2
+    },
+    "lows_hole": 3.33,
+    "lows_hole_flag": false,
+    "se": [
+     112.0,
+     120.0
+    ],
+    "fam": "ridegate_live",
+    "win": [
+     "n",
+     120,
+     null,
+     32,
+     8
+    ],
+    "X": 8,
+    "in_bass": {
+     "kind": "first",
+     "at": 3.0,
+     "src_bar": 35.0,
+     "cut_anchor": "in_bass",
+     "late_handoff_delta": null
+    },
+    "spec": {
+     "Scol": 0.8583,
+     "Scty": 0.8108,
+     "pcol": 0.0233,
+     "pcty": 1.6142,
+     "banger_clash_rate": 0.1303
+    },
+    "dd": {
+     "L": 8,
+     "out_hi_ovl": 1.18,
+     "highs_bf": 3,
+     "fader_bf": 3,
+     "hats_rise": -3.35,
+     "highs_rise": 0.39,
+     "n_ovl": 2
+    },
+    "eq": {
+     "highs_out_end_db": 5.41,
+     "version": "band_eq_v4_len_2026-11-29"
+    },
+    "_move": 16
+   },
+   {
+    "id": "alpha_rhythm_u3OiUhgnfkE__07",
+    "v1": 22.5,
+    "v2": 22.89,
+    "bass_stem": 18.59,
+    "hc": {
+     "hard_fail": false,
+     "beat_clash": false,
+     "bass_hole": false,
+     "pumping": false,
+     "pump_db": 0.9,
+     "lows_dip_db": 3.4
+    },
+    "lows_hole": 2.62,
+    "lows_hole_flag": false,
+    "se": [
+     104.0,
+     136.0
+    ],
+    "fam": "ridegate_live",
+    "win": [
+     "n",
+     136,
+     null,
+     32,
+     32
+    ],
+    "X": 32,
+    "in_bass": {
+     "kind": "first",
+     "at": 3.0,
+     "src_bar": 35.0,
+     "cut_anchor": "in_bass",
+     "late_handoff_delta": null
+    },
+    "spec": {
+     "Scol": 0.8108,
+     "Scty": 0.8058,
+     "pcol": 0.0321,
+     "pcty": 1.6615,
+     "banger_clash_rate": 0.2493
+    },
+    "dd": {
+     "L": 32,
+     "out_hi_ovl": 0.0,
+     "highs_bf": 6,
+     "fader_bf": 11,
+     "hats_rise": 0.69,
+     "highs_rise": 0.69,
+     "n_ovl": 7
+    },
+    "eq": {
+     "highs_out_end_db": 0.56,
+     "version": "band_eq_v4_len_2026-11-29"
+    },
+    "_move": 16
+   },
+   {
+    "id": "alpha_rhythm_u3OiUhgnfkE__07",
+    "v1": 33.39,
+    "v2": 31.12,
+    "bass_stem": 35.32,
+    "hc": {
+     "hard_fail": false,
+     "beat_clash": false,
+     "bass_hole": false,
+     "pumping": false,
+     "pump_db": 0.0,
+     "lows_dip_db": -1.7
+    },
+    "lows_hole": 20.98,
+    "lows_hole_flag": false,
+    "se": [
+     120.0,
+     128.0
+    ],
+    "fam": "ridegate_live",
+    "win": [
+     "n",
+     128,
+     null,
+     24,
+     8
+    ],
+    "X": 8,
+    "in_bass": {
+     "kind": "first",
+     "at": 11.0,
+     "src_bar": 35.0,
+     "cut_anchor": "in_bass",
+     "late_handoff_delta": null
+    },
+    "spec": {
+     "Scol": 0.7763,
+     "Scty": 0.6942,
+     "pcol": 0.0387,
+     "pcty": 2.8083,
+     "banger_clash_rate": 0.0868
+    },
+    "dd": {
+     "L": 8,
+     "out_hi_ovl": -0.78,
+     "highs_bf": 2,
+     "fader_bf": 4,
+     "hats_rise": -0.18,
+     "highs_rise": -1.76,
+     "n_ovl": 3
+    },
+    "eq": {
+     "highs_out_end_db": 5.41,
+     "version": "band_eq_v4_len_2026-11-29"
+    },
+    "_move": 0
+   }
+  ]
+ },
+ "sec": 311.4
+}

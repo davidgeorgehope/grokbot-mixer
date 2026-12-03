@@ -1,0 +1,464 @@
+{
+ "variant": "n1203f_def",
+ "summary": {
+  "clean": {
+   "n": 6,
+   "flag_clash": 0.0,
+   "flag_hole": 0.0,
+   "flag_pump": 0.167,
+   "flag_lhole": 0.167,
+   "any_official": 0.167
+  },
+  "clash60": {
+   "n": 6,
+   "flag_clash": 0.333,
+   "flag_hole": 0.0,
+   "flag_pump": 0.167,
+   "flag_lhole": 0.167,
+   "any_official": 0.5
+  },
+  "clash110": {
+   "n": 6,
+   "flag_clash": 0.167,
+   "flag_hole": 0.0,
+   "flag_pump": 0.167,
+   "flag_lhole": 0.167,
+   "any_official": 0.333
+  },
+  "hole4": {
+   "n": 6,
+   "flag_clash": 0.0,
+   "flag_hole": 0.0,
+   "flag_pump": 0.333,
+   "flag_lhole": 1.0,
+   "any_official": 0.333
+  },
+  "hole8": {
+   "n": 6,
+   "flag_clash": 0.0,
+   "flag_hole": 0.0,
+   "flag_pump": 0.167,
+   "flag_lhole": 0.833,
+   "any_official": 0.167
+  },
+  "pump": {
+   "n": 6,
+   "flag_clash": 0.0,
+   "flag_hole": 0.0,
+   "flag_pump": 0.833,
+   "flag_lhole": 0.167,
+   "any_official": 0.833
+  }
+ },
+ "rows": {
+  "pulsewidth_IDwAaT9QswQ__03": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 13.8,
+    "pump_db": 0.6,
+    "lhole": false,
+    "lhole_db": 1.36
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 13.9,
+    "pump_db": 0.5,
+    "lhole": false,
+    "lhole_db": 1.36
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 14.0,
+    "pump_db": 0.8,
+    "lhole": false,
+    "lhole_db": 1.36
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 27.9,
+    "pump_db": 4.4,
+    "lhole": true,
+    "lhole_db": 48.89
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 28.0,
+    "pump_db": 0.9,
+    "lhole": true,
+    "lhole_db": 46.63
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 13.8,
+    "pump_db": 9.3,
+    "lhole": false,
+    "lhole_db": 10.39
+   }
+  },
+  "pulsewidth_IDwAaT9QswQ__04": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": 0.0,
+    "dip": 12.4,
+    "pump_db": 0.6,
+    "lhole": false,
+    "lhole_db": 5.93
+   },
+   "clash60": {
+    "clash": true,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": 18.866213151927436,
+    "dip": 12.4,
+    "pump_db": 0.6,
+    "lhole": false,
+    "lhole_db": 5.92
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": -14.512471655328799,
+    "dip": 12.4,
+    "pump_db": 0.6,
+    "lhole": false,
+    "lhole_db": 6.08
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": 0.0,
+    "dip": 28.4,
+    "pump_db": 3.6,
+    "lhole": true,
+    "lhole_db": 44.88
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": 0.0,
+    "dip": 28.4,
+    "pump_db": 0.7,
+    "lhole": true,
+    "lhole_db": 40.69
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": 0.0,
+    "dip": 13.7,
+    "pump_db": 6.2,
+    "lhole": false,
+    "lhole_db": 6.14
+   }
+  },
+  "pulsewidth_IDwAaT9QswQ__06": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 26.5,
+    "pump_db": 0.7,
+    "lhole": false,
+    "lhole_db": 16.77
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 26.6,
+    "pump_db": 0.6,
+    "lhole": false,
+    "lhole_db": 16.78
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 26.8,
+    "pump_db": 0.5,
+    "lhole": false,
+    "lhole_db": 16.77
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 34.6,
+    "pump_db": 4.3,
+    "lhole": true,
+    "lhole_db": 42.3
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 34.9,
+    "pump_db": 2.5,
+    "lhole": true,
+    "lhole_db": 41.02
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 26.5,
+    "pump_db": 4.3,
+    "lhole": false,
+    "lhole_db": 16.77
+   }
+  },
+  "pulsewidth_IDwAaT9QswQ__08": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 23.7,
+    "pump_db": 0.7,
+    "lhole": true,
+    "lhole_db": 26.58
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 27.6,
+    "pump_db": 0.7,
+    "lhole": true,
+    "lhole_db": 27.78
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 27.6,
+    "pump_db": 0.7,
+    "lhole": true,
+    "lhole_db": 27.78
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 28.4,
+    "pump_db": 2.7,
+    "lhole": true,
+    "lhole_db": 48.16
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 29.5,
+    "pump_db": 1.6,
+    "lhole": true,
+    "lhole_db": 48.35
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 23.7,
+    "pump_db": 10.3,
+    "lhole": true,
+    "lhole_db": 26.58
+   }
+  },
+  "pulsewidth_LF28zyPo9DA__08": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 23.0,
+    "pump_db": 6.2,
+    "lhole": false,
+    "lhole_db": 19.42
+   },
+   "clash60": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 22.9,
+    "pump_db": 5.3,
+    "lhole": false,
+    "lhole_db": 19.34
+   },
+   "clash110": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 22.9,
+    "pump_db": 5.2,
+    "lhole": false,
+    "lhole_db": 19.34
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 27.0,
+    "pump_db": 6.2,
+    "lhole": true,
+    "lhole_db": 31.89
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 27.0,
+    "pump_db": 6.2,
+    "lhole": false,
+    "lhole_db": 24.74
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 31.4,
+    "pump_db": 6.7,
+    "lhole": false,
+    "lhole_db": 19.43
+   }
+  },
+  "pulsewidth_LF28zyPo9DA__09": {
+   "clean": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 9.4,
+    "pump_db": 0.3,
+    "lhole": false,
+    "lhole_db": 4.96
+   },
+   "clash60": {
+    "clash": true,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": -52.244897959183675,
+    "dip": 9.4,
+    "pump_db": 0.4,
+    "lhole": false,
+    "lhole_db": 4.97
+   },
+   "clash110": {
+    "clash": true,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": -113.19727891156462,
+    "dip": 9.4,
+    "pump_db": 0.5,
+    "lhole": false,
+    "lhole_db": 4.96
+   },
+   "hole4": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 25.3,
+    "pump_db": 4.7,
+    "lhole": true,
+    "lhole_db": 43.59
+   },
+   "hole8": {
+    "clash": false,
+    "hole": false,
+    "pump": false,
+    "van": false,
+    "lag": null,
+    "dip": 26.5,
+    "pump_db": 1.1,
+    "lhole": true,
+    "lhole_db": 41.72
+   },
+   "pump": {
+    "clash": false,
+    "hole": false,
+    "pump": true,
+    "van": false,
+    "lag": null,
+    "dip": 11.3,
+    "pump_db": 5.2,
+    "lhole": false,
+    "lhole_db": 6.38
+   }
+  }
+ },
+ "doc": "n1203 (copied from n1202) priority (a): detection / false-alarm of the OFFICIAL hard checks (hardcheck.check, pro-p95 thresholds unchanged) and the\n90 Hz lows_hole sensor (lows_hole.py, pro p95 25.21 dB) on injected faults, on tonight's eval_gate renders (gate_ckpt/<variant>.jsonl\n'meta'). Injection protocol identical to hcinject_n29.py / calib_v2.py: clash60/clash110 = incoming deck delayed 60/110 ms; hole4/hole8 =\nboth decks' lows < 150 Hz cut 50 dB for 4/8 bars mid-blend; pump = both decks -10 dB for 1 bar mid-blend; clean = untouched.\nNothing is tuned. usage: hcinject_gate.py <variant> [...]  -> nightly_1203_work/hcinject_<variant>.json"
+}

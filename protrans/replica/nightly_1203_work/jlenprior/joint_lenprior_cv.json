@@ -1,0 +1,302 @@
+{
+ "doc": "n1203 iteration 1: learned per-length score offsets (label-shift / prior correction) for the joint picker, nested CV.\nDiagnosis (n1202 + dev27 renders): joint over-picks 8-bar blends (dev27 59% vs pro 33%), rarely 16 (15% vs 56%); its overlap error is\nworse than the default on every rendered cohort, and soft-length relabelling did not fix length error. Hypothesis: the ranker's length\npreference is mis-calibrated vs the pro marginal, not missing information. Arm 'lp': S' = z(S) + b[len bucket], b (8/32 relative to 16)\nfit by grid search on INNER grouped-by-DJ CV (3 inner folds, OOF scores) of each outer training fold, objective = mean (exit+cue place\nerror + |X - pro_overlap|) bars. No hand-coded style; offsets are learned from pro data only. Same v24lb recipe, folds, OOS sets and CI\nprotocol as n1202 joint_hist_cv / joint_softlen_cv. Locked holdout not touched (not in the export's dev/fresh/protrans sets).",
+ "K": 8,
+ "fitted_offsets": [
+  {
+   "tag": "fold0",
+   "b8": 0.5,
+   "b32": 0.25,
+   "inner_obj": 76.18,
+   "inner_base": 76.48,
+   "n_inner": 952
+  },
+  {
+   "tag": "fold1",
+   "b8": -0.5,
+   "b32": -1.5,
+   "inner_obj": 65.99,
+   "inner_base": 67.48,
+   "n_inner": 387
+  },
+  {
+   "tag": "fold2",
+   "b8": -0.5,
+   "b32": -0.75,
+   "inner_obj": 76.36,
+   "inner_base": 78.06,
+   "n_inner": 853
+  },
+  {
+   "tag": "fold3",
+   "b8": -0.25,
+   "b32": -1.0,
+   "inner_obj": 69.21,
+   "inner_base": 72.19,
+   "n_inner": 939
+  },
+  {
+   "tag": "fold4",
+   "b8": 0.0,
+   "b32": -0.25,
+   "inner_obj": 67.56,
+   "inner_base": 67.86,
+   "n_inner": 873
+  },
+  {
+   "tag": "full",
+   "b8": 0.5,
+   "b32": -1.25,
+   "inner_obj": 75.93,
+   "inner_base": 77.44,
+   "n_inner": 1001
+  }
+ ],
+ "sets": {
+  "dev_oof": {
+   "n": 1001,
+   "base": {
+    "place": 70.36,
+    "exit_err": 48.57,
+    "cue_err": 21.79,
+    "len_err_bars": 8.1,
+    "len_hit": 0.455,
+    "len_mix": {
+     "8": 0.738,
+     "16": 0.19,
+     "32": 0.072
+    },
+    "exit_hit8": 0.198,
+    "cue_hit8": 0.27
+   },
+   "lp": {
+    "place": 71.05,
+    "exit_err": 48.98,
+    "cue_err": 22.07,
+    "len_err_bars": 8.6,
+    "len_hit": 0.318,
+    "len_mix": {
+     "8": 0.249,
+     "16": 0.735,
+     "32": 0.016
+    },
+    "exit_hit8": 0.185,
+    "cue_hit8": 0.275
+   },
+   "ridegate": {
+    "place": 37.76,
+    "exit_err": 20.9,
+    "cue_err": 16.86,
+    "len_err_bars": 8.12,
+    "len_hit": 0.324,
+    "len_mix": {
+     "8": 0.0,
+     "16": 1.0,
+     "32": 0.0
+    },
+    "exit_hit8": 0.491,
+    "cue_hit8": 0.498
+   },
+   "pro_len_mix": {
+    "8": 0.5,
+    "16": 0.324,
+    "32": 0.177
+   },
+   "ci": {
+    "lp-base": [
+     0.69,
+     -0.05,
+     1.45
+    ],
+    "lp-ridegate": [
+     33.29,
+     29.0,
+     37.64
+    ],
+    "base-ridegate": [
+     32.6,
+     28.33,
+     36.94
+    ],
+    "lp-base_len_err": [
+     0.5,
+     -0.04,
+     1.05
+    ],
+    "lp-ridegate_len_err": [
+     0.47,
+     0.1,
+     0.87
+    ],
+    "lp-base_len_hit": [
+     -0.14,
+     -0.2,
+     -0.08
+    ]
+   }
+  },
+  "fresh100": {
+   "n": 100,
+   "base": {
+    "place": 64.15,
+    "exit_err": 38.38,
+    "cue_err": 25.77,
+    "len_err_bars": 10.24,
+    "len_hit": 0.43,
+    "len_mix": {
+     "8": 0.69,
+     "16": 0.07,
+     "32": 0.24
+    },
+    "exit_hit8": 0.3,
+    "cue_hit8": 0.27
+   },
+   "lp": {
+    "place": 61.64,
+    "exit_err": 37.33,
+    "cue_err": 24.31,
+    "len_err_bars": 9.51,
+    "len_hit": 0.39,
+    "len_mix": {
+     "8": 0.98,
+     "16": 0.01,
+     "32": 0.01
+    },
+    "exit_hit8": 0.31,
+    "cue_hit8": 0.32
+   },
+   "ridegate": {
+    "place": 64.23,
+    "exit_err": 39.2,
+    "cue_err": 25.04,
+    "len_err_bars": 8.44,
+    "len_hit": 0.4,
+    "len_mix": {
+     "8": 0.0,
+     "16": 1.0,
+     "32": 0.0
+    },
+    "exit_hit8": 0.26,
+    "cue_hit8": 0.24
+   },
+   "pro_len_mix": {
+    "8": 0.4,
+    "16": 0.4,
+    "32": 0.2
+   },
+   "ci": {
+    "lp-base": [
+     -2.51,
+     -3.73,
+     -1.15
+    ],
+    "lp-ridegate": [
+     -2.59,
+     -13.46,
+     15.46
+    ],
+    "base-ridegate": [
+     -0.08,
+     -10.56,
+     17.29
+    ],
+    "lp-base_len_err": [
+     -0.73,
+     -2.74,
+     2.63
+    ],
+    "lp-ridegate_len_err": [
+     1.07,
+     -2.31,
+     3.67
+    ],
+    "lp-base_len_hit": [
+     -0.04,
+     -0.17,
+     0.05
+    ]
+   }
+  },
+  "official33": {
+   "n": 33,
+   "base": {
+    "place": 57.29,
+    "exit_err": 27.76,
+    "cue_err": 29.53,
+    "len_err_bars": 17.24,
+    "len_hit": 0.364,
+    "len_mix": {
+     "8": 0.576,
+     "16": 0.0,
+     "32": 0.424
+    },
+    "exit_hit8": 0.182,
+    "cue_hit8": 0.152
+   },
+   "lp": {
+    "place": 61.2,
+    "exit_err": 29.92,
+    "cue_err": 31.28,
+    "len_err_bars": 21.3,
+    "len_hit": 0.182,
+    "len_mix": {
+     "8": 0.939,
+     "16": 0.03,
+     "32": 0.03
+    },
+    "exit_hit8": 0.152,
+    "cue_hit8": 0.091
+   },
+   "ridegate": {
+    "place": 78.51,
+    "exit_err": 48.73,
+    "cue_err": 29.77,
+    "len_err_bars": 16.03,
+    "len_hit": 0.273,
+    "len_mix": {
+     "8": 0.0,
+     "16": 0.97,
+     "32": 0.03
+    },
+    "exit_hit8": 0.121,
+    "cue_hit8": 0.091
+   },
+   "pro_len_mix": {
+    "8": 0.121,
+    "16": 0.242,
+    "32": 0.636
+   },
+   "ci": {
+    "lp-base": [
+     3.9,
+     -1.41,
+     7.87
+    ],
+    "lp-ridegate": [
+     -17.31,
+     -40.88,
+     4.74
+    ],
+    "base-ridegate": [
+     -21.21,
+     -43.27,
+     6.0
+    ],
+    "lp-base_len_err": [
+     4.06,
+     0.75,
+     5.38
+    ],
+    "lp-ridegate_len_err": [
+     5.27,
+     2.73,
+     8.42
+    ],
+    "lp-base_len_hit": [
+     -0.18,
+     -0.23,
+     -0.06
+    ]
+   }
+  }
+ }
+}

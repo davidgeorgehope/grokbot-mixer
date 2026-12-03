@@ -11,3 +11,4 @@
 - 1:36 jlenprior-cv-n1203 done rc=0 (1074 s). Rejected (see docs/NIGHTLY_2026-12-03.md).
 - hcinject pooled with n1202: clash detection = lag measurability (None returned for both aligned and not-confident). Drafted issue (not filed by the run).
 - Writeup: docs/NIGHTLY_2026-12-03.md; results protrans/results/hill_climb_n1203.json. Nothing promoted.
+- 1:39 backup_mixer_to_git.sh: pushed, main 3cfc7a8 (snapshot 2026-12-03 01:39 EST). First try 1:38 failed the banned-substring audit on the two new docs (host nickname); reworded, rerun OK. fresh_src audio (51 MB, spent mixes) deleted 1:41.

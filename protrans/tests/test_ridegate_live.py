@@ -60,7 +60,8 @@ def test_ridegate_does_not_write_rules_json():
     assert rules.get('RIDEGATE') == 1
     assert rules.get('RIDEGATE_LOCK') == 1
     assert rules.get('RIDEGATE_PUMP') == 1
-    assert 'RIDEGATE_EE' not in rules and 'LINGER_GUARD' not in rules
+    assert rules.get('RIDEGATE_EE') == 1  # promoted 2026-12-03 daily; LINGER_GUARD stays off
+    assert 'LINGER_GUARD' not in rules
     assert 'RIDEGATE_PACK' not in rules
 
 
@@ -406,7 +407,7 @@ def test_ride_preview_flags_in_defaults(monkeypatch):
     import paths, json as _json
     rules = _json.loads(pathlib.Path(paths.RULES).read_bytes())
     assert rules.get('RIDEGATE_LOCK') == 1 and rules.get('RIDEGATE_PUMP') == 1
-    assert 'RIDEGATE_EE' not in rules
+    assert rules.get('RIDEGATE_EE') == 1  # promoted 2026-12-03 daily
 
 
 def test_both_thin_and_lock_min():

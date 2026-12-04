@@ -1,5 +1,5 @@
 {
-  "note": "General engine rules only. Tuning may change these keys, never a per-track pin or timestamp. BLEND_LOCK (2026-11-17 RCA) is on by default: incoming-only lock when loud overlap has a confident 15-150 ms lag. RIDEGATE+RIDEGATE_LOCK+RIDEGATE_PUMP (2026-11-26): on by default \u2014 live ridegate with lock and both-thin pump previews. RIDEGATE_EE and LINGER_GUARD stay off. Rollback: RIDEGATE_OFF=1 (or git revert of this promotion; see docs/PROMOTION_RIDEGATE_2026-11-26.md).",
+  "note": "General engine rules only. Tuning may change these keys, never a per-track pin or timestamp. BLEND_LOCK (2026-11-17 RCA) is on by default: incoming-only lock when loud overlap has a confident 15-150 ms lag. RIDEGATE+RIDEGATE_LOCK+RIDEGATE_PUMP (2026-11-26): on by default \u2014 live ridegate with lock and both-thin pump previews. RIDEGATE_EE (2026-12-03 daily, held-out held 30.08 -> 30.23): on by default \u2014 keep the model mid-exit on a ride_pick revert when it is earlier and drum_linger does not exceed its threshold. LINGER_GUARD stays off. Rollback: RIDEGATE_OFF=1 (or git revert of the 11-26 promotion; see docs/PROMOTION_RIDEGATE_2026-11-26.md); RIDEGATE_EE=0 to drop only the 12-03 flag.",
   "FADE": "long",
   "BASS_SWAP_BARS": 3,
   "SWAP_POS": 0.21,
@@ -23,5 +23,6 @@
   "RIDEGATE": 1,
   "RIDEGATE_LOCK": 1,
   "RIDEGATE_PUMP": 1,
-  "BAND_EQ": 1
+  "BAND_EQ": 1,
+  "RIDEGATE_EE": 1
 }

@@ -1,0 +1,534 @@
+{
+  "tag": "d1203",
+  "pick_id": "technimatic_liquicity2025__31",
+  "base_variant": "b1203_base",
+  "base": {
+    "n": 35,
+    "n_fail": 0,
+    "train_n": 23,
+    "test_n": 12,
+    "train_mean": 31.96,
+    "test_mean": 30.08,
+    "by_dj": {
+      "Hybrid Minds": {
+        "n": 13,
+        "mean": 30.15,
+        "split": "train"
+      },
+      "Joe Syntax": {
+        "n": 8,
+        "mean": 37.19,
+        "split": "train"
+      },
+      "Maduk": {
+        "n": 3,
+        "mean": 22.44,
+        "split": "test"
+      },
+      "Netsky": {
+        "n": 5,
+        "mean": 27.43,
+        "split": "test"
+      },
+      "Pola & Bryson": {
+        "n": 3,
+        "mean": 44.83,
+        "split": "test"
+      },
+      "Technimatic": {
+        "n": 2,
+        "mean": 22.87,
+        "split": "train"
+      },
+      "Wilkinson": {
+        "n": 1,
+        "mean": 21.96,
+        "split": "test"
+      }
+    },
+    "stem_kind": "bands"
+  },
+  "pick_before": 25.31,
+  "base_pick_row": {
+    "id": "technimatic_liquicity2025__31",
+    "split": "train",
+    "dj": "Technimatic",
+    "pair": "Technimatic - Shifting Sands -> Technimatic - Secret Smile (ft. Lucy Kitchen)",
+    "pick": {
+      "fam": "nat_short",
+      "win": [
+        "n",
+        208,
+        null,
+        48,
+        16
+      ],
+      "env": {
+        "FADE": "long",
+        "BASS_SWAP_BARS": "3",
+        "SWAP_POS": "0.21",
+        "HIGH_SWAP": "1",
+        "HIGH_OFS": "8",
+        "STRUCT": "1",
+        "LOOP32": "0",
+        "LONG_XP": "0.45",
+        "LONG_SOLO": "16",
+        "LONG_SWAP": "exit",
+        "LONG_SOLO_STRUCT": "1",
+        "TAIL_EXIT": "6",
+        "BLEND_LOCK": "1",
+        "RIDEGATE": "1",
+        "RIDEGATE_LOCK": "1",
+        "RIDEGATE_PUMP": "1",
+        "JOINT_V24LB": "1",
+        "BAND_EQ": "1"
+      }
+    },
+    "score": {
+      "score": 25.31,
+      "score_v2": 25.31,
+      "scorer_version": "gain-events-v3-beatid",
+      "breakdown": {
+        "stem_curves": 24.83,
+        "deck_curves": 32.43,
+        "beat_align": 21.44,
+        "bass_swap": 10.23,
+        "outgoing_cut": 51.14,
+        "blend_length": 5.39,
+        "stems": {
+          "drums": 23.05,
+          "bass": 36.55,
+          "vocals": 20.91,
+          "melody": 18.8
+        },
+        "beat_off_ms": 14.51,
+        "beat_align_v2": 21.44,
+        "beat_identity": null,
+        "beat_lock": {
+          "pro": null,
+          "ours": {
+            "phase_beats": -0.0708,
+            "rate": 1.0,
+            "r_a": 0.848,
+            "r_b": 0.873
+          },
+          "why": "deck not located (onset r < 0.2)"
+        },
+        "events_pro": {
+          "bass_swap": null,
+          "outgoing_cut": null,
+          "blend_length": 31
+        },
+        "events_ours": {
+          "bass_swap": 11,
+          "outgoing_cut": null,
+          "blend_length": 13
+        },
+        "stem_kind": [
+          "bands",
+          "bands"
+        ],
+        "deck": {
+          "per_stem_deck": 32.43
+        },
+        "align": {
+          "lag_samples": 292608,
+          "lag_ms": 13270.2,
+          "peak": 0.14,
+          "win_sec": 44.138
+        }
+      },
+      "weights": {
+        "stem_curves": 0.28,
+        "deck_curves": 0.22,
+        "beat_align": 0.15,
+        "bass_swap": 0.13,
+        "outgoing_cut": 0.12,
+        "blend_length": 0.1
+      },
+      "pro": "/workspace/mixes/protrans/clips/train/technimatic_liquicity2025__31/pro.wav",
+      "ours": "/tmp/protrans_bench/bx34.mp3"
+    },
+    "ours": "/tmp/protrans_bench/bx34.mp3",
+    "pro": "/workspace/mixes/protrans/clips/train/technimatic_liquicity2025__31/pro.wav",
+    "created": [],
+    "ts": "2026-12-03 09:36:20 EST"
+  },
+  "tried": [
+    {
+      "name": "data_limits",
+      "delta": {
+        "DATA_LIMITS": 1
+      },
+      "pick_score": 25.31,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "section_exit",
+      "delta": {
+        "SECTION_EXIT": 1
+      },
+      "pick_score": 25.31,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "linger_guard",
+      "delta": {
+        "LINGER_GUARD": 1
+      },
+      "pick_score": 25.31,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "linger_shift",
+      "delta": {
+        "LINGER_SHIFT": 1
+      },
+      "pick_score": 25.31,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "exitpos",
+      "delta": {
+        "EXITPOS": 1
+      },
+      "pick_score": 18.13,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "band_eq_late_handoff",
+      "delta": {
+        "BAND_EQ_LATE_HANDOFF": 1
+      },
+      "pick_score": 25.31,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "band_eq_highs_ovl",
+      "delta": {
+        "BAND_EQ_HIGHS_OVL": 1
+      },
+      "pick_score": 25.31,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "hint_005",
+      "delta": {
+        "hint_weight": 0.05
+      },
+      "pick_score": 25.31,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "length_pref_8",
+      "delta": {
+        "length_pref": 8
+      },
+      "pick_score": 25.13,
+      "pick_fam": "nat_long",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "near_hint_48",
+      "delta": {
+        "near_hint_bars": 48
+      },
+      "pick_score": 25.31,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "ridegate_ee",
+      "delta": {
+        "RIDEGATE_EE": 1
+      },
+      "pick_score": 25.85,
+      "pick_fam": "ridegate_live",
+      "kept": true,
+      "train_mean": 31.99,
+      "test_mean": 30.23,
+      "by_dj": {
+        "Hybrid Minds": {
+          "n": 13,
+          "mean": 30.15,
+          "split": "train"
+        },
+        "Joe Syntax": {
+          "n": 8,
+          "mean": 37.19,
+          "split": "train"
+        },
+        "Maduk": {
+          "n": 3,
+          "mean": 23.07,
+          "split": "test"
+        },
+        "Netsky": {
+          "n": 5,
+          "mean": 27.43,
+          "split": "test"
+        },
+        "Pola & Bryson": {
+          "n": 3,
+          "mean": 44.83,
+          "split": "test"
+        },
+        "Technimatic": {
+          "n": 2,
+          "mean": 23.14,
+          "split": "train"
+        },
+        "Wilkinson": {
+          "n": 1,
+          "mean": 21.96,
+          "split": "test"
+        }
+      },
+      "why": "held-out held 30.08 -> 30.23"
+    },
+    {
+      "name": "bass_swap_1",
+      "delta": {
+        "BASS_SWAP_BARS": 1
+      },
+      "pick_score": 25.31,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "bass_swap_2",
+      "delta": {
+        "BASS_SWAP_BARS": 2
+      },
+      "pick_score": 25.31,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "swap_pos_005",
+      "delta": {
+        "SWAP_POS": 0.05
+      },
+      "pick_score": 25.31,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "high_ofs_4",
+      "delta": {
+        "HIGH_OFS": 4
+      },
+      "pick_score": 25.31,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    }
+  ],
+  "kept": {
+    "name": "ridegate_ee",
+    "delta": {
+      "RIDEGATE_EE": 1
+    },
+    "summary": {
+      "n": 35,
+      "n_fail": 0,
+      "train_n": 23,
+      "test_n": 12,
+      "train_mean": 31.99,
+      "test_mean": 30.23,
+      "by_dj": {
+        "Hybrid Minds": {
+          "n": 13,
+          "mean": 30.15,
+          "split": "train"
+        },
+        "Joe Syntax": {
+          "n": 8,
+          "mean": 37.19,
+          "split": "train"
+        },
+        "Maduk": {
+          "n": 3,
+          "mean": 23.07,
+          "split": "test"
+        },
+        "Netsky": {
+          "n": 5,
+          "mean": 27.43,
+          "split": "test"
+        },
+        "Pola & Bryson": {
+          "n": 3,
+          "mean": 44.83,
+          "split": "test"
+        },
+        "Technimatic": {
+          "n": 2,
+          "mean": 23.14,
+          "split": "train"
+        },
+        "Wilkinson": {
+          "n": 1,
+          "mean": 21.96,
+          "split": "test"
+        }
+      },
+      "stem_kind": "bands"
+    },
+    "pick_row": {
+      "id": "technimatic_liquicity2025__31",
+      "split": "train",
+      "dj": "Technimatic",
+      "pair": "Technimatic - Shifting Sands -> Technimatic - Secret Smile (ft. Lucy Kitchen)",
+      "pick": {
+        "fam": "ridegate_live",
+        "win": [
+          "n",
+          144,
+          null,
+          48,
+          16
+        ],
+        "env": {
+          "FADE": "long",
+          "BASS_SWAP_BARS": "3",
+          "SWAP_POS": "0.21",
+          "HIGH_SWAP": "1",
+          "HIGH_OFS": "8",
+          "STRUCT": "1",
+          "LOOP32": "0",
+          "LONG_XP": "0.45",
+          "LONG_SOLO": "16",
+          "LONG_SWAP": "exit",
+          "LONG_SOLO_STRUCT": "1",
+          "TAIL_EXIT": "6",
+          "BLEND_LOCK": "1",
+          "RIDEGATE": "1",
+          "RIDEGATE_LOCK": "1",
+          "RIDEGATE_PUMP": "1",
+          "RIDEGATE_EE": "1",
+          "JOINT_V24LB": "1",
+          "BAND_EQ": "1"
+        }
+      },
+      "score": {
+        "score": 25.85,
+        "score_v2": 25.85,
+        "scorer_version": "gain-events-v3-beatid",
+        "breakdown": {
+          "stem_curves": 24.49,
+          "deck_curves": 45.48,
+          "beat_align": 39.37,
+          "bass_swap": 10.18,
+          "outgoing_cut": 10.18,
+          "blend_length": 5.37,
+          "stems": {
+            "drums": 26.57,
+            "bass": 46.18,
+            "vocals": 14.16,
+            "melody": 11.07
+          },
+          "beat_off_ms": 8.71,
+          "beat_align_v2": 39.37,
+          "beat_identity": null,
+          "beat_lock": {
+            "pro": null,
+            "ours": {
+              "phase_beats": -0.072,
+              "rate": 1.0,
+              "r_a": 0.857,
+              "r_b": 0.901
+            },
+            "why": "deck not located (onset r < 0.2)"
+          },
+          "events_pro": {
+            "bass_swap": null,
+            "outgoing_cut": null,
+            "blend_length": 31
+          },
+          "events_ours": {
+            "bass_swap": 14,
+            "outgoing_cut": 22,
+            "blend_length": 13
+          },
+          "stem_kind": [
+            "bands",
+            "bands"
+          ],
+          "deck": {
+            "per_stem_deck": 45.48
+          },
+          "align": {
+            "lag_samples": 291584,
+            "lag_ms": 13223.76,
+            "peak": 0.3114,
+            "win_sec": 44.138
+          }
+        },
+        "weights": {
+          "stem_curves": 0.28,
+          "deck_curves": 0.22,
+          "beat_align": 0.15,
+          "bass_swap": 0.13,
+          "outgoing_cut": 0.12,
+          "blend_length": 0.1
+        },
+        "pro": "/workspace/mixes/protrans/clips/train/technimatic_liquicity2025__31/pro.wav",
+        "ours": "/tmp/protrans_bench/d1203frideg34.mp3"
+      },
+      "ours": "/tmp/protrans_bench/d1203frideg34.mp3",
+      "pro": "/workspace/mixes/protrans/clips/train/technimatic_liquicity2025__31/pro.wav",
+      "created": [],
+      "ts": "2026-12-03 10:21:06 EST"
+    }
+  },
+  "rules_after": {
+    "note": "General engine rules only. Tuning may change these keys, never a per-track pin or timestamp. BLEND_LOCK (2026-11-17 RCA) is on by default: incoming-only lock when loud overlap has a confident 15-150 ms lag. RIDEGATE+RIDEGATE_LOCK+RIDEGATE_PUMP (2026-11-26): on by default \u2014 live ridegate with lock and both-thin pump previews. RIDEGATE_EE and LINGER_GUARD stay off. Rollback: RIDEGATE_OFF=1 (or git revert of this promotion; see docs/PROMOTION_RIDEGATE_2026-11-26.md).",
+    "FADE": "long",
+    "BASS_SWAP_BARS": 3,
+    "SWAP_POS": 0.21,
+    "HIGH_SWAP": 1,
+    "HIGH_OFS": 8,
+    "STRUCT": 1,
+    "LOOP32": 0,
+    "hint_weight": 0.15,
+    "near_hint_bars": 32,
+    "length_pref": 16,
+    "family_prior_w": 0.3,
+    "prefer_family": null,
+    "loop_fam_pen": 1.0,
+    "LONG_SOLO": 16,
+    "LONG_SWAP": "exit",
+    "LONG_SOLO_STRUCT": 1,
+    "linger_pen_w": 0.15,
+    "LONG_XP": 0.45,
+    "TAIL_EXIT": 6,
+    "BLEND_LOCK": 1,
+    "RIDEGATE": 1,
+    "RIDEGATE_LOCK": 1,
+    "RIDEGATE_PUMP": 1,
+    "BAND_EQ": 1,
+    "RIDEGATE_EE": 1
+  }
+}

@@ -1,0 +1,271 @@
+{
+ "meta": "/workspace/mixes/src2/mix11_d_meta.json",
+ "peak_min": 0.35,
+ "rows": [
+  {
+   "blend": 8,
+   "a": "T3deOQPJ2H8",
+   "b": "KDRPfuZfNYw",
+   "official_lag": null,
+   "official_n": 5,
+   "official_offs": [
+    -13.1,
+    -13.1,
+    -13.1,
+    -30.5,
+    -37.7
+   ],
+   "before": {
+    "lag_ms": -30.19,
+    "corr": 0.368,
+    "halves": [
+     -37.86,
+     -30.26
+    ],
+    "n": 32,
+    "inj": [
+     -40.21,
+     -20.21
+    ],
+    "state": "clash"
+   },
+   "before_perbar": {
+    "state": "unverified",
+    "lag_ms": null,
+    "n_conf": 0,
+    "bars": [
+     -13.1,
+     -18.84,
+     -53.06,
+     -3.64,
+     -36.72
+    ],
+    "conf": [
+     0.04,
+     0.05,
+     0.11,
+     0.06,
+     0.06
+    ]
+   },
+   "after": {
+    "lag_ms": 0.02,
+    "corr": 0.371,
+    "halves": [
+     -7.65,
+     -0.05
+    ],
+    "n": 32,
+    "inj": [
+     -10.05,
+     9.99
+    ],
+    "state": "aligned"
+   },
+   "after_official": null,
+   "after_official_offs": [
+    -13.1,
+    -13.1,
+    -13.1,
+    -30.5,
+    -37.7
+   ]
+  },
+  {
+   "blend": 13,
+   "a": "I9QGpHScGug",
+   "b": "hNV8hn33JUU",
+   "official_lag": null,
+   "official_n": 8,
+   "official_offs": [
+    -10.2,
+    13.1,
+    -13.1,
+    -26.1,
+    1.5,
+    -24.7,
+    -26.1,
+    -26.1
+   ],
+   "before": {
+    "lag_ms": -25.5,
+    "corr": 0.311,
+    "halves": [
+     -25.32,
+     -25.71
+    ],
+    "n": 16,
+    "inj": [
+     -35.52,
+     -15.54
+    ],
+    "state": "clash"
+   },
+   "before_perbar": {
+    "state": "unverified",
+    "lag_ms": null,
+    "n_conf": 0,
+    "bars": [
+     -13.11,
+     -37.73,
+     -45.09,
+     87.82,
+     11.63,
+     -31.53,
+     -26.46,
+     -2.52
+    ],
+    "conf": [
+     0.08,
+     0.08,
+     0.05,
+     0.07,
+     0.12,
+     0.08,
+     0.08,
+     0.06
+    ]
+   },
+   "after": {
+    "lag_ms": 0.01,
+    "corr": 0.323,
+    "halves": [
+     0.19,
+     -0.2
+    ],
+    "n": 16,
+    "inj": [
+     -10.04,
+     9.97
+    ],
+    "state": "aligned"
+   },
+   "after_official": null,
+   "after_official_offs": [
+    -10.2,
+    13.1,
+    -13.1,
+    -26.1,
+    1.5,
+    -24.7,
+    -26.1,
+    -26.1
+   ]
+  },
+  {
+   "blend": 14,
+   "a": "hNV8hn33JUU",
+   "b": "1WOi5IRuO7Y",
+   "official_lag": null,
+   "official_n": 16,
+   "official_offs": [
+    -155.3,
+    42.1,
+    82.7,
+    -21.8,
+    -14.5,
+    -24.7,
+    -114.6,
+    -1.5,
+    -153.8,
+    145.1,
+    153.8,
+    164.0,
+    0.0,
+    -161.1,
+    4.4,
+    136.4
+   ],
+   "before": {
+    "lag_ms": 16.08,
+    "corr": 0.214,
+    "halves": [
+     16.11,
+     16.45
+    ],
+    "n": 32,
+    "inj": [
+     6.16,
+     26.14
+    ],
+    "state": "clash"
+   },
+   "before_perbar": {
+    "state": "unverified",
+    "lag_ms": null,
+    "n_conf": 0,
+    "bars": [
+     42.09,
+     -11.67,
+     -39.2,
+     -51.49,
+     -9.17,
+     40.62,
+     -52.3,
+     -56.91,
+     14.86,
+     -28.28,
+     -53.95,
+     74.38,
+     -49.71,
+     -5.13,
+     -19.24,
+     -11.23
+    ],
+    "conf": [
+     0.06,
+     0.07,
+     0.07,
+     0.03,
+     0.07,
+     0.09,
+     0.07,
+     0.05,
+     0.05,
+     0.06,
+     0.04,
+     0.06,
+     0.05,
+     0.06,
+     0.05,
+     0.04
+    ]
+   },
+   "after": {
+    "lag_ms": 0.11,
+    "corr": 0.205,
+    "halves": [
+     36.96,
+     0.44
+    ],
+    "n": 32,
+    "inj": [
+     -9.93,
+     10.07
+    ],
+    "state": "unverified",
+    "why": "halves_disagree"
+   },
+   "after_official": null,
+   "after_official_offs": [
+    -155.3,
+    42.1,
+    82.7,
+    -21.8,
+    -14.5,
+    -24.7,
+    -114.6,
+    -1.5,
+    -153.8,
+    145.1,
+    153.8,
+    164.0,
+    0.0,
+    -161.1,
+    4.4,
+    136.4
+   ]
+  }
+ ],
+ "doc": "RESID_SYNC (research prototype 2026-12-04, separate script, OFF by default; no engine/default/rules.json/threshold change).\n\nTwo things, both aimed at the beat-sync flam blocker and NIGHTLY_2026-12-03 Next (2):\n1. Sub-ms residual inter-deck drum lag per overlap bar: kick (30-150 Hz) + snare (1.5-5 kHz) onset-strength envelopes at a\n   16-sample hop (0.36 ms), cross-correlated per bar with PHAT-style spectral whitening (Knapp & Carter 1976 GCC) and the\n   three-point parabolic peak refinement used for sub-sample time-delay estimation. A bar counts only if its normalised peak\n   is >= PEAK_MIN; the blend gets an explicit 3-state verdict:\n      'aligned'    >= MIN_BARS confident bars, cluster median |lag| <  LOCK_MIN_MS (15, unchanged)\n      'clash'      >= MIN_BARS confident bars, cluster median |lag| >= LOCK_MIN_MS\n      'unverified' otherwise (too few confident bars / no tight cluster)  <- today's finephase.confident_lag returns None here too,\n                   and the beat_clash check then treats it as clean. This script never maps 'unverified' to clean.\n2. Residual nudge: shift the incoming deck by the measured residual (fractional sample, whole crop) and re-measure,\n   so the before/after inter-deck lag is measured on the same audio. The blend audio is the crop_decks render (deck A + deck B).\nusage: resid_sync.py <meta.json> <out.json> [blend,ids]\n"
+}

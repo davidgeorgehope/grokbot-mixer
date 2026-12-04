@@ -176,3 +176,4 @@
 - 2026-11-30 03:2x ET daily cleanup: deleted 156 scratch /tmp WAVs older than 3h (~1.2G). Kept src2 mix08_r11c symlinks and mix11_d raw/master (recent/in use), all guard_mix*. Free ~38G.
 - 2026-12-01 03:2x ET daily cleanup: deleted 52 scratch /tmp WAVs older than 3h. Nothing archived; kept src2 mix11_d raw/master (2 days old, in use by Mix 11 work), mix08_r11c symlinks, all guard_mix*, 4 recent /tmp WAVs. Free ~36G.
 - 2026-12-02 03:2x ET daily cleanup: deleted 54 scratch /tmp WAVs older than 3h (~714M). Nothing archived; kept src2 mix12 raw/master (<3h, in progress), mix11_d raw/master (in use), mix08_r11c symlinks, all guard_mix*. Free ~30G.
+- 2026-12-03 03:2x ET daily cleanup: deleted 125 scratch /tmp WAVs older than 3h (~1.8G). Nothing archived; kept src2 mix12 raw/master (1 day old, in use), mix11_d raw/master (4 days, in use), mix08_r11c symlinks, all guard_mix*, 8 recent /tmp WAVs. Free 28G.

@@ -56,7 +56,8 @@ def test_n1127_shadow_deltas_and_rules_untouched():
     import paths
     rules = json.loads(pathlib.Path(paths.RULES).read_bytes())
     assert rules.get('RIDEGATE') == 1 and rules.get('RIDEGATE_LOCK') == 1 and rules.get('RIDEGATE_PUMP') == 1
-    assert 'RIDEGATE_EE' not in rules and 'LINGER_GUARD' not in rules
+    assert rules.get('RIDEGATE_EE') == 1  # promoted 2026-12-03 daily; LINGER_GUARD stays off
+    assert 'LINGER_GUARD' not in rules
     assert 'PRO_FADE' not in rules
 
 

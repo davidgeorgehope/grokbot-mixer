@@ -1,0 +1,97 @@
+{
+ "joe_syntax_hospital__11": {
+  "blend": 0,
+  "a": "wUVt_GsvMzw",
+  "b": "tCyYwek-o28",
+  "official_lag": -0.7256235827664399,
+  "official_n": 3,
+  "official_offs": [
+   0.0,
+   -92.9,
+   -1.5
+  ],
+  "before": {
+   "lag_ms": 2.7,
+   "corr": 0.269,
+   "halves": [
+    1.97,
+    -2.92
+   ],
+   "n": 16,
+   "inj": [
+    -7.51,
+    12.42
+   ],
+   "state": "aligned"
+  },
+  "before_perbar": {
+   "state": "unverified",
+   "lag_ms": null,
+   "n_conf": 0,
+   "bars": [
+    -36.6,
+    -44.29,
+    71.44
+   ],
+   "conf": [
+    0.07,
+    0.06,
+    0.13
+   ]
+  }
+ },
+ "joe_syntax_hospital__12": {
+  "blend": 0,
+  "a": "tCyYwek-o28",
+  "b": "u6cggHmZEAs",
+  "official_lag": 1.4512471655328798,
+  "official_n": 7,
+  "official_offs": [
+   136.4,
+   5.8,
+   0.0,
+   -7.3,
+   7.3,
+   2.9,
+   -8.7
+  ],
+  "before": {
+   "lag_ms": 0.52,
+   "corr": 0.267,
+   "halves": [
+    -3.47,
+    -2.35
+   ],
+   "n": 16,
+   "inj": [
+    -9.23,
+    7.29
+   ],
+   "state": "unverified",
+   "why": "fails_injection"
+  },
+  "before_perbar": {
+   "state": "unverified",
+   "lag_ms": null,
+   "n_conf": 0,
+   "bars": [
+    -59.44,
+    17.04,
+    -26.86,
+    -10.57,
+    0.03,
+    3.22,
+    -6.08
+   ],
+   "conf": [
+    0.08,
+    0.08,
+    0.07,
+    0.07,
+    0.09,
+    0.1,
+    0.09
+   ]
+  }
+ }
+}

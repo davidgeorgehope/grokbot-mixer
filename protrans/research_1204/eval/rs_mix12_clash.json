@@ -1,0 +1,183 @@
+{
+ "meta": "/workspace/mixes/src2/mix12_meta.json",
+ "peak_min": 0.35,
+ "rows": [
+  {
+   "blend": 10,
+   "a": "EpHrodtTiK0",
+   "b": "q_cZZY0BehE",
+   "official_lag": null,
+   "official_n": 12,
+   "official_offs": [
+    -158.2,
+    108.8,
+    90.0,
+    127.7,
+    58.0,
+    69.7,
+    -21.8,
+    46.4,
+    -164.0,
+    -164.0,
+    -10.2,
+    101.6
+   ],
+   "before": {
+    "lag_ms": 32.02,
+    "corr": 0.211,
+    "halves": [
+     32.29,
+     31.82
+    ],
+    "n": 32,
+    "inj": [
+     22.0,
+     42.03
+    ],
+    "state": "clash"
+   },
+   "before_perbar": {
+    "state": "unverified",
+    "lag_ms": null,
+    "n_conf": 0,
+    "bars": [
+     -17.73,
+     6.9,
+     -18.56,
+     -33.76,
+     -44.23,
+     -1.47,
+     -24.65,
+     -41.34,
+     -8.3,
+     15.93,
+     53.73,
+     11.24
+    ],
+    "conf": [
+     0.03,
+     0.1,
+     0.07,
+     0.06,
+     0.08,
+     0.08,
+     0.07,
+     0.04,
+     0.07,
+     0.08,
+     0.05,
+     0.06
+    ]
+   },
+   "after": {
+    "lag_ms": -77.43,
+    "corr": 0.167,
+    "halves": [
+     26.24,
+     59.82
+    ],
+    "n": 32,
+    "inj": [
+     -10.06,
+     9.92
+    ],
+    "state": "unverified",
+    "why": "fails_injection"
+   },
+   "after_official": null,
+   "after_official_offs": [
+    -158.2,
+    108.8,
+    90.0,
+    127.7,
+    58.0,
+    69.7,
+    -21.8,
+    46.4,
+    -164.0,
+    -164.0,
+    -10.2,
+    101.6
+   ]
+  },
+  {
+   "blend": 18,
+   "a": "J3oTRY7AdE4",
+   "b": "YFMvngI33oE",
+   "official_lag": null,
+   "official_n": 7,
+   "official_offs": [
+    21.8,
+    13.1,
+    24.7,
+    46.4,
+    21.8,
+    20.3,
+    1.5
+   ],
+   "before": {
+    "lag_ms": 28.67,
+    "corr": 0.207,
+    "halves": [
+     23.9,
+     22.34
+    ],
+    "n": 16,
+    "inj": [
+     18.85,
+     38.95
+    ],
+    "state": "clash"
+   },
+   "before_perbar": {
+    "state": "unverified",
+    "lag_ms": null,
+    "n_conf": 0,
+    "bars": [
+     4.42,
+     -32.64,
+     -61.73,
+     -23.57,
+     15.27,
+     36.32,
+     2.88
+    ],
+    "conf": [
+     0.08,
+     0.08,
+     0.06,
+     0.21,
+     0.04,
+     0.06,
+     0.09
+    ]
+   },
+   "after": {
+    "lag_ms": 0.07,
+    "corr": 0.195,
+    "halves": [
+     -4.81,
+     -25.61
+    ],
+    "n": 16,
+    "inj": [
+     -9.81,
+     10.29
+    ],
+    "state": "unverified",
+    "why": "halves_disagree"
+   },
+   "after_official": null,
+   "after_official_offs": [
+    21.8,
+    13.1,
+    24.7,
+    46.4,
+    21.8,
+    20.3,
+    1.5
+   ]
+  }
+ ],
+ "doc": "RESID_SYNC (research prototype 2026-12-04, separate script, OFF by default; no engine/default/rules.json/threshold change).\n\nTwo things, both aimed at the beat-sync flam blocker and NIGHTLY_2026-12-03 Next (2):\n1. Sub-ms residual inter-deck drum lag per overlap bar: kick (30-150 Hz) + snare (1.5-5 kHz) onset-strength envelopes at a\n   16-sample hop (0.36 ms), cross-correlated per bar with PHAT-style spectral whitening (Knapp & Carter 1976 GCC) and the\n   three-point parabolic peak refinement used for sub-sample time-delay estimation. A bar counts only if its normalised peak\n   is >= PEAK_MIN; the blend gets an explicit 3-state verdict:\n      'aligned'    >= MIN_BARS confident bars, cluster median |lag| <  LOCK_MIN_MS (15, unchanged)\n      'clash'      >= MIN_BARS confident bars, cluster median |lag| >= LOCK_MIN_MS\n      'unverified' otherwise (too few confident bars / no tight cluster)  <- today's finephase.confident_lag returns None here too,\n                   and the beat_clash check then treats it as clean. This script never maps 'unverified' to clean.\n2. Residual nudge: shift the incoming deck by the measured residual (fractional sample, whole crop) and re-measure,\n   so the before/after inter-deck lag is measured on the same audio. The blend audio is the crop_decks render (deck A + deck B).\nusage: resid_sync.py <meta.json> <out.json> [blend,ids]\n"
+}

@@ -1,0 +1,53 @@
+{
+ "dev": {
+  "n": 1001,
+  "pro_early": 0.436,
+  "majority_acc": 0.564,
+  "hist": {
+   "acc": 0.641,
+   "pred_early": 0.435
+  },
+  "hist+struct": {
+   "acc": 0.664,
+   "pred_early": 0.416
+  },
+  "struct": {
+   "acc": 0.489,
+   "pred_early": 0.655
+  }
+ },
+ "fresh": {
+  "n": 100,
+  "pro_early": 0.52,
+  "majority_acc": 0.48,
+  "hist": {
+   "acc": 0.58,
+   "pred_early": 0.6
+  },
+  "hist+struct": {
+   "acc": 0.7,
+   "pred_early": 0.6
+  },
+  "struct": {
+   "acc": 0.6,
+   "pred_early": 0.44
+  }
+ },
+ "protrans": {
+  "n": 35,
+  "pro_early": 0.743,
+  "majority_acc": 0.257,
+  "hist": {
+   "acc": 0.686,
+   "pred_early": 0.6
+  },
+  "hist+struct": {
+   "acc": 0.714,
+   "pred_early": 0.571
+  },
+  "struct": {
+   "acc": 0.486,
+   "pred_early": 0.457
+  }
+ }
+}

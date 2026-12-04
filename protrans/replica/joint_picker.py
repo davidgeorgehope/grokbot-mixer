@@ -529,6 +529,10 @@ def decide_live(r, env=None, n_ranked=12):
     qx = len_map_x(r, env)
     if qx is not None:   # JOINT_LEN_QUOTA: the mix planner assigned this blend a length (per-mix pro-rate quota); the model's own
         order = [k for k in order if int(T[k]['X']) == qx] + [k for k in order if int(T[k]['X']) != qx]   # ranking inside it first
+    sm = style_map_entry(r, env)
+    if sm is not None:   # JOINT_STYLE_MAP (n1204 research, off by default): per-mix DJ-style dial -> exit depth + length class; the model ranks inside it
+        fit = lambda t: ('X' not in sm or int(t['X']) == int(sm['X'])) and ('early' not in sm or _early(r['sa'], t['ex']) == bool(sm['early']))
+        order = [k for k in order if fit(T[k])] + [k for k in order if not fit(T[k])]
     j = order[0]
     margin = round(float(S[j] - S[0]), 3)
     if fallback_on(env):
@@ -540,11 +544,34 @@ def decide_live(r, env=None, n_ranked=12):
         return d
     ranked = []
     for rank, k in enumerate(order[:n_ranked]):
-        c = _cand(r, T, S, k, 'own_is_default' if k == 0 else 'own_quota' if qx is not None and int(T[k]['X']) == qx else 'own'); c['joint_rank'] = rank; ranked.append(c)
+        c = _cand(r, T, S, k, 'own_is_default' if k == 0 else 'own_quota' if qx is not None and int(T[k]['X']) == qx else 'own_style' if sm is not None and fit(T[k]) else 'own'); c['joint_rank'] = rank; ranked.append(c)
         if qx is not None: c['joint_len_quota'] = qx
     _band_eq(r, ranked, env)
     top = dict(ranked[0]); top['ranked'] = ranked
     return top
+
+
+def _early(sa, ex):
+    """exit START before track A's last drop (an early exit that skips the rest of the track)."""
+    dr = sa.get('drops') or []
+    return bool(len(dr) >= 2 and float(ex) < dr[-1][0])
+
+
+def style_map_entry(r, env=None):
+    """JOINT_STYLE_MAP (n1204 research flag, off by default): json path or string {"<a_yt>><b_yt>": {"X": 8|16|32, "early": bool}} =
+    the mix's DJ-style dial for this blend (exit depth + blend-length class). The model's own ranking applies inside the class; the hard-check
+    veto chain is unchanged. A pair missing from an active map raises (no silent fall-through). Rollback: unset, or JOINT_STYLE_MAP_OFF=1."""
+    e = dict(os.environ); e.update(env or {})
+    src = e.get('JOINT_STYLE_MAP') or ''
+    if not src or e.get('JOINT_STYLE_MAP_OFF') == '1':
+        return None
+    key = ('sm', src)
+    if key not in _LIVE:
+        _LIVE[key] = json.load(open(src)) if os.path.exists(src) else json.loads(src)
+    k = r.get('_pair_key')
+    if k not in _LIVE[key]:
+        raise RuntimeError(f'JOINT_STYLE_MAP: pair {k} not in map')
+    return _LIVE[key][k]
 
 
 def len_map_x(r, env=None):

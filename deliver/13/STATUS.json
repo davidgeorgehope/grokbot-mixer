@@ -20,10 +20,10 @@
   },
   "search": {
    "state": "running",
-   "job": "mix13-search",
-   "started": "2026-12-04T22:28:59-0500",
+   "job": "mix13-repair-2",
+   "started": "2026-12-05T01:24:48-0500",
    "finished": null,
-   "note": "relaunch 22:30: gate now runs under env13 (was missing FADE/NUDGE/guard)"
+   "note": "repairing gate-failed blends (pass 2)"
   },
   "render": {
    "state": "pending",
@@ -70,7 +70,7 @@
  },
  "notes": {
   "attempts_fetch": "1",
-  "chain_stop": "repair failed 2026-12-04T22:28:39-05:00"
+  "chain_stop": "repair failed 2026-12-05T01:23:04-05:00"
  },
- "updated": "2026-12-04T22:28:59-0500"
+ "updated": "2026-12-05T01:24:48-0500"
 }

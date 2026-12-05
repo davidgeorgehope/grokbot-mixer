@@ -1,4 +1,4 @@
-"""Total calls and spend from runs/calls.jsonl (xAI cost_in_usd_ticks = 1e-10 USD)."""
+"""Total calls and spend from runs/calls.jsonl (cost field is USD per call)."""
 import json, collections, os
 H = os.path.dirname(os.path.abspath(__file__)); c = collections.defaultdict(float); n = collections.Counter(); err = 0
 for l in open(os.path.join(H, 'runs', 'calls.jsonl')):

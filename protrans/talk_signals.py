@@ -6,7 +6,7 @@ Five signals, combined by a logistic fit on labelled clips (no hand weights):
   kick_absence       : how little kick/beat pulse there is (40-100 Hz vs speech band, and 165-180 BPM pulse)
   speech_mod         : Scheirer-Slaney 4 Hz syllabic-rate modulation (ICASSP 1997; strongest cheap cue)
   classifier         : inaSpeechSegmenter ('sm' engine, MIREX 2018) speech fraction; singing is labelled music
-  stt_coherence      : dictionary words per second from xAI grok-voice-transcribe-2.0
+  stt_coherence      : dictionary words per second from a Neon-4 transcription of the window
                        (REST /v1/stt has no avg log-prob / no-speech field; that gap is surfaced, not filled in)
 
 If a signal cannot be computed, TalkSignalError is raised (or recorded on the result
@@ -20,14 +20,13 @@ from scipy.signal import butter, lfilter, spectrogram
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, H)
 import mc_dip
+import neon_llm
 SR = mc_dip.SR
 WORDS_PATH = os.path.join(H, 'data', 'words_alpha.txt')
 STT_CACHE = os.path.join(H, 'results', 'stt_cache.json')
 WEIGHTS = os.path.join(H, 'results', 'talk_weights.json')
 ISS_PY = '/workspace/mixes/mc/venv_iss/bin/python'
-XAI_STT = 'https://api.x.ai/v1/stt'
-XAI_MODEL = 'grok-voice-transcribe-2.0'
-XAI_KEY_PATH = '/workspace/private/.xai_key'
+STT_MODEL = os.environ.get('STT_MODEL', neon_llm.MODEL_ID)   # Neon API audio understanding (shared protrans/neon_llm.py)
 SIGNALS = ('level_dip', 'kick_absence', 'speech_mod', 'classifier', 'stt_coherence')
 GATE_COMBINED = 0.5; GATE_ISS_SPEECH = 0.15  # official accept rule for talk / speech-only (the listener 12:11 ET): combined >= 0.5 AND inaSpeechSegmenter speech fraction >= 0.15
 
@@ -203,13 +202,10 @@ def classifier(path, t0=0.0, t1=None, engine='sm'):
     finally:
         if os.path.exists(tw): os.remove(tw)
 
-# -------------------- STT (xAI grok-voice-transcribe-2.0) --------------------
-def _key():
-    if not os.path.exists(XAI_KEY_PATH):
-        raise TalkSignalError('stt_coherence', f'xAI key file missing at {XAI_KEY_PATH}')
-    k = open(XAI_KEY_PATH).read().strip()
-    if len(k) < 8: raise TalkSignalError('stt_coherence', 'xAI key file is empty')
-    return k
+# -------------------- STT (Neon-4 audio transcription) --------------------
+STT_PROMPT = ('Transcribe every word of speech in this audio verbatim, including an MC or host talking over music or crowd noise. '
+              'Do not describe the music, do not guess lyrics you cannot hear, and do not invent words. If there is no speech, return an empty text. '
+              'Return JSON {"text": "<verbatim transcript>"}.')
 
 def _cache():
     if os.path.exists(STT_CACHE):
@@ -218,8 +214,8 @@ def _cache():
 
 def stt_coherence(path, t0=0.0, t1=None, use_cache=True, vad_threshold=0.0):
     """Transcribe a candidate segment only. Score = dictionary words per second.
-    Surfaces that grok-voice-transcribe-2.0 REST returns no avg_logprob / no_speech_prob."""
-    import requests
+    Neon returns no avg_logprob / no_speech_prob or word timestamps, so coverage is None."""
+    import base64, neon_llm
     # extract a compact mp3 of just the window
     with tempfile.NamedTemporaryFile(suffix='.mp3', dir='/workspace/mixes/mc/talk_eval', delete=False) as tmp:
         tp = tmp.name
@@ -229,26 +225,18 @@ def stt_coherence(path, t0=0.0, t1=None, use_cache=True, vad_threshold=0.0):
         if r.returncode or not os.path.exists(tp):
             raise TalkSignalError('stt_coherence', f'ffmpeg for STT failed: {r.stderr[-200:]}')
         raw = open(tp, 'rb').read()
-        h = hashlib.sha256(raw + f'|vad={vad_threshold}'.encode()).hexdigest()
+        h = hashlib.sha256(raw + f'|stt={STT_MODEL}'.encode()).hexdigest()   # vad_threshold is accepted for compatibility, unused by Neon
         cache = _cache() if use_cache else {}
         if h in cache and use_cache:
             resp = cache[h]
         else:
             try:
-                resp_h = requests.post(XAI_STT, headers={'Authorization': 'Bearer ' + _key()},
-                                      files={'file': ('seg.mp3', raw, 'audio/mpeg')},
-                                      data={'model': XAI_MODEL, 'language': 'en', 'format': 'true', 'vad_threshold': str(vad_threshold)}, timeout=60)
+                txt, _u, _usd = neon_llm.generate([{'text': STT_PROMPT}, {'inline_data': {'mime_type': 'audio/mpeg', 'data': base64.b64encode(raw).decode()}}],
+                                                     json_out=True, model=STT_MODEL, timeout=120)
+                resp = {'text': str(json.loads(txt).get('text') or ''), 'duration': (t1 - t0) if t1 is not None else None, 'language': 'en'}
             except Exception as e:
-                raise TalkSignalError('stt_coherence', f'xAI STT request failed: {type(e).__name__}: {e}') from e
-            if resp_h.status_code >= 400:
-                # do not include headers (key). body may be useful; strip any accidental key
-                body = resp_h.text[:400].replace(_key(), '***')
-                raise TalkSignalError('stt_coherence', f'xAI STT HTTP {resp_h.status_code}: {body}')
-            try:
-                resp = resp_h.json()
-            except Exception as e:
-                raise TalkSignalError('stt_coherence', f'xAI STT non-JSON: {resp_h.text[:200]!r}') from e
-            cache[h] = {k: resp[k] for k in resp if k in ('text', 'language', 'duration', 'words')}
+                raise TalkSignalError('stt_coherence', f'Neon STT failed: {type(e).__name__}: {str(e)[:200]}') from e
+            cache[h] = resp
             os.makedirs(os.path.dirname(STT_CACHE), exist_ok=True)
             json.dump(cache, open(STT_CACHE, 'w'), indent=1)
         text = (resp.get('text') or '').strip()
@@ -268,7 +256,7 @@ def stt_coherence(path, t0=0.0, t1=None, use_cache=True, vad_threshold=0.0):
                     dict_ratio=round(dict_ratio, 3), coverage=None if coverage is None else round(coverage, 3),
                     duration=round(dur, 2), text=text, language=resp.get('language'),
                     logprob_available=False, missing_fields=missing,
-                    vad_threshold=vad_threshold, note='xAI REST /v1/stt (grok-voice-transcribe-2.0) does not return avg log-prob or no-speech probability; coherence is dictionary words / second. Service default vad_threshold=0.5 missed noisy MC (JecaUiXHPVg); we use 0.0 and surface that.')
+                    vad_threshold=vad_threshold, note='Neon transcription (Neon-4) returns no avg log-prob, no-speech probability or word timestamps; coherence is dictionary words / second over the window.')
     finally:
         if os.path.exists(tp): os.remove(tp)
 

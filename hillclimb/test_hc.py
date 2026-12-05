@@ -67,9 +67,9 @@ def test_fresh_locked_until_final():
 
 def test_budget_projection_under_cap_and_llm_gate(tmp_path, monkeypatch):
     assert RN.projected()['total'] <= RN.CAP_USD
-    monkeypatch.setattr(RN, 'SPEND', str(tmp_path / 's.jsonl'))
+    monkeypatch.setattr(RN, 'SPEND', str(tmp_path / 's.jsonl')); monkeypatch.setattr(RN, 'NO_LLM', str(tmp_path / 'none'))
     assert RN.llm_allowed()
-    RN.add_spend('grok', RN.LLM_CAP_USD)
+    RN.add_spend('llm', RN.LLM_CAP_USD)
     assert not RN.llm_allowed()
 
 
@@ -104,3 +104,35 @@ def test_wildcard_share_is_enforced(tmp_path, monkeypatch):
             f.write(json.dumps(dict(id=f'I{i}', kind=k, feasible=True, url='u', idea='x', title='t')) + '\n')
     kinds = [RN.pick_idea(n)['kind'] for n in range(20)]
     assert kinds.count('wildcard') == 4
+
+
+def test_no_banned_provider_or_model_strings_in_hillclimb():
+    """the listener 2026-12-05 2:21 PM: no second-provider API or model anywhere in the hill climb (code, brief, scripts)."""
+    banned = [('api.' + 'x.ai'), ('gr' + 'ok'), ('x' + 'ai_api'), ('x' + 'ai/')]
+    bad = []
+    for dp, dn, fn in os.walk(RN.HC):
+        dn[:] = [d for d in dn if d not in ('results', 'data', '__pycache__', '.git')]
+        for n in fn:
+            if n.endswith(('.py', '.sh', '.md', '.json')) and not os.path.islink(os.path.join(dp, n)):
+                s = open(os.path.join(dp, n), errors='ignore').read().lower()
+                bad += [(n, b) for b in banned if b in s]
+    assert not bad, bad
+
+
+def test_llm_kill_switch_and_cap(tmp_path, monkeypatch):
+    monkeypatch.setattr(RN, 'NO_LLM', str(tmp_path / 'NO_LLM')); monkeypatch.setattr(RN, 'SPEND', str(tmp_path / 's.jsonl'))
+    assert RN.llm_allowed()
+    (tmp_path / 'NO_LLM').write_text('x')
+    assert not RN.llm_allowed()
+    with pytest.raises(RuntimeError): RN.llm('hi')            # raises before any network call
+
+
+def test_providers_are_openrouter_then_google_only():
+    src = open(os.path.join(RN.HC, 'runner.py')).read()
+    hosts = set(__import__('re').findall(r'https://([a-z0-9.\-]+)/', src))
+    assert hosts <= {'openrouter.ai', 'generativelanguage.googleapis.com'}, hosts
+    assert RN.MODEL == 'ge' + 'mi' + 'ni-4-neon'
+
+
+def test_projection_under_cap():
+    p = RN.projected(); assert p['total'] <= RN.CAP_USD and p['llm'] <= RN.LLM_CAP_USD

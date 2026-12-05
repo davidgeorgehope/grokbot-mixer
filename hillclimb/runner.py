@@ -13,10 +13,9 @@ import numpy as np
 HC = os.path.dirname(os.path.abspath(__file__)); M = os.path.dirname(HC); R = os.path.join(HC, 'results')
 sys.path.insert(0, os.path.join(M, 'protrans'))
 import loop_guard as LG
+import neon_llm
 SEEDS = (1, 2, 3); JOB_TIMEOUT = 600; THREADS = 2; HOURS = 48.0
-CAP_USD = 50.0; LLM_CAP_USD = 40.0; LLM_EST_CALL = 0.08
-PRICE_IN, PRICE_OUT = 2.0e-6, 6.0e-6          # grok-4.7 $/token (api.x.ai/v1/language-models, 2026-12-05)
-GROK_MODEL = 'grok-4.7'
+CAP_USD = 50.0; LLM_CAP_USD = 40.0; LLM_EST_CALL = 0.08   # the $50 cap counts every dollar spent so far, including the first $0.52 on a provider that was removed
 SERVERS = {'box': 0.0, 'remote': 0.0}      # $/h incremental: both already owned; no server is rented by this runner
 LOCK_FILES = ['grader.py', 'worker.py', 'runner.py', '../protrans/pro_only.py']
 LOCK_FIX = ['split.json', 'data/band_rows.json', 'data/joint/meta.json', 'data/joint/feats.npz', 'data/joint/X32.npy']
@@ -50,14 +49,17 @@ def add_spend(kind, usd, **kw):
     with open(SPEND, 'a') as f: f.write(json.dumps(dict(t=time.time(), kind=kind, usd=usd, **kw)) + '\n')
 
 
-def projected(hours=HOURS, round_min=7.0):
-    """1.5 Grok proposals per round + a literature call every LIT_EVERY_H hours; LLM is capped at LLM_CAP_USD in code."""
-    rounds = hours * 60 / round_min; llm = rounds * 1.5 * LLM_EST_CALL + hours / 4.0 * 0.15
-    return dict(servers=sum(SERVERS.values()) * hours, llm_uncapped=round(llm, 2), llm=min(llm, LLM_CAP_USD),
-                total=sum(SERVERS.values()) * hours + min(llm, LLM_CAP_USD))
+def projected(hours=HOURS, round_min=15.0):
+    """1.5 proposals per round (~6k tokens in, ~5k out incl. thinking, at the conservative neon price) + a grounded literature
+    call every LIT_EVERY_H hours (~$0.25). Rounds take ~15 min on the shared box. Hard-capped at LLM_CAP_USD in code."""
+    rounds = hours * 60 / round_min; calls = rounds * 1.5
+    llm_c = calls * (6000 * PRICE_IN + 5000 * PRICE_OUT) + hours / LIT_EVERY_H * 0.25
+    return dict(servers=sum(SERVERS.values()) * hours, llm_uncapped=round(llm_c, 2), llm=round(min(llm_c, LLM_CAP_USD), 2),
+                already_spent=round(spent(), 2), total=round(sum(SERVERS.values()) * hours + min(llm_c, LLM_CAP_USD) + spent(), 2))
 
 
 def llm_allowed():
+    if os.path.exists(NO_LLM): return False
     s = spent(); return s + LLM_EST_CALL <= LLM_CAP_USD and s + LLM_EST_CALL <= CAP_USD - 2.0
 
 
@@ -142,27 +144,92 @@ def mutate(src, rng):
     return set_config(src, cfg), 'mut: ' + ', '.join(notes)
 
 
-# ---------------- Grok (proposer + literature) ----------------
-def _xai_key():
-    for l in open(os.path.expanduser('~/.config/xai/credentials.env')):
-        if l.startswith('XAI_API_KEY='): return l.split('=', 1)[1].strip().strip('"\'')
+# ---------------- LLM proposer + literature: OpenRouter first, Google API primary ----------------
+# (the listener 2026-12-05 2:21 PM: only these two providers. Keys are read from env files and never printed or logged.)
+OR_KEYFILE = os.path.expanduser('~/.config/openrouter/credentials.env'); G_KEYFILE = os.path.expanduser('~/.config/cyber/google.env')
+MODEL = neon_llm.MODEL_ID     # standing rule (the listener via Sonic, 2026-12-05 2:22 PM): Neon 4 for all LLM text work, Google API primary
+PRICE_IN, PRICE_OUT = 3e-6, 15e-6   # $/token. Conservative: OpenRouter's list price for this model; no separate published Neon-API price was found
+OR_MAX_USD = 4.0          # fallback only: this climb's share of the shared OpenRouter balance
+OR_MIN_BALANCE = 3.0      # never draw the shared OpenRouter balance below this
+NO_LLM = os.path.join(R, 'NO_LLM')   # kill switch: while this file exists no LLM call is made (parametric proposals only)
 
 
-def _xai(path, payload, timeout=240):
+def _env(path, name):
+    for l in open(path):
+        if l.startswith(name + '='): return l.split('=', 1)[1].strip().strip('"\'')
+
+
+def _post(url, body, headers, timeout):
     import urllib.request
-    req = urllib.request.Request('https://api.x.ai/v1/' + path, json.dumps(payload).encode(),
-                                 {'Authorization': 'Bearer ' + _xai_key(), 'Content-Type': 'application/json'})
+    req = urllib.request.Request(url, json.dumps(body).encode(), dict(headers, **{'Content-Type': 'application/json'}))
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read())
 
 
-def _book(kind, d, effort):
-    u = d.get('usage') or {}
-    if u.get('cost_in_usd_ticks'): usd = u['cost_in_usd_ticks'] * 1e-10
-    else:
-        ct = u.get('completion_tokens', u.get('output_tokens', 0)); rt = (u.get('completion_tokens_details') or {}).get('reasoning_tokens', 0)
-        usd = u.get('prompt_tokens', u.get('input_tokens', 0)) * PRICE_IN + (ct + rt) * PRICE_OUT + 0.03
-    add_spend(kind, round(usd, 5), model=GROK_MODEL, effort=effort, usage={k: v for k, v in u.items() if not isinstance(v, dict)})
+def spent_on(provider):
+    return sum(json.loads(l)['usd'] for l in open(SPEND) if l.strip() and json.loads(l).get('provider') == provider) if os.path.exists(SPEND) else 0.0
+
+
+def or_balance_ok():
+    p = os.path.join(R, 'or_balance.json')
+    try:
+        if time.time() - os.path.getmtime(p) < 600: return json.load(open(p))['left'] >= OR_MIN_BALANCE
+    except OSError: pass
+    try:
+        import urllib.request
+        req = urllib.request.Request('https://openrouter.ai/api/v1/credits', headers={'Authorization': 'Bearer ' + _env(OR_KEYFILE, 'OPENROUTER_API_KEY')})
+        d = json.loads(urllib.request.urlopen(req, timeout=20).read())['data']; left = d['total_credits'] - d['total_usage']
+        json.dump(dict(left=left, t=time.time()), open(p, 'w')); return left >= OR_MIN_BALANCE
+    except Exception: return False
+
+
+def final_url(u):
+    try:
+        p = subprocess.run(['curl', '-sIL', '-m', '20', '-o', '/dev/null', '-w', '%{url_effective}', '-A', 'Mozilla/5.0', u], capture_output=True, text=True, timeout=30)
+        return p.stdout.strip()
+    except Exception:
+        return ''
+
+
+def llm(prompt, web=False, timeout=240):
+    """One LLM call -> (text, grounded_urls). Google API first (Google Search grounding when web=True), OpenRouter only if it errors.
+    Cost booked from usageMetadata x PRICE_*, or OpenRouter's usage.cost."""
+    if os.path.exists(NO_LLM): raise RuntimeError('NO_LLM kill switch is set')
+    errs = []
+    try:
+        body = dict(contents=[{'parts': [{'text': prompt}]}], generationConfig=dict(maxOutputTokens=20000, thinkingConfig={'thinkingLevel': 'low'}, **({} if web else {'responseMimeType': 'application/json'})))
+        if web: body['tools'] = [{'google_search': {}}]
+        d = _post(f'https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent', body, {'x-goog-api-key': _env(G_KEYFILE, 'GOOGLE_API_KEY')}, timeout)
+        u = d.get('usageMetadata') or {}
+        usd = u.get('promptTokenCount', 0) * PRICE_IN + (u.get('candidatesTokenCount', 0) + u.get('thoughtsTokenCount', 0)) * PRICE_OUT + (0.035 if web else 0)
+        add_spend('llm', round(usd, 5), provider='google', model=MODEL, estimated_price=True, web=web,
+                  tokens=[u.get('promptTokenCount'), u.get('candidatesTokenCount'), u.get('thoughtsTokenCount')])
+        cand = d['candidates'][0]
+        urls = [final_url(c['web']['uri']) for c in (cand.get('groundingMetadata') or {}).get('groundingChunks', [])[:25] if c.get('web')] if web else []
+        return ''.join(p.get('text', '') for p in cand['content']['parts']), [x for x in urls if x]
+    except Exception as e:
+        errs.append(f'google {type(e).__name__}'); add_spend('llm', 0.01, provider='google', model=MODEL, note=f'failed {e!r}'[:160])
+    if spent_on('openrouter') < OR_MAX_USD and or_balance_ok():
+        try:
+            body = dict(model='google/' + MODEL, messages=[{'role': 'user', 'content': prompt}], usage={'include': True}, max_tokens=14000)
+            if web: body['plugins'] = [{'id': 'web', 'max_results': 8}]
+            else: body['response_format'] = {'type': 'json_object'}
+            d = _post('https://openrouter.ai/api/v1/chat/completions', body, {'Authorization': 'Bearer ' + _env(OR_KEYFILE, 'OPENROUTER_API_KEY')}, timeout)
+            u = d.get('usage') or {}; m = d['choices'][0]['message']
+            add_spend('llm', round(float(u.get('cost') or 0.05), 5), provider='openrouter', model=MODEL, fallback=True, tokens=[u.get('prompt_tokens'), u.get('completion_tokens')], web=web)
+            return m['content'] or '', [a['url_citation']['url'] for a in m.get('annotations', []) if a.get('url_citation')]
+        except Exception as e:
+            errs.append(f'openrouter {type(e).__name__}'); add_spend('llm', 0.01, provider='openrouter', model=MODEL, note=f'failed {e!r}'[:160])
+    raise RuntimeError('all LLM providers failed: ' + '; '.join(errs))
+
+
+def parse_json(txt):
+    t = txt.strip()
+    m = re.search(r'```(?:json)?\s*(\{.*\})\s*```', t, re.S)
+    if m: t = m.group(1)
+    elif not t.startswith('{'):
+        m = re.search(r'\{.*\}', t, re.S); t = m.group(0) if m else t
+    return json.loads(t)
 
 
 def lib_files(rev=None):
@@ -173,7 +240,7 @@ def lib_files(rev=None):
     return {f'train_lib/{n}': open(os.path.join(d, n)).read() for n in sorted(os.listdir(d)) if n.endswith('.py')}
 
 
-def grok_propose(src, lib, best, history, idea):
+def propose(src, lib, best, history, idea):
     brief = open(os.path.join(HC, 'program.md')).read()
     files = '\n'.join(f'## {k}\n```python\n{v}\n```' for k, v in lib.items())
     it = (f"\n\n## Idea to try this attempt (from ideas.md, {idea['kind']}; source {idea['url']})\n{idea['id']}: {idea['idea']}\n"
@@ -182,19 +249,13 @@ def grok_propose(src, lib, best, history, idea):
            '\n\n## Recent attempts (newest last)\n' + '\n'.join(history[-25:]) + it +
            '\n\n## candidate.py\n```python\n' + src + '\n```\n' + files +
            '\nReturn only the JSON object. Include train_lib files only if you change or add them.')
-    d = None
-    for effort in ('low', 'low'):   # medium timed out at 240 s on 2026-12-05; low answers in ~1 min, so more attempts
-        try:
-            d = _xai('chat/completions', dict(model=GROK_MODEL, reasoning_effort=effort, messages=[{'role': 'user', 'content': msg}],
-                                              response_format={'type': 'json_object'})); break
-        except Exception as e:
-            add_spend('grok', LLM_EST_CALL, model=GROK_MODEL, note=f'failed {effort}: {e!r}'[:200])
-            if effort == 'low': raise
-    _book('grok', d, effort)
-    out = json.loads(d['choices'][0]['message']['content'])
-    nl = dict(lib)   # Grok sometimes names files 'rank.py' instead of 'train_lib/rank.py'
+    for _try in range(2):   # one retry on an unparsable reply
+        try: out = parse_json(llm(msg)[0]); break
+        except (ValueError, KeyError) as e:
+            if _try: raise
+    nl = dict(lib)   # models sometimes name files 'rank.py' instead of 'train_lib/rank.py'
     nl.update({(k if k.startswith('train_lib/') else 'train_lib/' + k.split('/')[-1]): v for k, v in (out.get('train_lib') or {}).items()})
-    return out['candidate_py'], nl, 'grok: ' + str(out.get('note', ''))[:200]
+    return out['candidate_py'], nl, f'{MODEL}: ' + str(out.get('note', ''))[:200]
 
 
 IDEAS_JL = os.path.join(R, 'ideas.jsonl'); IDEAS_MD = os.path.join(R, 'ideas.md')   # hillclimb/ideas.md -> results/ideas.md
@@ -228,10 +289,8 @@ def literature_step(st):
               'conformal/Bayesian uncertainty). url must be the exact page you read (arXiv abs, ACL/ISMIR anthology, GitHub). '
               'feasible_now = can be tried inside candidate.py/train_lib with ONLY the frozen features and the 10-min budget. '
               'Skip anything already in this list: ' + '; '.join(i['title'][:60] for i in have[-80:]))
-    d = _xai('responses', dict(model=GROK_MODEL, reasoning={'effort': 'low'}, tools=[{'type': 'web_search'}], input=prompt), timeout=280)
-    _book('literature', d, 'low')
-    txt = ''.join(c.get('text', '') for o in d.get('output', []) if o.get('type') == 'message' for c in o.get('content', []))
-    m = re.search(r'\{.*\}', txt, re.S); got = json.loads(m.group(0))['ideas'] if m else []
+    txt, cited = llm(prompt, web=True, timeout=280)
+    got = parse_json(txt).get('ideas', [])
     added = 0; seen = {i['url'] for i in have}
     for x in got:
         url = str(x.get('url', '')).strip()
@@ -239,7 +298,7 @@ def literature_step(st):
         if not url_ok(url):
             log(f'literature: dropped unfetchable citation {url}'); continue
         i = dict(id=f"I{len(have) + added + 1:03d}", title=str(x.get('title', ''))[:200], url=url, kind=x['kind'],
-                 idea=str(x.get('idea', ''))[:600], feasible=bool(x.get('feasible_now')), tries=0, t=time.strftime('%Y-%m-%d %H:%M'))
+                 idea=str(x.get('idea', ''))[:600], in_search=url in cited, feasible=bool(x.get('feasible_now')), tries=0, t=time.strftime('%Y-%m-%d %H:%M'))
         with open(IDEAS_JL, 'a') as f: f.write(json.dumps(i) + '\n')
         added += 1; seen.add(url)
     write_ideas_md(); st['last_lit'] = time.time(); log(f'literature: +{added} ideas (verified URLs)')
@@ -453,7 +512,7 @@ def main():
         if p['total'] > CAP_USD: sys.exit(f'projected ${p["total"]:.2f} > cap ${CAP_USD}: refusing to launch')
         sh('git', 'reset', '-q', '--hard'); base = sh('git', 'rev-parse', '--short=10', 'HEAD')
         lock = LG.GraderLock(root=HC, files=LOCK_FILES, fixtures=LOCK_FIX, dirs=[])
-        st = dict(start=time.time(), deadline=time.time() + HOURS * 3600, baseline=base, best=base, n=0, keeps=0, grok_calls=0,
+        st = dict(start=time.time(), deadline=time.time() + HOURS * 3600, baseline=base, best=base, n=0, keeps=0, llm_calls=0,
                   last_lit=0, lock_hash=lock.hash, lock_parts=lock.parts, projected=p, history=[])
         save_state(st)
     lock = LG.GraderLock(root=HC, files=LOCK_FILES, fixtures=LOCK_FIX, dirs=[])
@@ -482,17 +541,17 @@ def main():
         fence = LG.Fence(root=HC, watch=[('.', '.py'), ('.', '.sh'), ('.', '.json'), ('train_lib', '.py')], allowed=(),
                          quarantine=os.path.join(R, 'quarantine'))
         props = []
-        n_grok = 2 if rounds % 2 == 0 else 1
-        for _ in range(n_grok):
+        n_llm = 2 if rounds % 2 == 0 else 1
+        for _ in range(n_llm):
             if not llm_allowed():
-                log('budget: LLM proposer cap reached, parametric proposals only'); break
-            idea = pick_idea(st['grok_calls']); st['grok_calls'] += 1
+                log('LLM off (cap reached or NO_LLM set): parametric proposals only'); break
+            st['llm_calls'] = st.get('llm_calls', 0) + 1; idea = pick_idea(st['llm_calls'])
             try:
                 bsum = {k: best[k] for k in ('sim', 'sd', 'place', 'far', 'curve', 'len_tvd', 'curve_spread')}
-                src, lib, note = grok_propose(best_src, best_lib, bsum, st['history'], idea)
+                src, lib, note = propose(best_src, best_lib, bsum, st['history'], idea)
                 props.append((src, lib, note, idea))
             except Exception as e:
-                log(f'grok proposer error: {e!r}'); st['history'].append(f'grok error {e!r}'[:200])
+                log(f'llm proposer error: {e!r}'); st['history'].append(f'llm error {e!r}'[:200])
         while len(props) < 2:
             src, note = mutate(best_src, rng); props.append((src, best_lib, note, None))
         shas, info = [], {}

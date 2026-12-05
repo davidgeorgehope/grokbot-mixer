@@ -9,8 +9,25 @@ from train_lib import rank, curves
 # CONFIG-BEGIN
 CONFIG = {'curve': {'family': 'length_medians', 'len_edges': [11.5, 23.5], 'nest': 80, 'leaves': 15, 'mcs': 40, 'lr': 0.05},
           'place': {'colsample': 0.7, 'dj_pow': 0.5, 'k': 32, 'l2': 5.0, 'leaves': 7,
-                    'len_bal': 1, 'len_w': 4.0, 'lr': 0.05, 'mcs': 100, 'nest': 150, 'subsample': 0.7}}
+                    'len_bal': 1, 'len_w': 4.0, 'lr': 0.05, 'mcs': 100, 'nest': 150, 'subsample': 0.7,
+                    'n_rank': 24}}
 # CONFIG-END
+
+
+def _query_labels(raw, grp):
+    y = np.empty(len(raw), dtype=np.float64)
+    i = 0
+    for gsz in grp:
+        g = int(gsz)
+        sl = raw[i:i + g]
+        lo = sl.min()
+        hi = sl.max()
+        if hi <= lo:
+            y[i:i + g] = 0.0
+        else:
+            y[i:i + g] = np.rint((sl - lo) / (hi - lo) * 31.0)
+        i += g
+    return y.clip(0, 31)
 
 
 def fit_placement(X, y3, grp, gw, info, cfg, seed, threads):
@@ -21,7 +38,8 @@ def fit_placement(X, y3, grp, gw, info, cfg, seed, threads):
     if c['len_bal']:
         cls = np.digitize(info['pro_len'], [11.5, 23.5]); share = np.array([w[cls == k].sum() for k in range(3)]); share /= share.sum()
         lw = np.rint(c['len_w'] / (3 * share[cls]))
-    y = np.rint(y3[:, 0] + y3[:, 1] + np.repeat(lw, grp) * y3[:, 2]).clip(0, 31)
+    raw = y3[:, 0] + y3[:, 1] + np.repeat(lw, grp) * y3[:, 2]
+    y = _query_labels(raw, grp)
     keep = w > 0; idx = np.repeat(keep, grp); sw = np.repeat(w[keep], grp[keep])
     return rank.lambdamart(X[idx], y[idx], grp[keep], sw, c, seed, threads)
 

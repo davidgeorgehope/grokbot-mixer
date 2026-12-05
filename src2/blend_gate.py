@@ -121,6 +121,10 @@ def clip_key(cm,gain,nudge):
   core=dict(decks=[{k:v for k,v in d.items() if k not in('label',)} for d in cm['decks']],trans={k:v for k,v in cm['trans'][0].items() if k not in('notes','tech')},
     gain=float(gain),nudge=_nudge_for(ids,nudge),feat={i:feat_hash(i) for i in ids},code=code_hash(),pre_post=(PRE,POST),
     env={k:os.environ.get(k) for k in ('BLEND_LOCK','FINE_LOCK','BAR_RESYNC','LX_PHASE','LX_TRIM','LX_TRIM_DB')})
+  # 2026-12-04 (Mix 13, issue #65): the beat-align verdict depends on GATE_ALIGN_GUARD_MS (default 3 here, 0 in the release test), but the
+  # key ignored it, so a guard-0 gate could reuse guard-3 verdicts. Keyed only when it differs from the default so existing caches stay valid.
+  _g=os.environ.get('GATE_ALIGN_GUARD_MS','3')
+  if _g!='3':core['align_guard_ms']=_g
   return hashlib.sha1(json.dumps(core,sort_keys=True,default=float).encode()).hexdigest()[:20]
 
 # ---------- render ----------

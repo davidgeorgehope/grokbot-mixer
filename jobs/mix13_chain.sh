@@ -37,13 +37,31 @@ if [ "$($S get search)" != done ]; then
   rnd=$(cat $M/round.txt 2>/dev/null || echo 0)
   while :; do
     if [ -f $M/.gate_pass ] && [ -s $R/src2/plan_mix13.json ]; then break; fi
+    # once a plan has been through search, repair its gate-failed blends in place (Mix 12 method) instead of more blind re-search rounds
+    if [ $rnd -ge 4 ] && [ -s $M/last_gate.json ] && [ -s $R/src2/plan_mix13.json ]; then
+      rp=$(cat $M/repair_round.txt 2>/dev/null || echo 0); rp=$((rp+1))
+      [ $rp -gt 2 ] && { $S set search failed mix13-repair "search rounds + 2 repair passes failed - NEEDS RCA (mix13/last_gate.json)"; fail "repair exhausted"; }
+      # re-gate the current plan first (check/env changes since the last gate, e.g. GATE_ALIGN_GUARD_MS=0): only blends that still fail are repaired
+      pg=mix13-gate-pre$((rp)); echo "running $(date -Is)" > $J/$pg.status; echo "[search] re-gate before repair pass $rp $(date -Is)"
+      ( . $M/env13.sh; PFW=$(workers) python3 $M/gate13.py ) > $J/$pg.log 2>&1; prc=$?
+      if [ $prc = 0 ]; then echo "done rc=0 $(date -Is)" > $J/$pg.status; touch $M/.gate_pass; break; fi
+      echo "failed rc=$prc $(date -Is)" > $J/$pg.status; tail -3 $J/$pg.log
+      [ $prc = 2 ] || { $S set search failed $pg "gate crashed rc=$prc"; fail "gate crash"; }
+      echo $rp > $M/repair_round.txt; job=mix13-repair-$rp
+      echo "running $(date -Is)" > $J/$job.status; $S set search running $job "repairing gate-failed blends (pass $rp)"; echo "[search] repair pass $rp $(date -Is)"
+      if bash $M/repair13.sh > $J/$job.log 2>&1; then echo "done rc=0 $(date -Is)" > $J/$job.status; else echo "failed rc=1 $(date -Is)" > $J/$job.status; tail -20 $J/$job.log; $S set search failed $job "repair pass $rp did not resolve every culprit - NEEDS RCA"; fail "repair failed"; fi
+      gj=mix13-gate-rep$rp; echo "running $(date -Is)" > $J/$gj.status
+      ( . $M/env13.sh; PFW=$(workers) python3 $M/gate13.py ) > $J/$gj.log 2>&1; grc=$?
+      if [ $grc = 0 ]; then echo "done rc=0 $(date -Is)" > $J/$gj.status; touch $M/.gate_pass; break; fi
+      echo "failed rc=$grc $(date -Is)" > $J/$gj.status; tail -5 $J/$gj.log; continue
+    fi
     rnd=$((rnd+1)); [ $rnd -gt 4 ] && { $S set search failed mix13-search "4 search+gate rounds failed - NEEDS RCA (see mix13/bans.txt)"; fail "search rounds exhausted"; }
     echo $rnd > $M/round.txt; job=mix13-search-r$rnd
     echo "running $(date -Is)" > $J/$job.status; echo "[search] round $rnd $(date -Is)"
     if ! bash $M/search13.sh $rnd > $J/$job.log 2>&1; then echo "failed rc=1 $(date -Is)" > $J/$job.status; $S set search failed $job "search infeasible round $rnd - NEEDS RCA"; tail -30 $J/$job.log; fail "search infeasible"; fi
     echo "done rc=0 $(date -Is)" > $J/$job.status
     gj=mix13-gate-r$rnd; echo "running $(date -Is)" > $J/$gj.status
-    PFW=$(. $M/env13.sh; workers) python3 $M/gate13.py > $J/$gj.log 2>&1; grc=$?
+    ( . $M/env13.sh; PFW=$(workers) python3 $M/gate13.py ) > $J/$gj.log 2>&1; grc=$?
     if [ $grc = 0 ]; then echo "done rc=0 $(date -Is)" > $J/$gj.status; touch $M/.gate_pass; break; fi
     echo "failed rc=$grc $(date -Is)" > $J/$gj.status; tail -5 $J/$gj.log
     [ $grc = 2 ] || { $S set search failed $gj "gate crashed rc=$grc"; fail "gate crash"; }

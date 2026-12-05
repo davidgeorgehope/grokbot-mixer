@@ -11,3 +11,6 @@ export MASTER_TP_TARGET=-1.2
 export NUDGE=nudge08_r9c.json
 export PYTHONPATH=/workspace/mixes/src2:/workspace/mixes/src/tests:/workspace/mixes/src/build_qa PYTHONUNBUFFERED=1
 workers() { local a; a=$(( $(awk '/MemAvailable:/ {print $2}' /proc/meminfo) / 1024 )); local w=$(( (a - 3000) / 2500 )); [ "$w" -lt 1 ] && w=1; [ "$w" -gt 2 ] && w=2; echo $w; }
+# Same as the Mix 12 gate/repair/render (render12.sh, repair12r1*.sh): the clip gate judges beat alignment at the release test's own
+# 10 ms (checks.TOL_DRIFT_MS, guard 0), not 7 ms. The full render's test_mixdown_beats_aligned_every_overlap_bar is still the judge.
+export GATE_ALIGN_GUARD_MS=0

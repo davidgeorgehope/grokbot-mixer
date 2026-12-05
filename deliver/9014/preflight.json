@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T10:47:47-0500",
+ "at": "2026-12-05T11:02:59-0500",
  "secs": 2,
  "checks": {
   "env": {
@@ -8,7 +8,7 @@
   },
   "mac": {
    "status": "pass",
-   "free_mb": 25142,
+   "free_mb": 18105,
    "msg": ""
   },
   "tracks": {
@@ -44,8 +44,12 @@
    ]
   },
   "bob16": {
-   "status": "skip",
-   "msg": "pair table not built yet (checked again after the table stage)"
+   "status": "pass",
+   "no_bob16_entry": [
+    "K6dMmz0jLcI",
+    "pUUrJH7jzAQ"
+   ],
+   "tracks_in_table": 62
   },
   "crate_size": {
    "status": "pass",

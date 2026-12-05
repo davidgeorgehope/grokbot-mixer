@@ -1,0 +1,63 @@
+{
+ "jobs": {
+  "quick": {
+   "kind": "search",
+   "pid": 560322,
+   "started": 1796486586.8257146,
+   "state": "running",
+   "attempt": 1,
+   "log": "/workspace/mixes/deliver/9014/jobs/quick.log",
+   "params": "/workspace/mixes/deliver/9014/jobs/quick.params.json"
+  },
+  "a0v0": {
+   "kind": "search",
+   "pid": 561482,
+   "started": 1796486686.938149,
+   "state": "done",
+   "attempt": 1,
+   "log": "/workspace/mixes/deliver/9014/jobs/a0v0.log",
+   "params": "/workspace/mixes/deliver/9014/jobs/a0v0.params.json",
+   "finished": 1796487561.891499
+  },
+  "a0v1": {
+   "kind": "search",
+   "pid": 562139,
+   "started": 1796486746.9937937,
+   "state": "running",
+   "attempt": 1,
+   "log": "/workspace/mixes/deliver/9014/jobs/a0v1.log",
+   "params": "/workspace/mixes/deliver/9014/jobs/a0v1.params.json"
+  },
+  "a0v2": {
+   "kind": "search",
+   "pid": 562796,
+   "started": 1796486807.061007,
+   "state": "running",
+   "attempt": 1,
+   "log": "/workspace/mixes/deliver/9014/jobs/a0v2.log",
+   "params": "/workspace/mixes/deliver/9014/jobs/a0v2.params.json"
+  },
+  "a0v3": {
+   "kind": "search",
+   "pid": 563381,
+   "started": 1796486901.1400173,
+   "state": "running",
+   "attempt": 1,
+   "log": "/workspace/mixes/deliver/9014/jobs/a0v3.log",
+   "params": "/workspace/mixes/deliver/9014/jobs/a0v3.params.json"
+  }
+ },
+ "cands": {},
+ "rejected": {},
+ "rounds": {
+  "A": 0,
+  "B": 0
+ },
+ "grid_i": {
+  "A": 4,
+  "B": 0
+ },
+ "bans": [],
+ "selected": null,
+ "last_launch": 1796486901.1400645
+}

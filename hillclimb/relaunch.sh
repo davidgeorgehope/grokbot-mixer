@@ -2,6 +2,7 @@
 # Idempotent: restart the runner from results/state.json if it is dead or stalled (>45 min without a state write).
 cd "$(dirname "$0")"; R=results
 [ -f $R/DONE ] && { echo "done; nothing to relaunch"; exit 0; }
+[ -f $R/PAUSE ] && { echo "paused ($(cat $R/PAUSE)); not relaunching"; exit 0; }
 pid=$(cat $R/runner.pid 2>/dev/null)
 if [ -n "$pid" ] && grep -q runner.py /proc/$pid/cmdline 2>/dev/null; then
   age=$(( ($(date +%s) - $(stat -c %Y $R/state.json)) / 60 ))

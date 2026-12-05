@@ -17,8 +17,9 @@ import neon_llm
 SEEDS = (1, 2, 3); JOB_TIMEOUT = 600; THREADS = 2; HOURS = 48.0
 CAP_USD = 50.0; LLM_CAP_USD = 40.0; LLM_EST_CALL = 0.08   # the $50 cap counts every dollar spent so far, including the first $0.52 on a provider that was removed
 SERVERS = {'box': 0.0, 'remote': 0.0}      # $/h incremental: both already owned; no server is rented by this runner
-LOCK_FILES = ['grader.py', 'worker.py', 'runner.py', '../protrans/pro_only.py']
+LOCK_FILES = ['grader.py', 'worker.py', 'runner.py', 'overlay.py', 'overlay_feats.py', 'band_eq_frozen.py', '../protrans/pro_only.py']
 LOCK_FIX = ['split.json', 'data/band_rows.json', 'data/joint/meta.json', 'data/joint/feats.npz', 'data/joint/X32.npy']
+LOCK_DIRS = [('data/overlay', '.npz'), ('data/overlay', '.json')]   # overlay audio features (pro clips + sources), pairs, validation
 FENCE_ALLOWED = ['candidate.py', 'train_lib/*.py']
 in_scope = lambda k: k == 'candidate.py' or (k.startswith('train_lib/') and k.endswith('.py') and k.count('/') == 1)
 AUDIT_RE = re.compile(r'm[i]ni|E[D]T\b|het[z]ner|tail[s]cale|/Use[r]s/|/home/[a-z]|@gm[a]il|gh[p]_|sk-[A-Za-z0-9]{20}', re.I)
@@ -370,11 +371,12 @@ def run_job(sha, seed, host):
 def check_remote():
     flag = os.path.join(R, 'REMOTE_DOWN')
     if not REMOTE: return
-    files = 'grader.py worker.py split.json data/band_rows.json data/joint/meta.json ../protrans/pro_only.py'
-    want = sh('sh', '-c', f'sha1sum {files}')
+    files = 'grader.py worker.py overlay.py overlay_feats.py band_eq_frozen.py split.json data/band_rows.json data/joint/meta.json data/overlay/pairs.json ../protrans/pro_only.py'
+    ovl = "find data/overlay -name '*.npz' | LC_ALL=C sort | xargs cat | sha1sum"
+    want = sh('sh', '-c', f'sha1sum {files}; {ovl}')
     try:
         subprocess.run(['ssh', '-o', 'BatchMode=yes', REMOTE, f'mkdir -p {REMOTE_DIR}/results/cands {REMOTE_DIR}/results/jobs'], check=True, timeout=60)
-        got = subprocess.run(['ssh', '-o', 'BatchMode=yes', REMOTE, f'cd {REMOTE_DIR} && sha1sum {files}'],
+        got = subprocess.run(['ssh', '-o', 'BatchMode=yes', REMOTE, f'cd {REMOTE_DIR} && sha1sum {files}; {ovl}'],
                              check=True, timeout=60, capture_output=True, text=True).stdout.strip()
     except Exception as e:
         got = f'unreachable {e!r}'
@@ -511,11 +513,11 @@ def main():
         p = projected(); log(f'projected spend {p}')
         if p['total'] > CAP_USD: sys.exit(f'projected ${p["total"]:.2f} > cap ${CAP_USD}: refusing to launch')
         sh('git', 'reset', '-q', '--hard'); base = sh('git', 'rev-parse', '--short=10', 'HEAD')
-        lock = LG.GraderLock(root=HC, files=LOCK_FILES, fixtures=LOCK_FIX, dirs=[])
+        lock = LG.GraderLock(root=HC, files=LOCK_FILES, fixtures=LOCK_FIX, dirs=LOCK_DIRS)
         st = dict(start=time.time(), deadline=time.time() + HOURS * 3600, baseline=base, best=base, n=0, keeps=0, llm_calls=0,
                   last_lit=0, lock_hash=lock.hash, lock_parts=lock.parts, projected=p, history=[])
         save_state(st)
-    lock = LG.GraderLock(root=HC, files=LOCK_FILES, fixtures=LOCK_FIX, dirs=[])
+    lock = LG.GraderLock(root=HC, files=LOCK_FILES, fixtures=LOCK_FIX, dirs=LOCK_DIRS)
     if '--relock' in sys.argv:   # only for a logged runner/grader fix; every attempt after it is judged under the new hash
         why = sys.argv[sys.argv.index('--relock') + 1]
         st.setdefault('relocks', []).append(dict(t=time.time(), why=why, moved=sorted(k for k in lock.parts if lock.parts[k] != st['lock_parts'].get(k))))

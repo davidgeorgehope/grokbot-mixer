@@ -34,5 +34,7 @@
   "m31.lgb.gz"
  ],
  "tau": 1.0,
- "note": "r1: 32 seeds, leaves 7, mcs 100, 150 trees, l2 5, len_w 4; tau 1.0 from dev CV (2026-11-27)"
+ "note": "r1: 32 seeds, leaves 7, mcs 100, 150 trees, l2 5, len_w 4; tau 1.0 from dev CV (2026-11-27)",
+ "pro_only": true,
+ "provenance": "2026-12-05 audit: trained from joint_work (Nov 28 export); its single listener group had weight 0 and _fit drops w<=0 groups, so pro rows only."
 }

@@ -32,10 +32,11 @@ def test_scorer_failure_is_neutral():
     out=bl.pref_tiebreak(P,w=1,scorer=lambda m:{})
     assert [c['mp3'] for c in out]==['a','b']
 
-def test_david_pairs_resolve():
+def test_david_pairs_refuse_to_train():
+    # pros only (2026-12-05): his ratings never become preference-model training pairs
     pm=pytest.importorskip('pref_model')
-    D=pm.david_pairs();assert len(D)>=5
-    for g,a,b,w in D:assert os.path.exists(a) and os.path.exists(b) and w>0 and a!=b
+    sys.path.insert(0,os.path.join(R,'protrans'));import pro_only
+    with pytest.raises(pro_only.NonProLabel):pm.david_pairs()
 
 def test_score_without_model_is_zero(tmp_path,monkeypatch):
     pm=pytest.importorskip('pref_model');monkeypatch.setattr(pm,'MODEL',str(tmp_path/'none.npz'))

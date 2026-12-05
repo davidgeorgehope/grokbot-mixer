@@ -32,7 +32,7 @@ PREFW=float(os.environ.get('PREFW',60))       # cost x techniques.pref_score (5 
 SIL_DB=20                                     # a source beat this far under the track's median is near-silent (guardrail E2 when it plays solo)
 import techniques as TQ
 LOVE={k for k in (json.load(open('track_prefs.json')) if os.path.exists('track_prefs.json') else {}) if not k.startswith('_')};LOVEW=float(os.environ.get('LOVEW',40))  # tracks the listener loves (goddard. - Lilies)
-def prefs():return {k:v for k,v in json.load(open('pair_prefs.json')).items() if not k.startswith('_')}
+def prefs():return {}  # pros only (the listener 2026-12-05): his pair ratings (pair_prefs.json) are evaluation only; no planner cost, suspect filter or STEPMAX exemption from them
 BADC={}  # a>b -> [(window, guardrail code)] filled by bad_windows()
 HARDCODES=set(os.environ.get('HARDCODES','A1').split(','))  # true hard rules: beats aligned (F1/G1), abrupt outgoing fade / silent-tail re-entry
 def badw_cost(k,w):

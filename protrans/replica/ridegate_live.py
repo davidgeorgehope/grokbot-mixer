@@ -84,6 +84,8 @@ def train_pack(dev=None, dest=None, diag=None):
     diag = dict(N1126_DIAG if diag is None else diag)
     if dev is None:
         dev = load_dev()
+    sys.path.insert(0, os.path.dirname(H)); import pro_only  # pros only (2026-12-05)
+    pro_only.check_rows(dev, 'ridegate_live.train_pack'); pro_only.check_sets({r['set'] for r in dev}, 'ridegate_live.train_pack')
     dest = dest or PACK_DIR
     os.makedirs(dest, exist_ok=True)
     B.XM(dev, 'E', False); B.XM(dev, 'C', False)

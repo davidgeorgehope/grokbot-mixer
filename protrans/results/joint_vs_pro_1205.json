@@ -1,0 +1,480 @@
+{
+ "n_heldout": 133,
+ "pro_len_mix": {
+  "8": 44,
+  "16": 48,
+  "32": 41
+ },
+ "dev_pro_len_by_dj": {
+  "KushSessions": {
+   "8": 326,
+   "16": 149,
+   "32": 59
+  },
+  "MrMoMMusic": {
+   "8": 41,
+   "16": 34,
+   "32": 5
+  },
+  "Alpha Rhythm": {
+   "16": 25,
+   "8": 38,
+   "32": 6
+  },
+  "UKF Drum & Bass": {
+   "8": 9,
+   "16": 19,
+   "32": 13
+  },
+  "PureLiquid:DnB": {
+   "8": 22,
+   "16": 11,
+   "32": 3
+  },
+  "TheHeshBesh": {
+   "32": 19,
+   "16": 9,
+   "8": 4
+  },
+  "Hikari Sakai": {
+   "32": 12,
+   "16": 15,
+   "8": 2
+  },
+  "Sound Territory": {
+   "8": 16,
+   "16": 4
+  },
+  "Shogun Audio": {
+   "16": 9,
+   "8": 6,
+   "32": 4
+  },
+  "Bardie": {
+   "16": 10,
+   "8": 6,
+   "32": 1
+  },
+  "John B": {
+   "8": 2,
+   "32": 10,
+   "16": 3
+  },
+  "Purple Music Mood": {
+   "16": 8,
+   "8": 1,
+   "32": 5
+  }
+ },
+ "arms": {
+  "default": {
+   "all": {
+    "n": 133,
+    "far": 0.902,
+    "hit": 0.0,
+    "exit_med": 57.7,
+    "cue_med": 16.560000000000002,
+    "exit_mean": 60.4,
+    "cue_mean": 30.6,
+    "len_match": 0.368,
+    "exit_gt16": 0.82,
+    "cue_gt16": 0.534,
+    "len_mix": {
+     "16": 132,
+     "32": 1
+    }
+   },
+   "fresh": {
+    "n": 100,
+    "far": 0.87,
+    "hit": 0.0,
+    "exit_med": 57.49,
+    "cue_med": 16.035,
+    "exit_mean": 57.5,
+    "cue_mean": 30.3,
+    "len_match": 0.4,
+    "exit_gt16": 0.77,
+    "cue_gt16": 0.51,
+    "len_mix": {
+     "16": 100
+    }
+   },
+   "protrans": {
+    "n": 33,
+    "far": 1.0,
+    "hit": 0.0,
+    "exit_med": 58.69999999999999,
+    "cue_med": 18.4,
+    "exit_mean": 69.1,
+    "cue_mean": 31.5,
+    "len_match": 0.273,
+    "exit_gt16": 0.97,
+    "cue_gt16": 0.606,
+    "len_mix": {
+     "16": 32,
+     "32": 1
+    }
+   },
+   "picks_default": 1.0
+  },
+  "oracle": {
+   "all": {
+    "n": 133,
+    "far": 0.135,
+    "hit": 0.639,
+    "exit_med": 1.8100000000000023,
+    "cue_med": 1.4500000000000028,
+    "exit_mean": 3.8,
+    "cue_mean": 5.6,
+    "len_match": 1.0,
+    "exit_gt16": 0.068,
+    "cue_gt16": 0.068,
+    "len_mix": {
+     "8": 44,
+     "16": 48,
+     "32": 41
+    }
+   },
+   "fresh": {
+    "n": 100,
+    "far": 0.15,
+    "hit": 0.63,
+    "exit_med": 1.5949999999999989,
+    "cue_med": 1.3899999999999988,
+    "exit_mean": 4.1,
+    "cue_mean": 4.8,
+    "len_match": 1.0,
+    "exit_gt16": 0.08,
+    "cue_gt16": 0.07,
+    "len_mix": {
+     "8": 40,
+     "16": 40,
+     "32": 20
+    }
+   },
+   "protrans": {
+    "n": 33,
+    "far": 0.091,
+    "hit": 0.667,
+    "exit_med": 2.5999999999999943,
+    "cue_med": 2.6000000000000014,
+    "exit_mean": 2.9,
+    "cue_mean": 8.1,
+    "len_match": 1.0,
+    "exit_gt16": 0.03,
+    "cue_gt16": 0.061,
+    "len_mix": {
+     "8": 4,
+     "16": 8,
+     "32": 21
+    }
+   },
+   "picks_default": 0.0,
+   "vs_default": {
+    "closer": 133,
+    "further": 0,
+    "tie": 0
+   }
+  },
+  "joint_pack_v24lb": {
+   "all": {
+    "n": 133,
+    "far": 0.835,
+    "hit": 0.0,
+    "exit_med": 27.400000000000006,
+    "cue_med": 15.899999999999999,
+    "exit_mean": 35.8,
+    "cue_mean": 26.9,
+    "len_match": 0.361,
+    "exit_gt16": 0.617,
+    "cue_gt16": 0.489,
+    "len_mix": {
+     "8": 81,
+     "16": 12,
+     "32": 40
+    }
+   },
+   "fresh": {
+    "n": 100,
+    "far": 0.82,
+    "hit": 0.0,
+    "exit_med": 30.345,
+    "cue_med": 15.095,
+    "exit_mean": 37.6,
+    "cue_mean": 25.8,
+    "len_match": 0.36,
+    "exit_gt16": 0.6,
+    "cue_gt16": 0.43,
+    "len_mix": {
+     "8": 63,
+     "16": 10,
+     "32": 27
+    }
+   },
+   "protrans": {
+    "n": 33,
+    "far": 0.879,
+    "hit": 0.0,
+    "exit_med": 20.599999999999994,
+    "cue_med": 18.2,
+    "exit_mean": 30.2,
+    "cue_mean": 30.3,
+    "len_match": 0.364,
+    "exit_gt16": 0.667,
+    "cue_gt16": 0.667,
+    "len_mix": {
+     "8": 18,
+     "16": 2,
+     "32": 13
+    }
+   },
+   "picks_default": 0.015,
+   "vs_default": {
+    "closer": 85,
+    "further": 44,
+    "tie": 4
+   }
+  },
+  "models_s20261127": {
+   "all": {
+    "n": 133,
+    "far": 0.88,
+    "hit": 0.0,
+    "exit_med": 24.709999999999994,
+    "cue_med": 17.19,
+    "exit_mean": 35.6,
+    "cue_mean": 27.2,
+    "len_match": 0.376,
+    "exit_gt16": 0.617,
+    "cue_gt16": 0.534,
+    "len_mix": {
+     "8": 91,
+     "16": 8,
+     "32": 34
+    }
+   },
+   "fresh": {
+    "n": 100,
+    "far": 0.87,
+    "hit": 0.0,
+    "exit_med": 29.985,
+    "cue_med": 15.459999999999999,
+    "exit_mean": 39.1,
+    "cue_mean": 25.9,
+    "len_match": 0.39,
+    "exit_gt16": 0.63,
+    "cue_gt16": 0.46,
+    "len_mix": {
+     "8": 71,
+     "16": 6,
+     "32": 23
+    }
+   },
+   "protrans": {
+    "n": 33,
+    "far": 0.909,
+    "hit": 0.0,
+    "exit_med": 18.200000000000003,
+    "cue_med": 19.3,
+    "exit_mean": 25.3,
+    "cue_mean": 31.0,
+    "len_match": 0.333,
+    "exit_gt16": 0.576,
+    "cue_gt16": 0.758,
+    "len_mix": {
+     "8": 20,
+     "16": 2,
+     "32": 11
+    }
+   },
+   "picks_default": 0.0,
+   "vs_default": {
+    "closer": 87,
+    "further": 46,
+    "tie": 0
+   }
+  },
+  "models_s20261205": {
+   "all": {
+    "n": 133,
+    "far": 0.865,
+    "hit": 0.0,
+    "exit_med": 27.400000000000006,
+    "cue_med": 17.19,
+    "exit_mean": 36.8,
+    "cue_mean": 27.2,
+    "len_match": 0.383,
+    "exit_gt16": 0.624,
+    "cue_gt16": 0.534,
+    "len_mix": {
+     "8": 89,
+     "16": 10,
+     "32": 34
+    }
+   },
+   "fresh": {
+    "n": 100,
+    "far": 0.85,
+    "hit": 0.0,
+    "exit_med": 31.010000000000005,
+    "cue_med": 15.459999999999999,
+    "exit_mean": 39.3,
+    "cue_mean": 26.0,
+    "len_match": 0.39,
+    "exit_gt16": 0.62,
+    "cue_gt16": 0.46,
+    "len_mix": {
+     "8": 70,
+     "16": 7,
+     "32": 23
+    }
+   },
+   "protrans": {
+    "n": 33,
+    "far": 0.909,
+    "hit": 0.0,
+    "exit_med": 20.200000000000003,
+    "cue_med": 19.3,
+    "exit_mean": 29.4,
+    "cue_mean": 30.8,
+    "len_match": 0.364,
+    "exit_gt16": 0.636,
+    "cue_gt16": 0.758,
+    "len_mix": {
+     "8": 19,
+     "16": 3,
+     "32": 11
+    }
+   },
+   "picks_default": 0.0,
+   "vs_default": {
+    "closer": 86,
+    "further": 47,
+    "tie": 0
+   }
+  },
+  "models_s20261305": {
+   "all": {
+    "n": 133,
+    "far": 0.857,
+    "hit": 0.0,
+    "exit_med": 24.709999999999994,
+    "cue_med": 16.049999999999997,
+    "exit_mean": 34.9,
+    "cue_mean": 26.8,
+    "len_match": 0.383,
+    "exit_gt16": 0.609,
+    "cue_gt16": 0.511,
+    "len_mix": {
+     "8": 90,
+     "16": 8,
+     "32": 35
+    }
+   },
+   "fresh": {
+    "n": 100,
+    "far": 0.84,
+    "hit": 0.0,
+    "exit_med": 30.549999999999997,
+    "cue_med": 15.199999999999998,
+    "exit_mean": 37.2,
+    "cue_mean": 25.6,
+    "len_match": 0.39,
+    "exit_gt16": 0.61,
+    "cue_gt16": 0.44,
+    "len_mix": {
+     "8": 71,
+     "16": 5,
+     "32": 24
+    }
+   },
+   "protrans": {
+    "n": 33,
+    "far": 0.909,
+    "hit": 0.0,
+    "exit_med": 18.700000000000003,
+    "cue_med": 18.6,
+    "exit_mean": 27.7,
+    "cue_mean": 30.6,
+    "len_match": 0.364,
+    "exit_gt16": 0.606,
+    "cue_gt16": 0.727,
+    "len_mix": {
+     "8": 19,
+     "16": 3,
+     "32": 11
+    }
+   },
+   "picks_default": 0.0,
+   "vs_default": {
+    "closer": 87,
+    "further": 46,
+    "tie": 0
+   }
+  },
+  "joint_pack": {
+   "all": {
+    "n": 133,
+    "far": 0.895,
+    "hit": 0.0,
+    "exit_med": 30.5,
+    "cue_med": 17.19,
+    "exit_mean": 38.6,
+    "cue_mean": 27.3,
+    "len_match": 0.353,
+    "exit_gt16": 0.647,
+    "cue_gt16": 0.549,
+    "len_mix": {
+     "8": 124,
+     "16": 3,
+     "32": 6
+    }
+   },
+   "fresh": {
+    "n": 100,
+    "far": 0.87,
+    "hit": 0.0,
+    "exit_med": 27.055,
+    "cue_med": 15.110000000000001,
+    "exit_mean": 38.7,
+    "cue_mean": 24.9,
+    "len_match": 0.4,
+    "exit_gt16": 0.63,
+    "cue_gt16": 0.45,
+    "len_mix": {
+     "8": 96,
+     "16": 1,
+     "32": 3
+    }
+   },
+   "protrans": {
+    "n": 33,
+    "far": 0.97,
+    "hit": 0.0,
+    "exit_med": 30.900000000000006,
+    "cue_med": 29.6,
+    "exit_mean": 38.5,
+    "cue_mean": 34.8,
+    "len_match": 0.212,
+    "exit_gt16": 0.697,
+    "cue_gt16": 0.848,
+    "len_mix": {
+     "8": 28,
+     "16": 2,
+     "32": 3
+    }
+   },
+   "picks_default": 0.008,
+   "vs_default": {
+    "closer": 84,
+    "further": 43,
+    "tie": 6
+   }
+  }
+ },
+ "dev_pro_len_all": {
+  "16": 324,
+  "32": 177,
+  "8": 500
+ }
+}

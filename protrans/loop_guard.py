@@ -10,6 +10,7 @@ Enforced in code, not prompts:
   4. NOISE             a gain must beat measured noise: leave-one-mix-out splits (and any replicate seeds) must all
                        stay positive and the mean gain must exceed K x the jackknife standard error.
   5. SIMPLER WINS      equal metric + strictly less complexity (rule keys + changed code lines) is a keep.
+  6. PROS ONLY        (2026-12-05) start/judge rows pass protrans/pro_only.check_rows: no listener ratings/verdicts.
 The pre-existing held-out overfit check (held-out mean may not drop, no new render fails) stays, and runs first.
 
 rules.json is written ONLY by LoopGuard.commit_rules (tests/test_loop_guard.py lints for any other writer).
@@ -33,7 +34,7 @@ SMALL = 4 * 1024 * 1024  # files above this are hashed by size + mtime + head/ta
 
 # ---- what counts as the grader / the watched code (relative to the mixes root) ---------------------------------
 GRADER_FILES = ['protrans/score.py', 'protrans/promotion_judge.py', 'protrans/admit.py', 'protrans/st_pin.py',
-                'protrans/loop_guard.py']
+                'protrans/loop_guard.py', 'protrans/pro_only.py']
 GRADER_FIXTURES = ['protrans/results/admitted.json']
 GRADER_DIRS = [('protrans/clips', 'pro.wav'), ('src2/st', '.wav')]       # (dir, filename suffix)
 WATCH_DIRS = [('protrans', '.py'), ('protrans/replica', '.py'), ('src2', '.py'), ('src', '.py'),
@@ -294,6 +295,8 @@ class LoopGuard:
 
     # -- baseline / best
     def start(self, base_rows, base_rules=None, base_sum=None):
+        import pro_only  # 6. PROS ONLY: a listener label in the rows a loop learns from raises NonProLabel
+        pro_only.check_rows(base_rows, f'loop_guard[{self.family}].start')
         self.best_rows = base_rows
         self.best_sum = base_sum or self.summarize(base_rows)
         self.best_complexity = rules_complexity(base_rules if base_rules is not None else self._load_rules())
@@ -319,6 +322,8 @@ class LoopGuard:
     def judge(self, name, rules, rows, summary=None, replicates=None, complexity=None, custom=None, note=''):
         """custom=(ok, why): a different explicit judge (e.g. promotion listening judge). The grader lock and the
         fence still apply; the ratchet/noise rules are replaced by it and the best is never advanced."""
+        import pro_only
+        pro_only.check_rows(rows, f'loop_guard[{self.family}].judge:{name}')
         fence = self._fences.pop(name, None)
         sm = summary or self.summarize(rows)
         best = self.best_sum or {}

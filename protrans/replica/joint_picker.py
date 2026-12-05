@@ -395,7 +395,7 @@ if __name__ == '__main__':
 
 # ---------------- live use (render time, box) ----------------
 PACK_DIR = os.path.join(H, 'joint_pack')
-PACK_DIR_V24LB = os.path.join(H, 'joint_pack_v24lb')
+PACK_DIR_V24LB = os.path.join(H, 'joint_pack_v24lb_pro')  # 2026-12-05: v24lb recipe retrained on pro rows only (old joint_pack_v24lb had listener verdicts; refuses to load)
 _LIVE = {}
 
 
@@ -404,7 +404,7 @@ def _env_on(v):
 
 
 def pack_dir(dest=None, env=None):
-    """Which joint pack to load. Default is joint_pack_v24lb (issue #24, promoted 2026-11-29).
+    """Which joint pack to load. Default is joint_pack_v24lb_pro (v24lb recipe, pro rows only, 2026-12-05).
 
     Rollback to the previous r1 pack (`joint_pack`): JOINT_V24LB_OFF=1, or JOINT_V24LB=0,
     or JOINT_PACK pointing at that pack. An explicit JOINT_PACK path or dest= always wins.
@@ -436,7 +436,7 @@ def flag_on(env=None):
     return _on(v) if v is not None else False
 
 
-def write_pack(models_dir, tau, note='', dest=PACK_DIR):
+def write_pack(models_dir, tau, note='', dest=PACK_DIR, *, pro_only):
     """Copy an ensemble into the committed pack (gzipped boosters, *.lgb.gz) + pack.json."""
     import glob, shutil
     os.makedirs(dest, exist_ok=True)
@@ -445,7 +445,7 @@ def write_pack(models_dir, tau, note='', dest=PACK_DIR):
     names = []
     for i, f in enumerate(sorted(glob.glob(os.path.join(models_dir, 'm*.txt.gz')))):
         n = f'm{i:02d}.lgb.gz'; shutil.copy(f, os.path.join(dest, n)); names.append(n)
-    json.dump(dict(models=names, tau=float(tau), note=note), open(os.path.join(dest, 'pack.json'), 'w'), indent=1)
+    json.dump(dict(models=names, tau=float(tau), note=note, pro_only=bool(pro_only)), open(os.path.join(dest, 'pack.json'), 'w'), indent=1)
 
 
 def load_live(dest=None):
@@ -453,6 +453,8 @@ def load_live(dest=None):
     if dest not in _LIVE:
         import lightgbm as lgb
         meta = json.load(open(os.path.join(dest, 'pack.json')))
+        if meta.get('pro_only') is not True:  # pros only (2026-12-05): a pack fitted on listener verdicts never loads
+            _po()._fail('joint_picker.load_live', f'pack {dest} is not marked pro_only ({meta.get("note", "")[:80]})')
         ms = [lgb.Booster(model_str=gzip.open(os.path.join(dest, n), 'rt').read()) for n in meta['models']]
         _LIVE[dest] = (ms, float(meta['tau']))
     return _LIVE[dest]

@@ -39,7 +39,9 @@ def embed(path, t0=None, t1=None, kind='clap'):
 
 # ---------- data ----------
 def david_pairs():
-    """[(group, winner_path, loser_path, weight)] from ratings.jsonl 'ab' rows and daily 1-5 A/B pairs whose clips exist on the box."""
+    """[(group, winner_path, loser_path, weight)] from ratings.jsonl 'ab' rows and daily 1-5 A/B pairs whose clips exist on the box.
+    Retired 2026-12-05: models learn from pros only; this raises NonProLabel (protrans/pro_only.py)."""
+    __import__('sys').path.insert(0,__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','protrans'));__import__('pro_only').forbid_source(f'{R}/ratings.jsonl', 'pref_model.david_pairs')
     ab = {e['pair']: e for e in json.load(open(f'{R}/deliver/ab/ab.json'))}; out = []
     daily = {}  # date -> {version: rating, files via log}
     for ln in open(f'{R}/ratings.jsonl'):

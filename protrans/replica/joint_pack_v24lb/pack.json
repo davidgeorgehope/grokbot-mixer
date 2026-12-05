@@ -34,5 +34,7 @@
   "m31.lgb.gz"
  ],
  "tau": 1.0,
- "note": "v24lb: listener prefs (issue #24) + JOINT_LEN_BAL + JOINT_DJ_BAL, r1 hparams. Rollback: JOINT_PACK=joint_pack (live r1)."
+ "note": "v24lb: listener prefs (issue #24) + JOINT_LEN_BAL + JOINT_DJ_BAL, r1 hparams. Rollback: JOINT_PACK=joint_pack (live r1).",
+ "pro_only": false,
+ "provenance": "2026-12-05 audit: trained with 6 listener verdict groups. Retired: never loads; replaced by joint_pack_pro."
 }

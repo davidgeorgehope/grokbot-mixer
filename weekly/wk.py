@@ -364,6 +364,7 @@ def st_ladder(r):
     if ph=='C':
       for t in running(L):
         if t!='quick2':killpg(L['jobs'][t]['pid']);L['jobs'][t]['state']='stopped_phase_c'
+      if L.get('widen')=='running':L['widen']='stopped_phase_c';r.log('[ladder] widen stopped by phase C (its table did not finish before the render time)')
       b=best(L)
       if b:
         L['selected']=b['tag'];r.log(f"LOUD [ladder] PHASE C best-effort: {b['tag']} {b['len_min']} min, {b['n_fails']} failing blends (sev {b['sev']})"+('' if in_window(b) else ' OUTSIDE [55,65]'))

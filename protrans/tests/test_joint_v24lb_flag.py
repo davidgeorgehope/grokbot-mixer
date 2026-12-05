@@ -1,4 +1,4 @@
-"""joint_pack_v24lb is the default ML picker pack (issue #24, promoted 2026-11-29).
+"""joint_pack_v24lb_pro is the default ML picker pack (v24lb recipe retrained on pro rows only, 2026-12-05).
 
 Rollback to the previous r1 pack is explicit: JOINT_V24LB_OFF=1, JOINT_V24LB=0,
 or JOINT_PACK pointing at joint_pack. Missing packs raise; no silent fallback.
@@ -15,7 +15,7 @@ def test_v24lb_is_default_with_explicit_rollback(monkeypatch):
     monkeypatch.delenv('JOINT_V24LB', raising=False)
     monkeypatch.delenv('JOINT_V24LB_OFF', raising=False)
     monkeypatch.delenv('JOINT_PACK', raising=False)
-    assert J.pack_dir().endswith('joint_pack_v24lb')
+    assert J.pack_dir().endswith('joint_pack_v24lb_pro')
     assert J.pack_dir() == J.PACK_DIR_V24LB
     assert os.path.isdir(J.PACK_DIR_V24LB)
     assert os.path.exists(os.path.join(J.PACK_DIR_V24LB, 'pack.json'))

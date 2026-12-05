@@ -19,7 +19,7 @@ def blends(meta):
     s0=t['start_bar']*bar;out.append(dict(t=f'{int(s0//60)}:{int(s0%60):02d}',a=t['a'],b=t['b'],bars=n,out=round(po,2),len=round(pl,2),score=round(s,2)))
   return out
 if sys.argv[1]=='--fit':
-  rows=[json.loads(l) for l in open(sys.argv[2])];F=[];y=[]
+  rows=__import__('sys').path.insert(0,__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','protrans'));__import__('pro_only').check_rows([json.loads(l) for l in open(sys.argv[2])],'cue_report --fit');F=[];y=[]  # rating rows raise: pros only (2026-12-05)
   for r in rows:
     mp=f"{r['mix']}_meta.json";bl={b['t']:b for b in blends(json.load(open(mp)))} if os.path.exists(mp) else {}
     if r['t'] in bl:b=bl[r['t']];F.append([b['out'],b['len']]);y.append(float(r['rating']))

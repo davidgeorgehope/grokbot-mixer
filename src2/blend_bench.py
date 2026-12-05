@@ -18,7 +18,8 @@ RATED_META={'06':'mix06i12_meta.json','mix05n':'mix05n_meta.json'}
 EXTRA=[('rpIpJQ7ujzc>5196v8VY1LI','mix06i12_meta.json'),('4WY9J_yXj8M>zGBn-IJ1isg','mix06i12_meta.json')]  # Mix 06 W1-flagged, unrated
 
 def rated_pairs():
-  """latest rating per pair from ratings.jsonl, with the window the engine actually used (from that mix's meta)"""
+  """latest rating per pair from ratings.jsonl. Retired 2026-12-05 (pros only): the BT weight fit on his ratings raises NonProLabel."""
+  __import__('sys').path.insert(0,__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','protrans'));__import__('pro_only').forbid_source(f'{ROOT}/ratings.jsonl','blend_bench.rated_pairs')
   R={}
   for l in open(f'{ROOT}/ratings.jsonl'):
     r=json.loads(l)

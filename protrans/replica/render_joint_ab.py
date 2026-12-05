@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Blind A/B of the current default vs JOINT_PICKER=1, plus a daily-harness smoke test.
+"""Blind A/B of the current default vs JOINT_PICKER=1 (research / daily harness).
+
+The joint arm is retired from the daily and research tests (2026-12-05). These commands
+require DAILY_JOINT_ARM=1 (the same flag as protrans/daily_export.py). Without it they
+exit without rendering or writing clips.
 
 40 s (or the engine snippet, trimmed around the blend), loudness-matched to -14 LUFS,
 tick at the blend start. A/B order is random; the key goes to /workspace/private only.
 Measures hop-wise RMS difference across the blend and refuses to write near-identical clips.
 
 usage:
-  python3 render_joint_ab.py --test-daily <pick_id>   # one-pair harness check, writes nothing public unless --write
-  python3 render_joint_ab.py --ab <pick_id>           # write A/B + PNG if they differ
+  DAILY_JOINT_ARM=1 python3 render_joint_ab.py --test-daily <pick_id>   # one-pair harness check
+  DAILY_JOINT_ARM=1 python3 render_joint_ab.py --ab <pick_id>           # write A/B + PNG if they differ
 """
 from __future__ import annotations
 import argparse, copy, json, os, random, sys
@@ -126,6 +130,10 @@ def main():
     ap.add_argument('--ab', metavar='PICK')
     ap.add_argument('--write', action='store_true')
     args = ap.parse_args()
+    import daily_export as DE
+    if not DE.joint_arm_on():
+        print('JOINT_ARM_OFF set DAILY_JOINT_ARM=1 to run the joint research / daily harness', flush=True)
+        return 2 if (args.ab or args.write) else 0
     import run_admitted_tune as T
     recs = {r['id']: r for r in T.load_recs()}
     pid = args.test_daily or args.ab
@@ -149,4 +157,4 @@ def main():
     cleanup.drop_our_src2((d['info'].get('created') or []) + (j['info'].get('created') or []))
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

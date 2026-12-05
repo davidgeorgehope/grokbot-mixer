@@ -41,7 +41,8 @@ def strict_ok(k,w):
   import plan_search as PS
   return not(__import__('voc_overlap').search_veto(w) or w['both']<PS.BOTHMIN or w['R']<0.2 or w['mel']>PS.MELMAX or w['boff']>PS.BOFFMAX or w['step']>PS.STEPMAX)
 def human_picks():
-  """the listener's blind A/B winners (ratings.jsonl type=ab): {pair: win}; they beat the model unless they fail a strict test"""
+  """Retired 2026-12-05 (pros only): the listener's A/B winners no longer override picks; raises NonProLabel."""
+  __import__('sys').path.insert(0,__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','protrans'));__import__('pro_only').forbid_source(f'{R}/ratings.jsonl','blend_loop.human_picks')
   B=json.load(open(f'{R}/eval/blend_bench_results.json'));H={}
   for l in open(f'{R}/ratings.jsonl'):
     q=json.loads(l)

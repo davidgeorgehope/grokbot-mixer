@@ -244,6 +244,53 @@ def loud_lag_ms(A, B, bars, bs, beat, loud, prefer_zero=False):
     return lag, shown
 
 
+ALIGNED_AGREE = 0.6  # share of overlap bars whose A-B beat offset must sit within LOCK_MIN_MS of the median
+
+
+def deck_beat_phase(y, bars, bs, beat):
+    """per bar: ms the deck's drum onsets sit after the mix-grid beat (2-bar window, folded at the BEAT period so it is
+    independent of the drum pattern), None if beatless. This is guardrails N1's measure (deckpair.snare_env/beat_phase)."""
+    import os, sys
+    tests = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../src/tests')
+    if tests not in sys.path:
+        sys.path.insert(0, tests)
+    import deckpair as P
+    m = y.mean(1)
+    out = []
+    for k in bars:
+        seg = m[int(round(k * bs)):int(round((k + 2) * bs))]
+        out.append(P.beat_phase(P.snare_env(seg), per=beat, nb=2) if len(seg) >= 1.5 * bs else None)
+    return out
+
+
+def _centre(ph, beat_ms):
+    """circular centre of beat phases (ms) and the share of them within LOCK_MIN_MS of it"""
+    z = np.exp(2j * np.pi * np.array(ph) / beat_ms).mean()
+    c = float(np.angle(z) / (2 * np.pi) * beat_ms)
+    return c, sum(abs(((x - c + beat_ms / 2) % beat_ms) - beat_ms / 2) < LOCK_MIN_MS for x in ph) / len(ph)
+
+
+def true_offset_ms(yA, yB, barsA, barsB, bs, beat, min_bars=4):
+    """(A-minus-B beat-phase offset in ms wrapped to +-beat/2, share of bars agreeing with each deck's centre (the worse of
+    the two), bars used) from the bars where each deck is on its own (A: the lead-in plus the overlap, B: the overlap plus the
+    tail), so a few fading or beatless overlap bars cannot decide it. (None, None, n) with fewer than min_bars per deck.
+    Unlike the xcorr lag this does not depend on the two drum patterns lining up hit for hit."""
+    beat_ms = beat * 1000
+    pa = [x for x in deck_beat_phase(yA, barsA, bs, beat) if x is not None]
+    pb = [x for x in deck_beat_phase(yB, barsB, bs, beat) if x is not None]
+    if min(len(pa), len(pb)) < min_bars:
+        return None, None, min(len(pa), len(pb))
+    (ca, fa), (cb, fb) = _centre(pa, beat_ms), _centre(pb, beat_ms)
+    return float(((ca - cb + beat_ms / 2) % beat_ms) - beat_ms / 2), min(fa, fb), min(len(pa), len(pb))
+
+
+def already_beat_aligned(report):
+    """True when both decks' own beat phases agree inside LOCK_MIN_MS on most measured overlap bars, so there is
+    nothing for a lock to fix (pro locks that mattered measured 64-118 ms: protrans/rca_beats/compare.json)."""
+    t, agree = report.get('true_offset_ms'), report.get('true_agree')
+    return t is not None and abs(t) < LOCK_MIN_MS and agree >= ALIGNED_AGREE
+
+
 def measure_blend_lag(decks, trans, i):
     """Render blend i's decks as they stand and return (lag_ms, report) or (None, report)."""
     import blend_diag as D
@@ -272,6 +319,9 @@ def measure_blend_lag(decks, trans, i):
                   n=len(use), n_loud=len(loud),
                   bars=[int(k + s0) for k in use],
                   offs=vals)
+    s_rel, e_rel = int(s - s0), int(e - s0)
+    tm, tsp, tn = true_offset_ms(yA, yB, list(range(0, s_rel)) + list(use), list(use) + list(range(e_rel, nbars)), E.BS, E.BEAT)
+    report.update(true_offset_ms=None if tm is None else round(tm, 1), true_agree=None if tsp is None else round(tsp, 2), true_n=tn)
     return lag, report
 
 
@@ -396,6 +446,13 @@ def lock_decks(decks, trans):
         if abs(lag) < LOCK_MIN_MS:
             report['applied'] = False
             report['why'] = 'already locked'
+            continue
+        if already_beat_aligned(report):
+            # yt-dj-crate N1 RCA (Mix 9014): two decks that both sit on the mix grid show an xcorr "lag" whenever their drum
+            # patterns differ (+52 ms on K6dMmz0jLcI -> MoYkYkoeb84 with true offset ~0). Applying it pushed the incoming deck
+            # and every later deck chained to it off the grid (N1 -11..-35 ms).
+            report['applied'] = False
+            report['why'] = f"decks already beat-aligned (true offset {report['true_offset_ms']} ms); xcorr lag {lag:.1f} ms is a pattern difference"
             continue
         if abs(lag) > LOCK_MAX_MS:
             report['applied'] = False

@@ -24,7 +24,7 @@ def _save(booster, path):
 
 
 def main():
-    rows = B.corpus_rows()
+    rows = B.corpus_rows(); sys.path.insert(0, '/workspace/mixes/protrans'); __import__('pro_only').check_rows(rows, 'band_eq/fit_len.py')  # pros only (2026-12-05)
     X = np.array([r['x'] for r in rows]); V = np.array([B.param_vec(r['k']) for r in rows]); dj = np.array([str(r['dj']) for r in rows])
     L = X[:, 0]  # pair_feats[0] is the blend length (pro: measured; live: planned)
     folds = list(GroupKFold(5).split(X, V[:, 0], dj))

@@ -71,9 +71,20 @@ def _runs(rows,min_ms=MIN_MS,min_bars=MIN_BARS,max_spread=MAX_SPREAD,body_lv=BOD
     cur.append(r)
   flush();return off,body
 
-def nudges_for(tid,g=None,src=None,**kw):
-  """{bar: nudge_ms}. Sign matches engine._bars: positive delays early hits onto the mix grid."""
-  rows=bar_rows(tid,g=g,src=src)
+def table_nudges(tid,src=None):
+  """the engine's NUDGE table entries (env NUDGE, a src2-relative json) for this track: {bar: ms}"""
+  f=os.environ.get('NUDGE','nudge.json');f=f if os.path.isabs(f) else os.path.join(src or HERE,f)
+  if not os.path.exists(f):return {}
+  return {int(k):float(v) for k,v in json.load(open(f)).get(tid,{}).items() if str(k).lstrip('-').isdigit()}
+
+def nudges_for(tid,g=None,src=None,base=None,**kw):
+  """{bar: nudge_ms}. Sign matches engine._bars: positive delays early hits onto the mix grid.
+  base: nudges the engine already applies to this track (the NUDGE table). Bars are measured with them applied, so the
+  per-track file only holds the residual and the two never double-correct the same bar."""
+  if base:
+    g=g or json.load(open(os.path.join(src or HERE,'st',f'{tid}.json')))
+    rows=bar_rows_nudged(tid,base,g=g,bars=range(max(0,len(g['downs'])-2)),src=src)
+  else:rows=bar_rows(tid,g=g,src=src)
   runs,_=_runs(rows,**{k:v for k,v in kw.items() if k in('min_ms','min_bars','max_spread','body_lv')})
   out={}
   for cur,med in runs:
@@ -115,6 +126,20 @@ def bar_rows_nudged(tid,nudges,g=None,bars=None,src=None):
       p=P.beat_phase(P.snare_env(seg),per=S16,nb=2)
       rows.append(dict(bar=int(k),p16=None if p is None else float(p),lv=lv))
   return rows
+
+def ensure_all(ids,src=None):
+  """Write st/<id>.nudge.json for every id (an empty file when the track needs none), measured on top of the NUDGE table.
+  A file newer than the audio, the grid json and this module is kept. Returns {id: {bar: ms}} for tracks that got nudges."""
+  src=src or HERE;me=os.path.getmtime(os.path.abspath(__file__));res={}
+  for tid in ids:
+    wav=os.path.join(src,'st',f'{tid}.wav');gj=os.path.join(src,'st',f'{tid}.json');p=os.path.join(src,'st',f'{tid}.nudge.json')
+    if not(os.path.exists(wav) and os.path.exists(gj)):continue
+    if os.path.exists(p) and os.path.getmtime(p)>max(me,os.path.getmtime(wav),os.path.getmtime(gj)):
+      n=load(tid,src=src)
+    else:
+      n=nudges_for(tid,src=src,base=table_nudges(tid,src=src));write(tid,n,src=src)
+    if n:res[tid]=n
+  return res
 
 if __name__=='__main__':
   ids=sys.argv[1:] or ['7Itbo72XEz4']

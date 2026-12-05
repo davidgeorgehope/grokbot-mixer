@@ -6,6 +6,7 @@ Checks, each pass/warn/fail into <deliver_dir>/preflight.json, and writes the cr
   tracks     every crate track has st/<id>.json + st/<id>.wav (else dropped from crate_ok, listed)
   keys       every crate track has a key (checks.keys()); missing -> dropped from crate_ok, listed
   fulllen    #69: SHORT tracks (>15% under the release length) listed; --refetch swaps in Original/Extended uploads found on YouTube
+  n1grid     writes st/<id>.nudge.json for tracks whose beat phase sits off the mix grid for a stretch (n1_grid_align.ensure_all)
   bob16      needs the pair table: tracks with no 16-bar beat-on-beat window in or out are kept out of crate_repair (Mix 13 rule)
 Hard fail only when the crate left is too small to make 55 minutes (<30 tracks) or the env check fails."""
 import json,os,sys,subprocess,time
@@ -53,6 +54,11 @@ if REFETCH and A['short']:
     ok=[swaps.get(b,b) for b in ok]
 put('fulllen','pass' if not A['short'] else 'warn',short=A['short'],no_reference=A['no_reference'],swapped=swaps,
     still_short=[b for b in A['short'] if b not in swaps])
+
+# n1grid: tracks whose own beat phase sits off the mix grid for a stretch (prep.grid fits one phase per track) get per-bar
+# source nudges, measured on top of the NUDGE table, so an entry on that stretch passes guardrails N1 (yt-dj-crate N1 RCA, Mix 9014)
+import n1_grid_align as NG
+ng=NG.ensure_all(ok);put('n1grid','pass',nudged={t:f'{len(n)} bars, {sorted(set(n.values()))} ms' for t,n in ng.items()},tracks=len(ok))
 
 open(f'{D}/crate_ok.txt','w').write('\n'.join(ok)+'\n')
 

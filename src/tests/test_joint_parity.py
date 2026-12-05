@@ -44,10 +44,15 @@ def _row():
     import ridegate_live as R
     return next(r for r in R.load_all_built() if r['id'] == 'joe_syntax_hospital__09')   # margin 0.763 <= tau 1.0: the old rule fell back here
 
-def test_no_fallback_is_default_and_flag_restores_old_rule():
+def _huge_tau(monkeypatch, JP):
+    # pack-agnostic legacy rule: with tau above any margin the old rule must abstain (packs are retrained, margins move)
+    ms, _ = JP.load_live(); monkeypatch.setattr(JP, 'load_live', lambda dest=None: (ms, 1e9))
+
+def test_no_fallback_is_default_and_flag_restores_old_rule(monkeypatch):
     import joint_picker as JP
     r = _row()
     assert not JP.fallback_on({}) and JP.fallback_on({'JOINT_FALLBACK': '1'})
+    _huge_tau(monkeypatch, JP)
     new, old = JP.decide_live(r, {}), JP.decide_live(r, {'JOINT_FALLBACK': '1'})
     assert old['is_default'] and old['joint_src'] == 'fallback_low_confidence'
     assert not new['is_default'] and new['joint_src'] in ('own', 'own_is_default')
@@ -72,6 +77,7 @@ def test_veto_takes_next_best_never_the_default(monkeypatch):
     hit, dec, _ = R.maybe_apply(None, r['sa'], r['sb'], dwin, cs, a_yt='a', b_yt='b', env={'JOINT_PICKER': '1'})
     assert dec['joint_src'] == 'all_vetoed' and hit is None
     # legacy rule: a veto falls back to the default
+    _huge_tau(monkeypatch, JP)
     vetoed.clear(); vetoed.update([tuple(JP.decide_live(r, {'JOINT_FALLBACK': '1', 'x': 1})['win'] or [])])
     hit, dec, _ = R.maybe_apply(None, r['sa'], r['sb'], dwin, cs, a_yt='a', b_yt='b', env={'JOINT_PICKER': '1', 'JOINT_FALLBACK': '1'})
     assert dec['joint_src'] == 'fallback_low_confidence' and hit is None

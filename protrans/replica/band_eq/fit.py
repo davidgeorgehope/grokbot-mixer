@@ -18,7 +18,7 @@ LGB = dict(n_estimators=200, num_leaves=15, learning_rate=0.05, min_child_sample
            colsample_bytree=0.8, verbose=-1, n_jobs=2, random_state=20261128)
 
 def main():
-    rows = B.corpus_rows()
+    rows = B.corpus_rows(); sys.path.insert(0, '/workspace/mixes/protrans'); __import__('pro_only').check_rows(rows, 'band_eq/fit.py')  # pros only (2026-12-05)
     X = np.array([r['x'] for r in rows]); V = np.array([B.param_vec(r['k']) for r in rows]); dj = np.array([str(r['dj']) for r in rows])
     med = np.nanmedian(V, 0); Vi = np.where(np.isnan(V), med, V)
     mu, sd = Vi.mean(0), Vi.std(0) + 1e-6; Z = (Vi - mu) / sd

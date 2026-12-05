@@ -34,5 +34,7 @@
   "m31.lgb.gz"
  ],
  "tau": 1.0,
- "note": "v24 listener prefs: engine A/B + Mix 11 verdicts in training (issue #24). r1 hparams (32 seeds, leaves 7, mcs 100, 150 trees, l2 5, len_w 4). pref_weight usable=6 -> 5.0 * strength (ours 5.0, tiny 1.25, mild 2.5). Rollback: unset JOINT_PACK or JOINT_PACK=joint_pack (live r1)."
+ "note": "v24 listener prefs: engine A/B + Mix 11 verdicts in training (issue #24). r1 hparams (32 seeds, leaves 7, mcs 100, 150 trees, l2 5, len_w 4). pref_weight usable=6 -> 5.0 * strength (ours 5.0, tiny 1.25, mild 2.5). Rollback: unset JOINT_PACK or JOINT_PACK=joint_pack (live r1).",
+ "pro_only": false,
+ "provenance": "2026-12-05 audit: trained with 6 listener verdict groups (weights 5/1.25/2.5x4). Retired: never loads."
 }

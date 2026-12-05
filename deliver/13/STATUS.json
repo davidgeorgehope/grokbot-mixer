@@ -1,0 +1,75 @@
+{
+ "mix": 13,
+ "title": "DJ Grok Bot - Mix 13",
+ "created": "2026-12-04T20:54:50-0500",
+ "chain": "/workspace/mixes/jobs/mix13_chain.sh",
+ "stages": {
+  "tracklist": {
+   "state": "done",
+   "job": null,
+   "started": null,
+   "finished": "2026-12-04T20:56:41-0500",
+   "note": "crate mix13/crate.txt (47 tracks); final order is picked by the search stage"
+  },
+  "fetch": {
+   "state": "done",
+   "job": "mix13-fetch",
+   "started": "2026-12-04T20:56:42-0500",
+   "finished": "2026-12-04T20:57:58-0500",
+   "note": ""
+  },
+  "search": {
+   "state": "running",
+   "job": "mix13-search",
+   "started": "2026-12-04T20:57:58-0500",
+   "finished": null,
+   "note": ""
+  },
+  "render": {
+   "state": "pending",
+   "job": null,
+   "started": null,
+   "finished": null,
+   "note": ""
+  },
+  "tests": {
+   "state": "pending",
+   "job": null,
+   "started": null,
+   "finished": null,
+   "note": ""
+  },
+  "deliver_audio": {
+   "state": "pending",
+   "job": null,
+   "started": null,
+   "finished": null,
+   "note": ""
+  },
+  "visuals": {
+   "state": "pending",
+   "job": null,
+   "started": null,
+   "finished": null,
+   "note": ""
+  },
+  "youtube": {
+   "state": "pending",
+   "job": null,
+   "started": null,
+   "finished": null,
+   "note": ""
+  },
+  "backup": {
+   "state": "pending",
+   "job": null,
+   "started": null,
+   "finished": null,
+   "note": ""
+  }
+ },
+ "notes": {
+  "attempts_fetch": "1"
+ },
+ "updated": "2026-12-04T20:57:58-0500"
+}

@@ -1,0 +1,44 @@
+{
+ "hist": [
+  {
+   "pair": "n1dOiesZS1g>JUnsLBoOp_Q",
+   "codes": [
+    "N1"
+   ],
+   "action": "budget",
+   "tries": 22,
+   "candidates": 43,
+   "closest": {
+    "move": "rewindow",
+    "track": "JUnsLBoOp_Q",
+    "all_ok": false,
+    "len_min": 61.26,
+    "fails": [
+     "E4"
+    ]
+   }
+  }
+ ],
+ "all_ok": true,
+ "len_min": 59.79,
+ "tests": {
+  "beatless": true,
+  "coverage": true,
+  "drums_only": true,
+  "anchors": true,
+  "vocal": true,
+  "keys": true,
+  "E4": true,
+  "entry_cliff": true,
+  "structure": true,
+  "fader_tail": true,
+  "lengths_vary": true,
+  "seesaw": true,
+  "variety": true
+ },
+ "warn": {
+  "bob16": true,
+  "x32": true
+ },
+ "resolved": false
+}

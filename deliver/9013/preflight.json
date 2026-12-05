@@ -1,0 +1,60 @@
+{
+ "at": "2026-12-05T09:26:51-0500",
+ "secs": 1,
+ "checks": {
+  "env": {
+   "status": "pass",
+   "bad": []
+  },
+  "mac": {
+   "status": "pass",
+   "free_mb": 36139,
+   "msg": ""
+  },
+  "tracks": {
+   "status": "pass",
+   "dropped": []
+  },
+  "keys": {
+   "status": "pass",
+   "dropped": []
+  },
+  "fulllen": {
+   "status": "warn",
+   "short": [
+    "AC3eEHeLd8A"
+   ],
+   "no_reference": [
+    "ujjImKRMX-M",
+    "TdPvpzw2KKw",
+    "nAV4i1YIwQI",
+    "N-j7tIeGm1E",
+    "cxS6yd0UAxw",
+    "hNV8hn33JUU",
+    "luB7w7JBT14",
+    "KdtDm5cBsFo",
+    "yfS7FxGz6xY",
+    "MoYkYkoeb84",
+    "1WOi5IRuO7Y",
+    "SqzxwPEa-DI"
+   ],
+   "swapped": {},
+   "still_short": [
+    "AC3eEHeLd8A"
+   ]
+  },
+  "bob16": {
+   "status": "pass",
+   "no_bob16_entry": [
+    "K6dMmz0jLcI",
+    "pUUrJH7jzAQ"
+   ],
+   "tracks_in_table": 62
+  },
+  "crate_size": {
+   "status": "pass",
+   "n": 62
+  }
+ },
+ "fail": []
+}

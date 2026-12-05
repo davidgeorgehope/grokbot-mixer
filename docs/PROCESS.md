@@ -6,15 +6,20 @@ For a new checkout, start with `AGENTS.md` and `SETUP.md`, then follow the numbe
 
 ## Weekly mix
 
-Build a new liquid/melodic drum-and-bass mix of **at least 60 minutes**, about 18–22 official-upload tracks, with an emotional arc and tight Camelot flow. Verify each track's true tempo and use drum-and-bass-tempo versions only.
+**Run it with `weekly/` (README there).** As of 2026-12-05 the weekly mix is one rule-based, resumable pipeline (`weekly/wk.py`) instead of per-mix scripts:
+the daemon creates the run Friday 18:30 ET (preflight + pair table early), starts the driver at 20:30 under `jobs/runjob.sh`, and the deadline is
+**Saturday 06:00 ET**. Target 60 min, accept [55, 65]; adding tracks is fine. the listener's rule (2026-12-05): **always deliver something by the
+deadline**: from D-1.5h the best plan ships even with failing blends, which are listed in `deliver/<N>/REPORT.md` and filed as a GitHub issue.
+Before that, every plan must pass the real-audio clip gate and the release tests. Parallel search/repair variants are sized to free RAM before
+each launch. Ask `python3 weekly/wk.py status <N>`; never guess.
 
-1. Pick and plan on paper first (`plan_search.py`, `STRUCT=1`, `FADE=tail`, `LOOP32=0`, `ECHO_MAX=2`). Prefer unused favourites and recent finds; do not invent tracks.
-2. Fetch audio on a **residential machine** with browser cookies (cloud IPs are usually blocked), then prep with `add_track.sh`.
-3. Render and test through `src/render_and_test.sh` until **every test passes and there are zero guardrail failures**. Never deliver a failing mix; if a pair cannot pass, change the order or send short clips instead.
+1. Crate: a curated `deliver/<N>/crate.txt` (+ `titles.json`) from the taste profile, or the AUTO crate (earlier crates, least-used first). Do not invent tracks.
+2. Fetch audio on a **residential machine** with browser cookies (cloud IPs are usually blocked), then prep with `add_track.sh`. `weekly/fulllen.py` (#69) flags files >15% shorter than the release (MusicBrainz, then Deezer) and refetches Original/Extended uploads via the Mac.
+3. Search, gate, repair, render and test happen in the ladder; see `weekly/README.md` for the phases and the ranking.
 4. Long jobs run through `jobs/runjob.sh`. That writes `jobs/<name>.status` (`running`, then `done` or `failed` plus the exit code) and a `.log`. An optional job-finished webhook (`JOB_WEBHOOK_URL` and `JOB_WEBHOOK_KEY` in the environment, never committed) should fire on finish or failure. Check the status file; never guess.
 5. Deliver audio first, before visuals:
    - 128k MP3 to the configured cloud drive (latest mix only)
-   - 320k master and timestamped tracklist to iCloud "DJ Mixes" via `src/sync_icloud.sh` (latest only)
+   - 320k master and timestamped tracklist to iCloud "DJ Mixes" via `src/sync_icloud.sh` (latest only). An unreachable Mac is a retry, never "0 MB free" (`weekly/mac_free.sh`).
 6. Render the **twin-turntable** visual (`visuals/code/turntable_viz`, v2 layout, `GROOVE_DIVE=1`) on the home training Mac with `train_host_render.sh` via `runjob.sh`. This is the default visual; do not switch styles. Audio must never wait on the video. Size the job to one Chrome worker and wait for memory/CPU headroom. Do not silently fall back to a rented GPU (`TURNTABLE_RENDER=runpod` is the explicit opt-in for `runpod_render.sh`).
 7. Upload the video to YouTube **public** by default (`src/yt_upload.py`, title `DJ Grok Bot – Mix NN | Liquid Drum & Bass`) with the timestamped tracklist in the description. Confirm it is public via oembed.
 8. Snapshot the mixer to git with `backup_mixer_to_git.sh` (see below). Clean scratch files. Leave only sources, json/guard data, ratings, and deliverables.

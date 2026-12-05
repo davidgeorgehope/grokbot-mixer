@@ -1,0 +1,54 @@
+{
+ "mix": 9013,
+ "stages": {
+  "crate": {
+   "state": "done",
+   "at": "2026-12-05T09:16:19-05:00",
+   "note": "curated crate.txt (62 tracks)"
+  },
+  "fetch": {
+   "state": "done",
+   "at": "2026-12-05T09:16:29-05:00",
+   "note": "restore rc=0; tracks without audio (dropped by preflight): []"
+  },
+  "preflight": {
+   "state": "done",
+   "at": "2026-12-05T09:16:39-05:00",
+   "note": "pass; WARN ['fulllen']"
+  },
+  "table": {
+   "state": "done",
+   "at": "2026-12-05T09:26:59-05:00",
+   "note": "62 tracks, window bans 670"
+  },
+  "ladder": {
+   "state": "pending"
+  },
+  "render": {
+   "state": "pending"
+  },
+  "tests": {
+   "state": "pending"
+  },
+  "deliver_audio": {
+   "state": "pending"
+  },
+  "report": {
+   "state": "pending"
+  },
+  "icloud": {
+   "state": "pending"
+  },
+  "backup": {
+   "state": "pending"
+  },
+  "visuals": {
+   "state": "pending"
+  },
+  "youtube": {
+   "state": "pending"
+  }
+ },
+ "notes": {},
+ "updated": "2026-12-05T09:26:59-05:00"
+}

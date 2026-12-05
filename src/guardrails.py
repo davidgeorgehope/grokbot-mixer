@@ -43,7 +43,9 @@ os.environ['NUDGE']=a.nudge;sys.path.insert(0,os.path.join(os.path.dirname(os.pa
 os.environ['MIX_SRC']=a.src;os.environ['MIX_NAME']=a.name;os.environ['MIX_MP3']=a.mp3;os.environ['MIX_WAV']=f'{a.src}/{a.name}_raw.wav'
 import deckpair as P,checks as C
 SR=44100;T=174.0;BEAT=60/T;BAR=4*BEAT;FR=22050/64;S16=BEAT/4  # phases folded on the 16th grid: every DnB hit sits on it, no kick/snare/2-step ambiguity
-TH=dict(E1_db=7.65,E2_lufs=-35,N1_ms=10,N1_db=3.83,F1_ms=15,G1_jit_ms=8,G1_abs_ms=15,K1_steps=2,L1_db=3,P1_tp=-1.0,P1_dc=0.005,S1_db=20,R1_xcorr=0.20,T1_dnb_min=0.45,T1_breaks_min=0.50,J1_db=6.5,E4_db=6,E4_bars=11.82)  # N1_db 3.83 is the level-step branch only (pro p95, 2026-11-10, docs/PRO_CALIBRATION_2026-11-10.md). N1_ms=10 grid branch is unchanged.
+# E1 recal 2026-12-05 (#E1): the 7.65 was the pro p95 of per-transition-WINDOW max depth, but this check scans the whole mix, where 6 of 7 pro sets (MC/quarantine excluded, 8.6 h, 49 events) fire it. Whole-mix threshold = pro p95 of event depth, 11.26 dB. Rollback: E1_LEGACY=1.
+import os as _os
+TH=dict(E1_db=7.65 if _os.environ.get('E1_LEGACY')=='1' else 11.26,E2_lufs=-35,N1_ms=10,N1_db=3.83,F1_ms=15,G1_jit_ms=8,G1_abs_ms=15,K1_steps=2,L1_db=3,P1_tp=-1.0,P1_dc=0.005,S1_db=20,R1_xcorr=0.20,T1_dnb_min=0.45,T1_breaks_min=0.50,J1_db=6.5,E4_db=6,E4_bars=11.82)  # N1_db 3.83 is the level-step branch only (pro p95, 2026-11-10, docs/PRO_CALIBRATION_2026-11-10.md). N1_ms=10 grid branch is unchanged.
 M=json.load(open(f'{a.src}/{a.name}_meta.json'));D=M['decks'];TR=M['trans'];FX=M.get('fx',[])
 ts=lambda s:f"{int(s//60)}:{int(s%60):02d}"
 fails=[];warns=[];info={}

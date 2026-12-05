@@ -218,19 +218,39 @@ def verdict(G,P):
   return dict(ok=not blend,blend_fails=blend,mix_level=mix,n_tests=len(P),
     n_skip=sum(x['status']=='skip' for x in P),warnings=[w['check'] for w in G.get('warnings',[])])
 
+INFRA_PAT=('FileNotFoundError','LibsndfileError','No such file','IndexError','Traceback')
+def infra_errors(G,P,e4):
+  """(#70) failures that are the harness breaking, not the blend: guardrails crashed, the in-process test runner errored, ffmpeg read nothing"""
+  out=[]
+  if 'error' in G:out.append('guardrails_error: '+str(G['error'])[-160:])
+  out+=[f"{x['test']}: {x.get('msg','')[-160:]}" for x in P if x.get('test')=='_runner' or (x.get('status')=='error' and any(t in x.get('msg','') for t in INFRA_PAT))]
+  out+=[f['msg'] for f in e4 if 'unreadable' in f.get('msg','')]
+  return out
+
 def gate_blend(M,i,gain,nudge,use_cache=True,keep=False):
   s0,s1=clip_bounds(M,i);dk=crop_decks(M,s0,s1);cm=shift_meta(M,i,dk,s0,s1);key=clip_key(cm,gain,nudge)
   cf=os.path.join(CACHE,key+'.json')
   if use_cache and os.path.exists(cf):
     r=json.load(open(cf));r['cached']=True;return r
-  os.makedirs(os.path.join(HERE,CLIPS),exist_ok=True);name=f'{CLIPS}/bg_{key}_c'
-  _,rs=render_clip(M,i,gain,nudge,name);G,P,tg,tp=check_clip(name,nudge);e4=e4_blend(name,s0,M)
+  os.makedirs(os.path.join(HERE,CLIPS),exist_ok=True)
+  # 2026-12-05 (#70): per-process clip names. The key ignores plan/process, so two gates rendering the same blend shared file names and
+  # one gate's cleanup deleted the other's clip mid-check (false guardrails_error / 'clip loudness unreadable', then cached as blend fails).
+  name=f'{CLIPS}/bg_{key}_p{os.getpid()}_c'
+  for attempt in (1,2):
+    _,rs=render_clip(M,i,gain,nudge,name);G,P,tg,tp=check_clip(name,nudge);e4=e4_blend(name,s0,M)
+    infra=infra_errors(G,P,e4)
+    if not infra:break
+    print(f'blend_gate: infrastructure error on blend {i} (attempt {attempt}): {infra}',file=sys.stderr,flush=True)
   t=M['trans'][i];r=dict(key=key,trans=i,a=t['a'],b=t['b'],mix_t=f"{int(t['start_bar']*M['bar_sec']//60)}:{int(t['start_bar']*M['bar_sec']%60):02d}",
     window=(M.get('plan') or [{}]*(i+1))[i].get('out_win') if len(M.get('plan') or [])>i else None,clip_bars=[s0,s1],gain=gain,
     secs=dict(render=round(rs,1),guardrails=round(tg,1),tests=round(tp,1),total=round(rs+tg+tp,1)),code=code_hash(),**verdict(G,P),
     guard_fails=G.get('by_check'),tests=P,cached=False)
   if e4:r['blend_fails']=r['blend_fails']+e4;r['ok']=False;r['e4_whole_mix_median']=E4_REF   # E4 vs the whole-mix median is a blend verdict now (it was mix-level and uncheckable on a clip)
-  json.dump(r,open(cf,'w'),indent=1,default=str)
+  if infra:
+    # (#70) still broken after a retry: a FAIL tagged infra_error, never cached (a cached infra error poisoned later gates as a blend fail)
+    r['ok']=False;r['infra_error']=infra;r['blend_fails']=r['blend_fails']+[dict(check='infra_error',msg='; '.join(infra)[:300])]
+  else:
+    tmp=f'{cf}.{os.getpid()}.tmp';json.dump(r,open(tmp,'w'),indent=1,default=str);os.replace(tmp,cf)   # atomic: parallel gates read this cache
   if not keep:
     for f in glob.glob(os.path.join(HERE,name+'*')):
       if os.path.isdir(f):

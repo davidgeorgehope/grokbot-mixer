@@ -108,10 +108,10 @@ def test_official_files_currently_untouched():
         h = hashlib.sha256()
         h.update(open(p, 'rb').read())
         return h.hexdigest()
-    assert sha(admitted) == '4097926166a808eb5c0ab245b4a0fca8decaa62a6d9b44790889cce823971d8e'
-    assert sha(rules) == '0fd85d43987971c3ac04bd4040d758d117f4791a971f64683c5a1b8e5f6f3fc5'  # current official rules.json (BAND_EQ default on, 2026-11-29); was ccccb613 (RIDEGATE 2026-11-26)
+    assert sha(admitted) == 'e34cdb67828cc359b2d5ef47053427ec2ce1c203a35ffc4c15b0351f26fcbf9a'  # 2026-12-05: 33 -> 38 rows; the 5 added 2026-12-04 are technimatic_liquicity2025 __04/__31/__36/__44/__46, all verdict=admit, train split, real-blend-v3 unflagged. Was 40979261.
+    assert sha(rules) == '1b0df8315fdcc1473ea97a4820634a6ce6464c1ebde04cf5664235483ff56b30'  # 2026-12-05: rules.json + RIDEGATE_EE on by default (2026-12-03 daily, documented in its note); was 0fd85d43 (BAND_EQ default on, 2026-11-29)
     rows = json.load(open(admitted))
-    assert len(rows) == 33
+    assert len(rows) == 38
 
 
 def test_normalize_track_title_junk_prefixes():

@@ -9,7 +9,7 @@ R=/workspace/mixes; M=$R/mix13; J=$R/jobs; S="python3 $M/status.py"
 mode=${1:-launch}
 if [ "$mode" = launch ]; then
   # 2026-12-05: the fast path (mix13/fast13.sh, job mix13-fast) owns search+gate; it launches the chain itself after .gate_pass
-  if cat $J/mix13-fast.status $J/mix13-fast2.status $J/mix13-rep60.status 2>/dev/null | grep -q "^running" && [ ! -f $M/.gate_pass ]; then echo "mix13-fast is running search/gate - not launching (it launches the chain on gate pass)"; exit 0; fi
+  if cat $J/mix13-fast.status $J/mix13-fast2.status $J/mix13-rep60.status $J/mix13-r59a.status $J/mix13-r59b.status $J/mix13-r59c.status $J/mix13-swc.status $J/mix13-swa.status $J/mix13-swb.status $J/mix13-swd.status $J/mix13-swe.status $J/mix13-swf.status $J/mix13-gl.status 2>/dev/null | grep -q "^running" && [ ! -f $M/.gate_pass ]; then echo "mix13-fast is running search/gate - not launching (it launches the chain on gate pass)"; exit 0; fi
   exec 8>$J/mix13_chain.launch.lock; flock -n 8 || { echo "another launch in progress"; exit 0; }
   if ! flock -n $J/mix13_chain.lock true; then echo "mix13 chain already running ($(cat $J/mix13-chain.status 2>/dev/null))"; exit 0; fi
   if python3 -c "import json,sys;d=json.load(open('$R/deliver/13/STATUS.json'));sys.exit(0 if all(v['state'] in('done','skipped') for v in d['stages'].values()) else 1)" 2>/dev/null; then echo "mix13 all stages done"; exit 0; fi

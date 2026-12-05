@@ -561,7 +561,8 @@ def to_plan(d,base):
   return out
 def dry(plan,tag):
   """exact check: mix_simple --dry on the plan (no audio), then predict() on its meta"""
-  import subprocess;f=f'_ps_{tag}.json';json.dump(plan,open(f,'w'))
+  # 2026-12-05: parallel searches/repairs in src2 all used integer tags (_ps_1, _ps_2...) and overwrote each other's dry files; prefix the process
+  import subprocess;tag=f"{os.environ.get('PS_TAG') or os.getpid()}_{tag}";f=f'_ps_{tag}.json';json.dump(plan,open(f,'w'))
   # Full (non-dry) renders must call cleanup_round_wavs.cleanup(NAME) so only best+current round WAVs remain.
   try:
     r=subprocess.run([sys.executable,'mix_simple.py','--plan',f,'--out',f'_ps_{tag}','--dry'],capture_output=True,text=True)

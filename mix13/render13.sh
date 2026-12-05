@@ -13,6 +13,6 @@ bash ../src/master.sh "${NAME}_raw.wav" "$NAME.mp3" 9.0 "${NAME}_master.wav" || 
 python3 cleanup_round_wavs.py "$NAME" || true
 python3 - <<'PY' || exit 1
 import json; M=json.load(open('mix13_meta.json')); m=M['len_sec']/60; print('len min %.2f tracks %d'%(m,len(M['plan'])))
-assert m>=60.0, 'mix under 60 min - never ship'
+assert m>=55.0, 'mix under 55 min (the listener 2026-12-05: 60+-5 ok)'
 PY
 echo "render done $(date -Is)"

@@ -12,7 +12,7 @@ A bar is exposed when its deck is the only one with crossfader gain > SOLO_G at 
 usage: python3 breakdown_holes.py META.json  -> prints exposures (exit 1 if any)"""
 import os,sys,json,functools,numpy as np
 HERE=os.path.dirname(os.path.abspath(__file__))
-E1_DB,E4_DB,E4_BARS,OWN_DB,LOCAL,SOLO_G=6.0,6.0,8,16.0,11,0.1
+E1_DB,E4_DB,E4_BARS,OWN_DB,LOCAL,SOLO_G=6.0,6.0,8,16.0,11,0.1  # planner-side E1 predictor stays conservative on purpose (flags holes earlier than the guardrail's pro-p95 11.26); the render guardrail is the judge
 
 @functools.lru_cache(None)
 def levels(tid,src=HERE):

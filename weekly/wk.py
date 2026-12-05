@@ -279,7 +279,8 @@ def harvest(r,L):
 def running(L):return [t for t,j in L['jobs'].items() if j['state']=='running']
 def slot_free(L):
   if len(running(L))>=MAX_JOBS or time.time()-L.get('last_launch',0)<LAUNCH_GAP_S:return False
-  return mem_avail_mb()-MEM_BUFFER_MB>=MEM_PER_JOB_MB
+  # an idle ladder may dip into the buffer for one job: otherwise a tight box ships only the emergency plan
+  return mem_avail_mb()-(MEM_BUFFER_MB if running(L) else 0)>=MEM_PER_JOB_MB
 
 def search_params(r,L,v,tag,table_name):
   wide=table_name=='wide';left=max(300,r.t_render()-time.time()-25*60)   # leave ~25 min for the gate before phase C
@@ -430,9 +431,9 @@ def st_report(r):
     with open(f'{WK}/shipped_plans.txt','a') as f:f.write(f'{r.D}/plan_selected.json\n')
   r.set_stage('report','done','clean' if clean else 'best-effort, issue filed');return True
 
-def st_simple(r,name,cmd,timeout,stall,tries=3):
+def st_simple(r,name,cmd,timeout,stall,tries=3,env=None):
   for k in range(tries):
-    rc=r.run_stage(name,cmd,timeout,stall)
+    rc=r.run_stage(name,cmd,timeout,stall,env=env)
     if rc==0:r.set_stage(name,'done');return True
     r.log(f'[{name}] rc={rc} attempt {k+1}/{tries}');time.sleep(60*(k+1))
   r.set_stage(name,'failed',f'rc={rc} after {tries} attempts - see logs/{name}.log');return False
@@ -455,7 +456,8 @@ def drive(n,until=None):
     elif st=='render':ok=st_render(r)
     elif st=='tests':ok=st_tests(r)
     elif st=='deliver_audio':
-      ok=st_simple(r,'deliver_audio',['bash',f'{WK}/deliver.sh',str(r.n),r.D,f'{r.D}/titles.json'],3600,1800,tries=10)
+      ok=st_simple(r,'deliver_audio',['bash',f'{WK}/deliver.sh',str(r.n),r.D,f'{r.D}/titles.json'],3600,1800,tries=10,
+                   env=dict(DRIVE_DIR='DJ Listen/weekly-dryrun') if r.run.get('sim') else None)
     elif st=='report':ok=st_report(r)
     elif st=='icloud':ok=st_simple(r,'icloud',['bash',f'{WK}/icloud.sh',str(r.n),r.D],1800,900,tries=6) or True
     elif st=='backup':ok=st_simple(r,'backup',['bash','/workspace/backup_mixer_to_git.sh'],1800,900) or True

@@ -62,3 +62,10 @@ def test_alive_reaps_finished_children():
   p=subprocess.Popen(['true']);time.sleep(0.5)
   assert wk.alive(p.pid) is False
   q=subprocess.Popen(['sleep','5']);assert wk.alive(q.pid) is True;q.kill();time.sleep(0.3);assert wk.alive(q.pid) is False
+
+def test_idle_ladder_launches_one_job_into_the_buffer(monkeypatch):
+  monkeypatch.setattr(wk,'mem_avail_mb',lambda:wk.MEM_PER_JOB_MB+100)
+  L=dict(jobs={},last_launch=0)
+  assert wk.slot_free(L)                                # nothing running: one job may use the buffer
+  L['jobs']['x']=dict(state='running')
+  assert not wk.slot_free(L)                            # second job must respect the buffer

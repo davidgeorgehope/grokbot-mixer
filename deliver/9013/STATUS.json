@@ -32,27 +32,42 @@
    "note": "emergency: 58.32 min, 23 tracks"
   },
   "tests": {
-   "state": "pending"
+   "state": "done",
+   "at": "2026-12-05T10:41:07-05:00",
+   "note": "LOUD: release tests did not finish (rc=124); shipping untested (deliver something)"
   },
   "deliver_audio": {
-   "state": "pending"
+   "state": "done",
+   "at": "2026-12-05T10:45:56-05:00"
   },
   "report": {
-   "state": "pending"
+   "state": "done",
+   "at": "2026-12-05T10:45:56-05:00",
+   "note": "best-effort, issue filed"
   },
   "icloud": {
-   "state": "pending"
+   "state": "skipped",
+   "at": "2026-12-05T10:45:56-05:00",
+   "note": "sim run"
   },
   "backup": {
-   "state": "pending"
+   "state": "skipped",
+   "at": "2026-12-05T10:45:56-05:00",
+   "note": "sim run"
   },
   "visuals": {
-   "state": "pending"
+   "state": "skipped",
+   "at": "2026-12-05T10:45:56-05:00",
+   "note": "sim run"
   },
   "youtube": {
-   "state": "pending"
+   "state": "skipped",
+   "at": "2026-12-05T10:45:56-05:00",
+   "note": "sim run"
   }
  },
- "notes": {},
- "updated": "2026-12-05T10:23:34-05:00"
+ "notes": {
+  "issue": "sim"
+ },
+ "updated": "2026-12-05T10:45:56-05:00"
 }

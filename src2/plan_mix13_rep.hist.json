@@ -1,59 +1,71 @@
 {
  "hist": [
   {
-   "pair": "GgG1Cd9zITE>K6dMmz0jLcI",
-   "codes": [
-    "beat_aligned",
-    "beat_aligned"
-   ],
-   "action": "budget",
-   "tries": 6,
-   "candidates": 53,
-   "closest": {
-    "move": "replace_in",
-    "track": "B8diXfhUkjI",
-    "all_ok": true,
-    "len_min": 59.89,
-    "fails": []
-   }
-  },
-  {
-   "pair": "5gFutO20uKA>9HglCFlxxuY",
+   "pair": "h1RNzaTfRyY>6YDKymmWe9o",
    "codes": [
     "N1",
     "N1"
    ],
    "action": "budget",
-   "tries": 6,
-   "candidates": 19,
+   "tries": 1,
+   "candidates": 77,
    "closest": {
-    "move": "rewindow",
-    "track": "9HglCFlxxuY",
+    "move": "drop_in",
+    "track": "6YDKymmWe9o",
     "all_ok": true,
-    "len_min": 59.52,
+    "len_min": 57.43,
     "fails": []
    }
   },
   {
-   "pair": "TdPvpzw2KKw>1WOi5IRuO7Y",
+   "pair": "6YDKymmWe9o>7Itbo72XEz4",
    "codes": [
-    "N1",
-    "N1"
+    "test_beat_drift_across_transitions",
+    "test_beat_drift_across_transitions"
    ],
    "action": "budget",
-   "tries": 5,
-   "candidates": 28,
+   "tries": 1,
+   "candidates": 71,
+   "closest": {
+    "move": "drop_out",
+    "track": "6YDKymmWe9o",
+    "all_ok": true,
+    "len_min": 57.06,
+    "fails": []
+   }
+  },
+  {
+   "pair": "9HglCFlxxuY>I9QGpHScGug",
+   "codes": [
+    "C2",
+    "C2"
+   ],
+   "action": "unresolved",
+   "tries": 0,
+   "candidates": 0
+  },
+  {
+   "pair": "1WOi5IRuO7Y>gbD9mt0T10g",
+   "codes": [
+    "downbeats",
+    "downbeats"
+   ],
+   "action": "budget",
+   "tries": 1,
+   "candidates": 44,
    "closest": {
     "move": "rewindow",
-    "track": "1WOi5IRuO7Y",
-    "all_ok": true,
-    "len_min": 59.89,
-    "fails": []
+    "track": "gbD9mt0T10g",
+    "all_ok": false,
+    "len_min": 60.0,
+    "fails": [
+     "audio"
+    ]
    }
   }
  ],
  "all_ok": false,
- "len_min": 60.25,
+ "len_min": 60.0,
  "tests": {
   "beatless": true,
   "coverage": true,
@@ -71,7 +83,7 @@
   "audio": false
  },
  "warn": {
-  "bob16": true,
+  "bob16": false,
   "x32": true
  },
  "resolved": false

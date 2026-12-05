@@ -19,11 +19,11 @@
    "note": ""
   },
   "search": {
-   "state": "running",
+   "state": "failed",
    "job": "mix13-fast",
    "started": "2026-12-05T02:51:49-0500",
-   "finished": null,
-   "note": "fresh search (3 real bans, min 61) + gate under corrected tests"
+   "finished": "2026-12-05T03:38:39-0500",
+   "note": "repair did not resolve - NEEDS RCA"
   },
   "render": {
    "state": "pending",
@@ -71,7 +71,8 @@
  "notes": {
   "attempts_fetch": "1",
   "chain_stop": "repair failed 2026-12-05T02:50:14-05:00",
-  "after_pass2": "pass 2 failed; applied tail fix #66 (TAIL_SHY_LEGACY=1 rolls back); one more repair pass budget 3600s; relaunch 2026-12-05T01:44:04-05:00"
+  "after_pass2": "pass 2 failed; applied tail fix #66 (TAIL_SHY_LEGACY=1 rolls back); one more repair pass budget 3600s; relaunch 2026-12-05T01:44:04-05:00",
+  "late_status": "04:08 ET: no gate-passing >=60 min plan. s5/rep fails Ember 6YDKymmWe9o in+out (beat grid), Weightless>Afterglow C2 (only C2-free windows fail E4/entry_cliff), Forest Fires>Better Now downbeats. 20+ slot/window variants tried (scratch/mix13/variants_0405). Not rendered."
  },
- "updated": "2026-12-05T02:51:49-0500"
+ "updated": "2026-12-05T04:07:48-0500"
 }

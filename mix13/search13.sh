@@ -30,6 +30,7 @@ fi
 export SEESAW_BANFILE=/workspace/mixes/mix13/window_ban.json
 BAN=$(grep -v '^#' /workspace/mixes/mix13/bans.txt 2>/dev/null | grep '>' | paste -sd, - || true)
 OUT=plan_mix13_s$RND.json
+rm -f $OUT  # 2026-12-05 (#67): a stale plan from an earlier search must never pass for this search's result
 echo "=== mix13 search round $RND $(date -Is) bans=[${BAN}] ==="
 python3 -u plan_search.py search --base plan_mix13_base.json --out $OUT --min ${SEARCH_MIN:-60} --max 68 --open-any --verify ${VERIFY:-30} --beam ${BEAM:-400} ${BAN:+--ban "$BAN"}
 [ -f $OUT ] || { echo "=== no $OUT (search infeasible) ==="; exit 1; }
@@ -38,5 +39,10 @@ import json,sys
 P=json.load(open(sys.argv[1])); T=json.load(open('/workspace/mixes/mix13/titles.json')); ke=json.load(open('/workspace/mixes/src/tests/keys_extra.json'))
 print('tracks',len(P))
 for i,p in enumerate(P,1): print(f"{i:2d}. {p['id']} [{ke.get(p['id'],'?')}] {T.get(p['id'],p['id'])} win={p.get('out_win')}")
+PY
+python3 - $OUT $CRATE_FILE <<'PY' || { echo "=== plan has tracks outside the crate ==="; exit 1; }
+import json,sys
+P=json.load(open(sys.argv[1]));cr=set(open(sys.argv[2]).read().split());off=[p['id'] for p in P if p['id'] not in cr]
+sys.exit(f'plan tracks outside crate {sys.argv[2]}: {off}' if off else 0)
 PY
 cp $OUT plan_mix13.json

@@ -504,7 +504,13 @@ def main():
   if miss:  # crate tracks newer than the cached table: their per-track limits (e_max, anchor) from the same scorer
     X=PS._row_ctx(A.plan,miss);T['tracks'].update({b:{k:v for k,v in t.items() if k!='cuef'} for b,t in X['tr'].items()});print('added to table tracks:',miss,flush=True)
   for _k,_v in T['tracks'].items():_v.setdefault('id',_k)  # SECTION_EXIT's _early() looks the track's sections up by t['id']
-  ctx=Ctx(T,cr,dry=audio_dry,base=A.plan);plan=json.load(open(A.plan))
+  plan=json.load(open(A.plan))
+  # 2026-12-05 (Mix 13, issue #67): a plan track outside the analysed crate/table used to surface as a bare KeyError deep in ok().
+  # Fail loudly up front instead; repair only ever works with tracks of the analysed crate.
+  # Plan tracks must be analysed (in the pair table); replacement candidates are the crate's tracks that are also in the table.
+  notab=[p['id'] for p in plan if p['id'] not in T['tracks']]
+  if notab:sys.exit(f'repair: plan {A.plan} has tracks missing from the analysed table {A.table} (not in the analysed crate): {notab}. Re-run the search (or restore the track to the crate); repair will not guess.')
+  ctx=Ctx(T,[c for c in cr if c in T['tracks']],dry=audio_dry,base=A.plan)
   for h in [x for x in A.history.split(',') if x]+([f'{A.render}:{A.log or ""}'] if A.render else []):
     nm,_,lg=h.partition(':');ctx.badwin|=render_bad_windows(nm,lg or None)
   if os.environ.get('BLEND_AUDIO_GATE')=='1':  # windows an earlier clip gate proved bad on the audio are never proposed again (Mix 11 d2: the dry cannot hear beat lag / bass gaps)

@@ -183,7 +183,7 @@ def grok_propose(src, lib, best, history, idea):
            '\n\n## candidate.py\n```python\n' + src + '\n```\n' + files +
            '\nReturn only the JSON object. Include train_lib files only if you change or add them.')
     d = None
-    for effort in ('medium', 'low'):
+    for effort in ('low', 'low'):   # medium timed out at 240 s on 2026-12-05; low answers in ~1 min, so more attempts
         try:
             d = _xai('chat/completions', dict(model=GROK_MODEL, reasoning_effort=effort, messages=[{'role': 'user', 'content': msg}],
                                               response_format={'type': 'json_object'})); break
@@ -192,7 +192,8 @@ def grok_propose(src, lib, best, history, idea):
             if effort == 'low': raise
     _book('grok', d, effort)
     out = json.loads(d['choices'][0]['message']['content'])
-    nl = dict(lib); nl.update({k: v for k, v in (out.get('train_lib') or {}).items()})
+    nl = dict(lib)   # Grok sometimes names files 'rank.py' instead of 'train_lib/rank.py'
+    nl.update({(k if k.startswith('train_lib/') else 'train_lib/' + k.split('/')[-1]): v for k, v in (out.get('train_lib') or {}).items()})
     return out['candidate_py'], nl, 'grok: ' + str(out.get('note', ''))[:200]
 
 
@@ -443,6 +444,9 @@ def final_check(st):
 def main():
     max_rounds = int(sys.argv[sys.argv.index('--max-rounds') + 1]) if '--max-rounds' in sys.argv else 10 ** 9
     open(os.path.join(R, 'runner.pid'), 'w').write(str(os.getpid()))
+    tracked = sh('git', 'ls-files').split()
+    if [k for k in tracked if not (in_scope(k) or k == '.gitignore')]:   # git reset must never be able to touch the harness
+        sys.exit(f'candidate repo tracks harness files {tracked}: refusing to run')
     st = json.load(open(STATE)) if os.path.exists(STATE) else None
     if st is None:
         p = projected(); log(f'projected spend {p}')

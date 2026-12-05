@@ -1,0 +1,82 @@
+{
+ "hist": [
+  {
+   "pair": "GgG1Cd9zITE>K6dMmz0jLcI",
+   "codes": [
+    "beat_aligned",
+    "beat_aligned"
+   ],
+   "action": "budget",
+   "tries": 3,
+   "candidates": 47,
+   "closest": {
+    "move": "replace_in",
+    "track": "B8diXfhUkjI",
+    "all_ok": false,
+    "len_min": 59.89,
+    "fails": [
+     "audio"
+    ]
+   }
+  },
+  {
+   "pair": "5gFutO20uKA>9HglCFlxxuY",
+   "codes": [
+    "N1",
+    "N1"
+   ],
+   "action": "budget",
+   "tries": 2,
+   "candidates": 19,
+   "closest": {
+    "move": "rewindow",
+    "track": "9HglCFlxxuY",
+    "all_ok": false,
+    "len_min": 60.62,
+    "fails": [
+     "audio"
+    ]
+   }
+  },
+  {
+   "pair": "TdPvpzw2KKw>1WOi5IRuO7Y",
+   "codes": [
+    "N1",
+    "N1"
+   ],
+   "action": "budget",
+   "tries": 2,
+   "candidates": 28,
+   "closest": {
+    "move": "drop_out",
+    "track": "TdPvpzw2KKw",
+    "all_ok": true,
+    "len_min": 57.31,
+    "fails": []
+   }
+  }
+ ],
+ "all_ok": false,
+ "len_min": 60.25,
+ "tests": {
+  "beatless": true,
+  "coverage": true,
+  "drums_only": true,
+  "anchors": true,
+  "vocal": true,
+  "keys": true,
+  "E4": true,
+  "entry_cliff": true,
+  "structure": true,
+  "fader_tail": true,
+  "lengths_vary": true,
+  "seesaw": true,
+  "variety": true,
+  "audio": false
+ },
+ "warn": {
+  "bob16": true,
+  "x32": true
+ },
+ "resolved": false
+}

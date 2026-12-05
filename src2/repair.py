@@ -102,6 +102,7 @@ def dry_culprits(p):
   r+=[tuple(k.split('>'))+('seesaw',) for k in p.get('seesaw_fail',[])]
   r+=[(c['a'],c['b'],'entry_cliff') for c in p.get('entry_cliffs',[])]
   r+=[tuple(c) for c in p.get('audio_culprits',[])];return r
+BASE_FAIL=set()  # (a,b,out_win) of the base plan's culprit seams, set in main()
 def audio_dry(P,tag):
   """plan_search.dry (metadata only) plus, when BLEND_AUDIO_GATE=1, the clip audio gate of every blend (unchanged blends hit the cache, so a try costs
   only its changed seams). Mix 11 d2/d4: repairs passed the dry and failed the audio gate on the same seams three times. A seam the audio rejects makes
@@ -111,6 +112,13 @@ def audio_dry(P,tag):
   if os.environ.get('BLEND_AUDIO_GATE')!='1' or not res or res.get('error') or not res.get('all_ok') or res.get('len_min',0)<MIN_LEN:return res
   import blend_gate as BG
   ok,R=BG.gate_dry_plan(P,9.0,jobs=3,tag=tag+'a')
+  # 2026-12-05 (issue #68): judge a candidate on the seams it changed. A culprit seam that is still pending (same a>b and same window as in
+  # the base plan) failing is not this candidate's fault; the old whole-plan verdict rejected every correct single fix while other culprits
+  # remained. The final full gate (no tolerance) still decides the plan. Rollback: REPAIR_AUDIO_WHOLEPLAN=1.
+  if not ok and os.environ.get('REPAIR_AUDIO_WHOLEPLAN')!='1' and BASE_FAIL:
+    bad=[i for i,r in R.items() if not r['ok'] and (r['a'],r['b'],tuple(P[i].get('out_win') or ())) not in BASE_FAIL]
+    if not bad:ok=True;res['audio_pending']=[(R[i]['a'],R[i]['b']) for i in R if not R[i]['ok']]
+    else:R={i:R[i] for i in bad}
   if not ok:
     res['all_ok']=False;res.setdefault('tests',{})['audio']=False
     res['audio_culprits']=[(r['a'],r['b'],TEST_CODES.get((r.get('blend_fails') or [{}])[0].get('check'),(r.get('blend_fails') or [{}])[0].get('check','audio'))) for i,r in sorted(R.items()) if not r['ok']]
@@ -511,6 +519,9 @@ def main():
   notab=[p['id'] for p in plan if p['id'] not in T['tracks']]
   if notab:sys.exit(f'repair: plan {A.plan} has tracks missing from the analysed table {A.table} (not in the analysed crate): {notab}. Re-run the search (or restore the track to the crate); repair will not guess.')
   ctx=Ctx(T,[c for c in cr if c in T['tracks']],dry=audio_dry,base=A.plan)
+  global BASE_FAIL
+  _W={(p['id'],plan[k+1]['id']):tuple(p.get('out_win') or ()) for k,p in enumerate(plan[:-1])}
+  BASE_FAIL={(a,b,_W[(a,b)]) for a,b,_c in cul if (a,b) in _W}
   for h in [x for x in A.history.split(',') if x]+([f'{A.render}:{A.log or ""}'] if A.render else []):
     nm,_,lg=h.partition(':');ctx.badwin|=render_bad_windows(nm,lg or None)
   if os.environ.get('BLEND_AUDIO_GATE')=='1':  # windows an earlier clip gate proved bad on the audio are never proposed again (Mix 11 d2: the dry cannot hear beat lag / bass gaps)

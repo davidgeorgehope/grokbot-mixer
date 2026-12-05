@@ -20,10 +20,10 @@
   },
   "search": {
    "state": "running",
-   "job": "mix13-repair-2",
-   "started": "2026-12-05T01:24:48-0500",
+   "job": "mix13-fast",
+   "started": "2026-12-05T02:51:49-0500",
    "finished": null,
-   "note": "repairing gate-failed blends (pass 2)"
+   "note": "fresh search (3 real bans, min 61) + gate under corrected tests"
   },
   "render": {
    "state": "pending",
@@ -70,7 +70,8 @@
  },
  "notes": {
   "attempts_fetch": "1",
-  "chain_stop": "repair failed 2026-12-05T01:23:04-05:00"
+  "chain_stop": "repair failed 2026-12-05T02:50:14-05:00",
+  "after_pass2": "pass 2 failed; applied tail fix #66 (TAIL_SHY_LEGACY=1 rolls back); one more repair pass budget 3600s; relaunch 2026-12-05T01:44:04-05:00"
  },
- "updated": "2026-12-05T01:24:48-0500"
+ "updated": "2026-12-05T02:51:49-0500"
 }

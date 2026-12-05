@@ -2,53 +2,22 @@
  "plan": "plan_mix13.json",
  "fails": [
   {
-   "pair": "3BOWFQBhzhU>GSzweUBnRYM",
-   "checks": [
-    "test_outgoing_audio_tail_never_drops_abruptly"
-   ]
-  },
-  {
    "pair": "GgG1Cd9zITE>K6dMmz0jLcI",
    "checks": [
     "test_mixdown_beats_aligned_every_overlap_bar"
    ]
   },
   {
-   "pair": "2s3M6oX2lfo>5196v8VY1LI",
-   "checks": [
-    "test_outgoing_audio_tail_never_drops_abruptly"
-   ]
-  },
-  {
    "pair": "5gFutO20uKA>9HglCFlxxuY",
    "checks": [
     "N1",
-    "test_outgoing_audio_tail_never_drops_abruptly",
     "test_global_grid_no_drift"
-   ]
-  },
-  {
-   "pair": "I9QGpHScGug>hNV8hn33JUU",
-   "checks": [
-    "test_outgoing_audio_tail_never_drops_abruptly"
-   ]
-  },
-  {
-   "pair": "hNV8hn33JUU>TdPvpzw2KKw",
-   "checks": [
-    "test_outgoing_audio_tail_never_drops_abruptly"
    ]
   },
   {
    "pair": "TdPvpzw2KKw>1WOi5IRuO7Y",
    "checks": [
     "N1"
-   ]
-  },
-  {
-   "pair": "1WOi5IRuO7Y>4AKSpPkZAuE",
-   "checks": [
-    "test_outgoing_audio_tail_never_drops_abruptly"
    ]
   }
  ]

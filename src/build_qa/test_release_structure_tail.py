@@ -54,6 +54,11 @@ def test_outgoing_fader_still_rides():
   assert not bad,bad
 
 
+# 2026-12-05 (Mix 13, issue #66): phrase-exit exemption measured on the incoming deck's applied level (mix minus dry), threshold = pro p95
+# of the incoming gain shortfall at 825 pro exit dumps (protrans/results/tail_exit_shy_calib.json, scratch pro_exit_shy.py). Rollback: TAIL_SHY_LEGACY=1
+# (heard incoming level within 3 dB, which gates the incoming track's own pre-drop dynamics). No silent fallback: a missing calib file is an error.
+TAIL_SHY_LEGACY=os.environ.get('TAIL_SHY_LEGACY')=='1'
+TAIL_SHY_DB=None if TAIL_SHY_LEGACY else float(json.load(open('/workspace/mixes/protrans/results/tail_exit_shy_calib.json'))['shy_pcts']['95'])
 def test_outgoing_audio_tail_never_drops_abruptly():
   """what the mix does to the outgoing deck (crossfader + bass/high swaps, measured as rendered minus the same bars dry) never
   takes more than 6 dB off in one bar while the deck is still within 20 dB of its pre-blend level. The track's own outro
@@ -77,6 +82,11 @@ def test_outgoing_audio_tail_never_drops_abruptly():
       if st:
         B=M['decks'][i+1];yb=E.render_deck(B);b0=B['start_bar'];dbb=lambda k:10*np.log10(np.mean(yb[int((k-b0)*BS):int((k-b0+1)*BS)]**2)+1e-12)
         full=dbb(t['end_bar']+4);keep=[]
+        if not TAIL_SHY_LEGACY:
+          # issue #66: "incoming already at full" is what the MIX does to the incoming deck (rendered minus dry, like G for the
+          # outgoing), not the incoming track's own build-vs-drop dynamics. Pros: incoming within TAIL_SHY_DB of its level 4 bars on.
+          ybd=E.render_deck(dict(B,auto={}));dbd=lambda k:10*np.log10(np.mean(ybd[int((k-b0)*BS):int((k-b0+1)*BS)]**2)+1e-12)
+          gb=lambda k:dbb(k)-dbd(k);gfull=gb(t['end_bar']+4)
         for k in range(1,len(G)):
           if not(L[k-1]>-20 and G[k]-G[k-1]<-6 and L[k]-L[k-1]<-6):continue
           mb=int(t['start_bar'])+k;j=int(mb-d0);sb=A['full_map'][j][0] if 0<=j<len(A['full_map']) else -1
@@ -88,7 +98,8 @@ def test_outgoing_audio_tail_never_drops_abruptly():
             if x is None or x<0: return False
             r=int(x)%8
             return r==0 or r>=6
-          if (_phrase_exit(sb) or _phrase_exit(rel)) and dbb(mb)>=full-3:continue  # deliberate musical cut
+          inn_full=(dbb(mb)>=full-3) if TAIL_SHY_LEGACY else (gb(mb)>=gfull-TAIL_SHY_DB)
+          if (_phrase_exit(sb) or _phrase_exit(rel)) and inn_full:continue  # deliberate musical cut
           import beatmelody as BMX
           if BMX.tail_exempt(E,M,i,mb,y,C.SRC):continue  # 2026-11-02 dswap: drums-only cut on a phrase line (full-mix abrupt fade still blocks)
           keep.append(round(float(G[k]-G[k-1]),1))

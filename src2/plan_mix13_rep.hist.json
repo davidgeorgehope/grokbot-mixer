@@ -1,30 +1,13 @@
 {
  "hist": [
   {
-   "pair": "3BOWFQBhzhU>GSzweUBnRYM",
-   "codes": [
-    "tail",
-    "tail"
-   ],
-   "action": "budget",
-   "tries": 5,
-   "candidates": 37,
-   "closest": {
-    "move": "rewindow",
-    "track": "GSzweUBnRYM",
-    "all_ok": true,
-    "len_min": 58.78,
-    "fails": []
-   }
-  },
-  {
    "pair": "GgG1Cd9zITE>K6dMmz0jLcI",
    "codes": [
     "beat_aligned",
     "beat_aligned"
    ],
    "action": "budget",
-   "tries": 5,
+   "tries": 6,
    "candidates": 53,
    "closest": {
     "move": "replace_in",
@@ -35,72 +18,19 @@
    }
   },
   {
-   "pair": "2s3M6oX2lfo>5196v8VY1LI",
-   "codes": [
-    "tail",
-    "tail"
-   ],
-   "action": "budget",
-   "tries": 4,
-   "candidates": 43,
-   "closest": {
-    "move": "drop_out",
-    "track": "2s3M6oX2lfo",
-    "all_ok": true,
-    "len_min": 57.68,
-    "fails": []
-   }
-  },
-  {
    "pair": "5gFutO20uKA>9HglCFlxxuY",
    "codes": [
     "N1",
     "N1"
    ],
    "action": "budget",
-   "tries": 4,
+   "tries": 6,
    "candidates": 19,
    "closest": {
     "move": "rewindow",
     "track": "9HglCFlxxuY",
-    "all_ok": false,
-    "len_min": 60.62,
-    "fails": [
-     "audio"
-    ]
-   }
-  },
-  {
-   "pair": "I9QGpHScGug>hNV8hn33JUU",
-   "codes": [
-    "tail",
-    "tail"
-   ],
-   "action": "budget",
-   "tries": 4,
-   "candidates": 28,
-   "closest": {
-    "move": "rewindow",
-    "track": "hNV8hn33JUU",
     "all_ok": true,
-    "len_min": 59.89,
-    "fails": []
-   }
-  },
-  {
-   "pair": "hNV8hn33JUU>TdPvpzw2KKw",
-   "codes": [
-    "tail",
-    "tail"
-   ],
-   "action": "budget",
-   "tries": 4,
-   "candidates": 37,
-   "closest": {
-    "move": "rewindow",
-    "track": "TdPvpzw2KKw",
-    "all_ok": true,
-    "len_min": 58.05,
+    "len_min": 59.52,
     "fails": []
    }
   },
@@ -111,30 +41,13 @@
     "N1"
    ],
    "action": "budget",
-   "tries": 4,
+   "tries": 5,
    "candidates": 28,
    "closest": {
     "move": "rewindow",
     "track": "1WOi5IRuO7Y",
     "all_ok": true,
     "len_min": 59.89,
-    "fails": []
-   }
-  },
-  {
-   "pair": "1WOi5IRuO7Y>4AKSpPkZAuE",
-   "codes": [
-    "tail",
-    "tail"
-   ],
-   "action": "budget",
-   "tries": 4,
-   "candidates": 28,
-   "closest": {
-    "move": "replace_in",
-    "track": "gbD9mt0T10g",
-    "all_ok": true,
-    "len_min": 59.26,
     "fails": []
    }
   }

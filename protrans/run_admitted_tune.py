@@ -8,6 +8,7 @@ from __future__ import annotations
 import copy, fcntl, json, os, shutil, subprocess, sys, time, traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import paths, recreate, score, tune, cleanup
+import loop_guard as LG
 
 USE_DEMUCS = False
 STEM_KIND = 'bands'
@@ -283,7 +284,13 @@ def main():
                                               by_dj=dec.get('by_dj')),
                                  kept=False, why=dec.get('why') or 'previously rejected'))
             print(f'replay REJECT {dec["name"]} {dec["delta"]} test={dec.get("test_mean")}', flush=True)
-    json.dump(current, open(paths.RULES,'w'), indent=2)
+    if kept:  # the best rows are the last replayed keep's rows when that checkpoint is complete (noise gate needs them)
+        _ck = load_ckpt(kept[-1]['name'])
+        if len(_ck) >= len(recs):
+            current_rows = [fill_meta(_ck[r['id']], recs_by_id) for r in recs]
+    GUARD = LG.LoopGuard('tune', summarize=summarize, grader_funcs=[summarize])  # lock grader, fence scope, ratchet+noise
+    GUARD.commit_rules(current, replay=True, reason='replay of ratcheted decisions')
+    GUARD.start(current_rows, current, current_sum if current_sum.get('test_mean') is not None else None)
     decided = {d['name'] for d in decided_variants([r['id'] for r in recs])}
 
     write_state(dict(current_rules=current, baseline=base_sum, kept=kept, rejected=rejected,
@@ -296,32 +303,28 @@ def main():
         print(f'=== TRY {name} {delta} ===', flush=True)
         trial = copy.deepcopy(current)
         trial.update(delta)
+        GUARD.begin(name)
         rows = run_set_checkpointed(recs, trial, name, name[:8])
         sm = summarize(rows)
         print(f'  {name} train={sm["train_mean"]} test={sm["test_mean"]} by_dj={sm["by_dj"]}', flush=True)
         floor = current_sum.get('test_mean') if isinstance(current_sum, dict) else None
         trial_test = sm['test_mean']
-        accept = (trial_test is not None and floor is not None and trial_test + 1e-9 >= floor
-                  and (trial_test > floor + 1e-9 or (sm['train_mean'] or -1) > (current_sum.get('train_mean') or -1) + 1e-9))
+        verdict = GUARD.judge(name, trial, rows, sm)  # held-out overfit check + strict ratchet + noise + grader lock + fence
+        accept = verdict.keep
         rec = dict(name=name, delta=delta, summary=sm, stem_kind=STEM_KIND,
                    kept=bool(accept), floor_test=floor,
                    train_mean=sm['train_mean'], test_mean=sm['test_mean'], by_dj=sm['by_dj'])
         if accept:
-            why = 'held-out mean did not drop'
+            why = verdict.reason
             rec['why']=why
             current = trial
             current_sum = sm
             current_rows = rows
             kept.append(rec)
-            json.dump(current, open(paths.RULES,'w'), indent=2)
+            GUARD.commit_rules(current, reason=name)
             print(f'  KEEP {name}: test {floor} -> {trial_test}, train now {sm["train_mean"]}', flush=True)
         else:
-            if trial_test is None:
-                why = 'no test scores'
-            elif floor is not None and trial_test + 1e-9 < floor:
-                why = f'held-out mean dropped ({floor} -> {trial_test})'
-            else:
-                why = f'no improvement (test {trial_test} vs {floor}, train {sm["train_mean"]} vs {current_sum.get("train_mean")})'
+            why = verdict.reason
             rec['why']=why
             rejected.append(rec)
             print(f'  REJECT {name}: {why}', flush=True)
@@ -382,7 +385,8 @@ def main():
     if last_kept != 'baseline' and len(load_ckpt(last_kept)) >= len(recs):
         current_rows = [fill_meta(load_ckpt(last_kept)[r['id']], recs_by_id) for r in recs]
         current_sum = summarize(current_rows)
-    json.dump(current, open(paths.RULES,'w'), indent=2)
+    GUARD.commit_rules(current, replay=True, reason='final kept rules')
+    GUARD.finish()
     out=dict(
         stem_kind=STEM_KIND, use_demucs=USE_DEMUCS,
         baseline=base_sum, after=current_sum,

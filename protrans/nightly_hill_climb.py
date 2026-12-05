@@ -15,6 +15,7 @@ import copy, json, os, sys, time, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import paths, tune, score, cleanup
 import run_admitted_tune as T
+import loop_guard as LG
 import promotion_judge as PJ
 import dclash_report as DC
 import sys as _sys
@@ -67,12 +68,14 @@ def main():
     print(f'nightly {tag}: {len(recs)} admitted; rules={base_rules}', flush=True)
     rows = T.run_set_checkpointed(recs, base_rules, f'{tag}_base', f'{tag}b')
     base = T.summarize(rows)
+    GUARD = LG.LoopGuard('nightly', cumulative=False).start(rows, base_rules, base)  # lock grader, fence scope, ratchet+noise (loop_guard.py)
     print(f'BASELINE train={base["train_mean"]} test={base["test_mean"]} n_fail={base["n_fail"]}', flush=True)
     tried = []; kept = None; night_wins = []
     spec = load_candidate_spec() or {}
     byname = {c['name']: c for c in _card(spec, tag)}
     adopt = bool(spec.get('adopt_to_defaults'))
     for name, delta in candidates():
+        GUARD.begin(name)
         trial = copy.deepcopy(base_rules); trial.update(delta)
         r = T.run_set_checkpointed(recs, trial, f'{tag}_{name}', _short_tag(tag, name))
         sm = T.summarize(r)
@@ -82,12 +85,10 @@ def main():
             # Per-candidate judge from nightly_candidates.json / promotion_criteria_1120.json.
             # epg_drop uses the listening judge (pro-match CI may include 0). Not an auto-adopt keep.
             ok, why = PJ.promotion_night_win(meta, base, sm, base_rows=rows, arm_rows=r)
+            _why = why; v = GUARD.judge(name, trial, r, sm, custom=(ok, why)); ok, why = v.keep, (_why if v.keep == ok else v.reason)
             label = 'NIGHT-WIN' if ok else 'reject'
         else:
-            ok = (sm['test_mean'] is not None and base['test_mean'] is not None
-                  and sm['test_mean'] > base['test_mean'] + 1e-9 and sm['n_fail'] <= base['n_fail'])
-            why = (f'held-out improved {base["test_mean"]} -> {sm["test_mean"]}' if ok
-                   else f'held-out did not improve ({base["test_mean"]} -> {sm["test_mean"]})')
+            v = GUARD.judge(name, trial, r, sm); ok, why = v.keep, v.reason
             label = 'KEEP?' if ok else 'reject'
         print(f'  {name} {delta}: train={sm["train_mean"]} test={sm["test_mean"]} fails={sm["n_fail"]} exit_lag={linger_lag["exit_lag_vs_pro"]} drum_linger={linger_lag["drum_linger_bars"]} -> {label}', flush=True)
         dclash = None

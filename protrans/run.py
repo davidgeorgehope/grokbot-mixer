@@ -187,8 +187,8 @@ def cmd_tune(C):
             elif p.endswith('.m4a') and os.path.abspath(p).startswith(os.path.abspath(paths.SRC2)) and os.path.islink(p):
                 cleanup._rm(p)
     best, why = tune.pick(results)
-    if best['name'] != 'baseline':
-        json.dump(best['rules'], open(paths.RULES,'w'), indent=2)
+    if best['name'] != 'baseline':  # legacy 4-pair tuner: no per-pair rows for the ratchet/noise gate, so it may not write rules.json
+        print(f"NOT adopted (legacy tuner has no guard evidence); use run_admitted_tune.py: {best['name']} {best['rules']}", flush=True)
     out = dict(results=results, chosen=best['name'], why=why, chosen_rules=best['rules'])
     json.dump(out, open(os.path.join(paths.RESULTS,'tune.json'),'w'), indent=2)
     print('chosen', best['name'], why)

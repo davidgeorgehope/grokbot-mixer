@@ -11,14 +11,17 @@ import copy, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import paths, score, tune
 import run_admitted_tune as T
+import loop_guard as LG
 
 def main(pick_id, base_variant, cands):
     tag = 'd' + time.strftime('%m%d')
     recs = T.load_recs(); by = {r['id']: r for r in recs}
     pick = by[pick_id]
     rules = json.load(open(paths.RULES))
-    base_rows = T.run_set_checkpointed(recs, rules, base_variant, 'bx', workers=int(os.environ.get('DAILY_WORKERS', '4')))
+    W = int(os.environ.get('DAILY_WORKERS') or LG.size_workers())  # sized to free RAM at launch (loop_guard.size_workers)
+    base_rows = T.run_set_checkpointed(recs, rules, base_variant, 'bx', workers=W)
     base = T.summarize(base_rows)
+    GUARD = LG.LoopGuard('daily').start(base_rows, rules, base)  # lock grader, fence scope, ratchet+noise
     bpick = next(r for r in base_rows if r['id'] == pick_id)['score']['score']
     print(f'BASE pick={bpick} train={base["train_mean"]} test={base["test_mean"]}', flush=True)
     tried = []
@@ -37,18 +40,17 @@ def main(pick_id, base_variant, cands):
             t['why'] = 'pick score did not improve (no full-cohort run)' if (t['pick_score'] or 0) <= bpick else 'not the best pick improver (no full-cohort run)'
     if best:
         trial = copy.deepcopy(rules); trial.update(best['delta'])
-        rows = T.run_set_checkpointed(recs, trial, f'{tag}_{best["name"]}', f'{tag}f{best["name"][:5]}', workers=int(os.environ.get('DAILY_WORKERS', '4')))
+        GUARD.begin(best['name'])
+        rows = T.run_set_checkpointed(recs, trial, f'{tag}_{best["name"]}', f'{tag}f{best["name"][:5]}', workers=W)
         sm = T.summarize(rows)
-        ok = (sm['test_mean'] is not None and sm['test_mean'] + 1e-9 >= base['test_mean']
-              and sm['n_fail'] <= base['n_fail'])
-        best.update(train_mean=sm['train_mean'], test_mean=sm['test_mean'], by_dj=sm['by_dj'], kept=ok,
-                    why=(f'held-out held {base["test_mean"]} -> {sm["test_mean"]}' if ok
-                         else f'overfit: held-out dropped {base["test_mean"]} -> {sm["test_mean"]}'))
+        v = GUARD.judge(best['name'], trial, rows, sm)  # held-out overfit check + strict ratchet + noise + grader lock + fence
+        ok = v.keep
+        best.update(train_mean=sm['train_mean'], test_mean=sm['test_mean'], by_dj=sm['by_dj'], kept=ok, why=v.reason)
         tune.log_row(dict(name=f'{tag}_{best["name"]}', delta=best['delta'], cohort_ids=sorted(by),
                           scorer_version=score.SCORER_VERSION, train_mean=sm['train_mean'], test_mean=sm['test_mean'],
                           by_dj=sm['by_dj'], kept=ok, floor_test=base['test_mean'], why=best['why'], daily=tag))
         if ok:
-            json.dump(trial, open(paths.RULES, 'w'), indent=2)
+            GUARD.commit_rules(trial, reason=f'{tag}_{best["name"]}')
             kept = dict(name=best['name'], delta=best['delta'], summary=sm,
                         pick_row=next(r for r in rows if r['id'] == pick_id))
     out = dict(tag=tag, pick_id=pick_id, base_variant=base_variant, base=base, pick_before=bpick,

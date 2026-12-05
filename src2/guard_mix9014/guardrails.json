@@ -1,0 +1,461 @@
+{
+ "mix": "mix9014",
+ "mp3": "mix9014.mp3",
+ "thresholds": {
+  "E1_db": 11.26,
+  "E2_lufs": -35,
+  "N1_ms": 10,
+  "N1_db": 3.83,
+  "F1_ms": 15,
+  "G1_jit_ms": 8,
+  "G1_abs_ms": 15,
+  "K1_steps": 2,
+  "L1_db": 3,
+  "P1_tp": -1.0,
+  "P1_dc": 0.005,
+  "S1_db": 20,
+  "R1_xcorr": 0.2,
+  "T1_dnb_min": 0.45,
+  "T1_breaks_min": 0.5,
+  "J1_db": 6.5,
+  "E4_db": 6,
+  "E4_bars": 11.82
+ },
+ "info": {
+  "integrated_lufs": -9.5,
+  "true_peak_dbtp": -1.2,
+  "dc": 9.774736099643633e-05,
+  "grid": []
+ },
+ "n_fail": 4,
+ "by_check": {
+  "N1": 4
+ },
+ "failures": [
+  {
+   "check": "N1",
+   "t": "24:17",
+   "t_end": "24:20",
+   "sec": 1457.93,
+   "msg": "JUnsLBoOp_Q enters -11 ms off the grid",
+   "trans": 8
+  },
+  {
+   "check": "N1",
+   "t": "38:16",
+   "t_end": "38:19",
+   "sec": 2296.55,
+   "msg": "MoYkYkoeb84 enters -35 ms off the grid",
+   "trans": 14
+  },
+  {
+   "check": "N1",
+   "t": "40:51",
+   "t_end": "40:53",
+   "sec": 2451.03,
+   "msg": "N-j7tIeGm1E enters -23 ms off the grid",
+   "trans": 15
+  },
+  {
+   "check": "N1",
+   "t": "42:42",
+   "t_end": "42:45",
+   "sec": 2562.76,
+   "msg": "OPuVVhbkicU enters -19 ms off the grid",
+   "trans": 16
+  }
+ ],
+ "warnings": [
+  {
+   "check": "F1",
+   "t": "38:17",
+   "t_end": "38:19",
+   "sec": 2297.93,
+   "msg": "K6dMmz0jLcI vs MoYkYkoeb84 beats 36.0 ms apart",
+   "trans": 14
+  },
+  {
+   "check": "F1",
+   "t": "38:19",
+   "t_end": "38:20",
+   "sec": 2299.31,
+   "msg": "K6dMmz0jLcI vs MoYkYkoeb84 beats 30.0 ms apart",
+   "trans": 14
+  },
+  {
+   "check": "F1",
+   "t": "38:20",
+   "t_end": "38:22",
+   "sec": 2300.69,
+   "msg": "K6dMmz0jLcI vs MoYkYkoeb84 beats 34.0 ms apart",
+   "trans": 14
+  },
+  {
+   "check": "F1",
+   "t": "38:22",
+   "t_end": "38:23",
+   "sec": 2302.07,
+   "msg": "K6dMmz0jLcI vs MoYkYkoeb84 beats 34.0 ms apart",
+   "trans": 14
+  },
+  {
+   "check": "F1",
+   "t": "38:23",
+   "t_end": "38:24",
+   "sec": 2303.45,
+   "msg": "K6dMmz0jLcI vs MoYkYkoeb84 beats 36.0 ms apart",
+   "trans": 14
+  },
+  {
+   "check": "F1",
+   "t": "40:57",
+   "t_end": "40:59",
+   "sec": 2457.93,
+   "msg": "MoYkYkoeb84 vs N-j7tIeGm1E beats 16.0 ms apart",
+   "trans": 15
+  },
+  {
+   "check": "O1",
+   "t": "42:40",
+   "t_end": "43:02",
+   "sec": 2560.0,
+   "msg": "only 7 bars with both decks audible at musical level (need >= 8)",
+   "trans": 16
+  },
+  {
+   "check": "F1",
+   "t": "46:12",
+   "t_end": "46:13",
+   "sec": 2772.41,
+   "msg": "OPuVVhbkicU vs rpIpJQ7ujzc beats 16.0 ms apart",
+   "trans": 17
+  },
+  {
+   "check": "F1",
+   "t": "46:15",
+   "t_end": "46:16",
+   "sec": 2775.17,
+   "msg": "OPuVVhbkicU vs rpIpJQ7ujzc beats 16.0 ms apart",
+   "trans": 17
+  },
+  {
+   "check": "F1",
+   "t": "46:16",
+   "t_end": "46:17",
+   "sec": 2776.55,
+   "msg": "OPuVVhbkicU vs rpIpJQ7ujzc beats 18.0 ms apart",
+   "trans": 17
+  },
+  {
+   "check": "R1",
+   "t": "45:58",
+   "t_end": "46:20",
+   "sec": 2758.62,
+   "msg": "OPuVVhbkicU vs rpIpJQ7ujzc median onset xcorr 0.09 < 0.2 over 14 overlap bars (drums fighting \u2014 wrong tempo or feel)",
+   "trans": 17,
+   "median_xcorr": 0.086,
+   "n_bars": 14
+  },
+  {
+   "check": "BM1",
+   "t": "4:04",
+   "t_end": "4:22",
+   "sec": 244.14,
+   "msg": "beats into melody, groove gap: YNz30crm5g0 drums over 5196v8VY1LI's beatless section for 13 bars (fixes: dswap, ib, later cue, shorter blend)",
+   "trans": 0
+  },
+  {
+   "check": "BM1",
+   "t": "6:24",
+   "t_end": "6:35",
+   "sec": 384.83,
+   "msg": "beats into melody, groove gap: 5196v8VY1LI drums over nT25guf4DRU's beatless section for 8 bars (fixes: dswap, ib, later cue, shorter blend)",
+   "trans": 1
+  },
+  {
+   "check": "BM1",
+   "t": "26:08",
+   "t_end": "26:26",
+   "sec": 1568.28,
+   "msg": "beats into melody, groove gap: JUnsLBoOp_Q drums over EpHrodtTiK0's beatless section for 13 bars (fixes: dswap, ib, later cue, shorter blend)",
+   "trans": 9
+  },
+  {
+   "check": "BM1",
+   "t": "32:23",
+   "t_end": "32:42",
+   "sec": 1943.45,
+   "msg": "beats into melody, groove gap: 3BOWFQBhzhU drums over PVa_LRlOqBE's beatless section for 14 bars (fixes: dswap, ib, later cue, shorter blend)",
+   "trans": 11
+  },
+  {
+   "check": "BM1",
+   "t": "33:36",
+   "t_end": "33:48",
+   "sec": 2016.55,
+   "msg": "beats into melody, groove gap: PVa_LRlOqBE drums over GgG1Cd9zITE's beatless section for 9 bars (fixes: dswap, ib, later cue, shorter blend)",
+   "trans": 12
+  },
+  {
+   "check": "BM1",
+   "t": "35:04",
+   "t_end": "35:39",
+   "sec": 2104.83,
+   "msg": "beats into melody, groove gap: GgG1Cd9zITE drums over K6dMmz0jLcI's beatless section for 25 bars (fixes: dswap, ib, later cue, shorter blend)",
+   "trans": 13
+  }
+ ],
+ "n_warn": 17,
+ "transitions": [
+  {
+   "i": 0,
+   "t": "4:02",
+   "swap": "4:12",
+   "a": "YNz30crm5g0",
+   "b": "5196v8VY1LI",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "7A->6A",
+   "flam_max": 6.0,
+   "fails": []
+  },
+  {
+   "i": 1,
+   "t": "6:15",
+   "swap": "6:37",
+   "a": "5196v8VY1LI",
+   "b": "nT25guf4DRU",
+   "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "6A->5A",
+   "flam_max": 6.0,
+   "fails": []
+  },
+  {
+   "i": 2,
+   "t": "9:33",
+   "swap": "9:39",
+   "a": "nT25guf4DRU",
+   "b": "FYpf8-UvCUk",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "5A->4A",
+   "flam_max": 8.0,
+   "fails": []
+  },
+  {
+   "i": 3,
+   "t": "12:08",
+   "swap": "12:13",
+   "a": "FYpf8-UvCUk",
+   "b": "6YDKymmWe9o",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "4A->5A",
+   "flam_max": 8.0,
+   "fails": []
+  },
+  {
+   "i": 4,
+   "t": "14:20",
+   "swap": "14:42",
+   "a": "6YDKymmWe9o",
+   "b": "7Itbo72XEz4",
+   "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "5A->4A",
+   "flam_max": 12.0,
+   "fails": []
+  },
+  {
+   "i": 5,
+   "t": "17:39",
+   "swap": "17:44",
+   "a": "7Itbo72XEz4",
+   "b": "rKWKopyC1GE",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "4A->4A",
+   "flam_max": 6.0,
+   "fails": []
+  },
+  {
+   "i": 6,
+   "t": "19:07",
+   "swap": "19:13",
+   "a": "rKWKopyC1GE",
+   "b": "GSzweUBnRYM",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "4A->4B",
+   "flam_max": 4.0,
+   "fails": []
+  },
+  {
+   "i": 7,
+   "t": "20:35",
+   "swap": "20:52",
+   "a": "GSzweUBnRYM",
+   "b": "EiZVTuiqo0w",
+   "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "4B->3B",
+   "flam_max": 4.0,
+   "fails": []
+  },
+  {
+   "i": 8,
+   "t": "24:16",
+   "swap": "24:26",
+   "a": "EiZVTuiqo0w",
+   "b": "JUnsLBoOp_Q",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + 1-bar delay-tail exit + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "3B->3B",
+   "flam_max": 14.0,
+   "fails": [
+    "N1"
+   ]
+  },
+  {
+   "i": 9,
+   "t": "26:06",
+   "swap": "26:16",
+   "a": "JUnsLBoOp_Q",
+   "b": "EpHrodtTiK0",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "3B->4B",
+   "flam_max": 4.0,
+   "fails": []
+  },
+  {
+   "i": 10,
+   "t": "29:03",
+   "swap": "29:08",
+   "a": "EpHrodtTiK0",
+   "b": "3BOWFQBhzhU",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "4B->5B",
+   "flam_max": 6.0,
+   "fails": []
+  },
+  {
+   "i": 11,
+   "t": "32:00",
+   "swap": "32:22",
+   "a": "3BOWFQBhzhU",
+   "b": "PVa_LRlOqBE",
+   "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "5B->5B",
+   "flam_max": 4.0,
+   "fails": []
+  },
+  {
+   "i": 12,
+   "t": "33:28",
+   "swap": "33:50",
+   "a": "PVa_LRlOqBE",
+   "b": "GgG1Cd9zITE",
+   "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "5B->5B",
+   "flam_max": 6.0,
+   "fails": []
+  },
+  {
+   "i": 13,
+   "t": "34:56",
+   "swap": "35:14",
+   "a": "GgG1Cd9zITE",
+   "b": "K6dMmz0jLcI",
+   "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "5B->5B",
+   "flam_max": 0,
+   "fails": []
+  },
+  {
+   "i": 14,
+   "t": "38:15",
+   "swap": "38:19",
+   "a": "K6dMmz0jLcI",
+   "b": "MoYkYkoeb84",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "5B->5A",
+   "flam_max": 36.0,
+   "fails": [
+    "N1"
+   ]
+  },
+  {
+   "i": 15,
+   "t": "40:49",
+   "swap": "40:55",
+   "a": "MoYkYkoeb84",
+   "b": "N-j7tIeGm1E",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "5A->6A",
+   "flam_max": 16.0,
+   "fails": [
+    "N1"
+   ]
+  },
+  {
+   "i": 16,
+   "t": "42:40",
+   "swap": "42:45",
+   "a": "N-j7tIeGm1E",
+   "b": "OPuVVhbkicU",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "6A->7A",
+   "flam_max": 6.0,
+   "fails": [
+    "N1"
+   ]
+  },
+  {
+   "i": 17,
+   "t": "45:58",
+   "swap": "46:04",
+   "a": "OPuVVhbkicU",
+   "b": "rpIpJQ7ujzc",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "7A->7A",
+   "flam_max": 18.0,
+   "fails": []
+  },
+  {
+   "i": 18,
+   "t": "48:55",
+   "swap": "49:11",
+   "a": "rpIpJQ7ujzc",
+   "b": "-Lfw-kqBdwM",
+   "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "7A->8A",
+   "flam_max": 12.0,
+   "fails": []
+  },
+  {
+   "i": 19,
+   "t": "50:23",
+   "swap": "50:28",
+   "a": "-Lfw-kqBdwM",
+   "b": "YFMvngI33oE",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "8A->9A",
+   "flam_max": 14.0,
+   "fails": []
+  },
+  {
+   "i": 20,
+   "t": "51:51",
+   "swap": "52:13",
+   "a": "YFMvngI33oE",
+   "b": "SqzxwPEa-DI",
+   "tech": "32-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "9A->9B",
+   "flam_max": 10.0,
+   "fails": []
+  },
+  {
+   "i": 21,
+   "t": "55:54",
+   "swap": "56:00",
+   "a": "SqzxwPEa-DI",
+   "b": "l4XZ-wqc4vQ",
+   "tech": "16-bar crossfader blend (equal-power, single control) + 3-bar bass handoff + learned channel faders and 3-band EQ (length-aware pro curves)",
+   "keys": "9B->9A",
+   "flam_max": 6.0,
+   "fails": []
+  }
+ ]
+}

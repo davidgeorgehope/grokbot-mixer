@@ -26,6 +26,7 @@ for _k in ('RIDEGATE','RIDEGATE_LOCK','RIDEGATE_PUMP','RIDEGATE_EE','RIDEGATE_PA
 
 import paths, tune, score, score_v2 as S2
 import run_admitted_tune as T
+import loop_guard as LG
 import promotion_judge as PJ
 import dclash_report as DC
 import sys as _sys
@@ -239,6 +240,7 @@ def main():
     w = pick_workers()
     base_rows = T.run_set_checkpointed(recs, base_rules, f'{TAG}_base', SHORT_TAG('base'), workers=w)
     base = T.summarize(base_rows)
+    GUARD = LG.LoopGuard('nightly', cumulative=False).start(base_rows, base_rules, base)  # lock grader, fence scope, ratchet+noise (loop_guard.py)
     print(f'BASELINE v1 train={base["train_mean"]} test={base["test_mean"]} n_fail={base["n_fail"]}', flush=True)
     base_v2_rows = score_v2_and_hc(recs, base_rows, f'{TAG}_base', workers=w)
     base_v2, base_hc = summarize_v2(base_v2_rows)
@@ -255,6 +257,7 @@ def main():
 
     for name, delta in cands:
         w = pick_workers()
+        GUARD.begin(name)
         trial = copy.deepcopy(base_rules)
         trial.update(delta)
         arm_rows = T.run_set_checkpointed(recs, trial, f'{TAG}_{name}', SHORT_TAG(name), workers=w)
@@ -267,12 +270,10 @@ def main():
         meta = byname.get(name) or {}
         if meta.get('promotion'):
             ok, why = PJ.promotion_night_win(meta, base, sm, base_rows=base_rows, arm_rows=arm_rows)
+            _why = why; v = GUARD.judge(name, trial, arm_rows, sm, custom=(ok, why)); ok, why = v.keep, (_why if v.keep == ok else v.reason)
             label = 'NIGHT-WIN' if ok else 'reject'
         else:
-            ok = (sm['test_mean'] is not None and base['test_mean'] is not None
-                  and sm['test_mean'] > base['test_mean'] + 1e-9 and sm['n_fail'] <= base['n_fail'])
-            why = (f'held-out improved {base["test_mean"]} -> {sm["test_mean"]}' if ok
-                   else f'held-out did not improve ({base["test_mean"]} -> {sm["test_mean"]})')
+            v = GUARD.judge(name, trial, arm_rows, sm); ok, why = v.keep, v.reason
             label = 'KEEP?' if ok else 'reject'
 
         v1_ci = dict(

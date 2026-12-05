@@ -9,6 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import paths
 import run_admitted_tune as T
 import tune
+import loop_guard as LG
 
 LOCK = os.path.join(paths.RESULTS, 'phase_tune.lock')
 
@@ -95,6 +96,10 @@ def main():
     decided = {d['name'] for d in T.decided_variants()}
     kept=[]; rejected=[]
     current_sum = st.get('after') or dict(test_mean=floor, train_mean=train_floor)
+    # fresh baseline rows under the current rules: the ratchet and the noise gate compare candidates to measured rows, not to a stale state file
+    base_rows = T.run_set_checkpointed(recs, current, 'phase_base', 'pbase')
+    current_sum = T.summarize(base_rows); floor = current_sum['test_mean']
+    GUARD = LG.LoopGuard('phase').start(base_rows, current, current_sum)  # lock grader, fence scope, ratchet+noise
     for name, delta in variants():
         if name in decided:
             print(f'SKIP {name}', flush=True)
@@ -102,23 +107,24 @@ def main():
         print(f'=== TRY {name} {delta} ===', flush=True)
         trial = copy.deepcopy(current)
         trial.update(delta)
+        GUARD.begin(name)
         rows = T.run_set_checkpointed(recs, trial, name, name[:8])
         sm = T.summarize(rows)
         print(f'  {name} train={sm["train_mean"]} test={sm["test_mean"]} by_dj={sm["by_dj"]}', flush=True)
-        accept = sm['test_mean'] is not None and sm['test_mean'] + 1e-9 >= floor and (
-            sm['test_mean'] > floor + 1e-9 or (sm['train_mean'] or -1) > (current_sum.get('train_mean') or -1) + 1e-9)
+        verdict = GUARD.judge(name, trial, rows, sm)  # held-out overfit check + strict ratchet + noise + grader lock + fence
+        accept = verdict.keep
         rec = dict(name=name, delta=delta, summary=sm, kept=bool(accept), floor_test=floor,
                    train_mean=sm['train_mean'], test_mean=sm['test_mean'], by_dj=sm['by_dj'])
         if accept:
-            rec['why'] = 'held-out mean did not drop'
+            rec['why'] = verdict.reason
             current = trial
             current_sum = sm
             floor = sm['test_mean']
             kept.append(rec)
-            json.dump(current, open(paths.RULES, 'w'), indent=2)
+            GUARD.commit_rules(current, reason=name)
             print(f'  KEEP {name}: test -> {sm["test_mean"]}', flush=True)
         else:
-            rec['why'] = f'held-out mean dropped or no gain ({floor} -> {sm["test_mean"]})'
+            rec['why'] = verdict.reason
             rejected.append(rec)
             print(f'  REJECT {name}: {rec["why"]}', flush=True)
         tune.log_row(dict(name=name, delta=delta, train_mean=sm['train_mean'], test_mean=sm['test_mean'],

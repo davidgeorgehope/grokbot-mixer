@@ -12,6 +12,7 @@ import st_pin
 os.environ['PROTRANS_SRC2'] = st_pin.ensure_shadow()
 import cleanup, paths, score
 import run_admitted_tune as T
+import loop_guard as LG
 import promotion_judge as PJ
 import dclash_report as DC
 
@@ -51,6 +52,7 @@ def main():
     print(f'  rules.json untouched; adopt_to_defaults is not used', flush=True)
     rows = T.run_set_checkpointed(recs, base_rules, f'{VARIANT_PREFIX}_base', TAG['base'], workers=WORKERS)
     base = T.summarize(rows)
+    GUARD = LG.LoopGuard('nightly', cumulative=False).start(rows, base_rules, base)  # lock grader, fence scope, ratchet+noise (loop_guard.py)
     print(f'BASELINE train={base["train_mean"]} test={base["test_mean"]} n_fail={base["n_fail"]}', flush=True)
 
     ref = default_wins()
@@ -80,18 +82,17 @@ def main():
     byname = {c['name']: c for c in spec.get('candidates') or []}
     tried = []
     for name, delta in ARMS:
+        GUARD.begin(name)
         trial = copy.deepcopy(base_rules); trial.update(delta)
         r = T.run_set_checkpointed(recs, trial, f'{VARIANT_PREFIX}_{name}', TAG[name], workers=WORKERS)
         sm = T.summarize(r)
         meta = byname.get(name) or {}
         if meta.get('promotion'):
             ok, why = PJ.promotion_night_win(meta, base, sm, base_rows=rows, arm_rows=r)
+            _why = why; v = GUARD.judge(name, trial, r, sm, custom=(ok, why)); ok, why = v.keep, (_why if v.keep == ok else v.reason)
             label = 'NIGHT-WIN' if ok else 'reject'
         else:
-            ok = (sm['test_mean'] is not None and base['test_mean'] is not None
-                  and sm['test_mean'] > base['test_mean'] + 1e-9 and sm['n_fail'] <= base['n_fail'])
-            why = (f'held-out improved {base["test_mean"]} -> {sm["test_mean"]}' if ok
-                   else f'held-out did not improve ({base["test_mean"]} -> {sm["test_mean"]})')
+            v = GUARD.judge(name, trial, r, sm); ok, why = v.keep, v.reason
             label = 'KEEP?' if ok else 'reject'
         print(f'  {name} {delta}: train={sm["train_mean"]} test={sm["test_mean"]} fails={sm["n_fail"]} -> {label}', flush=True)
         print(f'    vs true floor train 32.40 / test 34.07; vs this baseline train {base["train_mean"]} / test {base["test_mean"]}', flush=True)

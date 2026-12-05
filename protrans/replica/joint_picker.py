@@ -8,10 +8,9 @@ contain across the whole overlap (section at every quarter of the blend, drop/in
 breakdown/outro fractions, where each deck's next boundary falls relative to the blend end,
 section bass/energy levels on each side) plus the old per-part features.
 
-Labels: relevance vs the pro placement (exit rel + cue rel + length match), from dev rows only.
-Listener verdicts (listener_prefs.jsonl) enter as extra groups with weight
-PREF_W * ramp(n_usable) * strength (mild 0.5, tiny 0.25). Usable = ours-vs-pro plus engine A/B
-(joint vs default, including Mix 11 crate pairs); ramp 0 below 3 usable -> 1 at 6.
+Labels: relevance vs the pro placement (exit rel + cue rel + length match), from pro dev rows ONLY.
+Listener verdicts never enter training (the listener 2026-12-05: pros only; his ratings are evaluation only).
+protrans/pro_only.py guards export, load and every fit; a non-pro group raises NonProLabel.
 Ensemble: K LambdaMART seeds (different bagging draws) averaged -> stable argmax.
 Abstain: keep the engine default unless the best triple beats it by tau (chosen on dev
 leave-DJ-group-out CV). Locked holdout rows are never featurized.
@@ -30,15 +29,13 @@ K_SEEDS = int(os.environ.get('JOINT_K', 12))
 LEN_W = float(os.environ.get('JOINT_LEN_W', 2))
 THREADS = int(os.environ.get('JOINT_THREADS', 1))  # LightGBM threads per process (fit AND predict); workers x THREADS <= cores
 LEAVES = int(os.environ.get('JOINT_LEAVES', 15)); MCS = int(os.environ.get('JOINT_MCS', 40)); NEST = int(os.environ.get('JOINT_NEST', 250))
-PREF_W = 5.0
-PREF_MIN, PREF_FULL = 3, 6
 SECN = ('intro', 'build', 'drop', 'breakdown', 'outro')
 
 
-def pref_weight(n):
-    if n < PREF_MIN:
-        return 0.0
-    return PREF_W * min(1.0, (n - PREF_MIN + 1) / (PREF_FULL - PREF_MIN + 1))
+def _po():
+    sys.path.insert(0, os.path.dirname(H))
+    import pro_only
+    return pro_only
 
 
 # ---------------- features (box side; needs section dicts) ----------------
@@ -124,9 +121,6 @@ def triples(r, env=None):
         seen.add(key)
         out.append(dict(win=['n', e, None, ib, X], ex=e - X + 1, cue=ib + 1, X=X, default=is_def))
     add(r['dex'], r['dcue'], int(r['dX']), True)
-    for w in (r.get('pref_wins') or []):
-        if w:
-            add(int(w[1]) - int(w[4]) + 1, int(w[3]) + 1, int(w[4]), True)
     for c in r['E']:
         for d in r['C']:
             for X in XSS:
@@ -207,91 +201,55 @@ def rel_triple(r, t):
 
 
 def featurize(rows):
+    _po().check_rows(rows, 'joint_picker.featurize')
     Xs, ys, grp, meta = [], [], [], []
     for r in rows:
         T = triples(r)
         Xs.append(np.array([triple_feats(r, t['ex'], t['cue'], t['X']) for t in T], float))
         ys.append(np.array([rel_triple(r, t) for t in T], float) if r.get('pro_ov') is not None else np.zeros((len(T), 3)))
         grp.append(len(T))
-        md = dict(id=r['id'], set=r['set'], dj=r.get('dj'), T=T, pro=[r['pro_out'], r['pro_in'], r.get('pro_ov')])
-        if r.get('set') == 'pref':
-            md['pref_strength'] = float(r.get('pref_strength') or 1.0)
-            md['pref_kind'] = r.get('pref_kind')
-        meta.append(md)
+        meta.append(dict(id=r['id'], set=r['set'], dj=r.get('dj'), T=T, pro=[r['pro_out'], r['pro_in'], r.get('pro_ov')]))
     return Xs, ys, grp, meta
 
 
 def export(dest=WORK):
     sys.path.insert(0, H)
-    import ridegate_live as R, listener_prefs as LP
-    os.makedirs(dest, exist_ok=True)
+    import ridegate_live as R
     rows = [r for r in R.load_all_built() if r['set'] in ('dev', 'fresh', 'protrans')]  # holdout never featurized
-    by = {r['id']: r for r in rows}
-    prefs = LP.load(); pr = LP.pref_rows(by, prefs)
-    for p in pr:
-        p['pro_ov'] = float(p['pro_ov'])
-    Xs, ys, grp, meta = featurize(rows + pr)
-    _write_export(dest, Xs, ys, grp, meta, prefs)
-    w_pref = pref_weight(len(LP.usable(prefs)))
-    print('exported', len(meta), 'groups', int(np.sum(grp)), 'triples; usable verdicts', len(LP.usable(prefs)), 'pref weight', w_pref, flush=True)
+    Xs, ys, grp, meta = featurize(rows)
+    _write_export(dest, Xs, ys, grp, meta)
+    print('exported', len(meta), 'groups', int(np.sum(grp)), 'triples (pro rows only)', flush=True)
 
 
-
-def _write_export(dest, Xs, ys, grp, meta, prefs):
-    import listener_prefs as LP
+def _write_export(dest, Xs, ys, grp, meta):
+    _po().check_sets({m['set'] for m in meta}, 'joint_picker._write_export', allowed=_po().PRO_EVAL_SETS)
     os.makedirs(dest, exist_ok=True)
-    w_pref = pref_weight(len(LP.usable(prefs)))
-    gw = np.array([(w_pref * float(m.get('pref_strength') or 1.0)) if m['set'] == 'pref' else 1.0 for m in meta])
+    gw = np.ones(len(meta))
     X = np.vstack(Xs)
     np.savez_compressed(os.path.join(dest, 'feats.npz'), X=X, yparts=np.vstack(ys), grp=np.array(grp),
                         gw=gw, sets=np.array([m['set'] for m in meta]), djs=np.array([str(m['dj']) for m in meta]))
-    xm = os.path.join(dest, 'X32.npy')
-    np.save(xm, X.astype(np.float32))
-    json.dump([dict(id=m['id'], set=m['set'], dj=m['dj'], pro=m['pro'], T=[dict(win=t['win'], default=t['default']) for t in m['T']],
-                    **({} if m['set'] != 'pref' else dict(pref_strength=m.get('pref_strength'), pref_kind=m.get('pref_kind')))) for m in meta],
-              open(os.path.join(dest, 'meta.json'), 'w'))
-    print('pref groups', sum(1 for m in meta if m['set'] == 'pref'), 'usable', len(LP.usable(prefs)), 'base weight', w_pref,
-          'gw', [round(float(g), 3) for g, m in zip(gw, meta) if m['set'] == 'pref'], flush=True)
+    np.save(os.path.join(dest, 'X32.npy'), X.astype(np.float32))
+    json.dump([dict(id=m['id'], set=m['set'], dj=m['dj'], pro=m['pro'], T=[dict(win=t['win'], default=t['default']) for t in m['T']])
+               for m in meta], open(os.path.join(dest, 'meta.json'), 'w'))
 
 
-def export_onto(base=WORK, dest=None):
-    """Reuse featurized dev/fresh/protrans groups from base; replace pref groups from current listener_prefs.jsonl.
-
-    Reads X from X32.npy (mmap). Never slice feats.npz['X'] in a loop: NpzFile re-decompresses the whole
-    array on every access and will OOM (the same trap as _load)."""
-    sys.path.insert(0, H)
-    import ridegate_live as R, listener_prefs as LP
-    dest = dest or base
+def strip_listener_groups(base, dest):
+    """Copy an old export (e.g. joint_work_v24, which carried 6 listener 'pref' groups) keeping only pro groups.
+    Reads X from X32.npy (mmap); never slice feats.npz['X'] in a loop (re-decompresses every access, OOM)."""
     z0 = np.load(os.path.join(base, 'feats.npz'), allow_pickle=False)
     meta0 = json.load(open(os.path.join(base, 'meta.json')))
-    grp0 = z0['grp']; y0 = z0['yparts']  # small / decompressed once
-    off = np.concatenate([[0], np.cumsum(grp0)])
-    keep = [i for i, m in enumerate(meta0) if m['set'] != 'pref']
+    grp0 = z0['grp']; off = np.concatenate([[0], np.cumsum(grp0)])
+    keep = [i for i, m in enumerate(meta0) if m['set'] in _po().PRO_EVAL_SETS]
     mask = np.zeros(int(off[-1]), dtype=bool)
     for i in keep:
         mask[off[i]:off[i + 1]] = True
     xm = os.path.join(base, 'X32.npy')
     Xall = np.load(xm, mmap_mode='r') if os.path.exists(xm) else np.asarray(z0['X'])
-    X = np.array(Xall[mask], dtype=np.float32, copy=True)
-    y = y0[mask]
-    grp = grp0[keep]
     meta = [meta0[i] for i in keep]
-    del mask, Xall
-    rows = [r for r in R.load_all_built() if r['set'] in ('dev', 'fresh', 'protrans')]
-    by = {r['id']: r for r in rows}
-    prefs = LP.load(); pr = LP.pref_rows(by, prefs)
-    for p in pr:
-        p['pro_ov'] = float(p['pro_ov'])
-    if pr:
-        Xs, ys, g2, meta2 = featurize(pr)
-        X = np.vstack([X, np.vstack(Xs).astype(np.float32)])
-        y = np.vstack([y, np.vstack(ys)])
-        grp = np.concatenate([grp, g2])
-        meta = meta + meta2
-    if dest != base:
-        os.makedirs(dest, exist_ok=True)
-    _write_export(dest, [X], [y], grp, meta, prefs)
-    print('export_onto', dest, 'groups', len(meta), 'triples', int(np.sum(grp)), flush=True)
+    for m in meta:
+        m['T'] = [dict(win=t['win'], default=t['default']) for t in m['T']]
+    _write_export(dest, [np.array(Xall[mask], dtype=np.float32)], [z0['yparts'][mask]], grp0[keep], meta)
+    print('strip_listener_groups', base, '->', dest, 'kept', len(keep), 'of', len(meta0), 'groups', flush=True)
 
 
 # ---------------- training (home Mac or box; numpy + lightgbm only) ----------------
@@ -309,6 +267,7 @@ def _load(src=WORK):
     # per group inside a loop is what blew the 11-27 home-Mac run up to ~20 GB per worker.
     z0 = np.load(os.path.join(src, 'feats.npz'), allow_pickle=False)
     z = {k: z0[k] for k in z0.files if k != 'X'}
+    _po().check_sets(set(z['sets']), 'joint_picker._load', allowed=_po().PRO_EVAL_SETS)
     yp = z['yparts']; lw = np.full(len(yp), LEN_W)
     if os.environ.get('JOINT_LEN_BAL') == '1':
         # length-balanced: the length-match term of each group is scaled by 1 / (its pro length class's share), so the 8-bar-heavy
@@ -333,6 +292,7 @@ def _load(src=WORK):
 
 def _fit(z, off, gids, seed, n_jobs=1):
     import lightgbm as lgb
+    _po().check_sets({z['sets'][g] for g in gids}, 'joint_picker._fit')
     X = np.vstack([z['X'][off[g]:off[g + 1]] for g in gids]); y = np.concatenate([z['y'][off[g]:off[g + 1]] for g in gids])
     w = np.concatenate([np.full(off[g + 1] - off[g], z['gw'][g]) for g in gids])
     keep = w > 0
@@ -355,7 +315,7 @@ def _ens_fit(args):
 def train_ensemble(gids, src=WORK, k=K_SEEDS, workers=None):
     from concurrent.futures import ProcessPoolExecutor
     workers = workers or int(os.environ.get('JOINT_WORKERS', 4))
-    seeds = [20261127 + i for i in range(k)]
+    seeds = [int(os.environ.get('JOINT_SEED_BASE', 20261127)) + i for i in range(k)]
     chunks = [seeds[i::workers] for i in range(workers) if seeds[i::workers]]
     with ProcessPoolExecutor(workers) as ex:
         out = [s for part in ex.map(_ens_fit, [(src, gids, c) for c in chunks]) for s in part]
@@ -368,12 +328,10 @@ def ens_scores(models, Xg):
     return S
 
 
-def train(src=WORK, extra_dup=None):
+def train(src=WORK):
     z, off = _load(src)
     sets = z['sets']
-    gids = [g for g in range(len(sets)) if sets[g] in ('dev', 'pref')]
-    if extra_dup is not None:
-        pass
+    gids = [g for g in range(len(sets)) if sets[g] == 'dev']
     models = train_ensemble(gids, src)
     d = os.path.join(src, 'models' + os.environ.get('JOINT_TAG', '')); os.makedirs(d, exist_ok=True)
     for i, m in enumerate(models):
@@ -392,7 +350,7 @@ def cv(src=WORK, folds=5):
     fold_of = {d: i % folds for i, d in enumerate(udj)}
     oof = {}
     for f in range(folds):
-        tr = [g for g in dev if fold_of[djs[g]] != f] + [g for g in range(len(sets)) if sets[g] == 'pref']
+        tr = [g for g in dev if fold_of[djs[g]] != f]
         te = [g for g in dev if fold_of[djs[g]] == f]
         ms = train_ensemble(tr, src)
         for g in te:
@@ -405,7 +363,7 @@ def stab(src=WORK, n=3):
     """Retrain with one duplicated dev group (n random) and count changed fresh argmax picks vs the base ensemble."""
     z, off = _load(src)
     sets = z['sets']
-    base = [g for g in range(len(sets)) if sets[g] in ('dev', 'pref')]
+    base = [g for g in range(len(sets)) if sets[g] == 'dev']
     fresh = [g for g in range(len(sets)) if sets[g] == 'fresh']
     def picks(ms):
         tau = float(os.environ.get('STAB_TAU', -1e9)); o = []
@@ -431,6 +389,8 @@ if __name__ == '__main__':
         cv(sys.argv[2] if len(sys.argv) > 2 else WORK)
     elif cmd == 'stab':
         stab(sys.argv[2] if len(sys.argv) > 2 else WORK)
+    elif cmd == 'strip':
+        strip_listener_groups(sys.argv[2], sys.argv[3])
 
 
 # ---------------- live use (render time, box) ----------------

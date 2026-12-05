@@ -5,7 +5,7 @@ audio, ../src/master.sh with gain 9.3: mastering unchanged), time it, measure th
 with a small Bradley-Terry model fitted to the listener's ratings, starting from hand weights (strong L2 pull back to them).
 Only two hard rejects (listener: intolerable): abrupt outgoing fade, beat train-wreck. Everything else is a feature.
 Does NOT touch plan_search.py. Usage: python3 blend_bench.py [--jobs 4] [--keep-ab]"""
-import json,os,sys,time,subprocess,copy,shutil,itertools
+import json,os,sys,time,subprocess,copy,shutil,itertools,math
 import numpy as np
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.dirname(HERE)
 SCR=os.environ.get('BB_SCRATCH','/tmp/blend_bench');OUTJ=f'{ROOT}/eval/blend_bench_results.json';ABDIR=f'{ROOT}/deliver/ab'
@@ -111,6 +111,33 @@ def phrase_cut(M):
   t['tech']=f"early in ({PC_IN_DB:g} dB, lows {PC_LOW_DB:g} dB) + cut on the incoming phrase at bar {m:g} over {PC_CUT:g} bar"
   return M
 
+def _env_num(name):
+  v=os.environ.get(name)
+  return None if v in (None,'') else float(v)
+
+def snippet_pre_post(t, bar_sec, lx=False, lx_xf=2, pre=None, post=None, min_before_s=None, min_after_s=None):
+  """Bars of pre-roll (before blend start) and post-roll (after blend end) for a snippet crop.
+
+  Default is PRE=8, POST=8. When min_before_s / min_after_s are set, pre/post grow so the
+  crop covers at least that many seconds before / after the blend *start* (needed for a
+  listen clip that starts PRE seconds before the blend and runs DUR seconds). A short
+  blend (e.g. 8 bars) with POST=8 is only ~22 s after the start, which is not enough for
+  a 40 s clip with a 10 s pre-roll.
+  """
+  pre = PRE if pre is None else int(pre)
+  post = POST if post is None else int(post)
+  if lx:
+    pre = pre + int(lx_xf) + 8
+  bar = float(bar_sec)
+  blend = int(t['end_bar']) - int(t['start_bar'])
+  if min_before_s is not None and bar > 0:
+    pre = max(pre, int(math.ceil(float(min_before_s) / bar - 1e-9)))
+  if min_after_s is not None and bar > 0:
+    need = float(min_after_s) - blend * bar
+    need_post = int(math.ceil(need / bar - 1e-9)) if need > 0 else 0
+    post = max(post, need_post)
+  return pre, post
+
 def render(c,a,b,tag):
   """real engine: dry plan -> crop decks to the snippet -> engine.render_deck per deck -> sum -> master.sh (unchanged)"""
   import soundfile as sf,engine
@@ -121,8 +148,10 @@ def render(c,a,b,tag):
   if c.get('sneak'):M=sneak(M)
   if c.get('phrase_cut'):M=phrase_cut(M)
   t=M['trans'][0];A=M['decks'][0];lx=any(s=='beat' for _,s in A['full_map'])
-  pre=PRE+(int(A.get('lx_xf',2))+8 if lx else 0)
-  s0,s1=int(t['start_bar'])-pre,int(t['end_bar'])+POST;n=int(round((s1-s0)*BS));dk=[]
+  pre,post=snippet_pre_post(t,M['bar_sec'],lx=lx,lx_xf=int(A.get('lx_xf',2)),
+    pre=_env_num('BB_PRE'),post=_env_num('BB_POST'),
+    min_before_s=_env_num('BB_MIN_BEFORE_BLEND_S'),min_after_s=_env_num('BB_MIN_AFTER_BLEND_S'))
+  s0,s1=int(t['start_bar'])-pre,int(t['end_bar'])+post;n=int(round((s1-s0)*BS));dk=[]
   for d in M['decks']:
     j0=max(0,s0-d['start_bar']);j1=min(len(d['full_map']),s1-d['start_bar']);dd=copy.deepcopy(d)
     if d is A and lx:  # keep the lx switch index right: render from the beat switch's fade start

@@ -1,20 +1,8 @@
-"""Listener preference labels for the learned picker (2026-11-27; engine A/B + Mix 11, 2026-11-29).
+"""Listener verdicts (the listener's blind A/B answers) for EVALUATION ONLY (2026-12-05).
 
-A verdict becomes a training group for the joint (exit, cue, length) picker. Nothing is pinned
-at render time: the pair only enters training, like any pro row.
-
-Kinds
-  ours_vs_pro  preferred "ours" (or an explicit win/exit) over the pro. Labels are our placement.
-  engine_ab    preferred "joint" or "default" (or A/B) between two of our windows. Labels are the
-               winner's placement, so blend length is learned from the comparison (Mix 11: 32 vs 16).
-  preferred "pro" is already the pro label on that official row; it is not duplicated.
-
-Weight: joint_picker.pref_weight(n_usable) * strength, with strength mild=0.5, tiny=0.25, else 1.
-The ramp is 0 below 3 usable verdicts and full at 6, so a single verdict cannot swing the pack.
-Usable = ours_vs_pro + engine_ab (not "preferred == ours" only).
-
-Data: listener_prefs.jsonl (one JSON per verdict). Used when a pack is trained with these rows;
-the live pack is untouched until a retrain is promoted.
+They used to become joint-picker training groups (issue #24, 2026-11-27..12-05). the listener's rule 2026-12-05: models learn
+from pro DJ blends only; his ratings are evaluation only. pref_rows() now raises NonProLabel (protrans/pro_only.py);
+load()/kind()/usable() stay for scoring how our picks fared with him.
 """
 from __future__ import annotations
 import copy, json, os, sys
@@ -126,71 +114,8 @@ def load_section(yt_id, root=CRATE):
     raise FileNotFoundError(f'no sections for {yt_id} under {root}/st')
 
 
-def _menus(r, default_win=None):
-    import picker_1119b as B
-    if default_win is not None:
-        ex, cu, X = parse_win(default_win)
-        r['dex'], r['dcue'], r['dX'] = float(ex), float(cu), int(X)
-    r['E'] = B.exit_cands(r, r['dex'])
-    r['C'] = B.cue_cands(r, r['dcue'])
-    r['Erel'] = np.array([B.rel(__import__('picker_1119').acc_err(c['v'], r['pro_out'], __import__('picker_1119').bnd_a(r['sa']))) for c in r['E']])
-    r['Crel'] = np.array([B.rel(__import__('picker_1119').acc_err(c['v'], r['pro_in'], __import__('picker_1119').bnd_b(r['sb']))) for c in r['C']])
-    return r
-
-
-def _label(r0, ident, ex, cu, X, strength, kind_, default_win=None, extra=None):
-    r = {k: v for k, v in r0.items() if not k.startswith('X')}
-    r = copy.deepcopy(r)
-    r['id'] = ident
-    r['pro_out'], r['pro_in'], r['pro_ov'] = float(ex), float(cu), float(X)
-    r['set'] = 'pref'
-    r['pref_strength'] = float(strength)
-    r['pref_kind'] = kind_
-    if extra:
-        r.update(extra)
-    return _menus(r, default_win)
-
-
-def crate_row(a, b, default_win, pref_win, ident, strength, kind_, root=CRATE):
-    sa, sb = load_section(a, root), load_section(b, root)
-    ex, cu, X = parse_win(pref_win)
-    r0 = dict(id=ident, src='listener', dj='listener', mix='listener', idx=0,
-              sa=sa, sb=sb, bpm=(None, None), feat_cands=[], hist=None, def_src='listener')
-    return _label(r0, ident, ex, cu, X, strength, kind_, default_win=default_win,
-                  extra=dict(pref_wins=[default_win, pref_win], pref_a=a, pref_b=b))
-
-
-def pref_rows(built_by_id, prefs=None, root=CRATE):
-    """Training rows for every usable verdict. Engine A/B on crate-only pairs (Mix 11) use st/ sections."""
-    out, skipped = [], []
-    for i, p in enumerate(prefs if prefs is not None else load()):
-        k = kind(p)
-        if k is None:
-            continue
-        st = strength_of(p)
-        if k == 'ours_vs_pro':
-            r0 = built_by_id.get(p['id'])
-            if r0 is None:
-                skipped.append((p.get('id'), 'no built row'))
-                continue
-            ex, cu, X = placement(p)
-            out.append(_label(r0, p['id'] + '#pref', ex, cu, X, st, k,
-                              extra=dict(pref_wins=[p.get('win')] if p.get('win') else [])))
-        elif k == 'engine_ab':
-            win, lose = _ab_wins(p)
-            ex, cu, X = parse_win(win)
-            ident = str(p.get('id') or f'ab_{i}') + '#ab'
-            r0 = built_by_id.get(p['id']) if p.get('id') else None
-            if r0 is not None:
-                out.append(_label(r0, ident, ex, cu, X, st, k, default_win=lose,
-                                  extra=dict(pref_wins=[win, lose])))
-            elif p.get('a') and p.get('b'):
-                try:
-                    out.append(crate_row(p['a'], p['b'], lose, win, ident, st, k, root=root))
-                except FileNotFoundError as e:
-                    skipped.append((ident, str(e)))
-            else:
-                skipped.append((ident, 'no built row and no a/b'))
-    if skipped:
-        print('listener_prefs skipped:', skipped, flush=True)
-    return out
+def pref_rows(*a, **k):
+    """Removed: verdicts are not training rows any more. Fails loudly for any stale caller."""
+    sys.path.insert(0, os.path.dirname(H))
+    import pro_only
+    pro_only._fail('listener_prefs.pref_rows', 'listener verdicts cannot become training rows')

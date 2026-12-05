@@ -837,7 +837,7 @@ def recreate(a_yt, b_yt, a_m4a, b_m4a, hint_a_played_sec=None, rules=None, tag='
         except Exception:
             meta_path = None
         info = dict(meta_path=meta_path, a=a, b=b, fam=pick['fam'], win=pick['win'], env=pick['env'],
-                    hint_a_played_sec=hint_a_played_sec, ours=ours, created=created,
+                    hint_a_played_sec=hint_a_played_sec, ours=ours, created=created, snip=pick.get('snip'),
                     n_cands=len(fams), phase_cost_errors=list(PHASE_COST_ERRORS),
                     halfbeat=(pick.get('timing') or {}).get('trans', {}).get('halfbeat'), hard=pick.get('hard'),
                     planner=(planner_choice if planner_choice else pick.get('planner')),

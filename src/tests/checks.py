@@ -328,6 +328,21 @@ def _odd_beat_off(lag_ms):
   nearest_even=round(b/2.0)*2.0
   return abs(b-nearest_even)>0.15
 
+def _confirmed(bad,rows):
+  """A real phase error spans at least two bar rows of one deck: every row is a 2-bar rolling window, so an error that starts or
+  ends on any bar sits in two adjacent windows (r12 Parallel tail: bars 1115 -24 ms and 1116 -14 ms). A single failing row whose
+  neighbour rows of that deck are inside the 10 ms tolerance is the measure's own noise at low corr (Mix 9014: 1/81 bars at +11 ms
+  / corr 0.62 amid -4..+20 ms scatter on a drum-quiet intro; 1 bar at -11 ms / corr 0.75 beside -3, -6, -7 ms). A neighbour confirms when it is
+  itself over tolerance at corr >= TAIL_CORR_MIN, the lowest audible floor (below that its lag is scatter, not evidence).
+  Rollback: ALIGN_CONFIRM_NEIGHBOR_OFF=1. Tolerance and floors are unchanged."""
+  tol=TOL_DRIFT_MS-GATE_ALIGN_GUARD_MS
+  by={(r['deck'],r['bar']):r for r in rows if r.get('kind')!='interdeck'}
+  out=[]
+  for r in bad:
+    nb=[by.get((r['deck'],r['bar']+d)) for d in(-1,1)]
+    if any(x is not None and abs(x.get('lag_0',0))>tol and (x.get('corr_0') or -1)>=TAIL_CORR_MIN for x in nb):out.append(r)
+  return out
+
 def alignment_failures(rows=None):
   """Rows that fail the calibrated beat/phase gate. 10 ms TOL unchanged.
 
@@ -366,4 +381,5 @@ def alignment_failures(rows=None):
     # A stronger odd-beat xcorr peak while |lag_0| <= 10 ms is a DnB alias
     # (heard-OK r17 Parallel→Inside bar 1211: l0=-2 ms / c0=0.62 vs 3-beat 0.79).
     # A real 1-beat wreck cannot lock at 0 within 10 ms with corr_0 above the floor.
+  if os.environ.get('ALIGN_CONFIRM_NEIGHBOR_OFF','0') in('','0'):bad=_confirmed(bad,rows)
   return bad

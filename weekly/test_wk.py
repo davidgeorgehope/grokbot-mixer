@@ -56,3 +56,9 @@ def test_blend_gate_infra_errors_are_not_blend_verdicts():
   assert BG.infra_errors({},[],[dict(check='E4',msg='clip loudness unreadable')])
   assert BG.infra_errors({},[dict(test='test_true_peak',status='error',msg='IndexError: index 0 is out of bounds')],[])
   assert not BG.infra_errors(dict(failures=[dict(check='N1')]),[dict(test='test_no_vocal_clash',status='fail',msg='clash 3 bars')],[dict(check='E4',msg='12 bars more than 6 dB under')])
+
+def test_alive_reaps_finished_children():
+  """dry-run bug: a finished child stayed a zombie and looked alive forever"""
+  p=subprocess.Popen(['true']);time.sleep(0.5)
+  assert wk.alive(p.pid) is False
+  q=subprocess.Popen(['sleep','5']);assert wk.alive(q.pid) is True;q.kill();time.sleep(0.3);assert wk.alive(q.pid) is False

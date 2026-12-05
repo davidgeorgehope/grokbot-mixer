@@ -28,6 +28,8 @@ SKIP_AUDIO_MUX=1
 POLL_SEC=${POLL_SEC:-30}
 STALL_SEC=${STALL_SEC:-900}
 WAIT_HEADROOM_SEC=${WAIT_HEADROOM_SEC:-600}
+PULL_DONE_RETRIES=${PULL_DONE_RETRIES:-12}   # after the remote render ends, keep retrying the remaining pull
+PULL_BACKOFF_SEC=${PULL_BACKOFF_SEC:-10}     # first backoff; doubles each try, cap 120s
 # Headroom is decided on the host (host_run.sh): memorystatus_level plus idle-CPU
 # percent (about 1.5 cores free). 1-min load is not the gate; it is inflated here
 # by thread-heavy apps even when several cores are idle.
@@ -297,21 +299,23 @@ echo $! > "$ROOT/work/render.pid"
 echo LAUNCHED pid=$(cat "$ROOT/work/render.pid")
 '
 
-  # --- poll and pull finished leftover segments ---
-  last_change=$(date +%s)
-  while true; do
-    sleep "$POLL_SEC"
-    # copy any newly finished segs
-    list=$(ssh_once "cd \$HOME/$REMOTE_ROOT/work 2>/dev/null && for d in seg[0-9]*/; do d=\${d%/}; [ -s \$d/done.marker ] && [ -s \$d/video.mp4 ] && echo \$d; done; true" || true)
-    want=()
+  # Pull finished segments. ssh+tar retries with exponential backoff so a network
+  # blip (Mix 13: remote finished, box had 19/20, one pull timed out and the stage
+  # exited) resumes automatically instead of failing the stage.
+  pull_new_segs() {
+    local list want=() t tmp files n=0 ok bo
+    list=$(ssh_retry "cd \$HOME/$REMOTE_ROOT/work 2>/dev/null && for d in seg[0-9]*/; do d=\${d%/}; [ -s \$d/done.marker ] && [ -s \$d/video.mp4 ] && echo \$d; done; true") || list=""
     for t in $list; do
       [ -s "$CKPT_DIR/$t/done.marker" ] || want+=("$t")
     done
-    if [ ${#want[@]} -gt 0 ]; then
+    [ ${#want[@]} -gt 0 ] || return 0
+    bo=$PULL_BACKOFF_SEC
+    while [ "$n" -lt "$SSH_RETRIES" ]; do
       tmp="$CKPT_DIR/.pull.$$"; rm -rf "$tmp"; mkdir -p "$tmp"
       files=""
       for t in "${want[@]}"; do files="$files $t/data.json $t/video.mp4 $t/done.marker"; done
       if "${SSH[@]}" "cd \$HOME/$REMOTE_ROOT/work && tar -cf - $files" | tar -C "$tmp" -xf -; then
+        ok=1
         for t in "${want[@]}"; do
           if _ck_seg_ok "$tmp/$t"; then
             rm -rf "$CKPT_DIR/$t"; mkdir -p "$CKPT_DIR/$t"
@@ -321,13 +325,35 @@ echo LAUNCHED pid=$(cat "$ROOT/work/render.pid")
             last_change=$(date +%s)
           else
             log "pulled $t failed validation; will retry"
+            ok=0
           fi
         done
+        rm -rf "$tmp"
+        [ "$ok" = 1 ] && return 0
       else
-        log "pull tar failed; will retry"
+        log "pull tar failed (try $((n + 1))/$SSH_RETRIES); retry in ${bo}s"
+        rm -rf "$tmp"
       fi
-      rm -rf "$tmp"
-    fi
+      n=$((n + 1))
+      [ "$n" -ge "$SSH_RETRIES" ] && return 1
+      sleep "$bo"
+      bo=$((bo * 2)); [ "$bo" -gt 120 ] && bo=120
+      list=$(ssh_retry "cd \$HOME/$REMOTE_ROOT/work 2>/dev/null && for d in seg[0-9]*/; do d=\${d%/}; [ -s \$d/done.marker ] && [ -s \$d/video.mp4 ] && echo \$d; done; true") || list=""
+      want=()
+      for t in $list; do
+        [ -s "$CKPT_DIR/$t/done.marker" ] || want+=("$t")
+      done
+      [ ${#want[@]} -gt 0 ] || return 0
+    done
+    return 1
+  }
+
+  # --- poll and pull finished leftover segments ---
+  last_change=$(date +%s)
+  pull_tries=0
+  while true; do
+    sleep "$POLL_SEC"
+    pull_new_segs || true
     # remote still running?
     remote_state=$(ssh_once "ROOT=\$HOME/$REMOTE_ROOT
 if [ -f \$ROOT/work/render.pid ] && kill -0 \$(cat \$ROOT/work/render.pid) 2>/dev/null; then echo running
@@ -349,10 +375,16 @@ tail -3 \$ROOT/work/render.log 2>/dev/null | tr '\n' '|'
         log "ssh drop while polling; will reattach (render is detached on the host)"
         ;;
       done*|exited*)
-        if [ "$done_n" -lt "$NSEG" ]; then
-          log "FATAL: remote render ended but box only has $done_n/$NSEG segments. Last remote lines: $remote_state"
+        pull_tries=$((pull_tries + 1))
+        if [ "$pull_tries" -ge "$PULL_DONE_RETRIES" ]; then
+          log "FATAL: remote render ended but box only has $done_n/$NSEG segments after $pull_tries pull retries. Last remote lines: $remote_state"
           exit 5
         fi
+        bo=$((PULL_BACKOFF_SEC * (1 << (pull_tries - 1))))
+        [ "$bo" -gt 120 ] && bo=120
+        log "remote render ended but box has $done_n/$NSEG; retry pull $pull_tries/$PULL_DONE_RETRIES in ${bo}s"
+        sleep "$bo"
+        continue
         ;;
     esac
     now=$(date +%s)

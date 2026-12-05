@@ -1,0 +1,394 @@
+{
+  "tag": "d1205",
+  "pick_id": "technimatic_liquicity2025__36",
+  "base_variant": "b1205_base",
+  "base": {
+    "n": 38,
+    "n_fail": 0,
+    "train_n": 26,
+    "test_n": 12,
+    "train_mean": 31.94,
+    "test_mean": 30.23,
+    "by_dj": {
+      "Hybrid Minds": {
+        "n": 13,
+        "mean": 30.15,
+        "split": "train"
+      },
+      "Joe Syntax": {
+        "n": 8,
+        "mean": 37.19,
+        "split": "train"
+      },
+      "Maduk": {
+        "n": 3,
+        "mean": 23.07,
+        "split": "test"
+      },
+      "Netsky": {
+        "n": 5,
+        "mean": 27.43,
+        "split": "test"
+      },
+      "Pola & Bryson": {
+        "n": 3,
+        "mean": 44.83,
+        "split": "test"
+      },
+      "Technimatic": {
+        "n": 5,
+        "mean": 28.18,
+        "split": "train"
+      },
+      "Wilkinson": {
+        "n": 1,
+        "mean": 21.96,
+        "split": "test"
+      }
+    },
+    "stem_kind": "bands"
+  },
+  "pick_before": 35.64,
+  "base_pick_row": {
+    "id": "technimatic_liquicity2025__36",
+    "split": "train",
+    "dj": "Technimatic",
+    "pair": "Chase & Status - Take Me Away -> Technimatic - Everlasting",
+    "pick": {
+      "fam": "nat_short",
+      "win": [
+        "n",
+        192,
+        null,
+        48,
+        16
+      ],
+      "env": {
+        "FADE": "long",
+        "BASS_SWAP_BARS": "3",
+        "SWAP_POS": "0.21",
+        "HIGH_SWAP": "1",
+        "HIGH_OFS": "8",
+        "STRUCT": "1",
+        "LOOP32": "0",
+        "LONG_XP": "0.45",
+        "LONG_SOLO": "16",
+        "LONG_SWAP": "exit",
+        "LONG_SOLO_STRUCT": "1",
+        "TAIL_EXIT": "6",
+        "BLEND_LOCK": "1",
+        "RIDEGATE": "1",
+        "RIDEGATE_LOCK": "1",
+        "RIDEGATE_PUMP": "1",
+        "RIDEGATE_EE": "1",
+        "JOINT_V24LB": "1",
+        "BAND_EQ": "1"
+      }
+    },
+    "score": {
+      "score": 35.64,
+      "score_v2": 36.28,
+      "scorer_version": "gain-events-v3-beatid",
+      "breakdown": {
+        "stem_curves": 50.21,
+        "deck_curves": 31.29,
+        "beat_align": 45.87,
+        "bass_swap": 7.13,
+        "outgoing_cut": 13.53,
+        "blend_length": 52.67,
+        "stems": {
+          "drums": 44.84,
+          "bass": 68.34,
+          "vocals": 50.66,
+          "melody": 36.98
+        },
+        "beat_off_ms": 2.9,
+        "beat_align_v2": 50.15,
+        "beat_identity": 41.59,
+        "beat_lock": {
+          "pro": {
+            "phase_beats": 0.4833,
+            "rate": 1.0114,
+            "r_a": 0.365,
+            "r_b": 0.365
+          },
+          "ours": {
+            "phase_beats": -0.4531,
+            "rate": 1.0,
+            "r_a": 0.649,
+            "r_b": 0.735
+          },
+          "diff_beats": 0.0636,
+          "diff_ms": 21.9
+        },
+        "events_pro": {
+          "bass_swap": 6,
+          "outgoing_cut": null,
+          "blend_length": 4
+        },
+        "events_ours": {
+          "bass_swap": 15,
+          "outgoing_cut": 16,
+          "blend_length": 6
+        },
+        "stem_kind": [
+          "bands",
+          "bands"
+        ],
+        "deck": {
+          "per_stem_deck": 31.29
+        },
+        "align": {
+          "lag_samples": -189440,
+          "lag_ms": -8591.38,
+          "peak": 0.2199,
+          "win_sec": 35.547
+        }
+      },
+      "weights": {
+        "stem_curves": 0.28,
+        "deck_curves": 0.22,
+        "beat_align": 0.15,
+        "bass_swap": 0.13,
+        "outgoing_cut": 0.12,
+        "blend_length": 0.1
+      },
+      "pro": "/workspace/mixes/protrans/clips/train/technimatic_liquicity2025__36/pro.wav",
+      "ours": "/tmp/protrans_bench/bx35.mp3"
+    },
+    "ours": "/tmp/protrans_bench/bx35.mp3",
+    "pro": "/workspace/mixes/protrans/clips/train/technimatic_liquicity2025__36/pro.wav",
+    "created": [],
+    "ts": "2026-12-05 09:19:37 EST"
+  },
+  "tried": [
+    {
+      "name": "data_limits",
+      "delta": {
+        "DATA_LIMITS": 1
+      },
+      "pick_score": 35.64,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "section_exit",
+      "delta": {
+        "SECTION_EXIT": 1
+      },
+      "pick_score": 35.64,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "linger_guard",
+      "delta": {
+        "LINGER_GUARD": 1
+      },
+      "pick_score": 35.64,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "linger_shift",
+      "delta": {
+        "LINGER_SHIFT": 1
+      },
+      "pick_score": 35.64,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "exitpos",
+      "delta": {
+        "EXITPOS": 1
+      },
+      "pick_score": 35.64,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "band_eq_late_handoff",
+      "delta": {
+        "BAND_EQ_LATE_HANDOFF": 1
+      },
+      "pick_score": 35.64,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "band_eq_highs_ovl",
+      "delta": {
+        "BAND_EQ_HIGHS_OVL": 1
+      },
+      "pick_score": 36.58,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "not the best pick improver (no full-cohort run)"
+    },
+    {
+      "name": "voc_learned",
+      "delta": {
+        "VOC_LEARNED": 1
+      },
+      "pick_score": 35.64,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "hint_005",
+      "delta": {
+        "hint_weight": 0.05
+      },
+      "pick_score": 35.64,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "length_pref_8",
+      "delta": {
+        "length_pref": 8
+      },
+      "pick_score": 37.61,
+      "pick_fam": "nat_long",
+      "kept": false,
+      "train_mean": 31.15,
+      "test_mean": 29.06,
+      "by_dj": {
+        "Hybrid Minds": {
+          "n": 13,
+          "mean": 27.72,
+          "split": "train"
+        },
+        "Joe Syntax": {
+          "n": 8,
+          "mean": 38.3,
+          "split": "train"
+        },
+        "Maduk": {
+          "n": 3,
+          "mean": 27.32,
+          "split": "test"
+        },
+        "Netsky": {
+          "n": 5,
+          "mean": 27.43,
+          "split": "test"
+        },
+        "Pola & Bryson": {
+          "n": 3,
+          "mean": 35.9,
+          "split": "test"
+        },
+        "Technimatic": {
+          "n": 5,
+          "mean": 28.65,
+          "split": "train"
+        },
+        "Wilkinson": {
+          "n": 1,
+          "mean": 21.96,
+          "split": "test"
+        }
+      },
+      "why": "overfit: held-out dropped 30.23 -> 29.06"
+    },
+    {
+      "name": "length_pref_32",
+      "delta": {
+        "length_pref": 32
+      },
+      "pick_score": 37.61,
+      "pick_fam": "nat_long",
+      "kept": false,
+      "why": "not the best pick improver (no full-cohort run)"
+    },
+    {
+      "name": "near_hint_48",
+      "delta": {
+        "near_hint_bars": 48
+      },
+      "pick_score": 35.64,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "bass_swap_1",
+      "delta": {
+        "BASS_SWAP_BARS": 1
+      },
+      "pick_score": 35.64,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "bass_swap_2",
+      "delta": {
+        "BASS_SWAP_BARS": 2
+      },
+      "pick_score": 35.64,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "swap_pos_005",
+      "delta": {
+        "SWAP_POS": 0.05
+      },
+      "pick_score": 35.64,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    },
+    {
+      "name": "high_ofs_4",
+      "delta": {
+        "HIGH_OFS": 4
+      },
+      "pick_score": 35.64,
+      "pick_fam": "nat_short",
+      "kept": false,
+      "why": "pick score did not improve (no full-cohort run)"
+    }
+  ],
+  "kept": null,
+  "rules_after": {
+    "note": "General engine rules only. Tuning may change these keys, never a per-track pin or timestamp. BLEND_LOCK (2026-11-17 RCA) is on by default: incoming-only lock when loud overlap has a confident 15-150 ms lag. RIDEGATE+RIDEGATE_LOCK+RIDEGATE_PUMP (2026-11-26): on by default \u2014 live ridegate with lock and both-thin pump previews. RIDEGATE_EE (2026-12-03 daily, held-out held 30.08 -> 30.23): on by default \u2014 keep the model mid-exit on a ride_pick revert when it is earlier and drum_linger does not exceed its threshold. LINGER_GUARD stays off. Rollback: RIDEGATE_OFF=1 (or git revert of the 11-26 promotion; see docs/PROMOTION_RIDEGATE_2026-11-26.md); RIDEGATE_EE=0 to drop only the 12-03 flag.",
+    "FADE": "long",
+    "BASS_SWAP_BARS": 3,
+    "SWAP_POS": 0.21,
+    "HIGH_SWAP": 1,
+    "HIGH_OFS": 8,
+    "STRUCT": 1,
+    "LOOP32": 0,
+    "hint_weight": 0.15,
+    "near_hint_bars": 32,
+    "length_pref": 16,
+    "family_prior_w": 0.3,
+    "prefer_family": null,
+    "loop_fam_pen": 1.0,
+    "LONG_SOLO": 16,
+    "LONG_SWAP": "exit",
+    "LONG_SOLO_STRUCT": 1,
+    "linger_pen_w": 0.15,
+    "LONG_XP": 0.45,
+    "TAIL_EXIT": 6,
+    "BLEND_LOCK": 1,
+    "RIDEGATE": 1,
+    "RIDEGATE_LOCK": 1,
+    "RIDEGATE_PUMP": 1,
+    "BAND_EQ": 1,
+    "RIDEGATE_EE": 1
+  }
+}

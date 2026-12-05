@@ -47,17 +47,17 @@
    "note": "Drive OK https://drive.google.com/open?id=1wH9NWw5ueGSHs1QiSGx-Z5W15IoEOiC1; iCloud skipped (Mac 0MB free). Delivered 59.63 min under the listener's 55-min floor; tests had E1 dip at 16:38 (10.0 dB vs 7.65), under pro calibration"
   },
   "visuals": {
-   "state": "running",
-   "job": "mix13-visuals",
+   "state": "done",
+   "job": "mix13-finish-visuals",
    "started": "2026-12-05T09:24:07-0500",
-   "finished": null,
-   "note": ""
+   "finished": "2026-12-05T10:16:05-0500",
+   "note": "re-pulled leftover segment(s) after mid-pull drop; video /workspace/mixes/visuals/dj-mix-13-visuals-1080p30.mp4"
   },
   "youtube": {
-   "state": "pending",
-   "job": null,
-   "started": null,
-   "finished": null,
+   "state": "done",
+   "job": "mix13-youtube",
+   "started": "2026-12-05T10:16:06-0500",
+   "finished": "2026-12-05T10:18:52-0500",
    "note": ""
   },
   "backup": {
@@ -81,7 +81,8 @@
   "drive_link": "https://drive.google.com/open?id=1wH9NWw5ueGSHs1QiSGx-Z5W15IoEOiC1",
   "attempts_backup": "1",
   "attempts_visuals": "1",
-  "final_len": "59.63 min, 21 tracks"
+  "final_len": "59.63 min, 21 tracks",
+  "youtube_link": "https://youtu.be/R_Iv_wuKl4A"
  },
- "updated": "2026-12-05T09:27:34-0500"
+ "updated": "2026-12-05T10:18:52-0500"
 }

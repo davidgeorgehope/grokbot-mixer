@@ -64,8 +64,14 @@ def mem_avail_mb():
   for l in open('/proc/meminfo'):
     if l.startswith('MemAvailable:'):return int(l.split()[1])//1024
 def alive(pid):
-  try:os.kill(int(pid),0);return True
-  except Exception:return False
+  """running (not a zombie). Dry run 2026-12-05: jobs the driver had spawned exited but stayed zombies (never reaped), os.kill(pid,0) still
+  succeeded, so finished jobs were never harvested and later 'killed as stalled'. Reap our own children; read /proc state for adopted ones."""
+  pid=int(pid)
+  try:
+    if os.waitpid(pid,os.WNOHANG)[0]==pid:return False
+  except ChildProcessError:pass
+  try:return open(f'/proc/{pid}/stat').read().rsplit(')',1)[1].split()[0]!='Z'
+  except (FileNotFoundError,ProcessLookupError,IndexError):return False
 def killpg(pid):
   try:os.killpg(os.getpgid(int(pid)),signal.SIGTERM);time.sleep(3);os.killpg(os.getpgid(int(pid)),signal.SIGKILL)
   except Exception:pass
@@ -234,7 +240,9 @@ def launch_job(r,L,tag,kind,params):
   if os.path.exists(params['result']):os.remove(params['result'])
   pf=f'{r.D}/jobs/{tag}.params.json';dump(pf,params);lf=f'{r.D}/jobs/{tag}.log'
   with open(lf,'w') as f:
-    p=subprocess.Popen([f'{WK}/run_env.sh',sys.executable,f'{WK}/job.py',kind,pf],stdout=f,stderr=subprocess.STDOUT,cwd=SRC2,start_new_session=True)
+    # the quick plans get the CPU first (dry run 2026-12-05: 8 equal jobs on 8 busy cores held the quick search to 25+ min); the rest run at nice 10
+    nice=0 if tag.startswith('quick') else 10
+    p=subprocess.Popen([f'{WK}/run_env.sh',sys.executable,f'{WK}/job.py',kind,pf],stdout=f,stderr=subprocess.STDOUT,cwd=SRC2,start_new_session=True,preexec_fn=lambda:os.nice(nice))
   prev=L['jobs'].get(tag,{})
   L['jobs'][tag]=dict(kind=kind,pid=p.pid,started=time.time(),state='running',attempt=prev.get('attempt',0)+1,log=lf,params=pf)
   L['last_launch']=time.time();r.log(f'[ladder] launch {tag} ({kind}) pid={p.pid} mem_avail={mem_avail_mb()}MB running={sum(j["state"]=="running" for j in L["jobs"].values())}')
@@ -363,6 +371,8 @@ def st_ladder(r):
       if 'quick2' not in L['jobs']:launch_job(r,L,'quick2','search',search_params(r,L,dict(QUICK,dry_budget_s=300,verify=2),'quick2','base'))
       if time.time()>r.deadline+3*3600:r.save_ladder(L);r.set_stage('ladder','failed','no plan of any kind 3 h past the deadline');return False
     else:
+      # phase B's widen is the phase's point: it does not wait for a job slot (dry run 2026-12-05: 8 long searches held every slot), only for RAM
+      if ph=='B' and 'widen' not in L and mem_avail_mb()-MEM_BUFFER_MB>=MEM_PER_JOB_MB:widen(r,L)
       while slot_free(L):
         tag,kind,params=next_job(r,L)
         if tag=='widen':widen(r,L);continue

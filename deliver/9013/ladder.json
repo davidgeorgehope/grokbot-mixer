@@ -4,7 +4,7 @@
    "kind": "search",
    "pid": 439606,
    "started": 1796480819.8258772,
-   "state": "running",
+   "state": "stopped_phase_c",
    "attempt": 1,
    "log": "/workspace/mixes/deliver/9013/jobs/quick.log",
    "params": "/workspace/mixes/deliver/9013/jobs/quick.params.json"
@@ -13,16 +13,17 @@
    "kind": "search",
    "pid": 442074,
    "started": 1796480879.900261,
-   "state": "running",
+   "state": "stalled",
    "attempt": 1,
    "log": "/workspace/mixes/deliver/9013/jobs/a0v0.log",
-   "params": "/workspace/mixes/deliver/9013/jobs/a0v0.params.json"
+   "params": "/workspace/mixes/deliver/9013/jobs/a0v0.params.json",
+   "requeued": true
   },
   "a0v1": {
    "kind": "search",
    "pid": 443852,
    "started": 1796480940.000265,
-   "state": "running",
+   "state": "stopped_phase_c",
    "attempt": 1,
    "log": "/workspace/mixes/deliver/9013/jobs/a0v1.log",
    "params": "/workspace/mixes/deliver/9013/jobs/a0v1.params.json"
@@ -31,7 +32,7 @@
    "kind": "search",
    "pid": 445082,
    "started": 1796481000.0902295,
-   "state": "running",
+   "state": "stopped_phase_c",
    "attempt": 1,
    "log": "/workspace/mixes/deliver/9013/jobs/a0v2.log",
    "params": "/workspace/mixes/deliver/9013/jobs/a0v2.params.json"
@@ -40,7 +41,7 @@
    "kind": "search",
    "pid": 447190,
    "started": 1796481060.2349658,
-   "state": "running",
+   "state": "stopped_phase_c",
    "attempt": 1,
    "log": "/workspace/mixes/deliver/9013/jobs/a0v3.log",
    "params": "/workspace/mixes/deliver/9013/jobs/a0v3.params.json"
@@ -49,23 +50,71 @@
    "kind": "search",
    "pid": 448442,
    "started": 1796481120.414467,
-   "state": "running",
+   "state": "stopped_phase_c",
    "attempt": 1,
    "log": "/workspace/mixes/deliver/9013/jobs/a0v4.log",
    "params": "/workspace/mixes/deliver/9013/jobs/a0v4.params.json"
+  },
+  "a0v5": {
+   "kind": "search",
+   "pid": 450302,
+   "started": 1796481180.5815704,
+   "state": "stopped_phase_c",
+   "attempt": 1,
+   "log": "/workspace/mixes/deliver/9013/jobs/a0v5.log",
+   "params": "/workspace/mixes/deliver/9013/jobs/a0v5.params.json"
+  },
+  "a0v6": {
+   "kind": "search",
+   "pid": 451751,
+   "started": 1796481240.7737596,
+   "state": "stopped_phase_c",
+   "attempt": 1,
+   "log": "/workspace/mixes/deliver/9013/jobs/a0v6.log",
+   "params": "/workspace/mixes/deliver/9013/jobs/a0v6.params.json"
   }
  },
- "cands": {},
+ "cands": {
+  "emergency": {
+   "tag": "emergency",
+   "kind": "emergency",
+   "parent": "plan_m9013_a0v3.json",
+   "table": "base",
+   "plan": "/workspace/mixes/src2/plan_m9013_emergency.json",
+   "len_min": 58.3,
+   "ok": false,
+   "n_fails": 99,
+   "sev": 999,
+   "fails": [
+    {
+     "i": -1,
+     "pair": "*>*",
+     "checks": [
+      "UNGATED"
+     ],
+     "mix_t": "-",
+     "msgs": [
+      "no gated plan by phase C"
+     ]
+    }
+   ],
+   "infra": [],
+   "at": "2026-12-05T10:14:13-05:00"
+  }
+ },
  "rejected": {},
  "rounds": {
   "A": 0,
   "B": 0
  },
  "grid_i": {
-  "A": 5,
+  "A": 7,
   "B": 0
  },
  "bans": [],
- "selected": null,
- "last_launch": 1796481120.414471
+ "selected": "emergency",
+ "last_launch": 1796481240.7737625,
+ "requeue": [
+  "a0v0"
+ ]
 }

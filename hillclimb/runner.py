@@ -7,18 +7,21 @@ Rules enforced here, not in prose (the listener 2026-12-05):
   3 seeds per attempt | simpler wins at equal metric | fixed 10-min wall-clock per experiment seed (timeout = discard) |
   DJ-cohort veto + variety veto | $50 hard spend cap (projected before launch, tracked per call) | 48h stop then
   the never-touched fresh check.   python3 runner.py [--max-rounds N]"""
-import ast, json, math, os, random, re, subprocess, sys, time, threading, traceback, pprint
+import glob, ast, json, math, os, random, re, subprocess, sys, time, threading, traceback, pprint
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 HC = os.path.dirname(os.path.abspath(__file__)); M = os.path.dirname(HC); R = os.path.join(HC, 'results')
 sys.path.insert(0, os.path.join(M, 'protrans'))
 import loop_guard as LG
 import neon_llm
-SEEDS = (1, 2, 3); JOB_TIMEOUT = 600; THREADS = 2; HOURS = 48.0
+SEEDS = (1, 2, 3); JOB_TIMEOUT = 600; THREADS = 2
+STOP_ET = '2026-12-07 02:00'   # hard stop (the listener t820u), box clock is ET
+DEADLINE = time.mktime(time.strptime(STOP_ET, '%Y-%m-%d %H:%M'))
+HOURS = max(0.0, (DEADLINE - time.time()) / 3600.0)
 CAP_USD = 50.0; LLM_CAP_USD = 40.0; LLM_EST_CALL = 0.08   # the $50 cap counts every dollar spent so far, including the first $0.52 on a provider that was removed
 SERVERS = {'box': 0.0, 'remote': 0.0}      # $/h incremental: both already owned; no server is rented by this runner
-LOCK_FILES = ['grader.py', 'worker.py', 'runner.py', 'overlay.py', 'overlay_feats.py', 'band_eq_frozen.py', '../protrans/pro_only.py']
-LOCK_FIX = ['split.json', 'data/band_rows.json', 'data/joint/meta.json', 'data/joint/feats.npz', 'data/joint/X32.npy']
+LOCK_FILES = ['grader.py', 'worker.py', 'runner.py', 'overlay.py', 'overlay_feats.py', 'band_eq_frozen.py', 'target_fix.py', '../protrans/pro_only.py']
+LOCK_FIX = ['split.json', 'data/band_rows.json', 'data/joint/meta.json', 'data/joint/feats.npz', 'data/joint/X32.npy', 'data/target_shift.json']
 LOCK_DIRS = [('data/overlay', '.npz'), ('data/overlay', '.json')]   # overlay audio features (pro clips + sources), pairs, validation
 FENCE_ALLOWED = ['candidate.py', 'train_lib/*.py']
 in_scope = lambda k: k == 'candidate.py' or (k.startswith('train_lib/') and k.endswith('.py') and k.count('/') == 1)
@@ -41,9 +44,14 @@ def log(msg):
 
 
 # ---------------- budget ----------------
+def prior_spent():
+    """every dollar of earlier runs this weekend (results/archive/*/spend.jsonl) counts against the same $50 cap"""
+    return sum(json.loads(l)['usd'] for p in sorted(glob.glob(os.path.join(R, 'archive', '*', 'spend.jsonl'))) for l in open(p) if l.strip())
+
+
 def spent():
-    if not os.path.exists(SPEND): return 0.0
-    return sum(json.loads(l)['usd'] for l in open(SPEND) if l.strip())
+    cur = sum(json.loads(l)['usd'] for l in open(SPEND) if l.strip()) if os.path.exists(SPEND) else 0.0
+    return cur + prior_spent()
 
 
 def add_spend(kind, usd, **kw):
@@ -371,7 +379,7 @@ def run_job(sha, seed, host):
 def check_remote():
     flag = os.path.join(R, 'REMOTE_DOWN')
     if not REMOTE: return
-    files = 'grader.py worker.py overlay.py overlay_feats.py band_eq_frozen.py split.json data/band_rows.json data/joint/meta.json data/overlay/pairs.json ../protrans/pro_only.py'
+    files = 'grader.py worker.py overlay.py overlay_feats.py band_eq_frozen.py target_fix.py split.json data/band_rows.json data/joint/meta.json data/joint/feats.npz data/target_shift.json data/overlay/pairs.json ../protrans/pro_only.py'
     ovl = "find data/overlay -name '*.npz' | LC_ALL=C sort | xargs cat | sha1sum"
     want = sh('sh', '-c', f'sha1sum {files}; {ovl}')
     try:
@@ -514,8 +522,11 @@ def main():
         if p['total'] > CAP_USD: sys.exit(f'projected ${p["total"]:.2f} > cap ${CAP_USD}: refusing to launch')
         sh('git', 'reset', '-q', '--hard'); base = sh('git', 'rev-parse', '--short=10', 'HEAD')
         lock = LG.GraderLock(root=HC, files=LOCK_FILES, fixtures=LOCK_FIX, dirs=LOCK_DIRS)
-        st = dict(start=time.time(), deadline=time.time() + HOURS * 3600, baseline=base, best=base, n=0, keeps=0, llm_calls=0,
+        st = dict(start=time.time(), deadline=DEADLINE, baseline=base, best=base, n=0, keeps=0, llm_calls=0,
                   last_lit=0, lock_hash=lock.hash, lock_parts=lock.parts, projected=p, history=[])
+        fix = open(os.path.join(R, 'FIX_COMMIT')).read().strip() if os.path.exists(os.path.join(R, 'FIX_COMMIT')) else '?'
+        write_tsv(dict(n=0, time=time.strftime('%Y-%m-%d %H:%M'), commit=base, status='START',
+                       note=f'fresh start (t819u): #80 target fix, backup commit {fix}; grader hash {lock.hash[:16]}; stop {STOP_ET} ET; prior spend ${prior_spent():.2f}'))
         save_state(st)
     lock = LG.GraderLock(root=HC, files=LOCK_FILES, fixtures=LOCK_FIX, dirs=LOCK_DIRS)
     if '--relock' in sys.argv:   # only for a logged runner/grader fix; every attempt after it is judged under the new hash

@@ -3,6 +3,7 @@
 
 Each held-out pair is scored against ITS OWN pro blend:
   d_place = (min(|exit - pro_exit|, 64) + min(|cue - pro_cue|, 64)) / 16 + |log2(len / pro_len)|      [joint rows]
+  pro_exit / pro_cue = deck positions at the pro's measured incoming entry (blend start), see target_fix.py (#80).
             exit = where the blend starts in the outgoing track (bars), cue = where it lands in the incoming track
   d_curve = mean over the 32 observed curve params of clip(|pred - pro| / sd_train, 0, 3)            [band rows]
             params = per deck (out, in): fader hold/centre/width + low/mid/high EQ start/end dB, centre, width
@@ -25,7 +26,7 @@ HC = os.path.dirname(os.path.abspath(__file__)); M = os.path.dirname(HC)
 sys.path.insert(0, os.path.join(M, 'protrans'))
 import pro_only as PO
 import overlay as OV
-S_PARAM, S_BAND, S_MEL = 4.3274, 5.742, 4.742  # FIXED at the 2026-12-05 relock: sd across held-out pairs of the baseline's d_param, d_band, d_mel (seed 1)
+S_PARAM, S_BAND, S_MEL = 4.4097, 6.023, 4.783  # FIXED at the 2026-12-05 #80 relock: sd across held-out pairs of the baseline's d_param, d_band, d_mel (seed 1)
 OVL_DIR = os.path.join(HC, 'data', 'overlay')   # locked (held-out); the fresh set's overlay audio lives in data/overlay_fresh, read only at FINAL
 mixkey = lambda i: i.rsplit('__', 1)[0]
 XS_CLASS = lambda x: 0 if x <= 11 else 1 if x <= 23 else 2

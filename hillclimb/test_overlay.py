@@ -69,3 +69,26 @@ def test_constants_frozen():
     j = json.load(open(os.path.join(DATA, 'VALIDATION.json')))
     assert abs(grader.S_PARAM - j['S_PARAM_baseline_sd']) < 1e-3
     assert abs(grader.S_BAND - j['baseline']['band_sd']) < 1e-3 and abs(grader.S_MEL - j['baseline']['mel_sd']) < 1e-3
+
+
+def test_target_aligns_blend_issue80():
+    """#80: with the pro's own curves, playing exactly AT the placement target must line up with the pro's real audio
+    far better than the old listed-time target, and at least as well as centring on the pro's crossfader cross."""
+    import target_fix as TF
+    C = cache(); P = json.load(open(os.path.join(DATA, 'pairs.json'))); old, new, cross = [], [], []
+    for pid in sorted(C['c']):
+        c = C['c'][pid]; m = C['meta'].get(pid)
+        pX = (m['pro'][2] if m and m['pro'][2] else C['L'].get(pid)) or 16; X = max(4, int(round(pX)))
+        pv = np.where(np.isfinite(C['V'][pid]), C['V'][pid], C['med']) if pid in C['V'] else C['med']; g = OV.lanes_db(pv, X)
+        d = lambda s: sum(OV.distance(c, OV.render(c, c['ob'] + s, c['ib'] + s, X, g), c['ob'] + s, X, pX))
+        s, _ = TF.entry_shift(P[pid]['dl'], P[pid]['mixin'], pX)
+        if m: assert abs((m['pro'][0] - c['ob']) - s) < 0.01 and abs((m['pro'][1] - c['ib']) - s) < 0.01  # frozen meta = the fix
+        old.append(d(0.0)); new.append(d(s)); cross.append(d(((c['xc'] if c['xc'] is not None else c['je']) - X / 2) - c['je']))
+    assert np.mean(new) < np.mean(old) - 3.0, (np.mean(new), np.mean(old))
+    assert np.mean(new) <= np.mean(cross) + 0.25, (np.mean(new), np.mean(cross))
+
+
+def test_deadline_and_prior_spend_in_cap():
+    import runner as RN, time
+    assert time.strftime('%Y-%m-%d %H:%M', time.localtime(RN.DEADLINE)) == '2026-12-07 02:00'
+    assert RN.spent() >= RN.prior_spent() and RN.projected()['total'] <= RN.CAP_USD

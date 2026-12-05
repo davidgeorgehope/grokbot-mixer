@@ -1,15 +1,16 @@
 # Proposer brief (fed every iteration; the runner enforces the rules, not this text)
 
 Goal: raise PRO SIMILARITY on a frozen, hash-locked held-out set of pro DJ blends (whole mixes + whole unseen DJs).
-Each held-out pair is scored against its own pro blend, two ways, equal weight (fixed at the 2026-12-05 RELOCK):
+Each held-out pair is scored against its own pro blend, two ways, equal weight (fixed at the 2026-12-05 #80 RELOCK):
  1. PARAM: exit, cue, length, and per deck the fader + low/mid/high EQ curve params (d_param, as before).
  2. AUDIO OVERLAY: our blend is played over the pair's real source audio (outgoing deck synced to where the pro had it,
     our exit/cue/length, our fader + 3 knob lanes) and laid on the pro's real mix audio; per-bar low/mid/high band dB
     and 32-bin log-mel distance (d_band, d_mel). See overlay.py.
- d = (d_param/4.3274 + (d_band/5.742 + d_mel/4.742)/2) / 2 ; sim = 100/(1+d) ; the divisors are the baseline's spread.
- Pairs without overlay audio (13 of 261) use d_param/4.3274 alone. See grader.py. Secondary: far rate.
- Note: the placement target (pro exit/cue) is the deck position at the tracklist's listed mix-in, which sits near the
- pro's crossfader cross, while our exit is the blend START, so the overlay favours blends centred on that point.
+ d = (d_param/4.4097 + (d_band/6.023 + d_mel/4.783)/2) / 2 ; sim = 100/(1+d) ; the divisors are the baseline's spread.
+ Pairs without overlay audio (13 of 261) use d_param/4.4097 alone. See grader.py. Secondary: far rate.
+ Placement target (#80 fix): pro exit/cue = the deck positions at the pro's measured incoming ENTRY (first bar deck B
+is within 24 dB of its solo level for 2 bars; else half the pro blend length before the listed time), i.e. where the
+pro blend STARTS, matching our exit = blend start. See target_fix.py and data/target_shift.json.
 
 Editable fence: candidate.py AND train_lib/*.py. Keep CONFIG between CONFIG-BEGIN/END. Keep
 fit_placement(X, y3, grp, gw, info, cfg, seed, threads) and fit_curves(X, V, info, cfg, seed, threads).

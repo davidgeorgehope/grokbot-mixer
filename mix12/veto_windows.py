@@ -21,7 +21,11 @@ sys.path.insert(0, '/workspace/mixes/src2')
 import band_eq as BEQ
 
 LATE_BARS = 2.0
-HOLE_DB = 7.0
+# 2026-12-04 (Mix 13, issue filed): HOLE_DB=7 fired on ~26% of real pro blends (pro_pass SUSPECT >5%): pros routinely start a blend
+# over an outro/breakdown whose bass is gone. Recalibrated to the pro p95 from protrans/calib_open_lows_hole.py (the only allowed recalibration).
+# Rollback: VETO_HOLE_DB_LEGACY=1 (old 7 dB). The late_in_bass veto (pro fire rate ~3%) is unchanged.
+_CAL = '/workspace/mixes/protrans/results/veto_open_lows_calib.json'
+HOLE_DB = 7.0 if os.environ.get('VETO_HOLE_DB_LEGACY') == '1' else float(json.load(open(_CAL))['hole_db_p95'])
 OPEN_BARS = 2
 SEESAW10 = '/workspace/mixes/src2/seesaw_ban_10.json'
 

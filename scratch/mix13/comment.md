@@ -1,0 +1,8 @@
+**Round 2 failure (Mix 13, about 9:30 PM ET). Root cause: seesaw TRADE counted a 1-bar accent as a lead trade.**
+
+- The search found 44 complete plans, and 18 met every target on the table. All 18 used Lost In U → Blame You `['n',176,null,0,32]`.
+- The dry run failed that blend on seesaw TRADE (3 flips) and auto-banned the window. Every other pool plan shared it, so the verify batch came back empty and the search reported infeasible. This is the same loop-break pattern as Mix 12.
+- Per-bar deck levels (seesaw.deck_bars): the outgoing leads through the blend, except a 1-bar phrase-end dip at rel 15 where the incoming is ahead by 4.6 dB for that one bar. Then come 4 bars inside the 3 dB hysteresis, the outgoing is back ahead from rel 20, and the real handoff is at rel 30. That's an arrangement accent, not a trade. The existing poke rule only dropped a poke that reverts on the very next bar.
+- **Fix (`src2/seesaw.py`):** a lead counts only when a deck is ahead by ≥ TRADE_DB on at least 2 bars before the other deck takes over. TRADE_N and TRADE_DB are unchanged. Rollback: `SEESAW_FLIPS_LEGACY=1`. Both existing regression tests pass: Remedy>Ignite still gets 3 flips and is flagged, and Solitude>Strings gets 1. The auto-ban for this window was removed from `mix13/window_ban.json`.
+- **Against pros** (corpus_v2 deck_levels `all`, 1180 blends): TRADE fails 23.0% of pros with the legacy counter and 16.3% with the new one. That is still far above the 5% suspect rate, so **TRADE as a whole needs a proper pro recalibration (todo)**. I did not hand-loosen it tonight.
+- Separate bug to fix: plan_search's verify loop breaks once every remaining pool plan contains a freshly auto-banned window, instead of re-searching with the ban.

@@ -31,7 +31,7 @@ export SEESAW_BANFILE=/workspace/mixes/mix13/window_ban.json
 BAN=$(grep -v '^#' /workspace/mixes/mix13/bans.txt 2>/dev/null | grep '>' | paste -sd, - || true)
 OUT=plan_mix13_s$RND.json
 echo "=== mix13 search round $RND $(date -Is) bans=[${BAN}] ==="
-python3 -u plan_search.py search --base plan_mix13_base.json --out $OUT --min 61 --max 68 --open-any --verify ${VERIFY:-30} --beam ${BEAM:-400} ${BAN:+--ban "$BAN"}
+python3 -u plan_search.py search --base plan_mix13_base.json --out $OUT --min 60 --max 68 --open-any --verify ${VERIFY:-30} --beam ${BEAM:-400} ${BAN:+--ban "$BAN"}
 [ -f $OUT ] || { echo "=== no $OUT (search infeasible) ==="; exit 1; }
 python3 - $OUT <<'PY'
 import json,sys

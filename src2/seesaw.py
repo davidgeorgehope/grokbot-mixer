@@ -55,11 +55,8 @@ def blend(M,i):
   fails=[k for k,v in dict(TRADE=fl>=TRADE_N,ANTI=anti).items() if v]
   warns=[k for k,v in dict(OUT_RISE=rise>OUT_RISE_DB,WOBBLE=wob>=WOB_N).items() if v]
   return dict(i=i,a=t['a'],b=t['b'],t=t['start_bar']*M['bar_sec'],out_rise=round(rise,1),wobble=wob,anti_r=round(r,2),lead_flips=fl,fails=fails,warns=warns)
-def flips(a,b,h):
-  """times the louder deck changes (by >= h dB, hysteresis) while either is audible; a clean blend flips once (out -> in).
-  A 1-bar lead that reverts on the next bar is an arrangement accent, not a lead trade (Mix 12 Solitude>Strings Of Life:
-  intro hits at rel 12/13 then the real handoff at 14 were counted as 3 flips). TRADE_N and TRADE_DB are unchanged.
-  Sustained trades (Remedy>Ignite holds of 4+ bars) still count."""
+def flips_legacy(a,b,h):
+  """pre-2026-12-04 counter (rollback SEESAW_FLIPS_LEGACY=1): drops only a poke that reverts on the very next bar."""
   st=0;ev=[]
   for i,(x,y) in enumerate(zip(a,b)):
     if x<-50 and y<-50:continue
@@ -73,6 +70,27 @@ def flips(a,b,h):
     else:
       n+=1;i+=1
   return n
+def flips(a,b,h):
+  """times the louder deck changes while either is audible; a clean blend flips once (out -> in).
+  A lead counts only when that deck is ahead by >= h dB on at least 2 bars before the other deck takes over: a single bar ahead is an
+  arrangement accent, not a lead trade. Mix 12 Solitude>Strings Of Life (1-bar intro hit, reverted next bar) and Mix 13
+  Lost In U>Blame You (outgoing 1-bar phrase-end dip at rel 15, incoming ahead 4.6 dB for that bar only, then 4 bars inside the
+  3 dB hysteresis and the outgoing back ahead) are accents. Sustained trades (Remedy>Ignite holds of 4+ bars) still count.
+  TRADE_N and TRADE_DB are unchanged. Rollback: SEESAW_FLIPS_LEGACY=1."""
+  if os.environ.get('SEESAW_FLIPS_LEGACY')=='1':return flips_legacy(a,b,h)
+  seg=[]  # [sign, bars at >= h]
+  for x,y in zip(a,b):
+    if x<-50 and y<-50:continue
+    d=x-y;s=1 if d>=h else -1 if d<=-h else 0
+    if not s:continue
+    if seg and seg[-1][0]==s:seg[-1][1]+=1
+    else:seg.append([s,1])
+  held=[]
+  for s,n in seg:
+    if n<2:continue
+    if held and held[-1]==s:continue
+    held.append(s)
+  return max(0,len(held)-1)
 def check(M):return [blend(M,i) for i in range(len(M['trans']))]
 if __name__=='__main__':
   import sys

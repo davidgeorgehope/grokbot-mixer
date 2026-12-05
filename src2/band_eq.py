@@ -626,6 +626,10 @@ def pack(dest=None):
             raise BandEqError(f'BAND_EQ on but no pack at {pj} (run protrans/replica/band_eq/fit.py)')
         import lightgbm as lgb
         P = json.load(open(pj))
+        if P.get('kind') == 'pyfunc':   # DJ-49 hill-climb port: pickled pro-only curve function (hillclimb_post/port.py); no refiners
+            import cloudpickle
+            P['_fn'] = cloudpickle.load(open(os.path.join(dest, P['fn']), 'rb')); P['_ref'] = {}; _PK[dest] = P
+            return P
         if P.get('kind') == 'length':  # v4: length-aware pro medians (+ refiners), no templates
             P['_L'] = np.array(P['pro_L'], float); P['_V'] = np.array([[np.nan if v is None else v for v in r] for r in P['pro_V']], float)
         else:
@@ -666,6 +670,10 @@ def choose(sa, sb, a0, b0, X, usage=None, P=None):
     x = pair_feats(sa, sb, a0, b0, X)
     if x.shape[0] != P['n_feat']:
         raise BandEqError(f'pair feature size {x.shape[0]} != pack {P["n_feat"]}')
+    if P.get('kind') == 'pyfunc':
+        if highs_ovl_on():
+            raise BandEqError('BAND_EQ_HIGHS_OVL is fitted for pack_v4; a pyfunc pack predicts highs.out.end_db itself')
+        return _choose_pyfunc(x, float(X), P)
     if P.get('kind') == 'length':
         c = _choose_len(x, float(X), P)
         if highs_ovl_on():
@@ -730,6 +738,21 @@ def pack_version(P=None, env=None):
     """Pack version + active parameter overrides: a joint BAND_EQ_PICK record must come from the same override set."""
     P = P or pack()
     return P['version'] + ('+highs_ovl' if highs_ovl_on(env) else '')
+
+
+def _choose_pyfunc(x, X, P):
+    """DJ-49 port: the climb's fit_curves function -> 32 params; a NaN param takes the pack's pro median at this length (the grader's
+    own rule for NaN), reported in 'nan_params'; then clipped to the pro p5..p95 like v4."""
+    lo, hi = np.array(P['p5']), np.array(P['p95'])
+    v = np.asarray(P['_fn'](x[None, :].astype(float), np.array([float(X)])), float).reshape(-1)
+    if v.shape[0] != len(P['params']):
+        raise BandEqError(f'pyfunc pack returned {v.shape[0]} params, want {len(P["params"])}')
+    nanp = [P['params'][j] for j in range(len(v)) if not np.isfinite(v[j])]
+    for j in range(len(v)):
+        if not np.isfinite(v[j]):
+            v[j] = wmedian(np.array(P['pro_V'], float)[:, j], P['pro_L'], X, None)
+    vals = {name: float(np.clip(v[j], lo[j], hi[j])) for j, name in enumerate(P['params'])}
+    return dict(template=None, score=0.0, usage_price=0.0, ranked=[], params=vals, nan_params=nanp)
 
 
 def _choose_len(x, X, P):
@@ -1143,7 +1166,7 @@ def apply_engine(decks, trans, sections_get, pinned=(), env=None, lows_of=None):
     sup = [f'{f}={e.get(f)}' for f in SUPERSEDES if _on(e.get(f))]
     lh = late_handoff_summary(plan, late_handoff_on(e))
     warn_late_handoff(lh)
-    if P.get('kind') == 'length':
+    if P.get('kind') in ('length', 'pyfunc'):   # pyfunc: DJ-49 hill-climb port (no templates)
         return dict(version=pack_version(P, e), superseded=sup, highs_ovl=highs_ovl_on(e), n_blends=len(trans), n_learned=len(plan), late_handoff=lh)
     rate = P['rates']; n = max(1, sum(usage.values()))
     return dict(version=P['version'], superseded=sup, usage={str(k): usage.get(k, 0) for k in range(P['K'])},

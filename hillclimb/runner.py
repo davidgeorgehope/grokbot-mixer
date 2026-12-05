@@ -153,7 +153,7 @@ def mutate(src, rng):
     return set_config(src, cfg), 'mut: ' + ', '.join(notes)
 
 
-# ---------------- LLM proposer + literature: OpenRouter first, Google API primary ----------------
+# ---------------- LLM proposer + literature: Google API primary, OpenRouter fallback only ----------------
 # (the listener 2026-12-05 2:21 PM: only these two providers. Keys are read from env files and never printed or logged.)
 OR_KEYFILE = os.path.expanduser('~/.config/openrouter/credentials.env'); G_KEYFILE = os.path.expanduser('~/.config/cyber/google.env')
 MODEL = neon_llm.MODEL_ID     # standing rule (the listener via Sonic, 2026-12-05 2:22 PM): Neon 4 for all LLM text work, Google API primary

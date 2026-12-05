@@ -448,6 +448,15 @@ def write_pack(models_dir, tau, note='', dest=PACK_DIR, *, pro_only):
     json.dump(dict(models=names, tau=float(tau), note=note, pro_only=bool(pro_only)), open(os.path.join(dest, 'pack.json'), 'w'), indent=1)
 
 
+class _PyfuncModel:
+    """wraps a hill-climb candidate's fit_placement scorer (X float32 -> scores) as a Booster-like .predict"""
+    def __init__(self, fn):
+        self.fn = fn
+
+    def predict(self, X, num_threads=None):
+        return np.asarray(self.fn(np.asarray(X, np.float32)), float).reshape(-1)
+
+
 def load_live(dest=None):
     dest = pack_dir(dest)
     if dest not in _LIVE:
@@ -455,7 +464,11 @@ def load_live(dest=None):
         meta = json.load(open(os.path.join(dest, 'pack.json')))
         if meta.get('pro_only') is not True:  # pros only (2026-12-05): a pack fitted on listener verdicts never loads
             _po()._fail('joint_picker.load_live', f'pack {dest} is not marked pro_only ({meta.get("note", "")[:80]})')
-        ms = [lgb.Booster(model_str=gzip.open(os.path.join(dest, n), 'rt').read()) for n in meta['models']]
+        if meta.get('kind') == 'pyfunc':   # DJ-49 hill-climb port: one pickled pro-only scoring function (hillclimb_post/port.py), Booster predict API
+            import cloudpickle
+            ms = [_PyfuncModel(cloudpickle.load(open(os.path.join(dest, meta['fn']), 'rb')))]
+        else:
+            ms = [lgb.Booster(model_str=gzip.open(os.path.join(dest, n), 'rt').read()) for n in meta['models']]
         _LIVE[dest] = (ms, float(meta['tau']))
     return _LIVE[dest]
 

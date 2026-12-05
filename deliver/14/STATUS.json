@@ -1,0 +1,53 @@
+{
+ "mix": 14,
+ "stages": {
+  "crate": {
+   "state": "done",
+   "at": "2026-12-05T16:38:58-05:00",
+   "note": "AUTO crate: 60 vetted tracks, least used in the last 5 shipped mixes first (no curated crate.txt was given)"
+  },
+  "fetch": {
+   "state": "done",
+   "at": "2026-12-05T16:39:08-05:00",
+   "note": "restore rc=0; tracks without audio (dropped by preflight): []"
+  },
+  "preflight": {
+   "state": "pending"
+  },
+  "table": {
+   "state": "pending"
+  },
+  "ladder": {
+   "state": "pending"
+  },
+  "ml": {
+   "state": "pending"
+  },
+  "render": {
+   "state": "pending"
+  },
+  "tests": {
+   "state": "pending"
+  },
+  "deliver_audio": {
+   "state": "pending"
+  },
+  "report": {
+   "state": "pending"
+  },
+  "icloud": {
+   "state": "pending"
+  },
+  "backup": {
+   "state": "pending"
+  },
+  "visuals": {
+   "state": "pending"
+  },
+  "youtube": {
+   "state": "pending"
+  }
+ },
+ "notes": {},
+ "updated": "2026-12-05T16:39:08-05:00"
+}

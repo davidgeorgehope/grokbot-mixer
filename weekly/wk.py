@@ -26,7 +26,7 @@ MAX_JOBS=os.cpu_count() or 4
 STALL_S=dict(search=25*60,repair=25*60,table=55*60,gate=25*60)          # no log growth this long = stalled
 CAP_S=dict(search=75*60,repair=75*60,table=90*60,gate=50*60)            # hard runtime cap per job
 HB_STALE_S=600                                                          # watchdog: driver heartbeat older than this = hung
-STAGES=['crate','fetch','preflight','table','ladder','render','tests','deliver_audio','report','icloud','backup','visuals','youtube']
+STAGES=['crate','fetch','preflight','table','ladder','ml','render','tests','deliver_audio','report','icloud','backup','visuals','youtube']
 SIM_SKIP={'icloud','backup','visuals','youtube'}
 # search grid: Mix 13's settings first, then length/coverage/drop variants (all inside the release rules; nothing loosened)
 GRID=[dict(min=60,env=dict(BW='200,800',DROP_FRAC='0.333',SOFT='0',FRESHPEN='120',REUSEPEN='150'),beam=400),
@@ -277,8 +277,8 @@ def harvest(r,L):
       j['requeued']=True;L.setdefault('requeue',[]).append(tag)
 
 def running(L):return [t for t,j in L['jobs'].items() if j['state']=='running']
-def slot_free(L):
-  if len(running(L))>=MAX_JOBS or time.time()-L.get('last_launch',0)<LAUNCH_GAP_S:return False
+def slot_free(L,cap=MAX_JOBS):
+  if len(running(L))>=cap or time.time()-L.get('last_launch',0)<LAUNCH_GAP_S:return False
   # an idle ladder may dip into the buffer for one job: otherwise a tight box ships only the emergency plan
   return mem_avail_mb()-(MEM_BUFFER_MB if running(L) else 0)>=MEM_PER_JOB_MB
 
@@ -375,7 +375,7 @@ def st_ladder(r):
     else:
       # phase B's widen is the phase's point: it does not wait for a job slot (dry run 2026-12-05: 8 long searches held every slot), only for RAM
       if ph=='B' and 'widen' not in L and mem_avail_mb()-MEM_BUFFER_MB>=MEM_PER_JOB_MB:widen(r,L)
-      while slot_free(L):
+      while slot_free(L,int(r.run.get('max_jobs',MAX_JOBS))):   # run.json max_jobs: share the box (DJ-49 Mix 14 runs beside the climb)
         tag,kind,params=next_job(r,L)
         if tag=='widen':widen(r,L);continue
         launch_job(r,L,tag,kind,params)
@@ -388,9 +388,77 @@ def reject(r,tag,why):
   L=r.ladder();L['rejected'][tag]=why;L['selected']=None;r.save_ladder(L);r.log(f'LOUD [ladder] rejected {tag}: {why}')
   for st in('ladder','render','tests'):r.set_stage(st,'pending')
 
+# ---------------- ML (joint picker) stage: run.json 'ml' (DJ-49 post-climb, t820u) ----------------
+# The ladder's selected plan gives the track order; the joint picker (JOINT_PICKER as shipped, no default fallback) chooses every blend with
+# the pack named in the PORT file, then gate -> quota -> gate -> final. Time-capped: at chain_until the checkpointed decisions go to 'final'
+# best-effort (LOUD); if no ML plan exists at all, the default-engine ladder plan renders (LOUD, reported). Never silent.
+def ml_env(r):
+  P=load(r.run['ml']['port'],{}) or {};e={}
+  if P.get('joint_pack'):e['JOINT_PACK']=P['joint_pack']
+  if P.get('band_eq_pack'):e['WK_BAND_EQ_PACK']=P['band_eq_pack']
+  return e
+def use_ml(r):
+  n=r.status()['notes'].get('ml') or {}
+  return bool(r.run.get('ml') and r.stage('ml')=='done' and n.get('plan') and not n.get('fallback') and os.path.exists(n['plan']))
+def st_ml(r):
+  M=r.run.get('ml')
+  if not M:r.set_stage('ml','skipped','not an ML run');return True
+  S=r.status();note=S['notes'].setdefault('ml',{})
+  port_by=parse_et(M['port_wait_until']);r.log(f"[ml] waiting for {M['port']} (until {M['port_wait_until']})")
+  while not os.path.exists(M['port']) and time.time()<port_by:r.heartbeat();time.sleep(30)
+  P=load(M['port'],{}) or {}
+  if not P.get('joint_pack'):
+    r.log(f"LOUD [ml] no port by {M['port_wait_until']}: the ML picker runs with the live pack (joint_pack_v24lb_pro, pack_v4)")
+    note['pack']='LIVE joint_pack_v24lb_pro (no climb port arrived in time)'
+  else:note['pack']=P['joint_pack'];note['band_eq']=P.get('band_eq_pack');note['port']=P
+  S['notes']['ml']=note;dump(f'{r.D}/STATUS.json',S)
+  env=ml_env(r);until=parse_et(M['chain_until']);G=str(M.get('gain',9.0));J=str(M.get('jobs',3))
+  base,plan,dec,out=f'{r.D}/plan_selected.json',f'{r.D}/plan_ml0.json',f'{r.D}/ml_dec.json',f'{r.D}/plan_ml.json'
+  jp=lambda *a:[f'{WK}/run_env.sh','bash','-c',f'cd {SRC2} && exec python3 joint_plan.py '+' '.join(a)]
+  left=lambda:int(max(60,until-time.time()))
+  def dry_len(p):
+    o=f'{p}.len.json';rc=r.run_stage('ml_len',[f'{WK}/run_env.sh',sys.executable,f'{WK}/ml_dry_len.py',p,o],timeout=1200,stall=900,env=env)
+    return (load(o,{}) or {}).get('len_min') if rc==0 else None
+  def trim(src,dst):   # drop the last track (its blend goes with it); every earlier blend is unchanged
+    P=load(src);P=P[:-1];P[-1].pop('out_win',None);P[-1].pop('inject',None);P[-1].pop('engine_window_exception',None);dump(dst,P);return P
+  if not os.path.exists(dec):
+    base_ml=f'{r.D}/plan_ml_base.json';shutil.copy(base,base_ml)
+    for k in range(6):   # ML blends are often shorter than the engine's (Mix 13 rehearsal: 59.6 -> 65.1 min): trim the base until the ML plan fits
+      rc=r.run_stage('ml_plan',jp('plan',base_ml,plan,dec),timeout=min(3600,left()),stall=1800,env=env)
+      if rc or not os.path.exists(plan):return ml_fallback(r,f'joint_plan plan rc={rc}')
+      m=dry_len(plan);r.log(f'[ml] plan {k}: {m} min, {len(load(plan))} tracks')
+      if m is None or m<=LEN_HI or len(load(plan))<=12:break
+      trim(base_ml,base_ml);os.remove(dec)
+    note['plan_len_min']=m
+  steps=[('gate',G,J),('quota',G,J),('gate',G,J)];res=[]
+  for k,(c,*a) in enumerate(steps):
+    if time.time()>=until:res.append((c,'skipped: chain_until'));continue
+    rc=r.run_stage(f'ml_{c}{k}',jp(c,plan,dec,*a),timeout=left(),stall=2400,env=env);res.append((c,rc))
+    if c=='gate' and rc==4:r.log(f'LOUD [ml] gate {k}: ALL_VETOED blend (rc 4)');break
+  rc=r.run_stage('ml_final',jp('final',plan,dec,out),timeout=900,stall=600,env=env)
+  if rc or not os.path.exists(out):return ml_fallback(r,f'final rc={rc} after {res}')
+  for k in range(4):
+    m=dry_len(out);r.log(f'[ml] final plan: {m} min')
+    if m is None or m<=LEN_HI or len(load(out))<=12:break
+    trim(out,out);note.setdefault('trimmed_after_gate',0);note['trimmed_after_gate']+=1
+  note['final_len_min']=m
+  if m is not None and m<LEN_LO:r.log(f'LOUD [ml] ML plan {m} min is below {LEN_LO}')
+  clean=all(x[1]==0 for x in res) and len(res)==3
+  note.update(chain=res,clean=clean,plan=out);S=r.status();S['notes']['ml']=note;dump(f'{r.D}/STATUS.json',S)
+  r.set_stage('ml','done',('ML plan, gate clean' if clean else f'LOUD: ML plan best-effort {res}')+f" pack {note['pack']}");return True
+def ml_fallback(r,why):
+  r.log(f'LOUD [ml] FALLBACK to the default-engine ladder plan: {why}')
+  S=r.status();S['notes'].setdefault('ml',{})['fallback']=why;dump(f'{r.D}/STATUS.json',S)
+  r.set_stage('ml','done',f'LOUD FALLBACK: no ML plan ({why}); rendering the default-engine ladder plan');return True
+
 def st_render(r):
   L=r.ladder();tag=L['selected']
-  rc=r.run_stage('render',[f'{WK}/run_env.sh','bash',f'{WK}/render.sh',str(r.n),f'{r.D}/plan_selected.json'],timeout=3600,stall=1200)
+  ml=use_ml(r)
+  rc=r.run_stage('render',[f'{WK}/run_env.sh','bash',f'{WK}/render.sh',str(r.n),f'{r.D}/plan_ml.json' if ml else f'{r.D}/plan_selected.json'],timeout=3600,stall=1200,
+                 env=ml_env(r) if ml else None)
+  if rc and ml:   # an ML plan that does not render goes to the default-engine plan, loudly (never silently)
+    S=r.status();S['notes']['ml']['fallback']=f'ML plan render rc={rc}';dump(f'{r.D}/STATUS.json',S)
+    r.log(f'LOUD [ml] FALLBACK: the ML plan failed to render (rc={rc}); rendering the default-engine ladder plan');return 'retry'
   if rc:reject(r,tag,f'render rc={rc}');return 'retry'
   M=load(f'{SRC2}/mix{r.n}_meta.json');m=M['len_sec']/60
   r.set_stage('render','done',f'{tag}: {m:.2f} min, {len(M["plan"])} tracks'+('' if LEN_LO<=m<=LEN_HI else ' LOUD: outside [55,65]'));return True
@@ -400,18 +468,19 @@ def st_tests(r):
   # in phase C the tests may not eat the deadline: whatever they have not finished 15 min before it, the mix ships without (loudly)
   to=5400 if r.phase()!='C' else int(max(600,min(5400,r.deadline-time.time()-900)))
   if os.path.exists(f'{r.D}/qa_result.json'):os.remove(f'{r.D}/qa_result.json')
-  rc=r.run_stage('tests',[f'{WK}/run_env.sh','bash',f'{WK}/tests.sh',str(r.n),r.D],timeout=to,stall=2400)
+  rc=r.run_stage('tests',[f'{WK}/run_env.sh','bash',f'{WK}/tests.sh',str(r.n),r.D],timeout=to,stall=2400,env=ml_env(r) if use_ml(r) else None)
   Q=load(f'{r.D}/qa_result.json',{})
   if rc==0:r.set_stage('tests','done','release-clean'+(f" (known non-mix: {Q['known_nonmix']})" if Q.get('known_nonmix') else ''));return True
   if not Q:   # the harness broke or ran out of time: once more if there is time, else ship loudly
     if not r.run.get('tests_retry') and r.phase()!='C':r.run['tests_retry']=1;dump(f'{r.D}/run.json',r.run);return 'again'
     r.set_stage('tests','done',f'LOUD: release tests did not finish (rc={rc}); shipping untested (deliver something)');return True
-  if r.phase()!='C':reject(r,tag,f"release tests failed before phase C: {[f['check'] for f in Q.get('guardrail_fails',[])]} {Q.get('mix_fails')}");return 'retry'
+  if r.phase()!='C' and not r.run.get('ml'):reject(r,tag,f"release tests failed before phase C: {[f['check'] for f in Q.get('guardrail_fails',[])]} {Q.get('mix_fails')}");return 'retry'
   r.set_stage('tests','done',f"LOUD: shipping with release failures {[f['check'] for f in Q.get('guardrail_fails',[])]} {Q.get('mix_fails')} (phase C: deliver something)");return True
 
 def report_md(r):
   L=r.ladder();c=L['cands'][L['selected']];Q=load(f'{r.D}/qa_result.json',{});M=load(f'{SRC2}/mix{r.n}_meta.json',{})
   T=load(f'{r.D}/titles.json',{});clean=c['ok'] and Q.get('clean')
+  if r.run.get('ml'):return report_ml(r,L,c,Q,M,T)
   out=[f"# Mix {r.n} - {'CLEAN' if clean else 'BEST-EFFORT (failures below)'}",'',f"plan {c['tag']} ({c['kind']}), {M.get('len_sec',0)/60:.2f} min, {len(M.get('plan',[]))} tracks, phase at selection {r.phase(parse_et(c['at']))}",
        f"Drive: {open(r.D+'/drive.link').read().strip() if os.path.exists(r.D+'/drive.link') else '(pending)'}",'']
   if c['fails']:
@@ -421,15 +490,32 @@ def report_md(r):
   out+=['## Ladder','',f"candidates {len(L['cands'])}, jobs {len(L['jobs'])}, rejected {L['rejected']}, widen {L.get('widen','no')}"]
   return '\n'.join(out)+'\n',clean,c,Q
 
+def report_ml(r,L,c,Q,M,T):
+  n=r.status()['notes'].get('ml') or {};ml=use_ml(r);P=load(r.run['ml']['port'],{}) or {}
+  clean=bool(ml and n.get('clean') and Q.get('clean'))
+  eng='ML (joint) picker, pack '+str(n.get('pack')) if ml else f"DEFAULT ENGINE (LOUD fallback: {n.get('fallback')})"
+  out=[f"# {r.run.get('title',f'Mix {r.n}')} - {'CLEAN' if clean else 'BEST-EFFORT (details below)'}",'',
+       f"engine: {eng}",f"curves: {P.get('band_eq_pack','pack_v4 (live)')} ({P.get('curves','')})",
+       f"{M.get('len_sec',0)/60:.2f} min, {len(M.get('plan',[]))} tracks; track order from ladder plan {c['tag']}",
+       f"Drive: {open(r.D+'/drive.link').read().strip() if os.path.exists(r.D+'/drive.link') else '(pending)'}",'',
+       '## Climb verdict (fresh set)','',json.dumps(P.get('verdict','pending'))[:1500],'']
+  if ml:out+=['## ML chain','',f"steps {n.get('chain')}",'']
+  if Q and not Q.get('clean'):
+    out+=['## Release test failures','']+[f"- guardrail {f['check']} @ {f.get('t')}: {f.get('msg','')[:120]}" for f in Q.get('guardrail_fails',[])]+[f'- pytest {t}' for t in Q.get('mix_fails',[])]+['']
+  return '\n'.join(out)+'\n',clean,c,Q
+
 def st_report(r):
   txt,clean,c,Q=report_md(r);open(f'{r.D}/REPORT.md','w').write(txt);r.log('REPORT\n'+txt)
   if not clean:
     body=txt+f"\n\nFiled automatically by weekly/wk.py (deadline ladder). Plan: `{os.path.relpath(c['plan'],R)}`; gate details in `deliver/{r.n}/jobs/{c['tag']}.result.json`."
-    url=r.file_issue(f"Mix {r.n} shipped best-effort: {c['n_fails']} failing blends, release fails {len(Q.get('guardrail_fails',[]))+len(Q.get('mix_fails',[]))}",body)
+    nrel=len(Q.get('guardrail_fails',[]))+len(Q.get('mix_fails',[]))
+    title=(f"Mix {r.n} (ML) shipped best-effort: {'ML picker' if use_ml(r) else 'default-engine FALLBACK'}, release fails {nrel}" if r.run.get('ml')
+           else f"Mix {r.n} shipped best-effort: {c['n_fails']} failing blends, release fails {nrel}")
+    url=r.file_issue(title,body)
     S=r.status();S['notes']['issue']=url;dump(f'{r.D}/STATUS.json',S)
   r.notify('audio',f"Mix {r.n} audio delivered ({'clean' if clean else 'BEST-EFFORT'}): {open(r.D+'/drive.link').read().strip()}\n"+txt)
   if not r.run.get('sim'):
-    with open(f'{WK}/shipped_plans.txt','a') as f:f.write(f'{r.D}/plan_selected.json\n')
+    with open(f'{WK}/shipped_plans.txt','a') as f:f.write(f"{r.D}/{'plan_ml.json' if use_ml(r) else 'plan_selected.json'}\n")
   r.set_stage('report','done','clean' if clean else 'best-effort, issue filed');return True
 
 def st_simple(r,name,cmd,timeout,stall,tries=3,env=None):
@@ -449,16 +535,18 @@ def drive(n,until=None):
     st=next((s for s in STAGES if r.stage(s) not in('done','skipped')),None)
     if st is None or (until and STAGES.index(st)>STAGES.index(until)):break
     if r.run.get('sim') and st in SIM_SKIP:r.set_stage(st,'skipped','sim run');continue
+    if st in r.run.get('skip',[]):r.set_stage(st,'skipped','run.json skip');continue
     if st=='crate':ok=st_crate(r)
     elif st=='fetch':ok=st_fetch(r)
     elif st=='preflight':ok=st_preflight(r)
     elif st=='table':ok=st_table(r)
     elif st=='ladder':ok=st_ladder(r)
+    elif st=='ml':ok=st_ml(r)
     elif st=='render':ok=st_render(r)
     elif st=='tests':ok=st_tests(r)
     elif st=='deliver_audio':
       ok=st_simple(r,'deliver_audio',['bash',f'{WK}/deliver.sh',str(r.n),r.D,f'{r.D}/titles.json'],3600,1800,tries=10,
-                   env=dict(DRIVE_DIR='DJ Listen/weekly-dryrun') if r.run.get('sim') else None)
+                   env=dict(DRIVE_DIR='DJ Listen/weekly-dryrun') if r.run.get('sim') else ({k:v for k,v in (('DRIVE_DIR',r.run.get('drive_dir')),('DRIVE_TITLE',r.run.get('title'))) if v} or None))
     elif st=='report':ok=st_report(r)
     elif st=='icloud':ok=st_simple(r,'icloud',['bash',f'{WK}/icloud.sh',str(r.n),r.D],1800,900,tries=6) or True
     elif st=='backup':ok=st_simple(r,'backup',['bash','/workspace/backup_mixer_to_git.sh'],1800,900) or True

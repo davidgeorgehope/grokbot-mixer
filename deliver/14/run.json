@@ -1,0 +1,27 @@
+{
+ "n": 14,
+ "title": "DJ Grok Bot - Mix 14 (ML picker)",
+ "created": "2026-12-05T16:38:47-05:00",
+ "start": "2026-12-05 21:00",
+ "deadline": "2026-12-07 07:30",
+ "swap_s": 25200,
+ "render_s": 18900,
+ "sim": false,
+ "table": "/workspace/mixes/src2/pair_table_m14.json",
+ "state": "open",
+ "drive_dir": "DJ Listen",
+ "skip": [
+  "icloud",
+  "visuals",
+  "youtube"
+ ],
+ "max_jobs": 3,
+ "ml": {
+  "port": "/workspace/mixes/hillclimb_post/state/PORT.json",
+  "port_wait_until": "2026-12-07 03:00",
+  "chain_until": "2026-12-07 04:45",
+  "gain": 9.0,
+  "jobs": 4
+ },
+ "note": "DJ-49 post-climb (t820u): ML (joint) picker with the hill-climb port, audio only, Drive DJ Listen by 08:00 ET Mon"
+}

@@ -155,6 +155,7 @@ def main():
         w = maybe_write_ab(rec, d, j, stem)
         print('AB', json.dumps(w, default=str), flush=True)
     cleanup.drop_our_src2((d['info'].get('created') or []) + (j['info'].get('created') or []))
+    return 0
 
 if __name__ == '__main__':
     raise SystemExit(main())

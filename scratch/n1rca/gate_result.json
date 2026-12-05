@@ -1,0 +1,36 @@
+{
+ "ok": false,
+ "len_min": 58.3,
+ "n_blends": 22,
+ "n_tracks": 23,
+ "fails": [
+  {
+   "i": 13,
+   "pair": "GgG1Cd9zITE>K6dMmz0jLcI",
+   "checks": [
+    "test_mixdown_beats_aligned_every_overlap_bar"
+   ],
+   "mix_t": "34:56",
+   "msgs": [
+    "1/81 overlap bars fail beat/phase (>10ms lag on an audible bar, including tail drift): [{'bar': 44, 'deck': 'K6dMmz0jLcI', 'lag': 362, 'corr': 0.63, 'beat_off':"
+   ]
+  },
+  {
+   "i": 19,
+   "pair": "-Lfw-kqBdwM>YFMvngI33oE",
+   "checks": [
+    "test_mixdown_beats_aligned_every_overlap_bar"
+   ],
+   "mix_t": "50:23",
+   "msgs": [
+    "[{'bar': 22, 'deck': 'YFMvngI33oE', 'lag': -11, 'corr': 0.75, 'beat_off': -0.03, 'lag_0': -11, 'corr_0': 0.75, 'kind': 'mix', 'overlap_start': 16, 'overlap_end'"
+   ]
+  }
+ ],
+ "infra": [],
+ "plan": "/workspace/mixes/deliver/9014/plan_selected.json",
+ "kind": "gate",
+ "tag": "n1proof",
+ "secs": 481.6,
+ "finished": "2026-12-05T13:26:36-0500"
+}

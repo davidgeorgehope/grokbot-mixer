@@ -26,6 +26,9 @@ HC = os.path.dirname(os.path.abspath(__file__)); M = os.path.dirname(HC)
 sys.path.insert(0, os.path.join(M, 'protrans'))
 import pro_only as PO
 import overlay as OV
+import render_checks as RC
+RC_W = 2.0   # score points deducted per unit of render-check penalty above the pros' own level (render_checks.py)
+RCAL = json.load(open(os.path.join(HC, 'data', 'render_calib.json')))   # locked fixture: pro pass rates / mean penalties per check (calibrate_render_checks.py)
 S_PARAM, S_BAND, S_MEL = 4.4097, 6.023, 4.783  # FIXED at the 2026-12-05 #80 relock: sd across held-out pairs of the baseline's d_param, d_band, d_mel (seed 1)
 OVL_DIR = os.path.join(HC, 'data', 'overlay')   # locked (held-out); the fresh set's overlay audio lives in data/overlay_fresh, read only at FINAL
 mixkey = lambda i: i.rsplit('__', 1)[0]
@@ -68,6 +71,19 @@ def d_place(meta_g, j):
     return d
 
 
+def render_check_penalty(ov):
+    """RENDER CHECKS (continuous): each check's violation size / its natural step, capped at 3 (render_checks.pen), per pair on OUR curves (clipped to the pro p5..p95
+    like the engine) at OUR placement. A check only costs when our set-mean penalty exceeds the pros' own (RCAL, measured on pro curves): f_c = max(0, 1 - pro_pen_c / our_pen_c),
+    pair cost = RC_W x sum_c f_c x pen_c, subtracted from that pair's sim. A candidate that matches the pros' rates loses ~0."""
+    rows = [r for r in ov if 'rcpen' in r]
+    if not rows: return dict(pen=0.0, per={})
+    V = {c: float(np.mean([r['rcpen'][c] for r in rows])) for c in RC.CHECKS}
+    f = {c: max(0.0, 1 - RCAL['checks'][c]['pro_pen'] / V[c]) if V[c] > 0 else 0.0 for c in RC.CHECKS}
+    for r in rows:
+        r['rc_cost'] = RC_W * sum(f[c] * r['rcpen'][c] for c in RC.CHECKS); r['sim_pre_rc'] = r['sim']; r['sim'] = r['sim'] - r['rc_cost']
+    return dict(pen=float(np.mean([r['rc_cost'] for r in rows])), V=V, f=f, pass_=({c: float(np.mean([r['rc'][c] <= 1e-9 for r in rows])) for c in RC.CHECKS}))
+
+
 def evaluate(cand, seed, which='heldout', threads=2, D=None):
     D = D or load(which); z, off, X = D['z'], D['off'], D['X']
     tr = D['tr']
@@ -106,6 +122,7 @@ def evaluate(cand, seed, which='heldout', threads=2, D=None):
         pr = np.asarray(cv(xo, np.array([float(Xl)])), float)[0]; pr = np.where(np.isfinite(pr), pr, med)
         db, dm = OV.distance(c, OV.render(c, ex, cue, Xl, OV.lanes_db(pr, Xl)), ex, Xl, plen)
         r = per.setdefault(pid, dict(dj=c.get('dj'), mix=mixkey(pid))); r['ovl_band'] = db; r['ovl_mel'] = dm
+        r['rc'] = RC.violations(RC.clip_params(pr, RCAL['p5'], RCAL['p95']), Xl, ex, cue, c['A'][0], c['B'][0]); r['rcpen'] = RC.pen(r['rc'])
     for r in per.values():
         for k, dk in (('d_param', ''), ('d_default', '_default')):
             a, b = r.get('place' + dk), r.get('curve' + dk)
@@ -115,10 +132,11 @@ def evaluate(cand, seed, which='heldout', threads=2, D=None):
         dn = r['d_param'] / S_PARAM if S_PARAM else r['d_param']
         r['d'] = (dn + r['d_ovl']) / 2 if 'd_ovl' in r and S_BAND else dn
         r['sim'] = 100.0 / (1 + r['d'])
-    sims = [r['sim'] for r in per.values()]; ov = [r for r in per.values() if 'ovl_band' in r]
+    ov = [r for r in per.values() if 'ovl_band' in r]; rc = render_check_penalty(ov)
+    sims = [r['sim'] for r in per.values()]
     pv = np.nanstd(P, 0); ev_sd = np.nanstd(be['V'], 0)
     tot = sum(pros.values()) or 1; tp = sum(picks.values()) or 1
-    return dict(which=which, seed=seed, sim=float(np.mean(sims)), n=len(sims), per=per, n_ovl=len(ov),
+    return dict(which=which, seed=seed, sim=float(np.mean(sims)), n=len(sims), per=per, n_ovl=len(ov), rc=rc, sim_pre_rc=float(np.mean([r.get('sim_pre_rc', r['sim']) for r in per.values()])),
                 sim_param=float(np.mean([r['sim_param'] for r in per.values()])),
                 ovl_band=float(np.mean([r['ovl_band'] for r in ov])) if ov else None, ovl_mel=float(np.mean([r['ovl_mel'] for r in ov])) if ov else None,
                 place=float(np.mean([r['place'] for r in per.values() if 'place' in r])),

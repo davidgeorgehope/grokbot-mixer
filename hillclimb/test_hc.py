@@ -172,3 +172,27 @@ def test_idea_tries_ignore_clock_artifact_timeouts_and_promoted_ideas_are_skippe
         for i in 'ABC': f.write(json.dumps(dict(id=i, kind='ml', feasible=True, url='u', idea='x', title='t')) + '\n')
     assert RN.idea_tries() == {'C': 1}
     assert [RN.pick_idea(0)['id'] for _ in range(1)] == ['B']   # A is in the base, B only died to the artifact, C was really tried
+
+
+def test_render_check_penalty_is_zero_at_pro_level_and_positive_above():
+    import grader as G, render_checks as RC
+    def rows(scale): return [dict(sim=50.0, rcpen={c: min(G.RCAL['checks'][c]['pro_pen'] * scale, RC.CAP) for c in RC.CHECKS}, rc={c: 0.0 for c in RC.CHECKS}) for _ in range(5)]
+    r = rows(1.0); out = G.render_check_penalty(r); assert out['pen'] < 1e-9 and all(x['sim'] == 50.0 for x in r)
+    r = rows(2.0); out = G.render_check_penalty(r); assert out['pen'] > 0.1 and all(x['sim'] < 50.0 for x in r)
+
+
+def test_render_checks_flag_a_midphrase_hard_dump_and_pass_pro_median():
+    import numpy as np, band_eq_frozen as BE, render_checks as RC, grader as G
+    n = len(BE.PARAMS); SA = np.full((200, 3), 60.0); SB = SA.copy()
+    med = np.array([0.5 * (a + b) for a, b in zip(G.RCAL['p5'], G.RCAL['p95'])])
+    v = RC.violations(med, 32, 128, 64, SA, SB); assert set(v) == set(RC.CHECKS) and all(np.isfinite(list(v.values())))
+    for c in ('knob_smooth', 'knob_range', 'knob_unity', 'fader_mono'): assert v[c] == 0.0
+    names = ['.'.join(x) for x in BE.PARAMS]; bad = med.copy()   # outgoing fader dump forced into mid-phrase: centre early, width at its 1-bar floor
+    bad[names.index('fader.out.width_bars')] = 1.0; bad[names.index('fader.out.centre_rel')] = -9.0
+    assert RC.violations(bad, 32, 128, 64, SA, SB)['fader_step'] >= v['fader_step']
+
+
+def test_pros_pass_the_smoothness_checks_in_the_calibration():
+    import grader as G
+    for c in ('knob_smooth', 'knob_range', 'knob_unity', 'fader_mono'): assert G.RCAL['checks'][c]['pro_pass'] == 1.0
+    assert G.RCAL['n_pro'] >= 100

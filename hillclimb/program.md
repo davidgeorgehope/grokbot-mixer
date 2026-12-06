@@ -41,3 +41,10 @@ hand-coded DJ/mix names, listener ratings, reading heldout/fresh. Return JSON
 ## DJ-48 audit (docs/PRO_ONLY_AUDIT_2026-12-05.md #77)
 Scoring, not the menu, is the gap (oracle far 13.5%). Length biased to 8 bars. Overlay audio is scored at grade
 time only (training still sees the frozen structure feats). Curves are still length-only averages — learning them per pair is open ground.
+
+## Score includes a render-check penalty (t838u)
+The score is pro similarity (param + audio-overlay halves, unchanged) MINUS a continuous render-check penalty (grader.render_check_penalty, RC_W points per unit). Your curves are
+clipped to the pro p5..p95 like the engine, turned into fader + low/mid/high lanes at your placement, and measured by lane replicas of the clip-gate checks (render_checks.py): knob
+smoothness, bass-swap step, outgoing fader dump per beat mid-phrase, outgoing tail drop per bar, knob range/unity, fader monotonicity. Each check costs only when your set-mean violation
+exceeds what the PROS' OWN curves show (data/render_calib.json, measured on pro curves), so a candidate that matches pro behaviour loses ~0. Curves that dump the outgoing deck mid-phrase
+more often than pros do now lose points, so smooth/phrase-aligned fader and bass moves are rewarded. The result JSON has rc (per-check mean violation, pass rate, penalty) and sim_pre_rc.

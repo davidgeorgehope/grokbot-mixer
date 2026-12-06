@@ -30,8 +30,8 @@ DEADLINE = time.mktime(time.strptime(STOP_ET, '%Y-%m-%d %H:%M'))
 HOURS = max(0.0, (DEADLINE - time.time()) / 3600.0)
 CAP_USD = 50.0; LLM_CAP_USD = 40.0; LLM_EST_CALL = 0.08   # the $50 cap counts every dollar spent so far, including the first $0.52 on a provider that was removed
 SERVERS = {'box': 0.0, 'remote': 0.0}      # $/h incremental: both already owned; no server is rented by this runner
-LOCK_FILES = ['grader.py', 'worker.py', 'runner.py', 'overlay.py', 'overlay_feats.py', 'band_eq_frozen.py', 'target_fix.py', '../protrans/pro_only.py']
-LOCK_FIX = ['budget.json', 'split.json', 'data/band_rows.json', 'data/joint/meta.json', 'data/joint/feats.npz', 'data/joint/X32.npy', 'data/target_shift.json']
+LOCK_FILES = ['grader.py', 'worker.py', 'runner.py', 'overlay.py', 'overlay_feats.py', 'band_eq_frozen.py', 'target_fix.py', 'render_checks.py', 'calibrate_render_checks.py', '../protrans/pro_only.py']
+LOCK_FIX = ['budget.json', 'split.json', 'data/band_rows.json', 'data/joint/meta.json', 'data/joint/feats.npz', 'data/joint/X32.npy', 'data/target_shift.json', 'data/render_calib.json']
 LOCK_DIRS = [('data/overlay', '.npz'), ('data/overlay', '.json')]   # overlay audio features (pro clips + sources), pairs, validation
 FENCE_ALLOWED = ['candidate.py', 'train_lib/*.py']
 in_scope = lambda k: k == 'candidate.py' or (k.startswith('train_lib/') and k.endswith('.py') and k.count('/') == 1)
@@ -581,7 +581,7 @@ def main():
                   last_lit=0, lock_hash=lock.hash, lock_parts=lock.parts, projected=p, history=[])
         fix = open(os.path.join(R, 'FIX_COMMIT')).read().strip() if os.path.exists(os.path.join(R, 'FIX_COMMIT')) else '?'
         write_tsv(dict(n=0, time=time.strftime('%Y-%m-%d %H:%M'), commit=base, status='START',
-                       note=f'fresh start (t819u/t830u): #80 target fix, backup commit {fix}; grader hash {lock.hash[:16]}; stop {STOP_ET} ET; per-seed budget {JOB_TIMEOUT // 60} min monotonic; prior spend ${prior_spent():.2f}'))
+                       note=f'fresh start (t819u/t830u/t838u): #80 target fix, render-check penalty RC_W={__import__("grader").RC_W} (pro-calibrated, data/render_calib.json), backup commit {fix}; grader hash {lock.hash[:16]}; stop {STOP_ET} ET; per-seed budget {JOB_TIMEOUT // 60} min monotonic; prior spend ${prior_spent():.2f}'))
         if sf:
             write_tsv(dict(n=0, time=time.strftime('%Y-%m-%d %H:%M'), commit=start_best, status='KEEP', note=sf['note'], why='manual promotion; re-measured below under the new budget'))
         save_state(st)

@@ -4,6 +4,7 @@ mode tt:   snapshot 49fe992a0b (LGB k=24 cached + two-tower NN retrained per nn_
 from common import *
 import lightgbm as lgb
 mode = sys.argv[1]; seeds = [int(s) for s in sys.argv[2].split(',')]; THREADS = 2
+NMAX_ARG = int(sys.argv[3]) if len(sys.argv) > 3 else 400; K_ARG = int(sys.argv[4]) if len(sys.argv) > 4 else None; TAG = sys.argv[5] if len(sys.argv) > 5 else ''
 D = grader.load('heldout'); out = {'mode': mode, 'rows': []}
 cache = {}; CUR = {'n': None}
 def cached_lgb(nmax):
@@ -23,12 +24,13 @@ def score(cand, seed):
     t = time.time(); r = grader.evaluate(cand, seed, 'heldout', THREADS, D=D)
     return dict(sim=r['sim'], sim_param=r['sim_param'], place=r['place'], far=r['far'], curve=r['curve'], ovl_band=r['ovl_band'], ovl_mel=r['ovl_mel'], len_tvd=r['len_tvd'], eval_wall=time.time() - t)
 if mode == 'base':
-    cand = load_cand('/workspace/mixes/hillclimb_research/base/candidate.py'); NMAX = 400
+    cand = load_cand('/workspace/mixes/hillclimb_research/base/candidate.py'); NMAX = NMAX_ARG
+    if K_ARG: cand.CONFIG['place']['k'] = K_ARG
     cand.rank.lambdamart = cached_lgb(NMAX)
     for seed in seeds:
-        for n in [5, 10, 20, 40, 75, 150, 250, 400]:
+        for n in [g for g in [5, 10, 20, 40, 75, 150, 250, 400, 600, 800, 1000, 1200] if g <= NMAX]:
             CUR['n'] = n; r = score(cand, seed); r.update(seed=seed, n=n); out['rows'].append(r); print('base', seed, n, round(r['sim'], 3), 'place', round(r['place'], 3), flush=True)
-            json.dump(out, open('out/p3_base.json', 'w'))
+            json.dump(out, open(f'out/p3_base{TAG}.json', 'w'))
         if cache: k = next(iter(cache)); out.setdefault('train_cpu', {})[seed] = cache[k][1]
 else:
     cand = load_cand('/workspace/mixes/hillclimb_research/tt/candidate.py')

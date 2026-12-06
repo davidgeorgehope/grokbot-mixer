@@ -418,7 +418,7 @@ def run_job(sha, seed, host):
 def check_remote():
     flag = os.path.join(R, 'REMOTE_DOWN')
     if not REMOTE: return
-    files = 'grader.py worker.py overlay.py overlay_feats.py band_eq_frozen.py target_fix.py split.json data/band_rows.json data/joint/meta.json data/joint/feats.npz data/target_shift.json data/overlay/pairs.json ../protrans/pro_only.py'
+    files = 'grader.py worker.py overlay.py overlay_feats.py band_eq_frozen.py target_fix.py render_checks.py data/render_calib.json split.json data/band_rows.json data/joint/meta.json data/joint/feats.npz data/target_shift.json data/overlay/pairs.json ../protrans/pro_only.py'
     ovl = "find data/overlay -name '*.npz' | LC_ALL=C sort | xargs cat | sha1sum"
     want = sh('sh', '-c', f'sha1sum {files}; {ovl}')
     try:

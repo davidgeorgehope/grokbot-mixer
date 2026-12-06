@@ -57,7 +57,6 @@ def _fit_one_two_tower(X_std, y, grp, gw, idx_a, idx_b, cfg, seed):
     starts_all[0] = 0
     if G > 1:
         starts_all[1:] = np.cumsum(grp[:-1])
-    # Bag 80% of groups for diversity
     sub_g = np.sort(rng.choice(G, size=max(2, int(0.8 * G)), replace=False))
     row_idx = np.concatenate([np.arange(starts_all[g], starts_all[g] + grp[g], dtype=np.int64) for g in sub_g])
     grp_s = grp[sub_g]
@@ -169,7 +168,84 @@ def _pred_two_tower(X_std, idx_a, idx_b, models):
     return out / max(len(models), 1)
 
 
-def two_tower_lambdamart(X, y, y3, grp, sw, cfg, seed, threads):
+def _dj_folds(djs, n_folds, seed):
+    uniq, counts = np.unique(djs, return_counts=True)
+    rng = np.random.default_rng(seed)
+    order = np.argsort(-(counts + rng.uniform(0.0, 0.1, size=len(counts))))
+    fold_sizes = np.zeros(n_folds, dtype=np.int64)
+    dj_to_fold = {}
+    for idx in order:
+        f = int(np.argmin(fold_sizes))
+        dj_to_fold[uniq[idx]] = f
+        fold_sizes[f] += counts[idx]
+    return np.array([dj_to_fold[d] for d in djs], dtype=np.int64)
+
+
+def _crc_calibrate_nn_w(X, X_std, y, y3, grp, sw, gw, djs, idx_a, idx_b, cfg, seed, threads):
+    n_folds = int(cfg.get('crc_nn_folds', 3))
+    folds = _dj_folds(djs, n_folds, seed + 53)
+    starts = np.empty(len(grp), dtype=np.int64)
+    starts[0] = 0
+    if len(grp) > 1:
+        starts[1:] = np.cumsum(grp[:-1])
+
+    s_lgb_oof = np.zeros(len(y), dtype=np.float64)
+    s_tt_oof = np.zeros(len(y), dtype=np.float64)
+    cal_cfg = dict(cfg)
+    cal_cfg['k'] = max(4, int(cfg['k']) // 3)
+    nn_k_cal = max(1, int(cfg.get('nn_k', 3)) // 2)
+
+    for f in range(n_folds):
+        tr_g = np.where(folds != f)[0]
+        va_g = np.where(folds == f)[0]
+        if len(va_g) == 0 or len(tr_g) < 10: continue
+        tr_rows = np.concatenate([np.arange(starts[g], starts[g] + grp[g], dtype=np.int64) for g in tr_g])
+        va_rows = np.concatenate([np.arange(starts[g], starts[g] + grp[g], dtype=np.int64) for g in va_g])
+        lgb_f = lambdamart(X[tr_rows], y[tr_rows], grp[tr_g], sw[tr_rows], cal_cfg, seed + 17 * (f + 1), threads)
+        nn_f = [_fit_one_two_tower(X_std[tr_rows], y[tr_rows], grp[tr_g], gw[tr_g], idx_a, idx_b, cfg, seed * 100 + f * 10 + i)
+                for i in range(nn_k_cal)]
+        std_l = max(float(np.std(lgb_f(X[tr_rows]))), 1e-6)
+        std_t = max(float(np.std(_pred_two_tower(X_std[tr_rows], idx_a, idx_b, nn_f))), 1e-6)
+        s_lgb_oof[va_rows] = lgb_f(X[va_rows]) / std_l
+        s_tt_oof[va_rows] = _pred_two_tower(X_std[va_rows], idx_a, idx_b, nn_f) / std_t
+
+    grid = np.linspace(0.0, 0.6, 25)
+    uniq_djs = np.unique(djs)
+    M = len(uniq_djs)
+    dj_masks = [djs == d for d in uniq_djs]
+    B = 0.5
+    eps_harm = float(cfg.get('crc_nn_eps', 0.03))
+
+    def group_regret(scores):
+        reg = np.zeros(len(grp), dtype=np.float64)
+        for g in range(len(grp)):
+            st = starts[g]; en = st + grp[g]
+            yg = y[st:en]
+            ymax = float(np.max(yg))
+            if ymax <= 0: continue
+            top = int(np.argmax(scores[st:en]))
+            reg[g] = (ymax - float(yg[top])) / ymax
+        return reg
+
+    r0 = group_regret(s_lgb_oof)
+    harm_mat = np.zeros((M, len(grid)), dtype=np.float64)
+    mean_regs = np.zeros(len(grid), dtype=np.float64)
+    for gi, w in enumerate(grid):
+        rg = group_regret((1.0 - w) * s_lgb_oof + w * s_tt_oof)
+        mean_regs[gi] = float(np.sum(gw * rg) / np.sum(gw))
+        for di, dm in enumerate(dj_masks):
+            h = float(np.mean(rg[dm] - r0[dm]))
+            harm_mat[di, gi] = np.fmin(max(h, 0.0), B)
+
+    L_mon = np.maximum.accumulate(harm_mat, axis=1)
+    crc_risk = (np.sum(L_mon, axis=0) + B) / float(M + 1)
+    safe = np.where(crc_risk <= eps_harm)[0]
+    if len(safe) == 0:
+        return float(grid[0])
+    return float(grid[safe[int(np.argmin(mean_regs[safe]))]])
+
+
+def two_tower_lambdamart(X, y, y3, grp, sw, cfg, seed, threads, djs=None):
     lgb_pred = lambdamart(X, y, grp, sw, cfg, seed, threads)
     nn_w = float(cfg.get('nn_w', 0.25))
     if nn_w <= 0:
@@ -188,6 +264,11 @@ def two_tower_lambdamart(X, y, y3, grp, sw, cfg, seed, threads):
     if len(grp) > 1:
         starts[1:] = np.cumsum(grp[:-1])
     gw = sw[starts]
+
+    if djs is not None and bool(cfg.get('crc_nn', 1)) and len(np.unique(djs)) >= 6:
+        nn_w = _crc_calibrate_nn_w(X, X_std, y, y3, grp, sw, gw, djs, idx_a, idx_b, cfg, seed, threads)
+        if nn_w <= 0.0:
+            return lgb_pred
 
     nn_k = int(cfg.get('nn_k', 3))
     nn_models = [_fit_one_two_tower(X_std, y, grp, gw, idx_a, idx_b, cfg, seed * 100 + i) for i in range(nn_k)]

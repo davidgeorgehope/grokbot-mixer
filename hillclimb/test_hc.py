@@ -196,3 +196,18 @@ def test_pros_pass_the_smoothness_checks_in_the_calibration():
     import grader as G
     for c in ('knob_smooth', 'knob_range', 'knob_unity', 'fader_mono'): assert G.RCAL['checks'][c]['pro_pass'] == 1.0
     assert G.RCAL['n_pro'] >= 100
+
+def test_screen_keeps_close_seed1_and_drops_far():
+    import runner as R
+    assert R.screened(44.0, 44.479, 0.15) is True
+    assert R.screened(44.4, 44.479, 0.15) is False
+    assert R.screened(44.329, 44.479, 0.15) is False  # on the line (>=) still spends seeds 2 and 3
+    assert R.screened(44.328, 44.479, 0.15) is True
+    assert abs(R.screen_margin() - 0.15) < 1e-9 and R.n_proposals() >= 3
+
+
+def test_pin_math_threads_sets_known_env(monkeypatch):
+    import worker, os
+    worker.pin_math_threads(2)
+    for k in ('OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'NUMEXPR_NUM_THREADS'):
+        assert os.environ[k] == '2'

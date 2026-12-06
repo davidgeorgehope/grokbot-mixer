@@ -312,16 +312,16 @@
   },
   "a3v5": {
    "kind": "search",
-   "pid": 1190132,
-   "started": 1796559176.503145,
+   "pid": 1250633,
+   "started": 1796564169.164924,
    "state": "running",
-   "attempt": 1,
+   "attempt": 2,
    "log": "/workspace/mixes/deliver/14/jobs/a3v5.log",
    "params": "/workspace/mixes/deliver/14/jobs/a3v5.params.json",
    "boot": "aeefc64d-842a-499a-96ea-7a7752d728c3",
-   "mono0": 77700.246523103,
-   "seen_size": 845,
-   "seen_mono": 79342.514015016
+   "mono0": 82233.538224572,
+   "seen_size": 190,
+   "seen_mono": 82233.538224572
   },
   "a3v6": {
    "kind": "search",
@@ -369,14 +369,42 @@
    "kind": "search",
    "pid": 1209796,
    "started": 1796560778.7310178,
-   "state": "running",
+   "state": "done",
    "attempt": 1,
    "log": "/workspace/mixes/deliver/14/jobs/a4v1.log",
    "params": "/workspace/mixes/deliver/14/jobs/a4v1.params.json",
    "boot": "aeefc64d-842a-499a-96ea-7a7752d728c3",
    "mono0": 79302.476106259,
-   "seen_size": 730,
-   "seen_mono": 79422.595261508
+   "seen_size": 1532,
+   "seen_mono": 79602.774712112,
+   "finished": 1796561119.0619442
+  },
+  "a4v2": {
+   "kind": "search",
+   "pid": 1215280,
+   "started": 1796561119.0838478,
+   "state": "done",
+   "attempt": 1,
+   "log": "/workspace/mixes/deliver/14/jobs/a4v2.log",
+   "params": "/workspace/mixes/deliver/14/jobs/a4v2.params.json",
+   "boot": "aeefc64d-842a-499a-96ea-7a7752d728c3",
+   "mono0": 79642.828304494,
+   "seen_size": 1130,
+   "seen_mono": 80864.093507617,
+   "finished": 1796562380.3731396
+  },
+  "a4v3": {
+   "kind": "search",
+   "pid": 1230551,
+   "started": 1796562380.4024458,
+   "state": "running",
+   "attempt": 1,
+   "log": "/workspace/mixes/deliver/14/jobs/a4v3.log",
+   "params": "/workspace/mixes/deliver/14/jobs/a4v3.params.json",
+   "boot": "aeefc64d-842a-499a-96ea-7a7752d728c3",
+   "mono0": 80904.146152402,
+   "seen_size": 1776,
+   "seen_mono": 82253.559869961
   }
  },
  "cands": {},
@@ -386,11 +414,11 @@
   "B": 0
  },
  "grid_i": {
-  "A": 2,
+  "A": 4,
   "B": 0
  },
  "bans": [],
  "selected": null,
- "last_launch": 1796560778.7310221,
+ "last_launch": 1796564169.1649525,
  "requeue": []
 }

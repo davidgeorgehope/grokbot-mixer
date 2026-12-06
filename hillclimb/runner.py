@@ -24,6 +24,29 @@ def budget_s(rung=0):
     return int(60 * (r[min(rung, len(r) - 1)] if r else b['seed_budget_min']))
 
 
+def budget_cfg():
+    return json.load(open(BUDGET_JSON))
+
+
+def math_threads():
+    return max(1, int(budget_cfg().get('threads', THREADS)))
+
+
+def n_proposals():
+    """ideas per round (budget.json n_proposals, default 3): seed-1 screening frees slots, target ~3 ideas an hour."""
+    return max(1, int(budget_cfg().get('n_proposals', 3)))
+
+
+def screen_margin():
+    """seed-1 screen: run seeds 2 and 3 only if s1 >= current_best - this margin (budget.json screen_margin, default 0.15 ~ one seed sd)."""
+    return float(budget_cfg().get('screen_margin', 0.15))
+
+
+def screened(s1, best_sim, margin=None):
+    """True iff seed 1 is below the promotion line (strictly < best - margin). Equal to the line still spends seeds 2 and 3."""
+    return float(s1) < float(best_sim) - float(screen_margin() if margin is None else margin)
+
+
 JOB_TIMEOUT = budget_s()   # monotonic seconds per seed; a hard stop truncates it (run_job)
 STOP_ET = '2026-12-07 02:00'   # hard stop (the listener t820u), box clock is ET
 DEADLINE = time.mktime(time.strptime(STOP_ET, '%Y-%m-%d %H:%M'))
@@ -71,7 +94,7 @@ def add_spend(kind, usd, **kw):
 def projected(hours=HOURS, round_min=30.0):
     """1.5 proposals per round (~6k tokens in, ~5k out incl. thinking, at the conservative neon price) + a grounded literature
     call every LIT_EVERY_H hours (~$0.25). Rounds take 30-60 min under the 60-min per-seed budget. Hard-capped at LLM_CAP_USD in code."""
-    rounds = hours * 60 / round_min; calls = rounds * N_PROPOSALS * (1 - PARAM_SHARE)
+    rounds = hours * 60 / round_min; calls = rounds * n_proposals() * (1 - PARAM_SHARE)
     llm_c = calls * (6000 * PRICE_IN + 5000 * PRICE_OUT) + hours / LIT_EVERY_H * 0.25
     return dict(servers=sum(SERVERS.values()) * hours, llm_uncapped=round(llm_c, 2), llm=round(min(llm_c, LLM_CAP_USD), 2),
                 already_spent=round(spent(), 2), total=round(sum(SERVERS.values()) * hours + min(llm_c, LLM_CAP_USD) + spent(), 2))
@@ -279,7 +302,7 @@ def propose(src, lib, best, history, idea):
 
 IDEAS_JL = os.path.join(R, 'ideas.jsonl'); IDEAS_MD = os.path.join(R, 'ideas.md')   # hillclimb/ideas.md -> results/ideas.md
 LIT_EVERY_H = 4.0; LIT_N = 10; WILD_SHARE = 1 / 3   # cross-domain wildcards: every third idea-driven attempt (the listener 2026-12-06: more radical)
-N_PROPOSALS = 2            # per round: 2 attempts x 3 seeds = 6 jobs over 4 slots (box, box+, 2 remote)
+N_PROPOSALS = 3            # fallback only; the live count is n_proposals() from budget.json (seed-1 screen, target ~3 ideas/hour)
 PARAM_SHARE = 0.2          # parametric mutations are at most 20% of proposals (the listener 2026-12-06); the rest are bold structural LLM proposals
 
 
@@ -392,13 +415,16 @@ def run_job(sha, seed, host):
     trunc = eff < JOB_TIMEOUT; why = f'hard stop {STOP_ET} (budget truncated to {eff}s)' if trunc else f'over {JOB_TIMEOUT}s monotonic budget'
     beat()
     try:
+        th = math_threads(); pin = {k: str(th) for k in ('OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'NUMEXPR_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS')}
         if host == 'box':
-            subprocess.run(['nice', '-n', '10', sys.executable, 'worker.py', cand, str(seed), out, 'heldout', str(THREADS)],
-                           cwd=HC, timeout=eff, check=True, capture_output=True, text=True)   # subprocess timeouts run on time.monotonic()
+            env = dict(os.environ, **pin)
+            subprocess.run(['nice', '-n', '10', sys.executable, 'worker.py', cand, str(seed), out, 'heldout', str(th)],
+                           cwd=HC, timeout=eff, check=True, capture_output=True, text=True, env=env)   # subprocess timeouts run on time.monotonic()
         else:
             rc = f'results/cands/{sha}'; ro = f'results/jobs/{sha}_s{seed}.json'
             subprocess.run(['scp', '-q', '-r', '-o', 'BatchMode=yes', os.path.join(R, 'cands', sha), f'{host}:{REMOTE_DIR}/results/cands/'], check=True, timeout=120)
-            subprocess.run(['ssh', '-o', 'BatchMode=yes', host, f'cd {REMOTE_DIR} && timeout {eff} nice -n 10 {REMOTE_PY} worker.py {rc}/candidate.py {seed} {ro} heldout {THREADS} >/dev/null'],
+            export = ' '.join(f'{k}={v}' for k, v in pin.items())
+            subprocess.run(['ssh', '-o', 'BatchMode=yes', host, f'cd {REMOTE_DIR} && {export} timeout {eff} nice -n 10 {REMOTE_PY} worker.py {rc}/candidate.py {seed} {ro} heldout {th} >/dev/null'],
                            check=True, timeout=eff + 120, capture_output=True, text=True)
             subprocess.run(['scp', '-q', '-o', 'BatchMode=yes', f'{host}:{REMOTE_DIR}/{ro}', out], check=True, timeout=120)
             subprocess.run(['ssh', '-o', 'BatchMode=yes', host, f'rm -f {REMOTE_DIR}/{ro}'], timeout=60)   # the cand dir stays: two seeds of one attempt share it
@@ -433,34 +459,67 @@ def check_remote():
         os.remove(flag)
 
 
+def _mem_avail_gb():
+    return int(open('/proc/meminfo').read().split('MemAvailable:')[1].split()[0]) / 1e6
+
+
 def box_ok():
-    la = os.getloadavg()[0]; free_gb = int(open('/proc/meminfo').read().split('MemAvailable:')[1].split()[0]) / 1e6
-    return la < 5.5 and free_gb > 4   # leave room for the Mix ladder / daily jobs sharing the box
+    la = os.getloadavg()[0]; free_gb = _mem_avail_gb(); nproc = os.cpu_count() or 2
+    return la < max(5.5, nproc - 2.5) and free_gb > 4   # leave room for the Mix ladder / daily jobs sharing the box
+
+
+def n_box_slots():
+    """box slots sized to free CPU and RAM, at least 1, at most 2 on this 8-core box (2 threads each; ~3 cores and 4 GB reserved for the Mix ladder)."""
+    nproc = os.cpu_count() or 2; free_gb = _mem_avail_gb(); th = math_threads()
+    cpu = max(1, (nproc - 3) // th); ram = max(1, int((free_gb - 4) / 2.0)) if free_gb > 6 else 1
+    return int(min(2, cpu, ram))
 
 
 def slots():
-    """worker threads: 'box' (always one), 'box+' (second box slot, waits for box_ok() before each job), REMOTE_SLOTS on the remote host"""
-    s = ['box', 'box+']
+    """worker threads: one or two box slots (box+ waits for box_ok() before each job), REMOTE_SLOTS on the remote host"""
+    s = ['box'] + ['box+'] * (n_box_slots() - 1)
     if REMOTE and not os.path.exists(os.path.join(R, 'REMOTE_DOWN')): s += [REMOTE] * REMOTE_SLOTS
     return s
 
 
-def run_attempts(shas):
-    q = [(sha, s) for sha in shas for s in SEEDS]; sl = slots(); res = {}; lock = threading.Lock()
+def run_attempts(shas, best_sim=None):
+    """If best_sim is set (a normal climb round): run seed 1 first, and only queue seeds 2 and 3 when s1 >= best_sim - screen_margin.
+    A miss is recorded as error='screened' (discarded with that note; the 3-seed noise gate still applies to keeps). Start and final checks pass best_sim=None and always run 3 seeds."""
+    sl = slots(); res = {}; lock = threading.Lock(); margin = screen_margin()
+    if best_sim is None:
+        q = [(sha, s) for sha in shas for s in SEEDS]; pending1 = set()
+    else:
+        q = [(sha, 1) for sha in shas]; pending1 = set(shas)
+
     def worker(host):
         while True:
-            if host == 'box+':   # second box slot: only while the box has room; the others drain the queue meanwhile
+            if host == 'box+':   # extra box slot: only while the box has room; the others drain the queue meanwhile
                 while not box_ok():
                     with lock:
-                        if not q: return
+                        if not q and not pending1: return
                     beat(); time.sleep(30)
             with lock:
-                if not q: return
-                sha, s = q.pop(0)
+                if q:
+                    sha, s = q.pop(0)
+                elif pending1:
+                    sha, s = None, None
+                else:
+                    return
+            if sha is None:
+                beat(); time.sleep(2); continue
             h = 'box' if host == 'box+' else host
             r = run_job(sha, s, h)
             if r.get('host_fail'): r = run_job(sha, s, 'box')
-            res[(sha, s)] = r
+            with lock:
+                res[(sha, s)] = r
+                if best_sim is not None and s == 1:
+                    pending1.discard(sha)
+                    if 'sim' in r and not screened(r['sim'], best_sim, margin):
+                        q.extend(((sha, 2), (sha, 3)))
+                    elif 'sim' in r:
+                        res[(sha, 2)] = res[(sha, 3)] = dict(error='screened', s1=r['sim'], best=best_sim, margin=margin)
+                    else:
+                        res[(sha, 2)] = res[(sha, 3)] = dict(error=r.get('error', 'seed 1 failed'))
     with ThreadPoolExecutor(len(sl)) as ex: list(ex.map(worker, sl))
     return {sha: [res[(sha, s)] for s in SEEDS] for sha in shas}
 
@@ -618,7 +677,7 @@ def main():
                          quarantine=os.path.join(R, 'quarantine'))
         props = []; ok = llm_allowed()
         if not ok: log('LLM off (cap reached or NO_LLM set): parametric proposals only')
-        for kind in plan_round(rng, N_PROPOSALS, ok):
+        for kind in plan_round(rng, n_proposals(), ok):
             done = False
             for _try in range(3 if kind == 'llm' else 0):   # a failed LLM call is retried with the next idea, not silently turned into a mutation
                 if not llm_allowed(): break
@@ -651,10 +710,13 @@ def main():
             shas.append(sha); info[sha] = (row, src, lib)
         save_state(st)
         if not shas: continue
-        res = run_attempts(shas); cands = []
+        res = run_attempts(shas, best['sim']); cands = []
         for sha in shas:
             row, src, lib = info[sha]; rs = res[sha]; row['commit'] = sha; row['lines'] = complexity_all(src, lib)
-            for i, r in enumerate(rs): row[f's{i + 1}'] = round(r['sim'], 3) if 'sim' in r else 'ERR'
+            for i, r in enumerate(rs): row[f's{i + 1}'] = round(r['sim'], 3) if 'sim' in r else ('screened' if r.get('error') == 'screened' else 'ERR')
+            if any(r.get('error') == 'screened' for r in rs):
+                s1 = rs[0].get('sim'); row.update(status='discard', why=f"screened: s1 {None if s1 is None else round(s1, 3)} < best {round(best['sim'], 3)} - {screen_margin()}")
+                write_tsv(row); st['history'].append(f"#{row['n']} DISCARD {row['why']} | {row['note']}"); continue
             if any('error' in r for r in rs):
                 row.update(status='discard', why='error/timeout: ' + '; '.join(str(r.get('error'))[:150] for r in rs if 'error' in r))
                 write_tsv(row); st['history'].append(f"#{row['n']} DISCARD {row['why'][:150]} | {row['note']}"); continue

@@ -1,3 +1,8 @@
-{"seed_budget_min": 60,
- "note": "Per-seed training+eval budget, measured with time.monotonic() (the box wall clock steps by tens of minutes). the listener 2026-12-06 6:36 AM: 60 min, not 10. Single value; runner.budget_s(rung) reads 'rungs' (minutes per rung) if present, so a successive-halving schedule is a data change. Locked per run: changing it needs --relock.",
- "rungs": null}
+{
+ "seed_budget_min": 60,
+ "note": "Per-seed training+eval budget, measured with time.monotonic() (the box wall clock steps by tens of minutes). the listener 2026-12-06 6:36 AM: 60 min, not 10. Single value; runner.budget_s(rung) reads 'rungs' (minutes per rung) if present, so a successive-halving schedule is a data change. Locked per run: changing it needs --relock. screen_margin: run seeds 2,3 only if seed1 >= current best - this (default 0.15). n_proposals: ideas per round (default 3, ~3/hour with the screen). threads: BLAS/OpenMP pin per seed worker, set before numpy import.",
+ "rungs": null,
+ "screen_margin": 0.15,
+ "n_proposals": 3,
+ "threads": 2
+}

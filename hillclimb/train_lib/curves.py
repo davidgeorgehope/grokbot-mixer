@@ -1,4 +1,4 @@
-"""Curve trainers. Includes length medians, per-pair GBM, and Soft-DTW prototype + residual model."""
+"""Curve trainers. Includes length medians, per-pair GBM, and Soft-DTW prototype + residual with Conformal Risk Control."""
 import numpy as np
 
 
@@ -69,7 +69,6 @@ def _fit_soft_dtw_prototypes(V_sub, w_sub, mu, sd, fallback, n_proto, gamma, rng
     N, P = V_sub.shape
     V_imp = np.where(np.isnan(V_sub), fallback[None, :], V_sub)
     S = ((V_imp - mu[None, :]) / sd[None, :]).reshape(N, 4, P // 4)
-    # Soft-DTW k-means++ init
     idx0 = int(rng.choice(N, p=w_sub / w_sub.sum()))
     protos = [V_imp[idx0].copy()]
     for _ in range(1, n_proto):
@@ -96,30 +95,29 @@ def _fit_soft_dtw_prototypes(V_sub, w_sub, mu, sd, fallback, n_proto, gamma, rng
     return protos, labels
 
 
-def soft_dtw_proto(X, V, info, cfg, seed, threads):
-    """Soft-DTW canonical prototypes per length class + regularized prototype classifier + shrunk L1 residuals."""
+def _dj_folds(djs, n_folds, seed):
+    """Assign unique DJs to balanced folds so every validation fold tests unseen DJs."""
+    djs_arr = np.asarray(djs)
+    uniq, counts = np.unique(djs_arr, return_counts=True)
+    rng = np.random.default_rng(seed)
+    order = np.argsort(-(counts + rng.uniform(0.0, 0.1, size=len(counts))))
+    fold_sizes = np.zeros(n_folds, dtype=np.int64)
+    dj_to_fold = {}
+    for idx in order:
+        f = int(np.argmin(fold_sizes))
+        dj_to_fold[uniq[idx]] = f
+        fold_sizes[f] += counts[idx]
+    return np.array([dj_to_fold[d] for d in djs_arr], dtype=np.int64)
+
+
+def _fit_soft_dtw_components(Z, V, blend_bars, w_dj, edges, n_proto, gamma, alpha_res, cfg, seed, threads, glob_med, mu, sd):
     import lightgbm as lgb
-    edges = cfg['len_edges']; n_proto = int(cfg.get('n_proto', 3)); gamma = float(cfg.get('gamma', 0.5))
-    alpha = float(cfg.get('alpha', 0.45)); beta = float(cfg.get('beta', 0.2)); dj_pow = float(cfg.get('dj_pow', 0.5))
-    blend_bars = info['blend_bars']; djs = info['dj']
-    cnt = {}
-    for d in djs: cnt[d] = cnt.get(d, 0) + 1
-    w_dj = np.array([cnt[d] ** -dj_pow for d in djs], dtype=np.float64)
-    w_dj /= w_dj.mean()
-
-    glob_med = _wmedian_vec(V, w_dj, np.nanmedian(V, 0))
-    V_fill = np.where(np.isnan(V), glob_med[None, :], V)
-    mu = np.mean(V_fill, axis=0)
-    sd = np.std(V_fill, axis=0) + 1e-6
-    q_lo = np.nanpercentile(V, 2, axis=0)
-    q_hi = np.nanpercentile(V, 98, axis=0)
-
-    Z = np.hstack([X, blend_bars.reshape(-1, 1)])
     cls = np.digitize(blend_bars, edges)
     n_cls = len(edges) + 1
     cls_med = []
     cls_protos = []
     cls_clfs = []
+    V_fill = np.where(np.isnan(V), glob_med[None, :], V)
     base_tr = np.zeros_like(V_fill)
     rng = np.random.default_rng(seed)
 
@@ -148,43 +146,129 @@ def soft_dtw_proto(X, V, info, cfg, seed, threads):
         )
         clf.fit(Z[m], y_c, sample_weight=w_dj[m])
         probs = clf.predict_proba(Z[m])
-        base_tr[m] = (1.0 - alpha) * mk[None, :] + alpha * (probs @ protos)
+        base_tr[m] = (1.0 - alpha_res) * mk[None, :] + alpha_res * (probs @ protos)
         cls_protos.append(protos); cls_clfs.append(clf)
 
     res_models = []
-    if beta > 0:
-        R_tr = V - base_tr
-        for j in range(V.shape[1]):
-            msk = ~np.isnan(R_tr[:, j])
-            if msk.sum() < 50:
-                res_models.append(None); continue
-            reg = lgb.LGBMRegressor(
-                objective='regression_l1', n_estimators=max(20, cfg.get('nest', 35) - 10),
-                num_leaves=cfg.get('leaves', 7), learning_rate=cfg.get('lr', 0.04) * 0.75,
-                min_child_samples=cfg.get('mcs', 50) + 10, reg_lambda=cfg.get('l2', 12.0),
-                subsample=0.75, subsample_freq=1, colsample_bytree=0.7,
-                verbose=-1, n_jobs=threads, random_state=seed * 1000 + j
+    R_tr = V - base_tr
+    for j in range(V.shape[1]):
+        msk = ~np.isnan(R_tr[:, j])
+        if msk.sum() < 50:
+            res_models.append(None); continue
+        reg = lgb.LGBMRegressor(
+            objective='regression_l1', n_estimators=max(20, cfg.get('nest', 35) - 10),
+            num_leaves=cfg.get('leaves', 7), learning_rate=cfg.get('lr', 0.04) * 0.75,
+            min_child_samples=cfg.get('mcs', 50) + 10, reg_lambda=cfg.get('l2', 12.0),
+            subsample=0.75, subsample_freq=1, colsample_bytree=0.7,
+            verbose=-1, n_jobs=threads, random_state=seed * 1000 + j
+        )
+        reg.fit(Z[msk], R_tr[msk, j], sample_weight=w_dj[msk])
+        res_models.append(reg)
+
+    return cls_med, cls_protos, cls_clfs, res_models
+
+
+def _eval_components(Ze, Le, edges, cls_med, cls_protos, cls_clfs, res_models, P):
+    ce = np.digitize(Le, edges)
+    n_cls = len(edges) + 1
+    med_out = np.zeros((len(Le), P), dtype=np.float64)
+    d_proto = np.zeros((len(Le), P), dtype=np.float64)
+    for k in range(n_cls):
+        m = ce == k
+        if not m.any(): continue
+        mk = cls_med[k]
+        med_out[m] = mk
+        if cls_clfs[k] is not None:
+            probs = cls_clfs[k].predict_proba(Ze[m])
+            d_proto[m] = (probs @ cls_protos[k]) - mk[None, :]
+    d_res = np.zeros((len(Le), P), dtype=np.float64)
+    for j, reg in enumerate(res_models):
+        if reg is not None:
+            d_res[:, j] = reg.predict(Ze)
+    return med_out, d_proto, d_res
+
+
+def _crc_select_weight(V, base_pred, delta_pred, sd, q_lo, q_hi, djs, w_dj, grid, eps_harm, B=0.5):
+    """Conformal Risk Control on unseen-DJ harm risk: pick best weight in CRC-safe set."""
+    valid = ~np.isnan(V)
+    denom = np.maximum(valid.sum(axis=1), 1).astype(np.float64)
+    uniq_djs = np.unique(djs)
+    M = len(uniq_djs)
+    dj_masks = [djs == d for d in uniq_djs]
+
+    def row_err(P):
+        Pc = np.clip(P, q_lo[None, :], q_hi[None, :])
+        diff = np.where(valid, np.abs(V - Pc) / sd[None, :], 0.0)
+        return diff.sum(axis=1) / denom
+
+    e0 = row_err(base_pred)
+    harm_mat = np.zeros((M, len(grid)), dtype=np.float64)
+    mean_errs = np.zeros(len(grid), dtype=np.float64)
+    for gi, lam in enumerate(grid):
+        ei = row_err(base_pred + lam * delta_pred)
+        mean_errs[gi] = float(np.sum(w_dj * ei) / np.sum(w_dj))
+        for di, dm in enumerate(dj_masks):
+            h = float(np.mean(ei[dm] - e0[dm]))
+            harm_mat[di, gi] = np.fmin(max(h, 0.0), B)
+
+    # Monotonize harm non-decreasing in lam (non-increasing in shrinkage 1 - lam)
+    L_mon = np.maximum.accumulate(harm_mat, axis=1)
+    crc_risk = (np.sum(L_mon, axis=0) + B) / float(M + 1)
+    safe = np.where(crc_risk <= eps_harm)[0]
+    if len(safe) == 0:
+        return float(grid[0])
+    best_idx = safe[int(np.argmin(mean_errs[safe]))]
+    return float(grid[best_idx])
+
+
+def soft_dtw_proto(X, V, info, cfg, seed, threads):
+    """Soft-DTW prototypes + L1 residuals with DJ-grouped Conformal Risk Control shrinkage calibration."""
+    edges = cfg['len_edges']; n_proto = int(cfg.get('n_proto', 3)); gamma = float(cfg.get('gamma', 0.5))
+    alpha = float(cfg.get('alpha', 0.45)); beta = float(cfg.get('beta', 0.2)); dj_pow = float(cfg.get('dj_pow', 0.5))
+    blend_bars = info['blend_bars']; djs = np.asarray(info['dj'])
+    cnt = {}
+    for d in djs: cnt[d] = cnt.get(d, 0) + 1
+    w_dj = np.array([cnt[d] ** -dj_pow for d in djs], dtype=np.float64)
+    w_dj /= w_dj.mean()
+
+    glob_med = _wmedian_vec(V, w_dj, np.nanmedian(V, 0))
+    V_fill = np.where(np.isnan(V), glob_med[None, :], V)
+    mu = np.mean(V_fill, axis=0)
+    sd = np.std(V_fill, axis=0) + 1e-6
+    q_lo = np.nanpercentile(V, 2, axis=0)
+    q_hi = np.nanpercentile(V, 98, axis=0)
+    Z = np.hstack([X, blend_bars.reshape(-1, 1)])
+
+    alpha_cal, beta_cal = alpha, beta
+    use_crc = bool(cfg.get('crc', 1))
+    n_folds = int(cfg.get('crc_folds', 5))
+    if use_crc and len(np.unique(djs)) >= max(n_folds, 6):
+        folds = _dj_folds(djs, n_folds, seed + 17)
+        P = V.shape[1]
+        med_oof = np.zeros((len(V), P), dtype=np.float64)
+        d_proto_oof = np.zeros((len(V), P), dtype=np.float64)
+        d_res_oof = np.zeros((len(V), P), dtype=np.float64)
+        for f in range(n_folds):
+            tr = folds != f; va = folds == f
+            if not va.any() or tr.sum() < 50: continue
+            cm, cp, cc, rm = _fit_soft_dtw_components(
+                Z[tr], V[tr], blend_bars[tr], w_dj[tr], edges, n_proto, gamma, alpha, cfg, seed + 31 * (f + 1), threads, glob_med, mu, sd
             )
-            reg.fit(Z[msk], R_tr[msk, j], sample_weight=w_dj[msk])
-            res_models.append(reg)
+            mo, dp, dr = _eval_components(Z[va], blend_bars[va], edges, cm, cp, cc, rm, P)
+            med_oof[va] = mo; d_proto_oof[va] = dp; d_res_oof[va] = dr
+        eps_harm = float(cfg.get('crc_eps', 0.04))
+        alpha_cal = _crc_select_weight(V, med_oof, d_proto_oof, sd, q_lo, q_hi, djs, w_dj, np.linspace(0.0, 1.0, 41), eps_harm)
+        base_oof = np.clip(med_oof + alpha_cal * d_proto_oof, q_lo[None, :], q_hi[None, :])
+        beta_cal = _crc_select_weight(V, base_oof, d_res_oof, sd, q_lo, q_hi, djs, w_dj, np.linspace(0.0, 0.8, 33), eps_harm)
+
+    cls_med, cls_protos, cls_clfs, res_models = _fit_soft_dtw_components(
+        Z, V, blend_bars, w_dj, edges, n_proto, gamma, alpha_cal, cfg, seed, threads, glob_med, mu, sd
+    )
 
     def pred(Xe, Le):
         Ze = np.hstack([Xe, Le.reshape(-1, 1)])
-        ce = np.digitize(Le, edges)
-        out = np.zeros((len(Le), V.shape[1]), dtype=np.float64)
-        for k in range(n_cls):
-            m = ce == k
-            if not m.any(): continue
-            mk = cls_med[k]
-            if cls_clfs[k] is None:
-                out[m] = mk
-            else:
-                probs = cls_clfs[k].predict_proba(Ze[m])
-                out[m] = (1.0 - alpha) * mk[None, :] + alpha * (probs @ cls_protos[k])
-        if beta > 0:
-            for j, reg in enumerate(res_models):
-                if reg is not None:
-                    out[:, j] += beta * reg.predict(Ze)
+        mo, dp, dr = _eval_components(Ze, Le, edges, cls_med, cls_protos, cls_clfs, res_models, V.shape[1])
+        out = mo + alpha_cal * dp + beta_cal * dr
         return np.clip(out, q_lo[None, :], q_hi[None, :])
 
     return pred

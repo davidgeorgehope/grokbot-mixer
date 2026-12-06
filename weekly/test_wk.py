@@ -69,3 +69,18 @@ def test_idle_ladder_launches_one_job_into_the_buffer(monkeypatch):
   assert wk.slot_free(L)                                # nothing running: one job may use the buffer
   L['jobs']['x']=dict(state='running')
   assert not wk.slot_free(L)                            # second job must respect the buffer
+
+def test_next_job_skips_finished_identical_fingerprint_and_returns_none(tmp_path,monkeypatch):
+  r=type('R',(),{})();r.D=str(tmp_path);r.n=14;r.run=dict(table=str(tmp_path/'t.json'),table_wide=str(tmp_path/'tw.json'))
+  r.t_render=lambda:10**12;r.phase=lambda:'A';r.log=lambda *a,**k:None
+  (tmp_path/'crate_ok.txt').write_text('a\n');(tmp_path/'base.json').write_text('{}');(tmp_path/'window_ban.json').write_text('{}')
+  (tmp_path/'jobs').mkdir();monkeypatch.setattr(wk,'shipped_plans',lambda: [])
+  L=dict(jobs={},cands={},rejected={},rounds=dict(A=0,B=0),grid_i=dict(A=0,B=0),bans=[],requeue=[])
+  first=wk.next_job(r,L);assert first and first[0]=='quick'
+  # a finished job already recorded every grid fingerprint at the current SEARCH_REV
+  for i,v in enumerate(wk.GRID):
+    tag=f'a0v{i}';fp=[wk.SEARCH_REV,v['min'],v.get('beam',400),'base','crate_ok.txt',[[a,b] for a,b in sorted((v.get('env') or {}).items())]]
+    params=dict(fp=fp);(tmp_path/'jobs'/f'{tag}.params.json').write_text(__import__('json').dumps(params))
+    L['jobs'][tag]=dict(state='done',kind='search',params=str(tmp_path/'jobs'/f'{tag}.params.json'))
+  L['jobs']['quick']=dict(state='done',kind='search',params=str(tmp_path/'jobs'/'a0v0.params.json'))
+  assert wk.next_job(r,L) is None

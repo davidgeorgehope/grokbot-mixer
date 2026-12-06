@@ -26,6 +26,6 @@ def test_missing_symbol_is_caught(tmp_path):
 def test_two_tower_commit_has_its_own_train_lib(tmp_path):
     t = port.materialize('49fe992a0b', str(tmp_path / 'tt'))
     assert 'def two_tower_lambdamart' in open(os.path.join(t, 'train_lib', 'rank.py')).read()
-    head = subprocess.run(['git', 'show', 'HEAD:train_lib/rank.py'], cwd=HC, capture_output=True, text=True).stdout
-    assert 'two_tower_lambdamart' not in head   # HEAD (the old best) lacks it: loading HEAD's train_lib is exactly the bug
+    head = subprocess.run(['git', 'show', '7bc28bdc62:train_lib/rank.py'], cwd=HC, capture_output=True, text=True).stdout
+    assert 'two_tower_lambdamart' not in head   # the parent keep lacks it: loading another commit's train_lib is exactly the bug
     assert port.check_symbols(t) == []

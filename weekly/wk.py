@@ -28,7 +28,8 @@ CAP_S=dict(search=75*60,repair=75*60,table=90*60,gate=50*60)            # hard r
 HB_STALE_S=600                                                          # watchdog: driver heartbeat older than this = hung
 STAGES=['crate','fetch','preflight','table','ladder','ml','render','tests','deliver_audio','report','icloud','backup','visuals','youtube']
 SIM_SKIP={'icloud','backup','visuals','youtube'}
-# search grid: Mix 13's settings first, then length/coverage/drop variants (all inside the release rules; nothing loosened)
+# search grid: Mix 13's settings first, then length/coverage/drop variants (all inside the release rules; nothing loosened).
+# DROP_FRAC in env is diagnostic only (2026-12-06): plan_search hard-gates drop landings with data_limits.land_floor, matching the release test, not n*1/3.
 GRID=[dict(min=60,env=dict(BW='200,800',DROP_FRAC='0.333',SOFT='0',FRESHPEN='120',REUSEPEN='150'),beam=400),
       dict(min=57,env=dict(BW='200,800',DROP_FRAC='0.333',SOFT='0',FRESHPEN='120',REUSEPEN='150'),beam=400),
       dict(min=55,env=dict(BW='200,800',DROP_FRAC='0.333',SOFT='1',FRESHPEN='120',REUSEPEN='150'),beam=400),
@@ -37,6 +38,7 @@ GRID=[dict(min=60,env=dict(BW='200,800',DROP_FRAC='0.333',SOFT='0',FRESHPEN='120
       dict(min=56,env=dict(BW='200,800',DROP_FRAC='0.333',SOFT='1',FRESHPEN='60',REUSEPEN='80'),beam=600),
       dict(min=60,env=dict(BW='0,60,200',DROP_FRAC='0.333',SOFT='0',FRESHPEN='120',REUSEPEN='150'),beam=300),
       dict(min=62,env=dict(BW='200,800',DROP_FRAC='0.333',SOFT='0',FRESHPEN='120',REUSEPEN='150'),beam=400)]
+SEARCH_REV='land_floor_lv'  # bump when plan_search hard gates change; a finished identical fingerprint is not launched again
 QUICK=dict(min=55,env=dict(BW='200,800',DROP_FRAC='0.333',SOFT='1',FRESHPEN='120',REUSEPEN='150'),beam=200,verify=4,dry_budget_s=600)
 # how bad a failing blend sounds (max over its checks); unknown checks count 3. Ranking: fewest failing blends, then this sum.
 SEV={**{k:5 for k in('test_mixdown_beats_aligned_every_overlap_bar','test_downbeats_aligned','test_beat_drift_across_transitions','N1','G1',
@@ -323,11 +325,28 @@ def next_job(r,L):
   rc=sorted([c for t,c in L['cands'].items() if t not in L['rejected'] and not c['ok'] and 1<=c['n_fails']<=6 and (c.get('len_min') or 0)>=LEN_LO-1
              and t not in rep and depth(c)<3],key=rank_key)
   if rc:c=rc[0];return f"{c['tag']}r",'repair',repair_params(r,L,c,f"{c['tag']}r")
-  wide=ph=='B' and L.get('widen')=='done';i=L['grid_i'][ph];rnd=L['rounds'][ph]
-  tag=f"{ph.lower()}{rnd}v{i}{'w' if wide else ''}"
-  L['grid_i'][ph]=(i+1)%len(GRID)
-  if L['grid_i'][ph]==0:L['rounds'][ph]+=1
-  return tag,'search',search_params(r,L,GRID[i],tag,'wide' if wide else 'base')
+  wide=ph=='B' and L.get('widen')=='done'
+  crate=f'{r.D}/crate_wide.txt' if wide else f'{r.D}/crate_ok.txt'
+  def fp(v):
+    return [SEARCH_REV,v['min'],v.get('beam',400),'wide' if wide else 'base',os.path.basename(crate),[[a,b] for a,b in sorted((v.get('env') or {}).items())]]
+  def seen(v):
+    want=fp(v)
+    for t,j in L['jobs'].items():
+      if j.get('state') not in ('done','error'): continue
+      prev=(load(j['params'],{}) or {}).get('fp')
+      if prev==want: return t
+    return None
+  for _ in range(len(GRID)):
+    i=L['grid_i'][ph];rnd=L['rounds'][ph];v=GRID[i]
+    tag=f"{ph.lower()}{rnd}v{i}{'w' if wide else ''}"
+    L['grid_i'][ph]=(i+1)%len(GRID)
+    if L['grid_i'][ph]==0:L['rounds'][ph]+=1
+    if seen(v):
+      continue
+    p=search_params(r,L,v,tag,'wide' if wide else 'base');p['fp']=fp(v);return tag,'search',p
+  if not L.get('grid_exhausted'):
+    L['grid_exhausted']=True;r.log('[ladder] grid exhausted for this crate/search-rev (no identical re-run); waiting for phase B widen or a gate pass')
+  return None
 
 def widen(r,L):
   """phase B: crate + up to 20 vetted library tracks (least used first), then a pair table on the wide crate (a 'table' job)"""
@@ -390,7 +409,9 @@ def st_ladder(r):
       # phase B's widen is the phase's point: it does not wait for a job slot (dry run 2026-12-05: 8 long searches held every slot), only for RAM
       if ph=='B' and 'widen' not in L and mem_avail_mb()-MEM_BUFFER_MB>=MEM_PER_JOB_MB:widen(r,L)
       while slot_free(L,int(r.run.get('max_jobs',MAX_JOBS))):   # run.json max_jobs: share the box (DJ-49 Mix 14 runs beside the climb)
-        tag,kind,params=next_job(r,L)
+        nxt=next_job(r,L)
+        if not nxt:break
+        tag,kind,params=nxt
         if tag=='widen':widen(r,L);continue
         launch_job(r,L,tag,kind,params)
     r.save_ladder(L);time.sleep(20)

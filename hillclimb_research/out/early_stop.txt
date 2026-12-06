@@ -1,0 +1,30 @@
+folds held out by mix (n=5)
+  1-ndcg@5  patience=2 grid-pts: median best-iter 110  median stop-iter 150  mean stop-iter 189  (loss at end - loss at best = -0.0108)
+  1-ndcg@5  patience=3 grid-pts: median best-iter 110  median stop-iter 175  mean stop-iter 236  (loss at end - loss at best = -0.0104)
+  1-ndcg@5  patience=5 grid-pts: median best-iter 350  median stop-iter 500  mean stop-iter 358  (loss at end - loss at best = -0.0018)
+  1-ndcg@1  patience=2 grid-pts: median best-iter 1  median stop-iter 3  mean stop-iter 14  (loss at end - loss at best = -0.0164)
+  1-ndcg@1  patience=3 grid-pts: median best-iter 8  median stop-iter 20  mean stop-iter 21  (loss at end - loss at best = -0.0119)
+  1-ndcg@1  patience=5 grid-pts: median best-iter 8  median stop-iter 30  mean stop-iter 119  (loss at end - loss at best = -0.0081)
+  d_place   patience=2 grid-pts: median best-iter 1  median stop-iter 3  mean stop-iter 18  (loss at end - loss at best = -0.0182)
+  d_place   patience=3 grid-pts: median best-iter 1  median stop-iter 5  mean stop-iter 23  (loss at end - loss at best = -0.0182)
+  d_place   patience=5 grid-pts: median best-iter 1  median stop-iter 12  mean stop-iter 36  (loss at end - loss at best = -0.0182)
+folds held out by dj (n=5)
+  1-ndcg@5  patience=2 grid-pts: median best-iter 5  median stop-iter 12  mean stop-iter 29  (loss at end - loss at best = +0.0052)
+  1-ndcg@5  patience=3 grid-pts: median best-iter 20  median stop-iter 40  mean stop-iter 52  (loss at end - loss at best = +0.0066)
+  1-ndcg@5  patience=5 grid-pts: median best-iter 20  median stop-iter 60  mean stop-iter 81  (loss at end - loss at best = +0.0080)
+  1-ndcg@1  patience=2 grid-pts: median best-iter 1  median stop-iter 3  mean stop-iter 19  (loss at end - loss at best = +0.0090)
+  1-ndcg@1  patience=3 grid-pts: median best-iter 5  median stop-iter 16  mean stop-iter 58  (loss at end - loss at best = +0.0253)
+  1-ndcg@1  patience=5 grid-pts: median best-iter 20  median stop-iter 60  mean stop-iter 95  (loss at end - loss at best = +0.0337)
+  d_place   patience=2 grid-pts: median best-iter 16  median stop-iter 25  mean stop-iter 27  (loss at end - loss at best = +0.3019)
+  d_place   patience=3 grid-pts: median best-iter 16  median stop-iter 30  mean stop-iter 33  (loss at end - loss at best = +0.3019)
+  d_place   patience=5 grid-pts: median best-iter 16  median stop-iter 50  mean stop-iter 51  (loss at end - loss at best = +0.3019)
+mix 0 best-iter ndcg5 400 best-iter d_place 110 d_place@150 4.571 d_place@min 4.319 cpu/member(500) 43
+mix 1 best-iter ndcg5 500 best-iter d_place 400 d_place@150 4.147 d_place@min 4.074 cpu/member(500) 60
+mix 2 best-iter ndcg5 110 best-iter d_place 200 d_place@150 4.347 d_place@min 4.306 cpu/member(500) 44
+mix 3 best-iter ndcg5 350 best-iter d_place 500 d_place@150 4.657 d_place@min 4.468 cpu/member(500) 48
+mix 4 best-iter ndcg5 300 best-iter d_place 2 d_place@150 4.532 d_place@min 4.241 cpu/member(500) 48
+dj 0 best-iter ndcg5 400 best-iter d_place 500 d_place@150 5.318 d_place@min 5.102 cpu/member(500) 33
+dj 1 best-iter ndcg5 20 best-iter d_place 25 d_place@150 4.469 d_place@min 4.291 cpu/member(500) 67
+dj 2 best-iter ndcg5 110 best-iter d_place 16 d_place@150 3.954 d_place@min 3.655 cpu/member(500) 63
+dj 3 best-iter ndcg5 50 best-iter d_place 30 d_place@150 4.146 d_place@min 3.752 cpu/member(500) 88
+dj 4 best-iter ndcg5 60 best-iter d_place 110 d_place@150 3.42 d_place@min 3.308 cpu/member(500) 66

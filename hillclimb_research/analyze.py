@@ -27,14 +27,35 @@ if fn:
             ax[3].plot(e, [x['val_dplace'] for x in r['log']], label='val d_place ' + l)
     ax[2].set_title('Two-tower (I025): train/val cross-entropy per epoch (fold 0)'); ax[2].set_xlabel('epoch'); ax[2].legend(fontsize=7)
     ax[3].set_title('Two-tower: val d_place per epoch (fold 0)'); ax[3].set_xlabel('epoch'); ax[3].legend(fontsize=7)
-# (e) grader score vs budget
-if glob.glob(O + 'p3_base.json'):
-    p3 = json.load(open(O + 'p3_base.json')); ns = sorted({r['n'] for r in p3['rows']})
-    M = np.array([[np.mean([r['sim'] for r in p3['rows'] if r['n'] == n and r['seed'] == s]) for n in ns] for s in sorted({r['seed'] for r in p3['rows']})])
-    for row in M: ax[4].plot(ns, row, alpha=.4)
-    ax[4].plot(ns, M.mean(0), 'k-o', label='mean over seeds'); ax[4].set_xscale('log'); ax[4].set_title('Grader score (heldout, locked) vs trees - baseline'); ax[4].set_xlabel('boosting iterations'); ax[4].legend(fontsize=7)
-if glob.glob(O + 'p3_tt.json'):
-    p3t = json.load(open(O + 'p3_tt.json')); es = sorted({r['nn_epochs'] for r in p3t['rows']})
-    for s in sorted({r['seed'] for r in p3t['rows']}): ax[5].plot(es, [np.mean([r['sim'] for r in p3t['rows'] if r['nn_epochs'] == e and r['seed'] == s]) for e in es], '-o', alpha=.6, label=f'seed {s}')
-    ax[5].set_title('Grader score vs NN epochs - two-tower (0 = LGB only control)'); ax[5].set_xlabel('NN epochs'); ax[5].legend(fontsize=7)
+# (e) grader score vs budget (baseline, k=8 ensembles to 1200 trees + k=32 seed 1 to 400)
+ks=sorted(glob.glob(O+'p3_base_k8_s*.json')); K8=[json.load(open(f))['rows'] for f in ks]
+ns=sorted({r['n'] for r in K8[0]})
+for rows in K8:
+    ax[4].plot(ns,[np.mean([r['sim'] for r in rows if r['n']==n]) for n in ns],alpha=.5,label='k=8 seed %d'%rows[0]['seed'])
+m8=np.array([[np.mean([r['sim'] for r in rows if r['n']==n]) for n in ns] for rows in K8]).mean(0); ax[4].plot(ns,m8,'k-o',label='k=8 mean of seeds')
+k32=json.load(open(O+'p3_base_k32_seed1.json'))['rows']; ax[4].plot([r['n'] for r in k32],[r['sim'] for r in k32],'g--s',label='k=32 seed 1 (the real baseline k)')
+for n,l in ((150,'baseline nest=150'),):
+    ax[4].axvline(n,color='r',ls=':'); 
+ax[4].set_xscale('log'); ax[4].set_title('Grader score (locked, heldout) vs trees - baseline'); ax[4].set_xlabel('boosting iterations'); ax[4].legend(fontsize=7)
+tf=O+'p3_tt.json'
+if glob.glob(tf):
+    p3t=json.load(open(tf)); es=sorted({r['nn_epochs'] for r in p3t['rows']})
+    for sd in sorted({r['seed'] for r in p3t['rows']}):
+        rr=[r for r in p3t['rows'] if r['seed']==sd]; ax[5].plot([r['nn_epochs'] for r in rr],[r['sim'] for r in rr],'-o',label=f'seed {sd}')
+    ax[5].axhline(np.mean([r['sim'] for r in p3t['rows'] if r['nn_epochs']==0]),color='gray',ls=':',label='LGB-only control (epochs=0)')
+    ax[5].set_title('Grader score vs NN epochs - two-tower (I025)'); ax[5].set_xlabel('NN epochs (0 = no NN)'); ax[5].set_xscale('symlog',linthresh=10); ax[5].set_xlim(-1,400); ax[5].legend(fontsize=7)
+# numbers
+nd=np.array(p1['grid']); res={}
+mixr=[r for r in p1['runs'] if r['kind']=='mix']; djr=[r for r in p1['runs'] if r['kind']=='dj']
+grid=list(nd)
+vn=lambda rs,key: np.array([np.mean([r[key][grid.index(n)] for r in rs]) for n in ns if n in grid])
+nsv=[n for n in ns if n in grid]
+sim=np.array([m8[ns.index(n)] for n in nsv]); place=np.array([np.mean([r['place'] for rows in K8 for r in rows if r['n']==n]) for n in nsv])
+for nm,rs in (('mix-held-out',mixr),('dj-held-out',djr)):
+    for key in ('val_ndcg5','val_dplace'):
+        v=vn(rs,key); res[f'{nm}:{key} vs grader sim spearman']=float(spearmanr(v,sim)[0]); res[f'{nm}:{key} vs grader place spearman']=float(spearmanr(v,place)[0])
+print(json.dumps(res,indent=1))
+print('n grid',nsv); print('sim mean',np.round(sim,3)); print('place',np.round(place,3))
+for nm,rs in (('mix',mixr),('dj',djr)): print(nm,'val_ndcg5',np.round(vn(rs,'val_ndcg5'),4),'val_dplace',np.round(vn(rs,'val_dplace'),3))
+json.dump(dict(corr=res,ns=ns,sim_k8_mean=list(m8),place=list(place)),open(O+'analysis.json','w'))
 plt.tight_layout(); plt.savefig('loss_curves.png', dpi=110); print('saved')

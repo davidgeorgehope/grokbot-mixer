@@ -25,8 +25,8 @@ PY
   if [ "$age" -lt "$stall" ]; then echo "runner alive (pid $pid, heartbeat ${age} min old < ${stall}); nothing to do"; exit 0; fi
   echo "runner stalled: no worker, heartbeat ${age} min (> ${stall}); killing pid $pid"; kill -- -$(ps -o pgid= $pid | tr -d ' ') 2>/dev/null || kill $pid; sleep 3
 fi
-n=$(ls ../jobs/hillclimb-run3*.status 2>/dev/null | wc -l)   # run3 = restart t830u (60-min monotonic budget, promoted two-tower start)
-name=hillclimb-run3; [ "$n" -gt 0 ] && name=hillclimb-run3-r$n
+n=$(ls ../jobs/hillclimb-run4*.status 2>/dev/null | wc -l)   # run4 = t838u render-check score + t839u thread pin and seed-1 screen
+name=hillclimb-run4; [ "$n" -gt 0 ] && name=hillclimb-run4-r$n
 # setsid -f always forks so this script is not the climb's parent and cannot wait on it.
 # Plain `setsid ... &` leaves runjob as a child; bash then blocks in wait and hangs the hourly watch.
 cd /workspace/mixes || exit 1

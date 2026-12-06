@@ -346,8 +346,24 @@ FAMBAN=int(os.environ.get('FAMBAN',0))  # ban n/la/lb siblings of a render-faile
 X16PEN=float(os.environ.get('X16PEN',30))
 import data_limits as DLM  # DATA_LIMITS (2026-11-28, off by default; DATA_LIMITS_OFF=1 rolls back): pro-calibrated plan floors + length prior
 DLON=DLM.flag_on()
-OUTRO_FRAC=DLM.outro_frac() if DLON else 0.7   # outgoing reaches its outro: pro per-mix p5 (pro p95 rule) vs the hand-set 0.7
-def _drop_frac():return float(os.environ['DROP_FRAC']) if 'DROP_FRAC' in os.environ else (DLM.drop_frac() if DLON else 1/3)
+OUTRO_FRAC=DLM.outro_frac() if DLON else 0.7   # kept as a diagnostic; the hard gate uses outro_floor (below)
+def _drop_frac():return float(os.environ['DROP_FRAC']) if 'DROP_FRAC' in os.environ else (DLM.drop_frac() if DLON else 1/3)  # leftover; not the hard gate
+def _drop_need(n):
+    """incoming-drop landings required for n blends: the release test's pro binomial floor (test_plan_respects_outro_and_intro / data_limits.land_floor).
+    The old n * DROP_FRAC (1/3) was a leftover hand-set and does not match the test (land_floor(24)=1, not 8)."""
+    return DLM.land_floor(int(n))
+def _outro_need(n):
+    """outgoing-outro reaches required for n blends: the same release test's outro_floor (not n * 0.7 or n * outro_frac_p5, which is 0)."""
+    return DLM.outro_floor(int(n))
+def _lengths_ok(bl):
+    """test_blend_lengths_vary: at least two distinct blend lengths, no single length more than 80% of blends. A property of the windows alone, so it is a table gate."""
+    L=[int(x['w'][4]) for x in bl]
+    return len(L)>=1 and len(set(L))>=2 and max(L.count(x) for x in set(L))<=0.8*len(L)
+def _lengths_recoverable(bl, rem):
+    L=[int(x['w'][4]) for x in bl]; N=len(L)+max(0,int(rem))
+    if N<=0: return True
+    if not L: return True
+    return max(L.count(x) for x in set(L))/N<=0.8
 def _xpen(w):  # blend-length preference: old = X16PEN for any blend under 32 bars; DATA_LIMITS = X16PEN per UNIT of -ln(pro length share | incoming intro)
   X=w['w'][4]
   return X16PEN*DLM.len_cost(X,SEC.get(w['b']))/DLM.UNIT if DLON else X16PEN*(X<32)
@@ -498,9 +514,10 @@ def search(base,lo=58,hi=62,beam=300,BW=(0,60,200),fix_open=True,exclude=(),ban=
               NB=_n+rem
             if rem>=0 and NB>0 and (
               (ORDER and os.environ.get('COUNTS_HARD')=='1' and (sum(x['bob']>=16 for x in bl)+rem<NB/2 or sum(x['w'][4]>=32 for x in bl)+rem<NB/2))
-              or sum(_outro_ok(x) for x in bl)+rem<OUTRO_FRAC*NB
-              or sum(_drop_ok(x) for x in bl)+rem<NB*_frac
+              or sum(_outro_ok(x) for x in bl)+rem<_outro_need(NB)
+              or sum(_drop_ok(x) for x in bl)+rem<_drop_need(NB)
               or sum(x['beatless']>x['w'][4]/2 for x in bl)>(NB/3)
+              or not _lengths_recoverable(bl, rem)
             ):
               if KILL is not None:KILL[(a[:4]+'>'+b[:4],'target_bound')]+=1
               continue
@@ -521,7 +538,7 @@ def search(base,lo=58,hi=62,beam=300,BW=(0,60,200),fix_open=True,exclude=(),ban=
             elif (not ORDER or len(ns['seq'])==len(ORDER)) and ((LOB<=tot<=HIB and cb>=0.5 and lb_<=E4_BARS) or (_fp and os.environ.get('PS_KEEP') and len(ns['seq'])==len(ORDER))):done.append(dict(ns,cov=cv+[cb],bars=tot,bw=bw))
       _frac=_drop_frac()
       # Hard tests first (drop landings, outro), then cost. Otherwise BW's bob16 warning (200/800) evicts on-pace drop paths from the beam.
-      S=sorted(nxt.values(),key=lambda s:(max(0,len(s['bl'])*_frac-sum(_drop_ok(x) for x in s['bl'])),max(0,OUTRO_FRAC*len(s['bl'])-sum(_outro_ok(x) for x in s['bl'])),s['cost']))[:beam]
+      S=sorted(nxt.values(),key=lambda s:(max(0,_drop_need(len(s['bl']))-sum(_drop_ok(x) for x in s['bl'])),max(0,_outro_need(len(s['bl']))-sum(_outro_ok(x) for x in s['bl'])),s['cost']))[:beam]
       print('depth',len(S[0]['seq']) if S else 0,'states',len(S),'done',len(done),round(time.time()-t0),'s',flush=True)
       if KILL is not None:print('PSKILL bw',bw,'depth',len(S[0]['seq']) if S else 0,'states',len(S),json.dumps({f'{k[0]} {k[1]}':v for k,v in sorted(KILL.items())}),flush=True);KILL.clear()
       if os.environ.get('PSDBG'):print('PSDBG bw',bw,'depth',len(S[0]['seq']) if S else None,'states',len(S),'done',len(done),dict(DBG),flush=True);DBG.clear()
@@ -532,7 +549,7 @@ def search(base,lo=58,hi=62,beam=300,BW=(0,60,200),fix_open=True,exclude=(),ban=
     # Hard table gates must match the release tests. x32 and bob16 >= half are warnings
     # (test_release_mix02_traits, the listener 2026-11-01); Mix 07 r17 shipped at 6/22 x32.
     d['fails']=[k for k,ok in dict(beatless=p['beatless']<=n/3,coverage=p['cov_mean']>=0.8 and p['cov_min']>=0.5,
-      drop_end=p['drop_end']>=n*_drop_frac(),repeat_share=_rep_ok(d['bl']),outro=p['outro']>=OUTRO_FRAC*n).items() if not ok]  # drop_end/outro = test_plan_respects_outro_and_intro; coverage/beatless stay asserts
+      drop_end=p['drop_end']>=_drop_need(n),repeat_share=_rep_ok(d['bl']),outro=p['outro']>=_outro_need(n),lengths_vary=_lengths_ok(d['bl'])).items() if not ok]  # drop_end/outro = test_plan_respects_outro_and_intro (land_floor/outro_floor); lengths_vary = test_blend_lengths_vary; coverage/beatless stay asserts
   return done,K,round(time.time()-t0,1)
 def nudge_kind(w0,w1):
   """which ladder rung turns the pair's natural first choice w0 into the chosen w1"""

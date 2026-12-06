@@ -15,6 +15,36 @@ def cand_dir(sha):
     return os.path.join(HC, 'results', 'cands', sha)
 
 
+def materialize(sha, dest):
+    """the commit's own tree (candidate.py + train_lib/*.py) from git, the source of truth; never the live working tree or HEAD's train_lib.
+    Root cause 2026-12-06: grader.py puts HC first on sys.path, so `from train_lib import rank` bound HEAD's train_lib instead of the candidate's."""
+    import subprocess
+    shutil.rmtree(dest, ignore_errors=True); os.makedirs(os.path.join(dest, 'train_lib'))
+    g = lambda *a: subprocess.run(['git', *a], cwd=HC, check=True, capture_output=True, text=True).stdout
+    open(os.path.join(dest, 'candidate.py'), 'w').write(g('show', f'{sha}:candidate.py') + '\n')
+    for n in g('ls-tree', '--name-only', f'{sha}:train_lib').split():
+        if n.endswith('.py'): open(os.path.join(dest, 'train_lib', n), 'w').write(g('show', f'{sha}:train_lib/{n}') + '\n')
+    return dest
+
+
+def check_symbols(tree):
+    """every `<mod>.<attr>` the candidate takes from `from train_lib import <mod>` must exist in THAT tree's module; returns the missing ones"""
+    import ast
+    src = ast.parse(open(os.path.join(tree, 'candidate.py')).read()); mods = set()
+    for n in ast.walk(src):
+        if isinstance(n, ast.ImportFrom) and n.module == 'train_lib': mods |= {a.asname or a.name for a in n.names}
+    defined = {}
+    for m in mods:
+        f = os.path.join(tree, 'train_lib', m + '.py')
+        defined[m] = {x.name for x in ast.parse(open(f).read()).body if isinstance(x, (ast.FunctionDef, ast.ClassDef))} | \
+                     {t.id for x in ast.parse(open(f).read()).body if isinstance(x, ast.Assign) for t in x.targets if isinstance(t, ast.Name)} if os.path.exists(f) else None
+    miss = [f'{m} (train_lib/{m}.py missing)' for m, v in defined.items() if v is None]
+    for n in ast.walk(src):
+        if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id in defined and defined[n.value.id] is not None and n.attr not in defined[n.value.id]:
+            miss.append(f'{n.value.id}.{n.attr}')
+    return sorted(set(miss))
+
+
 def curve_sig(d):
     src = open(os.path.join(d, 'candidate.py')).read()
     cfg = src[src.index('# CONFIG-BEGIN'):src.index('# CONFIG-END')]
@@ -23,15 +53,35 @@ def curve_sig(d):
     return json.dumps(ns['CONFIG'].get('curve'), sort_keys=True) + hashlib.sha1((open(lib).read() if os.path.exists(lib) else '').encode()).hexdigest() + hashlib.sha1(fit.encode()).hexdigest()
 
 
+def curve_gate_vote(tmp, cand_beq):
+    """(adopt, evidence): the climb's curve pack vs pack_v4 on the same fixed windows through the real clip gate (curve_gate.py). The similarity metric
+    never sees these hard checks, so they veto: curves are adopted only if they pass at least as many blends as pack_v4 (reported, no silent fallback)."""
+    import subprocess
+    from concurrent.futures import ThreadPoolExecutor
+    def run(tag, beq):
+        o = os.path.join(tmp, f'cg_{tag}.json'); env = dict(os.environ, WK_BAND_EQ_PACK=beq) if beq else dict(os.environ)
+        if not beq: env.pop('WK_BAND_EQ_PACK', None)
+        rc = subprocess.run(['/workspace/mixes/weekly/run_env.sh', 'bash', '-c', f'cd /workspace/mixes/src2 && python3 /workspace/mixes/hillclimb_post/curve_gate.py {o}'],
+                            env=env, capture_output=True, text=True, timeout=3000).returncode
+        return json.load(open(o)) if rc == 0 and os.path.exists(o) else None
+    with ThreadPoolExecutor(2) as ex: a, b = ex.map(lambda t: run(*t), [('cand', cand_beq), ('v4', None)])
+    if a is None or b is None: return False, dict(error='curve gate did not run', cand=a, v4=b)
+    return a['passed'] >= b['passed'], dict(cand_passed=a['passed'], v4_passed=b['passed'], n=a['n'], cand=a['blends'], v4=b['blends'])
+
+
 def main(sha, root, baseline=None):
     out = os.path.join(root, sha); done = os.path.join(out, 'PORT_PACK.json')
     if os.path.exists(done): print('exists', done); return json.load(open(done))
-    d = cand_dir(sha); assert os.path.exists(os.path.join(d, 'candidate.py')), f'no snapshot for {sha}'
     tmp = out + '.tmp'; shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
-    sys.path.insert(0, HC); sys.path.insert(0, d)
-    import grader, cloudpickle
+    d = materialize(sha, os.path.join(tmp, 'tree'))
+    miss = check_symbols(d); assert not miss, f'{sha}: candidate references train_lib symbols missing from its own commit: {miss}'
+    sys.path.insert(0, HC)
+    import grader, cloudpickle   # grader first (it puts HC on sys.path); the commit's tree goes in front of it afterwards
+    sys.path.insert(0, d)
     spec = importlib.util.spec_from_file_location('hc_port_candidate', os.path.join(d, 'candidate.py')); cand = importlib.util.module_from_spec(spec); sys.modules['hc_port_candidate'] = cand; spec.loader.exec_module(cand)
     import train_lib
+    assert os.path.realpath(train_lib.__file__).startswith(os.path.realpath(d)), f'train_lib bound to {train_lib.__file__}, not the commit tree {d}'
+    assert os.path.realpath(cand.rank.__file__ if hasattr(cand, 'rank') else train_lib.__file__).startswith(os.path.realpath(d)), 'candidate bound to a foreign train_lib module'
     for m in [cand, train_lib] + [sys.modules[k] for k in list(sys.modules) if k.startswith('train_lib.')]:
         cloudpickle.register_pickle_by_value(m)
     t0 = time.time(); D = grader.load('heldout'); z, off, X = D['z'], D['off'], D['X']
@@ -49,7 +99,8 @@ def main(sha, root, baseline=None):
                    note=f'DJ-49 hill-climb port of {sha}: fit_placement refit on train+held-out pro groups ({len(gs)}), #80-fixed targets; no listener data'),
               open(os.path.join(tmp, 'joint', 'pack.json'), 'w'), indent=1)
     res = dict(sha=sha, joint_pack=os.path.join(out, 'joint'), groups=len(gs), fit_s=round(time.time() - t0, 1))
-    same = baseline is not None and curve_sig(d) == curve_sig(cand_dir(baseline))
+    bd = materialize(baseline, os.path.join(tmp, 'tree_base')) if baseline else None
+    same = baseline is not None and curve_sig(d) == curve_sig(bd)
     if same:
         res.update(band_eq_pack=LIVE_BEQ, curves='unchanged from baseline: live pack_v4 kept')
     else:
@@ -64,9 +115,13 @@ def main(sha, root, baseline=None):
                  note='DJ-49 hill-climb port: fit_curves on train+held-out pro blends; NaN -> pro length median; clip p5..p95')
         json.dump(P, open(os.path.join(tmp, 'band_eq', 'pack.json'), 'w'), indent=1)
         pr = np.asarray(cloudpickle.load(open(fc, 'rb'))(be['X'][:5], be['L'][:5]), float); assert pr.shape == (5, len(P['params'])), pr.shape
-        res.update(band_eq_pack=os.path.join(out, 'band_eq'), curves='ported (curve model differs from baseline)')
+        adopt, ev = curve_gate_vote(tmp, os.path.join(tmp, 'band_eq'))
+        res['curve_gate'] = ev
+        if adopt: res.update(band_eq_pack=os.path.join(out, 'band_eq'), curves=f"ported (curve model differs from baseline); clip gate {ev['cand_passed']}/{ev['n']} >= pack_v4 {ev['v4_passed']}/{ev['n']}")
+        else: res.update(band_eq_pack=LIVE_BEQ, curves=f"NOT adopted (hard-check veto): the climb's curves pass {ev.get('cand_passed')}/{ev.get('n')} clip gates vs pack_v4 {ev.get('v4_passed')}/{ev.get('n')} {ev.get('error', '')}; pack_v4 kept, placement ported")
     res['at'] = time.strftime('%Y-%m-%d %H:%M'); res['secs'] = round(time.time() - t0, 1)
     json.dump(res, open(os.path.join(tmp, 'PORT_PACK.json'), 'w'), indent=1)
+    shutil.rmtree(os.path.join(tmp, 'tree_base'), ignore_errors=True)
     shutil.rmtree(out, ignore_errors=True); os.replace(tmp, out)
     print(json.dumps(res)); return res
 

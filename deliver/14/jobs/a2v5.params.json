@@ -1,0 +1,24 @@
+{
+ "env": {
+  "BW": "200,800",
+  "DROP_FRAC": "0.333",
+  "SOFT": "1",
+  "FRESHPEN": "60",
+  "REUSEPEN": "80"
+ },
+ "min": 56,
+ "max": 65.0,
+ "beam": 600,
+ "verify": 30,
+ "dry_budget_s": 2400,
+ "crate": "/workspace/mixes/deliver/14/crate_ok.txt",
+ "base": "/workspace/mixes/deliver/14/base.json",
+ "table": "/workspace/mixes/src2/pair_table_m14.json",
+ "window_ban": "/workspace/mixes/deliver/14/jobs/a2v5.wban.json",
+ "table_name": "base",
+ "prev_plans": "plan_mix09_r5b.json,plan_mix10_r6i.json,plan_mix11_d6.json,plan_mix12_r1i.json,/workspace/mixes/deliver/13/plan_selected.json",
+ "ban": [],
+ "out": "/workspace/mixes/src2/plan_m14_a2v5.json",
+ "tag": "a2v5",
+ "result": "/workspace/mixes/deliver/14/jobs/a2v5.result.json"
+}

@@ -42,3 +42,12 @@ def test_run_env_refuses_pack_v5():
     assert p.returncode != 0 and 'pack_v5' in p.stdout
     p = subprocess.run(['bash', os.path.join(wk.WK, 'run_env.sh'), 'bash', '-c', 'echo $BAND_EQ_PACK'], env={**os.environ, 'WK_BAND_EQ_PACK': '/a/hc2'}, capture_output=True, text=True)
     assert p.stdout.strip() == '/a/hc2'
+
+
+def test_stall_clock_is_monotonic_not_wall(tmp_path):
+    """a wall-clock step (mtime far in the past) must not look like a stalled job; only monotonic non-growth does"""
+    log = tmp_path / 'j.log'; log.write_text('x'); old = wk.time.time() - 7200; os.utime(log, (old, old))
+    j = {}; age, run_s = wk.mono_age(j, str(log))
+    assert age < 5 and run_s < 5          # mtime says 2 h, monotonic says now
+    j['seen_mono'] -= 1800; age, _ = wk.mono_age(j, str(log)); assert 1700 < age < 1900   # no growth for 30 monotonic minutes = stalled
+    log.write_text('xy'); age, _ = wk.mono_age(j, str(log)); assert age < 5               # growth resets it

@@ -60,6 +60,18 @@ def et(t=None):return datetime.datetime.fromtimestamp(t or time.time(),ET)
 def iso(t=None):return et(t).isoformat(timespec='seconds')
 def parse_et(s):
   d=datetime.datetime.fromisoformat(s);d=d if d.tzinfo else d.replace(tzinfo=ET);return d.timestamp()
+def boot_id():
+  try:return open('/proc/sys/kernel/random/boot_id').read().strip()
+  except OSError:return ''
+def mono_age(j,path):
+  """(seconds since the job's log last grew, seconds since launch), both on CLOCK_MONOTONIC. The box wall clock steps by tens of minutes (2026-12-06:
+  searches were 'KILLED (no output 2638s)' while running), so mtime-vs-time.time() can never be trusted; growth is observed on every harvest pass."""
+  m=time.monotonic();b=boot_id()
+  if j.get('boot')!=b:j.update(boot=b,mono0=m,seen_size=-1,seen_mono=m)   # first sight (or a reboot): the clocks start now
+  try:sz=os.path.getsize(path)
+  except OSError:sz=-1
+  if sz!=j['seen_size']:j['seen_size']=sz;j['seen_mono']=m
+  return m-j['seen_mono'],m-j['mono0']
 def mem_avail_mb():
   for l in open('/proc/meminfo'):
     if l.startswith('MemAvailable:'):return int(l.split()[1])//1024
@@ -100,7 +112,9 @@ class Run:
   def log(s,msg):
     line=f'{et().strftime("%a %H:%M:%S")} ET {msg}';print(line,flush=True)
     with open(f'{s.D}/ladder.log','a') as f:f.write(line+'\n')
-  def heartbeat(s):open(f'{s.D}/heartbeat','w').write(f'{time.time():.0f} {iso()} pid={os.getpid()}\n')
+  def heartbeat(s):
+    open(f'{s.D}/heartbeat','w').write(f'{time.time():.0f} {iso()} pid={os.getpid()}\n')
+    dump(f'{s.D}/heartbeat.mono',dict(mono=time.monotonic(),boot=boot_id()))   # watchdog reads this one (wall-clock steps must not look like a hung driver)
   # outward
   def notify(s,event,text):
     s.log(f'NOTIFY {event}: {text[:300]}')
@@ -267,7 +281,7 @@ def harvest(r,L):
       continue
     if not alive(j['pid']):
       j['state']='dead';r.log(f'[ladder] {tag} DIED without a result (attempt {j["attempt"]})');continue
-    age=time.time()-os.path.getmtime(j['log']);run_s=time.time()-j['started']
+    age,run_s=mono_age(j,j['log'])
     if age>STALL_S[j['kind']] or run_s>CAP_S[j['kind']]:
       killpg(j['pid']);j['state']='stalled';r.log(f'[ladder] {tag} KILLED ({"no output %ds"%age if age>STALL_S[j["kind"]] else "over cap %ds"%run_s})')
   dump(f'{r.D}/window_ban.json',wban)
@@ -407,6 +421,11 @@ def st_ml(r):
   port_by=parse_et(M['port_wait_until']);r.log(f"[ml] waiting for {M['port']} (until {M['port_wait_until']})")
   while not os.path.exists(M['port']) and time.time()<port_by:r.heartbeat();time.sleep(30)
   P=load(M['port'],{}) or {}
+  if not P.get('joint_pack') and M.get('interim'):   # no final PORT by the wait limit: the baseline's own port (hc2-post writes PORT_INTERIM.json at start)
+    P=load(M['interim'],{}) or {}
+    if P.get('joint_pack'):
+      r.log(f"LOUD [ml] no final port by {M['port_wait_until']}: using the INTERIM (baseline) port {P['joint_pack']}")
+      M['port']=M['interim'];dump(f'{r.D}/run.json',r.run)
   if not P.get('joint_pack'):
     r.log(f"LOUD [ml] no port by {M['port_wait_until']}: the ML picker runs with the live pack (joint_pack_v24lb_pro, pack_v4)")
     note['pack']='LIVE joint_pack_v24lb_pro (no climb port arrived in time)'
@@ -582,10 +601,10 @@ def watchdog():
     run=load(rf,{})
     if run.get('state')=='complete' or 'deadline' not in run:continue
     r=Run(run['n']);now=time.time();start=parse_et(run['start'])
-    hb=os.path.getmtime(f'{r.D}/heartbeat') if os.path.exists(f'{r.D}/heartbeat') else 0
+    hm=load(f'{r.D}/heartbeat.mono',{});hb_age=time.monotonic()-hm['mono'] if hm.get('boot')==boot_id() and 'mono' in hm else 0   # unknown clock (old heartbeat / reboot): do not kill
     if driver_alive(r):
-      if now-hb>HB_STALE_S:
-        pid=open(f'{r.D}/driver.pid').read().strip();r.log(f'WATCHDOG: driver pid {pid} heartbeat {now-hb:.0f}s old - killing and relaunching');killpg(pid);time.sleep(5);launch(r.n)
+      if hb_age>HB_STALE_S:
+        pid=open(f'{r.D}/driver.pid').read().strip();r.log(f'WATCHDOG: driver pid {pid} heartbeat {hb_age:.0f}s (monotonic) old - killing and relaunching');killpg(pid);time.sleep(5);launch(r.n)
     elif now>=start:
       if r.status()['stages'].get('preflight',{}).get('state')=='failed' and run.get('preflight_fail_seen'):pass
       else:r.log('WATCHDOG: driver not running - relaunching');launch(r.n)

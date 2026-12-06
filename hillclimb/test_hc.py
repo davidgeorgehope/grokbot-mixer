@@ -24,7 +24,7 @@ def test_mutate_stays_in_bounds_and_lints():
         for s in c:
             for k, v in c[s].items():
                 if k in RN.BOUNDS: assert RN.BOUNDS[k][0] <= v <= RN.BOUNDS[k][1]
-                if (s, k) in RN.DISCRETE: assert v in RN.DISCRETE[(s, k)]
+                if (s, k) in RN.DISCRETE: assert v in RN.DISCRETE[(s, k)] or v == RN.get_config(BASE)[s][k]   # a kept structural family is left alone
 
 
 def _sm(vals, sd=0.1, tvd=0.3, spread=0.4):
@@ -103,7 +103,7 @@ def test_wildcard_share_is_enforced(tmp_path, monkeypatch):
         for i, k in enumerate(['dj', 'ml', 'wildcard', 'ml']):
             f.write(json.dumps(dict(id=f'I{i}', kind=k, feasible=True, url='u', idea='x', title='t')) + '\n')
     kinds = [RN.pick_idea(n)['kind'] for n in range(20)]
-    assert kinds.count('wildcard') == 4
+    assert kinds.count('wildcard') == 6   # every third idea-driven attempt (WILD_SHARE 1/3)
 
 
 def test_no_banned_provider_or_model_strings_in_hillclimb():
@@ -136,3 +136,39 @@ def test_providers_are_openrouter_then_google_only():
 
 def test_projection_under_cap():
     p = RN.projected(); assert p['total'] <= RN.CAP_USD and p['llm'] <= RN.LLM_CAP_USD
+
+
+def test_param_share_is_a_minority_in_code():
+    assert RN.PARAM_SHARE <= 0.2
+    rng = random.Random(7); kinds = [k for _ in range(2000) for k in RN.plan_round(rng, RN.N_PROPOSALS, True)]
+    assert 0.1 < kinds.count('param') / len(kinds) <= 0.25
+    assert set(RN.plan_round(random.Random(1), 4, False)) == {'param'}   # LLM off: parametric only (logged loudly by the loop)
+
+
+def test_budget_is_one_config_value_in_monotonic_seconds(tmp_path, monkeypatch):
+    assert RN.JOB_TIMEOUT == 3600 and RN.budget_s() == 3600
+    f = tmp_path / 'b.json'; monkeypatch.setattr(RN, 'BUDGET_JSON', str(f))
+    f.write_text(json.dumps(dict(seed_budget_min=20, rungs=None))); assert RN.budget_s() == 1200
+    f.write_text(json.dumps(dict(seed_budget_min=20, rungs=[5, 15, 60]))); assert [RN.budget_s(i) for i in range(4)] == [300, 900, 3600, 3600]   # a halving schedule is data
+    assert 'budget.json' in RN.LOCK_FIX   # changing it mid-run needs --relock
+    src = open(os.path.join(RN.HC, 'worker.py')).read(); assert 'time.monotonic()' in src and "r['secs'] = round(time.monotonic()" in src
+
+
+def test_hard_stop_truncates_late_attempts(monkeypatch):
+    seen = {}
+    def fake_run(cmd, **kw): seen['timeout'] = kw.get('timeout'); raise RN.subprocess.TimeoutExpired(cmd, kw.get('timeout'))
+    monkeypatch.setattr(RN.subprocess, 'run', fake_run); monkeypatch.setattr(RN, 'DEADLINE', RN.time.time() + 400)
+    monkeypatch.setattr(RN, 'snapshot', lambda sha: RN.HC + '/results/base_snapshot'); monkeypatch.setattr(RN.os.path, 'exists', lambda p: False if p.endswith('_s9.json') else RN.os.path.lexists(p))
+    r = RN.run_job('zzzzzzzzzz', 9, 'box')
+    assert 300 < seen['timeout'] <= 400 and 'hard stop' in r['error']
+
+
+def test_idea_tries_ignore_clock_artifact_timeouts_and_promoted_ideas_are_skipped(tmp_path, monkeypatch):
+    monkeypatch.setattr(RN, 'IDEAS_JL', str(tmp_path / 'i.jsonl')); monkeypatch.setattr(RN, 'JL', str(tmp_path / 'a.jsonl')); monkeypatch.setattr(RN, 'R', str(tmp_path))
+    monkeypatch.setattr(RN, 'START_FROM', str(tmp_path / 'sf.json')); (tmp_path / 'sf.json').write_text(json.dumps(dict(ideas=['A'])))
+    os.makedirs(tmp_path / 'archive' / 'r1')
+    (tmp_path / 'archive' / 'r1' / 'attempts.jsonl').write_text(json.dumps(dict(idea='B', why='error/timeout: over wall-clock budget')) + '\n' + json.dumps(dict(idea='C', why='not better')) + '\n')
+    with open(RN.IDEAS_JL, 'w') as f:
+        for i in 'ABC': f.write(json.dumps(dict(id=i, kind='ml', feasible=True, url='u', idea='x', title='t')) + '\n')
+    assert RN.idea_tries() == {'C': 1}
+    assert [RN.pick_idea(0)['id'] for _ in range(1)] == ['B']   # A is in the base, B only died to the artifact, C was really tried

@@ -8,5 +8,5 @@ except Exception: sys.exit(1)
 sys.exit(0 if P.get('verdict',{}).get('status') not in (None,'pending') else 1)
 PY
 pgrep -f 'hillclimb_post/post_climb.py' >/dev/null && { echo "hc2-post alive"; exit 0; }
-setsid nohup jobs/runjob.sh hc2-post python3 hillclimb_post/post_climb.py >/dev/null 2>&1 < /dev/null &
+setsid -f nohup jobs/runjob.sh hc2-post python3 hillclimb_post/post_climb.py >/dev/null 2>&1 < /dev/null
 echo "relaunched hc2-post"

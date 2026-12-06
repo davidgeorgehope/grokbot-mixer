@@ -1,0 +1,3 @@
+{"seed_budget_min": 60,
+ "note": "Per-seed training+eval budget, measured with time.monotonic() (the box wall clock steps by tens of minutes). the listener 2026-12-06 6:36 AM: 60 min, not 10. Single value; runner.budget_s(rung) reads 'rungs' (minutes per rung) if present, so a successive-halving schedule is a data change. Locked per run: changing it needs --relock.",
+ "rungs": null}

@@ -7,7 +7,8 @@ import numpy as np
 from train_lib import rank, curves
 
 # CONFIG-BEGIN
-CONFIG = {'curve': {'family': 'length_medians', 'len_edges': [11.5, 23.5], 'nest': 80, 'leaves': 15, 'mcs': 40, 'lr': 0.05},
+CONFIG = {'curve': {'family': 'soft_dtw_proto', 'len_edges': [11.5, 23.5], 'n_proto': 3, 'gamma': 0.5,
+                    'alpha': 0.45, 'beta': 0.2, 'dj_pow': 0.5, 'nest': 35, 'leaves': 7, 'mcs': 50, 'lr': 0.04, 'l2': 12.0},
           'place': {'colsample': 0.7, 'dj_pow': 0.5, 'k': 32, 'l2': 5.0, 'leaves': 7,
                     'len_bal': 1, 'len_w': 4.0, 'lr': 0.05, 'mcs': 100, 'nest': 150, 'subsample': 0.7}}
 # CONFIG-END
@@ -28,5 +29,6 @@ def fit_placement(X, y3, grp, gw, info, cfg, seed, threads):
 
 def fit_curves(X, V, info, cfg, seed, threads):
     c = cfg['curve']; fam = c.get('family', 'length_medians')
+    if fam == 'soft_dtw_proto': return curves.soft_dtw_proto(X, V, info, c, seed, threads)
     if fam == 'per_pair_gbm': return curves.per_pair_gbm(X, V, info['blend_bars'], c, seed, threads)
     return curves.length_medians(V, info['blend_bars'], c['len_edges'])

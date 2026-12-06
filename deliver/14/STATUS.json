@@ -12,10 +12,14 @@
    "note": "restore rc=0; tracks without audio (dropped by preflight): []"
   },
   "preflight": {
-   "state": "pending"
+   "state": "done",
+   "at": "2026-12-05T16:46:48-05:00",
+   "note": "pass; WARN ['mac']"
   },
   "table": {
-   "state": "pending"
+   "state": "done",
+   "at": "2026-12-05T16:54:28-05:00",
+   "note": "60 tracks, window bans 783"
   },
   "ladder": {
    "state": "pending"
@@ -49,5 +53,5 @@
   }
  },
  "notes": {},
- "updated": "2026-12-05T16:39:08-05:00"
+ "updated": "2026-12-05T16:54:28-05:00"
 }

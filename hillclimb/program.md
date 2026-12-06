@@ -16,9 +16,14 @@ Editable fence: candidate.py AND train_lib/*.py. Keep CONFIG between CONFIG-BEGI
 fit_placement(X, y3, grp, gw, info, cfg, seed, threads) and fit_curves(X, V, info, cfg, seed, threads).
 info has dj, pro_len (placement) / dj, blend_bars (curves). TRAIN pro blends only.
 
+## Bias: be radical (the listener 2026-12-06)
+At most ~20% of proposals are parameter tweaks (runner.PARAM_SHARE); the rest should be bold structural changes: new architectures,
+new losses, new input representations, cross-domain wildcards from the literature step. Failing the noise gate is fine; timid
+re-tunings of the current best are not what this run is for. The ratchet, fence and noise gate are unchanged.
+
 ## Search space (HOW the model is trained, not just knobs)
 - Families: LightGBM LambdaMART / pairwise GBM / direct regression of pro exit/cue/length; multi-task heads;
-  small nets only if they fit the 10-min wall-clock + free RAM.
+  real neural nets and multi-stage training are welcome: the budget is 60 min per seed, so use it.
 - Objectives: ranking vs regression vs multi-task (placement + length + curves together).
 - Features: frozen 59/33 structure feats; derive new ones from them (interactions, ranks within a pair's
   candidates, distances). Audio-embedding ideas (MERT/CLAP) need eval-side features => queue as needs-refreeze.
@@ -26,7 +31,7 @@ info has dj, pro_len (placement) / dj, blend_bars (curves). TRAIN pro blends onl
 - Curves: length medians vs per-pair GBM vs joint with placement.
 - Ensembles, calibration, augmentation (feature noise) — if they fit the budget.
 
-Each experiment: fixed 10-min wall-clock per seed on 2 threads, train + eval (timeout = discard). Keeps need a strict gain beyond seed +
+Each experiment: 60 min per seed (budget.json; time.monotonic()) on 2 threads, train + eval (over budget = discard). Keeps need a strict gain beyond seed +
 per-mix noise, no DJ cohort tanking, no variety collapse. Equal score => fewer lines wins.
 
 Forbidden: any file/network IO, os/sys/subprocess, the substring "m"+"ini" anywhere (backup audit; use np.fmin),

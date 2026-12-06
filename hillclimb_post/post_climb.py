@@ -23,11 +23,23 @@ def dump(p, o):
     json.dump(o, open(p + '.tmp', 'w'), indent=1); os.replace(p + '.tmp', p)
 
 
+def port_timeout():
+    """a port refits the candidate on all pro groups, i.e. about one per-seed budget: derived from budget.json, never a fixed number"""
+    b = json.load(open(f'{HC}/budget.json')); r = b.get('rungs')
+    return int(60 * ((max(r) if r else b['seed_budget_min']) + 15))
+
+
+def write_interim(base):
+    """PORT_INTERIM.json = the baseline's own port: what Mix 14's ml stage falls back to (loudly) if no final PORT.json exists by its deadline"""
+    pk = port(base, base)
+    if pk and not os.path.exists(f'{ST}/PORT_INTERIM.json'): dump(f'{ST}/PORT_INTERIM.json', dict(pk, interim=True, note='baseline port: nothing from the climb arrived in time'))
+
+
 def port(sha, base):
     pj = f'{PORTS}/{sha}/PORT_PACK.json'
     if os.path.exists(pj): return load(pj)
     log(f'port {sha} (baseline {base})')
-    rc = subprocess.run(['nice', '-n', '10', sys.executable, f'{HERE}/port.py', sha, PORTS, base], timeout=3600).returncode
+    rc = subprocess.run(['nice', '-n', '10', sys.executable, f'{HERE}/port.py', sha, PORTS, base], timeout=port_timeout()).returncode
     if rc: log(f'LOUD port {sha} failed rc={rc}'); return None
     return load(pj)
 
@@ -49,7 +61,7 @@ def main():
         if P and P.get('verdict', {}).get('status') != 'pending': log('PORT.json complete: ' + json.dumps(P['verdict'])[:400]); return 0
         st = load(f'{R}/state.json') or {}
         if not st: log('no runner state yet'); time.sleep(60); continue
-        best, base = st['best'], st['baseline']; final = os.path.exists(f'{R}/FINAL'); late = time.time() >= ts(HARD_PORT_ET)
+        best, base = st['best'], st['baseline']; write_interim(base); final = os.path.exists(f'{R}/FINAL'); late = time.time() >= ts(HARD_PORT_ET)
         if P is None:
             if final or late:
                 pk = port(best, base)

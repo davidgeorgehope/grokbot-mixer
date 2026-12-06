@@ -1,0 +1,71 @@
+{
+ "at": "2026-12-05T16:54:19-0500",
+ "secs": 1,
+ "checks": {
+  "env": {
+   "status": "pass",
+   "bad": []
+  },
+  "mac": {
+   "status": "pass",
+   "free_mb": 25535,
+   "msg": ""
+  },
+  "tracks": {
+   "status": "pass",
+   "dropped": []
+  },
+  "keys": {
+   "status": "pass",
+   "dropped": []
+  },
+  "fulllen": {
+   "status": "pass",
+   "short": [],
+   "no_reference": [
+    "KdtDm5cBsFo",
+    "N-j7tIeGm1E",
+    "TdPvpzw2KKw",
+    "B8diXfhUkjI",
+    "NJ74qcCzTWw",
+    "hNV8hn33JUU",
+    "nAV4i1YIwQI",
+    "onLHBSeOOJg",
+    "uMDP4VTzlBI",
+    "yfS7FxGz6xY",
+    "MoYkYkoeb84",
+    "cxS6yd0UAxw"
+   ],
+   "swapped": {},
+   "still_short": []
+  },
+  "n1grid": {
+   "status": "pass",
+   "nudged": {
+    "6YDKymmWe9o": "4 bars, [-12.9] ms",
+    "JUnsLBoOp_Q": "11 bars, [11.1] ms",
+    "pUUrJH7jzAQ": "8 bars, [-13.9] ms",
+    "4WY9J_yXj8M": "5 bars, [13.1] ms",
+    "-n50uo8so4U": "5 bars, [-10.9] ms",
+    "1WOi5IRuO7Y": "14 bars, [11.1] ms",
+    "LJJ4cJzpjKk": "8 bars, [-16.9] ms",
+    "MoYkYkoeb84": "8 bars, [-14.9] ms",
+    "cxS6yd0UAxw": "17 bars, [-14.9] ms"
+   },
+   "tracks": 60
+  },
+  "bob16": {
+   "status": "pass",
+   "no_bob16_entry": [
+    "K6dMmz0jLcI",
+    "pUUrJH7jzAQ"
+   ],
+   "tracks_in_table": 60
+  },
+  "crate_size": {
+   "status": "pass",
+   "n": 60
+  }
+ },
+ "fail": []
+}

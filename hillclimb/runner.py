@@ -4,7 +4,7 @@ Rules enforced here, not in prose (the listener 2026-12-05):
   lock grader (hash grader/worker/runner/split/data; keep refused if moved) | fence (only candidate.py may change;
   anything else is reverted; attempt diff must touch only candidate.py) | ratchet (keep only strictly better beyond
   noise, else git reset to best) | log every attempt to untracked results/results.tsv + attempts.jsonl |
-  3 seeds per attempt | simpler wins at equal metric | fixed 10-min wall-clock per experiment seed (timeout = discard) |
+  3 seeds per attempt | simpler wins at equal metric | per-seed budget from budget.json (60 min, time.monotonic(); timeout = discard) |
   DJ-cohort veto + variety veto | $50 hard spend cap (projected before launch, tracked per call) | 48h stop then
   the never-touched fresh check.   python3 runner.py [--max-rounds N]"""
 import glob, ast, json, math, os, random, re, subprocess, sys, time, threading, traceback, pprint
@@ -14,14 +14,24 @@ HC = os.path.dirname(os.path.abspath(__file__)); M = os.path.dirname(HC); R = os
 sys.path.insert(0, os.path.join(M, 'protrans'))
 import loop_guard as LG
 import neon_llm
-SEEDS = (1, 2, 3); JOB_TIMEOUT = 600; THREADS = 2
+SEEDS = (1, 2, 3); THREADS = 2; REMOTE_SLOTS = 2   # remote: 4 cores / 2 threads per worker
+BUDGET_JSON = os.path.join(HC, 'budget.json')
+
+
+def budget_s(rung=0):
+    """per-seed budget in seconds: budget.json 'rungs' (minutes per rung, for a successive-halving schedule) if set, else 'seed_budget_min'"""
+    b = json.load(open(BUDGET_JSON)); r = b.get('rungs')
+    return int(60 * (r[min(rung, len(r) - 1)] if r else b['seed_budget_min']))
+
+
+JOB_TIMEOUT = budget_s()   # monotonic seconds per seed; a hard stop truncates it (run_job)
 STOP_ET = '2026-12-07 02:00'   # hard stop (the listener t820u), box clock is ET
 DEADLINE = time.mktime(time.strptime(STOP_ET, '%Y-%m-%d %H:%M'))
 HOURS = max(0.0, (DEADLINE - time.time()) / 3600.0)
 CAP_USD = 50.0; LLM_CAP_USD = 40.0; LLM_EST_CALL = 0.08   # the $50 cap counts every dollar spent so far, including the first $0.52 on a provider that was removed
 SERVERS = {'box': 0.0, 'remote': 0.0}      # $/h incremental: both already owned; no server is rented by this runner
 LOCK_FILES = ['grader.py', 'worker.py', 'runner.py', 'overlay.py', 'overlay_feats.py', 'band_eq_frozen.py', 'target_fix.py', '../protrans/pro_only.py']
-LOCK_FIX = ['split.json', 'data/band_rows.json', 'data/joint/meta.json', 'data/joint/feats.npz', 'data/joint/X32.npy', 'data/target_shift.json']
+LOCK_FIX = ['budget.json', 'split.json', 'data/band_rows.json', 'data/joint/meta.json', 'data/joint/feats.npz', 'data/joint/X32.npy', 'data/target_shift.json']
 LOCK_DIRS = [('data/overlay', '.npz'), ('data/overlay', '.json')]   # overlay audio features (pro clips + sources), pairs, validation
 FENCE_ALLOWED = ['candidate.py', 'train_lib/*.py']
 in_scope = lambda k: k == 'candidate.py' or (k.startswith('train_lib/') and k.endswith('.py') and k.count('/') == 1)
@@ -40,7 +50,7 @@ def sh(*a, check=True, **kw):
 
 
 def log(msg):
-    print(time.strftime('%Y-%m-%d %H:%M:%S'), msg, flush=True)
+    print(time.strftime('%Y-%m-%d %H:%M:%S'), msg, flush=True); beat()
 
 
 # ---------------- budget ----------------
@@ -58,10 +68,10 @@ def add_spend(kind, usd, **kw):
     with open(SPEND, 'a') as f: f.write(json.dumps(dict(t=time.time(), kind=kind, usd=usd, **kw)) + '\n')
 
 
-def projected(hours=HOURS, round_min=15.0):
+def projected(hours=HOURS, round_min=30.0):
     """1.5 proposals per round (~6k tokens in, ~5k out incl. thinking, at the conservative neon price) + a grounded literature
-    call every LIT_EVERY_H hours (~$0.25). Rounds take ~15 min on the shared box. Hard-capped at LLM_CAP_USD in code."""
-    rounds = hours * 60 / round_min; calls = rounds * 1.5
+    call every LIT_EVERY_H hours (~$0.25). Rounds take 30-60 min under the 60-min per-seed budget. Hard-capped at LLM_CAP_USD in code."""
+    rounds = hours * 60 / round_min; calls = rounds * N_PROPOSALS * (1 - PARAM_SHARE)
     llm_c = calls * (6000 * PRICE_IN + 5000 * PRICE_OUT) + hours / LIT_EVERY_H * 0.25
     return dict(servers=sum(SERVERS.values()) * hours, llm_uncapped=round(llm_c, 2), llm=round(min(llm_c, LLM_CAP_USD), 2),
                 already_spent=round(spent(), 2), total=round(sum(SERVERS.values()) * hours + min(llm_c, LLM_CAP_USD) + spent(), 2))
@@ -137,7 +147,7 @@ DISCRETE = {('curve', 'family'): ['length_medians', 'per_pair_gbm']}
 def mutate(src, rng):
     cfg = get_config(src); notes = []
     leaves = [(s, k) for s in cfg for k in cfg[s] if isinstance(cfg[s][k], (int, float)) and not isinstance(cfg[s][k], bool)]
-    leaves += [k for k in DISCRETE if k[0] in cfg and k[1] in cfg[k[0]]]
+    leaves += [k for k in DISCRETE if k[0] in cfg and k[1] in cfg[k[0]] and cfg[k[0]][k[1]] in DISCRETE[k]]   # a family outside the known list (a kept structural change) is never flipped back by a mutation
     for s, k in rng.sample(leaves, rng.choice([1, 1, 2])):
         v = cfg[s][k]
         if (s, k) in DISCRETE:
@@ -268,7 +278,9 @@ def propose(src, lib, best, history, idea):
 
 
 IDEAS_JL = os.path.join(R, 'ideas.jsonl'); IDEAS_MD = os.path.join(R, 'ideas.md')   # hillclimb/ideas.md -> results/ideas.md
-LIT_EVERY_H = 4.0; LIT_N = 10; WILD_SHARE = 0.2
+LIT_EVERY_H = 4.0; LIT_N = 10; WILD_SHARE = 1 / 3   # cross-domain wildcards: every third idea-driven attempt (the listener 2026-12-06: more radical)
+N_PROPOSALS = 2            # per round: 2 attempts x 3 seeds = 6 jobs over 4 slots (box, box+, 2 remote)
+PARAM_SHARE = 0.2          # parametric mutations are at most 20% of proposals (the listener 2026-12-06); the rest are bold structural LLM proposals
 
 
 def ideas():
@@ -296,7 +308,7 @@ def literature_step(st):
               f'{n_wild} "wildcard" from OUTSIDE the domain (speech/TTS splice points, score following, beat-synced video cuts, '
               'behaviour cloning / inverse RL from expert demos, optimal transport / DTW curve matching, recommender tricks, '
               'conformal/Bayesian uncertainty). url must be the exact page you read (arXiv abs, ACL/ISMIR anthology, GitHub). '
-              'feasible_now = can be tried inside candidate.py/train_lib with ONLY the frozen features and the 10-min budget. '
+              'feasible_now = can be tried inside candidate.py/train_lib with ONLY the frozen features and a 60-minute-per-seed budget (real training is allowed). Prefer bold structural ideas: new architectures, new losses, new input representations. '
               'Skip anything already in this list: ' + '; '.join(i['title'][:60] for i in have[-80:]))
     txt, cited = llm(prompt, web=True, timeout=280)
     got = parse_json(txt).get('ideas', [])
@@ -314,10 +326,7 @@ def literature_step(st):
 
 
 def write_ideas_md():
-    tries = {}
-    if os.path.exists(JL):
-        for l in open(JL):
-            a = json.loads(l); tries[a.get('idea')] = tries.get(a.get('idea'), 0) + 1
+    tries = idea_tries()
     with open(IDEAS_MD, 'w') as f:
         f.write('# Idea queue (runner-written; every URL was fetched before it was listed). Tags: dj | ml | wildcard.\n'
                 '# Ideas are hypotheses; only the held-out ratchet decides. needs-refreeze = needs new eval-side features.\n\n')
@@ -326,13 +335,30 @@ def write_ideas_md():
                     f"{i['title']} <{i['url']}>\n  {i['idea']}\n")
 
 
-def pick_idea(call_no):
-    """~20% of idea-driven attempts are cross-domain wildcards (enforced here); least-tried feasible idea first."""
+START_FROM = os.path.join(R, 'START_FROM.json')   # {"sha": promoted start, "baseline": sha, "note": ..., "ideas": [ids already in the base]}
+
+
+def idea_tries():
+    """tries per idea across this run and every archived run; an attempt that only died to the clock-artifact/10-min cap ('wall-clock budget') is not a try"""
     tries = {}
-    if os.path.exists(JL):
-        for l in open(JL):
-            a = json.loads(l); tries[a.get('idea')] = tries.get(a.get('idea'), 0) + 1
-    pool = [i for i in ideas() if i['feasible']]
+    for p in [JL] + sorted(glob.glob(os.path.join(R, 'archive', '*', 'attempts.jsonl'))):
+        if not os.path.exists(p): continue
+        for l in open(p):
+            a = json.loads(l)
+            if 'wall-clock budget' in str(a.get('why')): continue
+            tries[a.get('idea')] = tries.get(a.get('idea'), 0) + 1
+    return tries
+
+
+def plan_round(rng, n, llm_ok):
+    """kinds of the n proposals of one round: 'llm' (bold, idea-driven) or 'param' (mutation, <= PARAM_SHARE in expectation; all 'param' only when the LLM is off, logged loudly)"""
+    return ['llm' if llm_ok and rng.random() >= PARAM_SHARE else 'param' for _ in range(n)]
+
+
+def pick_idea(call_no):
+    """wildcards every 1/WILD_SHARE-th idea-driven attempt (enforced here); least-tried feasible idea first; ideas already in the promoted base are skipped."""
+    tries = idea_tries(); done = set(json.load(open(START_FROM)).get('ideas', [])) if os.path.exists(START_FROM) else set()
+    pool = [i for i in ideas() if i['feasible'] and i['id'] not in done]
     want_wild = call_no % round(1 / WILD_SHARE) == round(1 / WILD_SHARE) - 1
     sub = [i for i in pool if (i['kind'] == 'wildcard') == want_wild] or pool
     return min(sub, key=lambda i: (tries.get(i['id'], 0), i['id'])) if sub else None
@@ -349,28 +375,41 @@ def snapshot(sha):
     return d
 
 
+def beat():
+    """monotonic heartbeat for relaunch.sh (CLOCK_MONOTONIC is shared across processes; the wall clock steps by tens of minutes on this box)"""
+    try:
+        open(os.path.join(R, 'heartbeat.tmp'), 'w').write(json.dumps(dict(mono=time.monotonic(), boot=open('/proc/sys/kernel/random/boot_id').read().strip(), pid=os.getpid())))
+        os.replace(os.path.join(R, 'heartbeat.tmp'), os.path.join(R, 'heartbeat'))
+    except OSError:
+        pass
+
+
 def run_job(sha, seed, host):
     out = os.path.join(R, 'jobs', f'{sha}_s{seed}.json')
     if os.path.exists(out): return json.load(open(out))
     cand = os.path.join(snapshot(sha), 'candidate.py')
+    eff = int(max(60, min(JOB_TIMEOUT, DEADLINE - time.time())))   # budget is monotonic seconds; the 02:00 hard stop truncates a late attempt (recorded as such)
+    trunc = eff < JOB_TIMEOUT; why = f'hard stop {STOP_ET} (budget truncated to {eff}s)' if trunc else f'over {JOB_TIMEOUT}s monotonic budget'
+    beat()
     try:
         if host == 'box':
             subprocess.run(['nice', '-n', '10', sys.executable, 'worker.py', cand, str(seed), out, 'heldout', str(THREADS)],
-                           cwd=HC, timeout=JOB_TIMEOUT, check=True, capture_output=True, text=True)
+                           cwd=HC, timeout=eff, check=True, capture_output=True, text=True)   # subprocess timeouts run on time.monotonic()
         else:
             rc = f'results/cands/{sha}'; ro = f'results/jobs/{sha}_s{seed}.json'
-            subprocess.run(['scp', '-q', '-r', '-o', 'BatchMode=yes', os.path.join(R, 'cands', sha), f'{host}:{REMOTE_DIR}/results/cands/'], check=True, timeout=60)
-            subprocess.run(['ssh', '-o', 'BatchMode=yes', host, f'cd {REMOTE_DIR} && timeout {JOB_TIMEOUT} nice -n 10 {REMOTE_PY} worker.py {rc}/candidate.py {seed} {ro} heldout {THREADS} >/dev/null'],
-                           check=True, timeout=JOB_TIMEOUT + 60, capture_output=True, text=True)
-            subprocess.run(['scp', '-q', '-o', 'BatchMode=yes', f'{host}:{REMOTE_DIR}/{ro}', out], check=True, timeout=60)
-            subprocess.run(['ssh', '-o', 'BatchMode=yes', host, f'rm -rf {REMOTE_DIR}/{ro} {REMOTE_DIR}/{rc}'], timeout=60)
-        r = json.load(open(out))
-        if r.get('secs', 0) > JOB_TIMEOUT: return dict(error='over wall-clock budget')
+            subprocess.run(['scp', '-q', '-r', '-o', 'BatchMode=yes', os.path.join(R, 'cands', sha), f'{host}:{REMOTE_DIR}/results/cands/'], check=True, timeout=120)
+            subprocess.run(['ssh', '-o', 'BatchMode=yes', host, f'cd {REMOTE_DIR} && timeout {eff} nice -n 10 {REMOTE_PY} worker.py {rc}/candidate.py {seed} {ro} heldout {THREADS} >/dev/null'],
+                           check=True, timeout=eff + 120, capture_output=True, text=True)
+            subprocess.run(['scp', '-q', '-o', 'BatchMode=yes', f'{host}:{REMOTE_DIR}/{ro}', out], check=True, timeout=120)
+            subprocess.run(['ssh', '-o', 'BatchMode=yes', host, f'rm -f {REMOTE_DIR}/{ro}'], timeout=60)   # the cand dir stays: two seeds of one attempt share it
+        r = json.load(open(out)); beat()
+        if r.get('secs', 0) > eff:
+            os.replace(out, out + '.over'); return dict(error=f'{why} (worker monotonic secs {r.get("secs")})')
         return r
     except subprocess.TimeoutExpired:
-        return dict(error=f'over {JOB_TIMEOUT}s wall-clock budget ({host})')
+        return dict(error=f'{why} ({host})')
     except subprocess.CalledProcessError as e:
-        if host != 'box' and e.returncode == 124: return dict(error=f'over {JOB_TIMEOUT}s wall-clock budget ({host})')
+        if host != 'box' and e.returncode == 124: return dict(error=f'{why} ({host})')
         return dict(error=f'{host} rc={e.returncode}: ' + ((e.stderr or '')[-400:]), host_fail=host != 'box' and e.returncode == 255)
     except Exception as e:
         return dict(error=f'{host}: {e!r}', host_fail=host != 'box')
@@ -394,10 +433,15 @@ def check_remote():
         os.remove(flag)
 
 
-def slots():
+def box_ok():
     la = os.getloadavg()[0]; free_gb = int(open('/proc/meminfo').read().split('MemAvailable:')[1].split()[0]) / 1e6
-    s = ['box'] * (2 if la < 5.5 and free_gb > 4 else 1)     # leave room for the daily/weekly mixer jobs on the box
-    if REMOTE and not os.path.exists(os.path.join(R, 'REMOTE_DOWN')): s += [REMOTE]
+    return la < 5.5 and free_gb > 4   # leave room for the Mix ladder / daily jobs sharing the box
+
+
+def slots():
+    """worker threads: 'box' (always one), 'box+' (second box slot, waits for box_ok() before each job), REMOTE_SLOTS on the remote host"""
+    s = ['box', 'box+']
+    if REMOTE and not os.path.exists(os.path.join(R, 'REMOTE_DOWN')): s += [REMOTE] * REMOTE_SLOTS
     return s
 
 
@@ -405,10 +449,16 @@ def run_attempts(shas):
     q = [(sha, s) for sha in shas for s in SEEDS]; sl = slots(); res = {}; lock = threading.Lock()
     def worker(host):
         while True:
+            if host == 'box+':   # second box slot: only while the box has room; the others drain the queue meanwhile
+                while not box_ok():
+                    with lock:
+                        if not q: return
+                    beat(); time.sleep(30)
             with lock:
                 if not q: return
                 sha, s = q.pop(0)
-            r = run_job(sha, s, host)
+            h = 'box' if host == 'box+' else host
+            r = run_job(sha, s, h)
             if r.get('host_fail'): r = run_job(sha, s, 'box')
             res[(sha, s)] = r
     with ThreadPoolExecutor(len(sl)) as ex: list(ex.map(worker, sl))
@@ -490,15 +540,15 @@ def complexity_all(src, lib):
 
 def final_check(st):
     open(os.path.join(R, 'FINAL'), 'w').write(time.strftime('%c'))
-    out = {}
-    for tag, sha in (('baseline', st['baseline']), ('best', st['best'])):
-        rs = []
-        for s in SEEDS:
-            p = os.path.join(R, 'jobs', f'{sha}_s{s}_fresh.json')
-            if not os.path.exists(p):
-                subprocess.run([sys.executable, 'worker.py', os.path.join(snapshot(sha), 'candidate.py'), str(s), p, 'fresh', '4'], cwd=HC, check=True, timeout=3600)
-            rs.append(json.load(open(p)))
-        out[tag] = summarize(rs)
+    def one(a):
+        tag, sha, sd = a; p = os.path.join(R, 'jobs', f'{sha}_s{sd}_fresh.json')
+        if not os.path.exists(p):
+            subprocess.run([sys.executable, 'worker.py', os.path.join(snapshot(sha), 'candidate.py'), str(sd), p, 'fresh', str(THREADS)], cwd=HC, check=True, timeout=JOB_TIMEOUT + 600)
+        return json.load(open(p))
+    jobs = [(tag, sha, sd) for tag, sha in (('baseline', st['baseline']), ('best', st['best'])) for sd in SEEDS]
+    free_gb = int(open('/proc/meminfo').read().split('MemAvailable:')[1].split()[0]) / 1e6
+    with ThreadPoolExecutor(6 if free_gb > 8 else 3) as ex: rs = list(ex.map(one, jobs))   # the fresh set is read here only; all six seeds in parallel so a slow best cannot eat the chain's clock
+    out = {tag: summarize([r for (t, _, _), r in zip(jobs, rs) if t == tag]) for tag in ('baseline', 'best')}
     sp = json.load(open(os.path.join(HC, 'split.json')))
     c = {k: round(float(np.mean([out['best']['per'][i] - out['baseline']['per'][i] for i in v])), 3)
          for k, v in cohorts(out['baseline']['meta'], set(sp['unseen_djs'])).items()}
@@ -520,13 +570,20 @@ def main():
     if st is None:
         p = projected(); log(f'projected spend {p}')
         if p['total'] > CAP_USD: sys.exit(f'projected ${p["total"]:.2f} > cap ${CAP_USD}: refusing to launch')
-        sh('git', 'reset', '-q', '--hard'); base = sh('git', 'rev-parse', '--short=10', 'HEAD')
+        sf = json.load(open(START_FROM)) if os.path.exists(START_FROM) else None
+        if sf:   # promoted start (the listener 2026-12-06): best = the full promoted tree (candidate.py + train_lib/*), baseline stays the original on record
+            sh('git', 'reset', '-q', '--hard', sf['sha']); start_best = sh('git', 'rev-parse', '--short=10', 'HEAD'); base = sf['baseline']
+            assert sh('git', 'cat-file', '-t', base) == 'commit'
+        else:
+            sh('git', 'reset', '-q', '--hard'); base = start_best = sh('git', 'rev-parse', '--short=10', 'HEAD')
         lock = LG.GraderLock(root=HC, files=LOCK_FILES, fixtures=LOCK_FIX, dirs=LOCK_DIRS)
-        st = dict(start=time.time(), deadline=DEADLINE, baseline=base, best=base, n=0, keeps=0, llm_calls=0,
+        st = dict(start=time.time(), deadline=DEADLINE, baseline=base, best=start_best, n=0, keeps=0, llm_calls=0,
                   last_lit=0, lock_hash=lock.hash, lock_parts=lock.parts, projected=p, history=[])
         fix = open(os.path.join(R, 'FIX_COMMIT')).read().strip() if os.path.exists(os.path.join(R, 'FIX_COMMIT')) else '?'
         write_tsv(dict(n=0, time=time.strftime('%Y-%m-%d %H:%M'), commit=base, status='START',
-                       note=f'fresh start (t819u): #80 target fix, backup commit {fix}; grader hash {lock.hash[:16]}; stop {STOP_ET} ET; prior spend ${prior_spent():.2f}'))
+                       note=f'fresh start (t819u/t830u): #80 target fix, backup commit {fix}; grader hash {lock.hash[:16]}; stop {STOP_ET} ET; per-seed budget {JOB_TIMEOUT // 60} min monotonic; prior spend ${prior_spent():.2f}'))
+        if sf:
+            write_tsv(dict(n=0, time=time.strftime('%Y-%m-%d %H:%M'), commit=start_best, status='KEEP', note=sf['note'], why='manual promotion; re-measured below under the new budget'))
         save_state(st)
     lock = LG.GraderLock(root=HC, files=LOCK_FILES, fixtures=LOCK_FIX, dirs=LOCK_DIRS)
     if '--relock' in sys.argv:   # only for a logged runner/grader fix; every attempt after it is judged under the new hash
@@ -538,12 +595,18 @@ def main():
     check_remote()
     unseen = set(json.load(open(os.path.join(HC, 'split.json')))['unseen_djs'])
     ev = lambda sha: os.path.join(R, 'evals', f'{sha}.json')
-    if not os.path.exists(ev(st['best'])):
-        rs = run_attempts([st['best']])[st['best']]
-        if any('error' in r for r in rs): sys.exit('baseline failed: ' + json.dumps([r.get('error') for r in rs]))
-        json.dump(summarize(rs), open(ev(st['best']), 'w')); log(f"baseline {json.load(open(ev(st['best'])))['sim']:.3f}")
+    need = [x for x in dict.fromkeys([st['best'], st['baseline']]) if not os.path.exists(ev(x))]
+    if need:   # best and baseline are both (re)measured under this run's grader and budget; the best's score is the ratchet's start
+        got = run_attempts(need)
+        for x in need:
+            rs = got[x]
+            if any('error' in r for r in rs): sys.exit(f'start eval of {x} failed: ' + json.dumps([r.get('error') for r in rs]))
+            json.dump(summarize(rs), open(ev(x), 'w')); e = json.load(open(ev(x)))
+            log(f"{'baseline' if x == st['baseline'] else 'start best'} {x} {e['sim']:.3f} seeds {[round(v, 3) for v in e['sims']]}")
+            write_tsv(dict(n=0, time=time.strftime('%Y-%m-%d %H:%M'), commit=x, sim=round(e['sim'], 4), s1=round(e['sims'][0], 3), s2=round(e['sims'][1], 3), s3=round(e['sims'][2], 3), far=round(e['far'], 4),
+                           status='BASELINE' if x == st['baseline'] else 'START_BEST', note=('original baseline kept on record for the final comparison' if x == st['baseline'] else 'promoted start re-measured under the new budget: the ratchet\'s current best')))
     rng = random.Random(int(time.time())); rounds = 0
-    while time.time() < st['deadline'] and rounds < max_rounds:
+    while time.time() < st['deadline'] - 600 and rounds < max_rounds:   # no round starts in the last 10 min; a late attempt's budget is truncated at the stop (run_job)
         rounds += 1
         sh('git', 'reset', '-q', '--hard', st['best'])
         if llm_allowed() and time.time() - st.get('last_lit', 0) > LIT_EVERY_H * 3600:
@@ -553,20 +616,21 @@ def main():
         best = json.load(open(ev(st['best']))); best_src = sh('git', 'show', f"{st['best']}:candidate.py") + '\n'; best_lib = lib_files(st['best'])
         fence = LG.Fence(root=HC, watch=[('.', '.py'), ('.', '.sh'), ('.', '.json'), ('train_lib', '.py')], allowed=(),
                          quarantine=os.path.join(R, 'quarantine'))
-        props = []
-        n_llm = 2 if rounds % 2 == 0 else 1
-        for _ in range(n_llm):
-            if not llm_allowed():
-                log('LLM off (cap reached or NO_LLM set): parametric proposals only'); break
-            st['llm_calls'] = st.get('llm_calls', 0) + 1; idea = pick_idea(st['llm_calls'])
-            try:
-                bsum = {k: best[k] for k in ('sim', 'sd', 'place', 'far', 'curve', 'len_tvd', 'curve_spread')}
-                src, lib, note = propose(best_src, best_lib, bsum, st['history'], idea)
-                props.append((src, lib, note, idea))
-            except Exception as e:
-                log(f'llm proposer error: {e!r}'); st['history'].append(f'llm error {e!r}'[:200])
-        while len(props) < 2:
-            src, note = mutate(best_src, rng); props.append((src, best_lib, note, None))
+        props = []; ok = llm_allowed()
+        if not ok: log('LLM off (cap reached or NO_LLM set): parametric proposals only')
+        for kind in plan_round(rng, N_PROPOSALS, ok):
+            done = False
+            for _try in range(3 if kind == 'llm' else 0):   # a failed LLM call is retried with the next idea, not silently turned into a mutation
+                if not llm_allowed(): break
+                st['llm_calls'] = st.get('llm_calls', 0) + 1; idea = pick_idea(st['llm_calls'])
+                try:
+                    bsum = {k: best[k] for k in ('sim', 'sd', 'place', 'far', 'curve', 'len_tvd', 'curve_spread')}
+                    src, lib, note = propose(best_src, best_lib, bsum, st['history'], idea)
+                    props.append((src, lib, note, idea)); done = True; break
+                except Exception as e:
+                    log(f'llm proposer error: {e!r}'); st['history'].append(f'llm error {e!r}'[:200])
+            if not done:
+                src, note = mutate(best_src, rng); props.append((src, best_lib, note, None))
         shas, info = [], {}
         for src, lib, note, idea in props:
             st['n'] += 1; n = st['n']

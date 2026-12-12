@@ -4,7 +4,6 @@ import seesaw as S
 
 def _current_meta():
   """the build under test (MIX_NAME, set by the build loops / deliver). Unset = no build under test: skip instead of judging the stale 'mixS' default"""
-  import os,pytest
   n=os.environ.get('MIX_NAME');p=f'/workspace/mixes/src2/{n}_meta.json'
   if not n or not os.path.exists(p):pytest.skip('MIX_NAME not set: no build under test')
   return json.load(open(p))

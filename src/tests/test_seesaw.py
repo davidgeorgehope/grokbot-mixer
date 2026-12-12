@@ -1,9 +1,12 @@
 """No see-saw / pumping between decks inside a blend (the listener, Mix 06 28:00 Remedy>Ignite rated 2: 'fighting, fading randomly in and out').
 Thresholds in src2/seesaw.py: outgoing deck bar-to-bar rise <= 4.5 dB, summed-level reversals (>=2.5 dB swings) < 4, deck deltas not anti-correlated (r>-0.5 with both >=2 dB rms)."""
-import json,sys;sys.path.insert(0,'/workspace/mixes/src2')
+import json,os,sys,pytest;sys.path.insert(0,'/workspace/mixes/src2')
 import checks as C,seesaw as S
 def test_detector_regression():
   m6=json.load(open('/workspace/mixes/src2/mix06i12_meta.json'))
+  tid=m6['trans'][8]['a']
+  if not os.path.exists(f'/workspace/mixes/src2/st/{tid}.wav'):
+    pytest.skip('Mix 06 stems not on this box')
   assert S.blend(m6,8)['fails'], 'Remedy>Ignite (rated 2) must be flagged'
   gold=[r for r in S.check(json.load(open('/workspace/mixes/src2/mix05v2i10_meta.json'))) if r['a'].startswith('j9Au')][0]
   assert not gold['fails'], 'gold Lilies>Just Hold On must pass'
@@ -42,8 +45,10 @@ def _restore_stems(ids):
   return [f'{st}/{i}.wav' for i in miss]
 def test_loop_fill_is_soft_penalty(monkeypatch):
   """the listener 2026-11-01 (no hard 'never' rules): a loop over a fill (Remedy 160-175, fill 172-175) is still a candidate, just scored worse"""
+  if not os.path.exists('/workspace/mixes/src2/st/sObzaBqaBRQ.wav'):
+    pytest.skip('Mix 06 stems not on this box')
   monkeypatch.setenv('LX','1')  # unit test of the engine default; a build env (Mix 09 sets LX=0) must not leak into it
-  import os;f=_rq_plan();cw=os.getcwd();made=_restore_stems([d['id'] for d in json.load(open(f))])
+  f=_rq_plan();cw=os.getcwd();made=_restore_stems([d['id'] for d in json.load(open(f))])
   try:
     ns=_scorer(f);os.chdir('/workspace/mixes/src2')
     assert ns['loop_dip']('sObzaBqaBRQ',160)>0 and ns['loop_clean']('sObzaBqaBRQ',144)

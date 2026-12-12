@@ -2,6 +2,7 @@
 from __future__ import annotations
 import inspect, json, os, sys, pathlib
 import numpy as np
+import pytest
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), 'replica'))
 import recreate
@@ -11,6 +12,12 @@ import picker_1119b as B
 
 AGREE_MAP = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'replica', 'nightly_1126_work', 'ridegate_live_agree_map.json')
 AGREE_CV = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'replica', 'nightly_1126_work', 'ridegate_live_agree_cv.json')
+SNAP = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'replica', 'nightly_1126_work', 'accepted_snapshot.jsonl')
+
+
+def _need_snapshot():
+    if not os.path.exists(SNAP):
+        pytest.skip('accepted snapshot not on this box')
 
 
 def test_ridegate_flag_default_on(monkeypatch):
@@ -106,6 +113,7 @@ def test_ride_pick_gate():
 
 
 def test_maybe_apply_abstain_and_inject():
+    _need_snapshot()
     sa, sb = _toy(), _toy(n_bars=160, drop1=48, drops=[[48, 96]], outro_start=128)
     r = RG.row_from_default(sa, sb, 153.0, 17.0, 16)
     # Fake pack: booster-like objects via a thin wrapper over predict_rows' pieces.
@@ -184,6 +192,7 @@ def test_rendered_window_matches_map_for_pinned_pairs():
     pinned pair. Uses live src2 sections and an empty cs, so injection has to pass the
     same n_bars bound mix_simple uses. Does not render audio.
     """
+    _need_snapshot()
     import paths
     mp_path = os.path.join(os.path.dirname(os.path.dirname(__file__)),
                            'replica', 'nightly_1126_work', 'map_ridegate.json')
@@ -250,6 +259,7 @@ def test_linger_guard_flag_default_off(monkeypatch):
 
 def test_live_predict_matches_built_row_when_present():
     """Wherever a built row exists (including holdout/fresh), live predict equals that row's decision."""
+    _need_snapshot()
     RG.reset_built_index()
     pack = RG.load_pack()
     hold = [r for r in RG.load_all_built() if r['set'] == 'holdout']
@@ -292,6 +302,7 @@ def test_live_predict_matches_built_row_when_present():
 
 
 def test_linger_bars_and_guard(monkeypatch, tmp_path):
+    _need_snapshot()
     # outgoing drop over bars 0-16, incoming breakdown 0-16
     sa = dict(n_bars=80, music_end=80, drops=[[16, 32]], phases=[{'name': 'drop', 'start': 16, 'end': 32}])
     sb = dict(n_bars=80, music_end=80, drops=[[16, 32]], breakdown=0, drop2=16,
@@ -334,16 +345,18 @@ def test_linger_bars_and_guard(monkeypatch, tmp_path):
     def fake_pred(pack, rows):
         return [dict(is_default=False, win=['n', 32, None, 0, 16], exit=1.0, cue=1.0, X=16, p_leave=0.2)]
     monkeypatch.setattr(RG, 'predict_rows', fake_pred)
-    hit, dec, inj = RG.maybe_apply(pack, sa, sb, default_win, cs=[], pid='toy_linger')
-    assert dec.get('linger_blocked') is True
-    assert dec.get('linger_bars') == 16
-    assert hit is None and inj is False
-    monkeypatch.setenv('LINGER_GUARD', '0')
-    hit2, dec2, inj2 = RG.maybe_apply(pack, sa, sb, default_win, cs=[], pid='toy_linger')
-    assert dec2.get('linger_blocked') is not True
-    assert hit2 is not None
-    monkeypatch.setattr(RG, 'predict_rows', real_pred)
-    RG._LINGER_CAL = None
+    try:
+        hit, dec, inj = RG.maybe_apply(pack, sa, sb, default_win, cs=[], pid='toy_linger')
+        assert dec.get('linger_blocked') is True
+        assert dec.get('linger_bars') == 16
+        assert hit is None and inj is False
+        monkeypatch.setenv('LINGER_GUARD', '0')
+        hit2, dec2, inj2 = RG.maybe_apply(pack, sa, sb, default_win, cs=[], pid='toy_linger')
+        assert dec2.get('linger_blocked') is not True
+        assert hit2 is not None
+    finally:
+        monkeypatch.setattr(RG, 'predict_rows', real_pred)
+        RG._LINGER_CAL = None
 
 
 
@@ -445,6 +458,7 @@ def test_both_thin_and_lock_min():
 
 def test_maybe_apply_lock_and_pump_flags(monkeypatch):
     """Flags off: a lingering/pumping want is still injected. Flags on: lock/pump can abstain."""
+    _need_snapshot()
     import ride_preview as RP
     sa = dict(n_bars=80, music_end=80, drops=[[16, 64]], breakdown=None, outro_start=64)
     sb = dict(n_bars=80, music_end=80, drops=[[32, 64]], intro_end=32)

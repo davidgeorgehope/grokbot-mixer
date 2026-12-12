@@ -153,14 +153,19 @@ def test_missing_pack_fails_loudly(tmp_path):
         B.pack(str(tmp_path))
 
 
+_KORTOO = '/workspace/mixes/protrans/corpus_v2/features/kortoo_zT3_wpFES4k__01.json'
+
+
 def test_choose_spreads_templates_by_pro_rate(monkeypatch):
     import json
+    if not os.path.exists(_KORTOO):
+        pytest.skip('corpus_v2 features not on this box')
     # v3 8-template pack only (default pack is now length-aware v4, which has no rates)
     monkeypatch.setenv('BAND_EQ_PACK', B.PACK_V3_DIR)
     B._PK.clear()
     P = B.pack(); rate = np.array(P['rates'])
-    sa = json.load(open('/workspace/mixes/protrans/corpus_v2/features/kortoo_zT3_wpFES4k__01.json'))['track_a']['sections']
-    sb = json.load(open('/workspace/mixes/protrans/corpus_v2/features/kortoo_zT3_wpFES4k__01.json'))['track_b']['sections']
+    sa = json.load(open(_KORTOO))['track_a']['sections']
+    sb = json.load(open(_KORTOO))['track_b']['sections']
     usage = {}
     for _ in range(40):
         c = B.choose(sa, sb, 80, 16, 16, usage)
@@ -181,7 +186,9 @@ def test_ride_up_is_measured_as_a_boost_not_a_cut_of_the_other_bands():
 
 def test_pair_features_identical_on_corpus_and_live_sections():
     import json
-    sa = json.load(open('/workspace/mixes/protrans/corpus_v2/features/kortoo_zT3_wpFES4k__01.json'))['track_a']['sections']
+    if not os.path.exists(_KORTOO):
+        pytest.skip('corpus_v2 features not on this box')
+    sa = json.load(open(_KORTOO))['track_a']['sections']
     live = {k: sa[k] for k in B.LIVE_KEYS if k in sa}          # what src2/sections.get provides
     assert np.allclose(B.pair_feats(sa, sa, 40, 0, 16), B.pair_feats(live, live, 40, 0, 16), equal_nan=True)
 
@@ -243,6 +250,9 @@ def test_engine_renders_the_joint_pickers_record_exactly_and_fails_on_a_stale_on
 
 
 def test_joint_picker_attaches_a_learned_record_to_every_ranked_window():
+    snap = '/workspace/mixes/protrans/replica/nightly_1126_work/accepted_snapshot.jsonl'
+    if not os.path.exists(snap):
+        pytest.skip('accepted snapshot not on this box')
     sys.path[:0] = ['/workspace/mixes/protrans/replica', '/workspace/mixes/protrans']
     import ridegate_live as R, joint_picker as JP
     r = next(r for r in R.load_all_built() if r['id'] == 'joe_syntax_hospital__09')

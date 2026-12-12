@@ -1,0 +1,16 @@
+{
+  "algorithm": "sha256",
+  "note": "SHA-256 of every path in hillclimb/runner.py LOCK_FILES (paths are relative to hillclimb/). The climb refuses a keep when any of these bytes move. Update this file in the same commit only when that grader change is intentional.",
+  "files": {
+    "grader.py": "639157a0b18a6e378d8f426d952bba617bc33cccf8e3cf012439f46d932dd102",
+    "worker.py": "153cdb2890bbe0560a30daf29dc10ebe92fbb5bbe406d113eceae6dc4a46eb79",
+    "runner.py": "27999a4741d516fc773503f1815ab919eaf08b5d7d61e896cb09ca4da67b20c3",
+    "overlay.py": "32b2084de73890febd936062bf6703ec50db4c1313b2e34ed2b74d25ea7a18eb",
+    "overlay_feats.py": "d8a73240caac5de24696ac42f0c2d93ec9eef7f5bc69e8c380934bdc494eaf60",
+    "band_eq_frozen.py": "abec9a4127f18523b2024f90a3c017bd56f589c82189eb3ae517a6026324254d",
+    "target_fix.py": "a92360903659713d15d94e57ccc511f57782d98e4f0ba2a8b5f6f034817c3fc0",
+    "render_checks.py": "e3568e01cb8be2df62eb9ba794533d262aab55ed9e8d1106f5a6febbdf104779",
+    "calibrate_render_checks.py": "5dc66598b5d264308e334a2eaa4ab8a66f6f196be77841d481c2c51ec7a4eb25",
+    "../protrans/pro_only.py": "6f93da43186d65695737fc1ad1704850d3d0475611a57e5f46839defa8662d43"
+  }
+}

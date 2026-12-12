@@ -12,7 +12,8 @@ import os, re, subprocess, json
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(H)
 G = open(os.path.join(ROOT, 'src', 'guardrails.py')).read()
-TH = eval(re.search(r'^TH=(dict\(.*?\))\s*#', G, re.M).group(1))
+# guardrails.TH references `_os` (its `import os as _os`). eval runs in this module's globals, which do not define that name.
+TH = eval(re.search(r'^TH=(dict\(.*?\))\s*#', G, re.M).group(1), dict(globals(), _os=os))
 BAR = 4 * 60 / 174.0
 E2_FLOOR = TH['E2_lufs'] - 10.0   # an E2 run counts toward ANOMALY density only when it is >= 10 dB under the E2 line: 46% of all pro E2 events sit within 3 dB of -35 LUFS
                                   # (quiet melodic passages rippling around the line; the listener 11:13: Dq1euyltNBs was exactly that), only 13% are deeper than -50. The E2 check itself is unchanged.

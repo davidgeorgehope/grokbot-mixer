@@ -1,0 +1,17 @@
+# Dependencies for GitHub Actions: `ruff check` and `pytest src/tests protrans/tests`.
+# No private audio, stems, or secrets. torch is the CPU wheel because
+# protrans/tests/test_mc_dip.py loads Silero VAD on synthetic silence.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+pytest==9.2.0
+numpy==2.5.5
+scipy==1.18.1
+soundfile==0.14.0
+librosa==1.0.1
+matplotlib==3.11.2
+pyloudnorm==0.2.0
+libtsm==1.1.2
+lightgbm==4.7.0
+ruff==0.17.7
+torch==2.15.0+cpu
+silero-vad==6.3

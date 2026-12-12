@@ -19,8 +19,11 @@ def test_ensure_bar_proxies_does_not_rewrite_complete_file(tmp_path):
 
 
 def test_pin_matches_vocfix_bak():
+    import pytest
     pin = Path('/workspace/mixes/protrans/replica/st_pin_n1121/st/I9QGpHScGug.json')
     bak = Path('/workspace/mixes/src2/st/I9QGpHScGug.json.mix10_vocfix_bak')
+    if not bak.is_file():
+        pytest.skip('mix10 vocfix bak not on this box')
     assert pin.read_bytes() == bak.read_bytes()
     bar = json.loads(pin.read_text())['bar']
     assert 'voc' not in bar  # n1121-era, pre mix10 vocfix

@@ -1,0 +1,22 @@
+# Historical style in this tree (long lines, semicolon one-liners, import layout)
+# is left alone so `ruff check` stays green. The selected rules are the ones that
+# flag code that would fail or misbehave: syntax, undefined names, and a name
+# redefined while an earlier import of it is unused.
+target-version = "py312"
+line-length = 120
+
+extend-exclude = [
+  # Local alias of the repo root (tests hardcode /workspace/mixes). Following it loops.
+  "mixes",
+  # Archived symlinks, some of whose targets are gone. Not the live tree.
+  "src2_pin_n1121",
+]
+
+[lint]
+select = [
+  "E9",
+  "F63",
+  "F7",
+  "F82",
+  "F811",
+]

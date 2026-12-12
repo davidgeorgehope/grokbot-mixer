@@ -2,7 +2,9 @@
 Any feature flag that gates default planning (src2/mix_simple.py, src2/plan_search.py) must be classified in
 protrans/replica/joint_parity.json as read by the joint (ML) picker or exempt with a reason. A new flag without an entry fails."""
 import json, re, os
+import pytest
 ROOT = '/workspace/mixes'
+SNAP = f'{ROOT}/protrans/replica/nightly_1126_work/accepted_snapshot.jsonl'
 M = json.load(open(f'{ROOT}/protrans/replica/joint_parity.json'))
 def _flags():
     found = set()
@@ -22,7 +24,10 @@ def test_flags_marked_read_are_read_by_the_joint_path():
     for k, v in M.items():
         if k.startswith('_'): continue
         if v['joint'] == 'read':
-            if k not in jp or v['env'] not in rc:   # module used by joint_picker, env key forwarded by recreate.apply_rules
+            # Module name in joint_picker, or the env key when the flag is implemented there
+            # (joint_v24lb selects the pack inside joint_picker; it is not a separate module).
+            # The env key must also be forwarded by recreate / rules_env.
+            if (k not in jp and v['env'] not in jp) or v['env'] not in rc:
                 bad.append(k)
         else:
             assert v['joint'] == 'exempt' and v.get('reason'), f'{k}: exempt needs a reason'
@@ -40,6 +45,8 @@ def test_joint_picker_actually_changes_with_the_flags():
 
 # ---- no-fallback default (the listener 2026-11-28: "40% is bad. Can we just remove the fallback?") ----
 def _row():
+    if not os.path.exists(SNAP):
+        pytest.skip('accepted snapshot not on this box')
     import sys; sys.path[:0] = [f'{ROOT}/protrans/replica', f'{ROOT}/protrans', f'{ROOT}/src2']
     import ridegate_live as R
     return next(r for r in R.load_all_built() if r['id'] == 'joe_syntax_hospital__09')   # margin 0.763 <= tau 1.0: the old rule fell back here
